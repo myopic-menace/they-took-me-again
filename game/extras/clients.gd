@@ -27,20 +27,20 @@ const CASES := [
 			"door": [["Marlene", "Is this Norbert Plunkett's basement?"], ["Norb", "Who wants to know?"], ["Marlene", "Your bank, dear."], ["Norb", "Is it about the dollar?"], ["Marlene", "It's about A dollar. It isn't yours."],
 				["Marlene", "I balance the drawer at four. There's one account, so it isn't a long job. For three weeks now, it's come out wrong."], ["Norb", "You've been robbed."], ["Marlene", "I've been given nineteen dollars. There's a form for being robbed. There isn't one for this."],
 				["Marlene", "The man from head office is coming with his own pencil. I'd like to know whose it is before he asks."]]},
-		"lead": "Marlene at First Pudding Savings balances the drawer every day at four. For three weeks, there's been too much in it. Somebody's robbing a bank BACKWARD.",
+		"lead": "Marlene at First Pudding Savings balances the drawer every day at four. For three weeks, there's been too much in it. Somebody's robbing a bank backward.",
 		"stops": [
 			{"at": "up_counter", "place": "up_town", "hint": "First Pudding Savings, in Upper Pudding. Have a look at the counter, where the money turns up.", "got": "The dollars turn up under the blotter, folded very small. There are six pen chains on that counter, and two pens.",
 				"talk": [["Norb", "It's a very clean counter. Six little chains, for six pens. Two pens."], ["Marlene", "They walk off, dear. They always have. I've got a box of them."], ["Norb", "And where do you find the dollars?"], ["Marlene", "Under the blotter. Folded up small."], ["Norb", "Like somebody was hiding it."], ["Marlene", "Like somebody was sorry."]]},
 			{"at": "cl_bench", "place": "up_town", "hint": "Whoever it is comes in while she's open. There's a bench outside First Pudding Savings. I'll sit on it, and see who comes out looking pleased with himself.", "got": "Lyle the barber came out of the bank with something in his pocket. It clicks. He's written his own name with it, twice.",
 				"find": {"kind": "follow", "him": "Lyle", "seed": 7, "notes": ["He's got one hand in his pocket. He's walking like there's an egg in it.", "He's stopped. He's written his own name on a receipt. He's holding it out to look at it.", "Click. Click. He's shut his eyes. Click."]},
 				"talk": [["Norb", "He went in with a coupon, and he came out with a secret."], ["Norb", "That's not what a robber looks like. That's a man who's bought himself something nice."]]},
-			{"at": "@Gladys", "place": "up_town", "hint": "Gladys at the fire department in Upper Pudding sees everybody go by, and she writes it all in the log. Ask her what she's writing it WITH.", "got": "Gladys has a pen from the bank, with four inches of chain on it. She went pink. She says it's paid for.",
+			{"at": "@Gladys", "place": "up_town", "hint": "Gladys at the fire department in Upper Pudding sees everybody go by, and she writes it all in the log. Ask her what she's writing it with.", "got": "Gladys has a pen from the bank, with four inches of chain on it. She went pink. She says it's paid for.",
 				"talk": [["Norb", "That's a nice pen, Gladys."], ["Gladys", "You don't have to lean on it. It just goes."], ["Norb", "It's got four inches of chain on it."], ["Gladys", "..."], ["Gladys", "It's paid for."]]}],
 		"at": "@Marlene", "place": "up_town", "hint": "Back to Marlene, at the bank. She'll want it in round numbers.",
 		"talk": [["Marlene", "Another one this morning. That's twenty."], ["Norb", "Have you ever sold anything, Marlene?"], ["Marlene", "It's a bank, dear. We've never sold anything in our lives."]],
 		"q": ["Somebody's washing money, one dollar at a time", "It's head office. They're testing you", "They're buying your pens, and they're too polite to say so"], "right": 2,
 		"wrong": ["With whose soap, dear? It's twenty dollars.", "Head office has never tested anything. It hasn't occurred to them.", ""],
-		"after": [["Marlene", "They're not for sale. They're on a CHAIN."], ["Norb", "That's how people know they're good."], ["Marlene", "They cost the bank forty cents."], ["Norb", "And they're leaving you a dollar."], [null, "tick"], ["Marlene", "..."],
+		"after": [["Marlene", "They're not for sale. They're on a chain."], ["Norb", "That's how people know they're good."], ["Marlene", "They cost the bank forty cents."], ["Norb", "And they're leaving you a dollar."], [null, "tick"], ["Marlene", "..."],
 			["Marlene", "Mr. Plunkett, that's the best month this bank has ever had."], ["Norb", "How's my account doing?"], ["Marlene", "One dollar and twelve cents, dear. We can't all be pens."]],
 		"truth": "Half of Upper Pudding's been buying pens from a bank that doesn't sell them. They each waited till Marlene looked away, and then they overpaid. It's the only heist I've ever seen that made a profit.",
 		"end": "There are twenty-six pens gone, and twenty dollars. So six people haven't paid. ...I've got one of those pens. I've had it since 2009.",
@@ -48,17 +48,17 @@ const CASES := [
 
 	{"id": "cl_sale", "from": 2, "turn": 7, "sticker": "question", "tell": 2, "title": "Not For Sale",
 		"client": {"who": "Enid", "rank": 2, "pay": 14, "yes": "Good. Come at suppertime. Everybody else does.", "no": "Then I'll sit here a minute, if it's all the same to you. It's lovely and warm.",
-			"door": [["Enid", "Is it always this warm down here?"], ["Norb", "It's the boiler."], ["Enid", "I'm not complaining. I may stay."], ["Enid", "Strangers keep walking into my house. At suppertime. One of them opened the oven and said, \"Original.\""], ["Norb", "What do they WANT?"], ["Enid", "Three bedrooms. We've got one."],
+			"door": [["Enid", "Is it always this warm down here?"], ["Norb", "It's the boiler."], ["Enid", "I'm not complaining. I may stay."], ["Enid", "Strangers keep walking into my house. At suppertime. One of them opened the oven and said, \"Original.\""], ["Norb", "What do they want?"], ["Enid", "Three bedrooms. We've got one."],
 				["Enid", "There's a sign on the lawn that says we're for sale. I pull it up, and I put it in the trash. In the morning, there's another one."], ["Norb", "Have you asked Burt?"], ["Enid", "If he's selling the house without telling me, I'd like to know it before I ask him."]]},
 		"lead": "There's a FOR SALE sign on Enid and Burt's lawn, on Pickle Street. Enid didn't put it there. She throws it out every night, and every morning there's another one.",
 		"stops": [
-			{"at": "cl_sign", "place": "pudding", "hint": "Enid and Burt live at the west end of Pickle Street. The sign's out front. Have a look at BOTH sides of it.", "got": "The sign's been used twice. FOR SALE is printed on the front. LOST is on the back, in crayon.",
+			{"at": "cl_sign", "place": "pudding", "hint": "Enid and Burt live at the west end of Pickle Street. The sign's out front. Have a look at BOTH sides of it.", "got": "The sign's been used twice. The front says \"FOR SALE.\" The back says \"LOST,\" in crayon.",
 				"talk": [["Norb", "\"FOR SALE.\" It's been knocked in with a shoe. There's a heel mark on the top."], ["Norb", "A real estate agent's got a mallet. So this isn't one."], ["Norb", "There's something on the back. It's crayon. \"LOST.\" And the rain's had the rest of it."], ["Norb", "Nobody loses a house. They're very easy to find."]]},
 			{"at": "@" + KID, "place": "pudding", "hint": "Crayon, and shoes that size. That's Some Kid. He's out and about around Maple Street in the daytime. He scares easily.", "got": "Some Kid puts up the signs. He's lost somebody called Boulder, who's gray, and doesn't hurry.",
 				"talk": [["Norb", "You're the only person in town with crayon on both elbows."], [KID, "It's art."]], "mini": "clients:kid",
 				"then": [["Norb", "What's his name?"], [KID, "Boulder. If you see him, don't call him. He won't come. He'll just look like he's thinking about it."]]},
 			{"at": "cl_rock", "place": "pudding", "hint": "Back to the lawn on Pickle Street. Enid says strangers keep turning up. Has anything ELSE turned up?", "got": "There's a rock in Enid's flowers. It's crossed the lawn on its own, and it's been at the petunias.",
-				"talk": [["Norb", "That's a nice rock. She's put petunias around it."], ["Norb", "There's a bite out of the petunias. It's very low down."], ["Norb", "And there's a line in the dirt behind it, all the way back to the path. It's MOVED. It's gone about nine feet."], ["Norb", "I've read about rocks that do that. They're in Death Valley. They haven't got petunias."]]}],
+				"talk": [["Norb", "That's a nice rock. She's put petunias around it."], ["Norb", "There's a bite out of the petunias. It's very low down."], ["Norb", "And there's a line in the dirt behind it, all the way back to the path. It's moved. It's gone about nine feet."], ["Norb", "I've read about rocks that do that. They're in Death Valley. They haven't got petunias."]]}],
 		"at": "@Enid", "place": "pudding", "hint": "Enid's indoors, at the west end of Pickle Street. Burt's in there, too, so mind how you put it.",
 		"talk": [["Enid", "Well? Is it Burt?"], ["Norb", "That rock out front. Has it always been there?"], ["Enid", "It just turned up, one day. I've gotten very fond of it. It's a good listener."]],
 		"q": ["Burt's selling. He's found somewhere colder", "It's a real estate agent, and she's run out of houses", "Nobody's selling. Somebody's LOST, and he isn't a rock"], "right": 2,
@@ -83,10 +83,10 @@ const CASES := [
 				"talk": [[TWO, "Don't look at me. Look at the tree."], ["Norb", "Which tree?"], [TWO, "I want to hire you. Somebody's been doing my half of the chores, and I don't want my brother to hear about it."], ["Norb", "...For about a month?"], [TWO, "He'll say I've been slacking. I HAVE been slacking. I'd just like it to be my own business."], ["Norb", "That's the same case."], [TWO, "What is?"], ["Norb", "Nothing. It's nine dollars."]]},
 			{"at": "hm_lane", "place": "pudding", "hint": "Whoever it is comes out at about three in the morning. Wait at the top of Teaspoon Court, off Maple Street, and see who's up.", "got": "At three in the morning, one Peterson raked his brother's leaves. While he was at it, somebody else was doing the dishes.",
 				"hours": [1.0, 4.5], "wait": 3.0, "early": "The Paperboy said three in the morning. I'd have to wait here till then.",
-				"find": {"kind": "follow", "him": ONE, "night": true, "seed": 3, "notes": ["That's my CLIENT. He's got a trash can in each hand. He's carrying them like they're asleep.", "He's raking. He's only doing the left side. His own side's the right.", "He's hung the rake up on his brother's hook. He's straightened it."]},
-				"talk": [["Norb", "He's done his brother's leaves, and he hasn't touched his own."], ["Norb", "And the kitchen light's on. There's somebody at the sink, and it isn't him. He's out HERE."]]}],
+				"find": {"kind": "follow", "him": ONE, "night": true, "seed": 3, "notes": ["That's my client. He's got a trash can in each hand. He's carrying them like they're asleep.", "He's raking. He's only doing the left side. His own side's the right.", "He's hung the rake up on his brother's hook. He's straightened it."]},
+				"talk": [["Norb", "He's done his brother's leaves, and he hasn't touched his own."], ["Norb", "And the kitchen light's on. There's somebody at the sink, and it isn't him. He's out here."]]}],
 		"at": "@" + ONE, "place": "pudding", "hint": "Tell one Peterson. He's out walking in the daytime, and so's his brother. They'll both turn up.",
-		"talk": [[ONE, "Well? Tell me it's a burglar."], ["Norb", "Is your brother around?"], [ONE, "Why's he standing THERE?"], [TWO, "It's a sidewalk."]],
+		"talk": [[ONE, "Well? Tell me it's a burglar."], ["Norb", "Is your brother around?"], [ONE, "Why's he standing there?"], [TWO, "It's a sidewalk."]],
 		"q": ["It's you. You're doing it in your sleep", "It's your brother. And somebody's doing his", "It's a very small cleaning service"], "right": 1,
 		"wrong": ["I sleep like a plank. Ask him. He's never stopped telling people.", "", "They'd have a van. I keep a lookout for vans."],
 		"after": [[ONE, "My BROTHER?"], ["Norb", "He does yours, and you do his. You've both been up every night for a month."], [ONE, "I only did it because he's got a bad back."], [TWO, "My back's fine. YOU'VE got a bad back."], [ONE, "Who told you that?"], [TWO, "You did. At the wedding. You said \"ow.\""],
@@ -99,37 +99,38 @@ const CASES := [
 	{"id": "cl_street", "from": 4, "turn": 12, "sticker": "pin", "tell": 3, "title": "Number 14, Trivet Lane",
 		"client": {"who": "Roberta", "rank": 4, "pay": 22, "yes": "I'll stamp you, hon. You'll need to be stamped.", "no": "That's all right. It's waited since 1961.",
 			"door": [["Roberta", "Hello, hon. I'm not here. City Hall doesn't make visits."], ["Norb", "Then who are you?"], ["Roberta", "I'm at lunch."], ["Roberta", "I've had a complaint from Trivet Lane. It's about the noise. It's a good letter. There's a chart."], ["Norb", "I don't know a Trivet Lane."],
-				["Roberta", "Nobody does. It's on the town map, so we plow it. We've plowed it since 1961. I went to have a look at it yesterday, and it's a lawn."], ["Norb", "Somebody's hidden a STREET."], ["Roberta", "I've got ten working days to write him an answer, and nowhere to send it."]]},
+				["Roberta", "Nobody does. It's on the town map, so we plow it. We've plowed it since 1961. I went to have a look at it yesterday, and it's a lawn."], ["Norb", "Somebody's hidden a street."], ["Roberta", "I've got ten working days to write him an answer, and nowhere to send it."]]},
 		"lead": "City Hall's had a letter from number 14, Trivet Lane. It's on the map. They've plowed it since 1961. Roberta went to look, and there ISN'T a Trivet Lane.",
 		"stops": [
 			{"at": "cv_hall_clerk", "place": "pudding", "hint": "Start with the map. Roberta keeps it at the clerk's window, at City Hall, on Biscuit Street.", "got": "Trivet Lane went onto the map in 1961, in different ink. There's one address on it: number 14.",
-				"talk": [["Roberta", "There. Between Noodle and Pickle."], ["Norb", "That's in different ink."], ["Roberta", "It's from 1961. They'd run out of the blue."], ["Norb", "Every other street's got houses. This one's got a 14, and that's in pencil."], ["Roberta", "That's him. That's the man with the chart."]]},
+				"talk": [["Roberta", "There. Between Noodle and Pickle."], ["Norb", "That's in different ink."], ["Roberta", "It's from 1961. They'd run out of the blue."], ["Norb", "Every other street's got houses. This one's got a 14, and that's in pencil."], ["Roberta", "That's him. That's the man with the chart."], ["Norb", "Fourteen, Trivet Lane. ...I feel like I've met him."]]},
 			{"at": "cl_trivet", "place": "pudding", "hint": "If there's a street, there's a sign. It's supposed to be off Pickle Street, on the green lot toward the west end.", "got": "Trivet Lane's twenty feet of lawn. The town plows it and mows it, because number 14 keeps writing in.",
-				"talk": [["Norb", "\"TRIVET LANE.\" It's twenty feet long. It's grass."], ["Norb", "It's been mowed, edged and swept. There's a tag on the post. \"WORK DONE AT RESIDENT'S REQUEST. NO. 14.\""], ["Norb", "He's written to them about the snow. He's written to them about the DRAINS. It hasn't got any drains."]]},
+				"talk": [["Norb", "\"TRIVET LANE.\" It's twenty feet long. It's grass."], ["Norb", "It's been mowed, edged and swept. There's a tag on the post. \"WORK DONE AT RESIDENT'S REQUEST. NO. 14.\""], ["Norb", "He's written to them about the snow. He's written to them about the drains. It hasn't got any drains."]]},
 			{"at": "microfilm", "place": "pudding", "hint": "1961. The library's got all the old papers on microfilm, on Maple Street. Somebody drew that map.", "got": "The mapmaker made Trivet Lane up, to catch anybody who copied his map. There's never been a street there.",
-				"talk": [["Norb", "\"TOWN GETS NEW MAP.\" There he is. He's got a ruler behind his ear."], ["Norb", "\"I always put in one street that isn't there,\" he says. \"If I see it on another fellow's map, I know he copied mine.\""], ["Norb", "It's a TRAP. It's a trap for map thieves, and he never told the town."]]},
+				"talk": [["Norb", "\"TOWN GETS NEW MAP.\" There he is. He's got a ruler behind his ear."], ["Norb", "\"I always put in one street that isn't there,\" he says. \"If I see it on another fellow's map, I know he copied mine.\""], ["Norb", "It's a trap. It's a trap for map thieves, and he never told the town."]]},
 			{"at": "sh_dead", "place": "pudding", "hint": "City Hall must have written back to him before. A letter to a street that isn't there has to end up somewhere. Try the post office, on Gravy Boulevard.", "got": "Number 14 underlines things three times, numbers his points, and encloses a chart. I think we'd get along.",
 				"talk": [["Norb", "There's a whole bundle. \"14 TRIVET LANE. NO SUCH PLACE.\" \"We're sorry about the hum.\" \"We're sorry about the streetlight.\" \"Please stop signing these A FRIEND.\""], ["Norb", "And this is one of his. He's underlined \"HUM\" three times. He's numbered his points. He's enclosed a chart."], ["Norb", "It's a very good chart."], ["Norb", "I'd like to MEET this man."]]}],
 		"at": "@Roberta", "place": "pudding", "hint": "Back to Roberta, at City Hall, on Biscuit Street. She's there from eight to five. She'll want a name.",
 		"talk": [["Roberta", "So there's no Trivet Lane."], ["Norb", "There never was."], ["Roberta", "Then who's at number 14, hon? Because he's got lovely margins."]],
 		"q": ["The mapmaker. He's moved in", "There's a hidden street, and that lawn's the lid", "...It's me"], "right": 2,
 		"wrong": ["He'd be a hundred and four. His hand would shake.", "I stood on it, hon. I've got the shoes to prove it.", ""],
-		"after": [["Norb", "It's my chart."], ["Roberta", "You live on Maple Street."], ["Norb", "I couldn't put THAT. It was a complaint. They'd know where I live. So I took one off the map that nobody was using."], ["Roberta", "You've had it plowed, hon."], ["Norb", "I was being convincing."],
+		"after": [["Norb", "It's my chart. I'd forgotten I did the hum in green."], ["Roberta", "You live on Maple Street."], ["Norb", "I was twenty-five. You can't put your real address on a complaint. They'd know where you LIVE. So I took one off the map that nobody was using."],
+			["Roberta", "The last one came on Monday, hon."], ["Norb", "I wrote a hundred and twenty of them that week. I gave them to my mother to mail. One a month."], ["Norb", "..."], ["Norb", "She's very reliable."], ["Roberta", "You've had it plowed, hon."], ["Norb", "I was being convincing."],
 			["Roberta", "And the drains?"], ["Norb", "A real person would've asked about the drains."], ["Roberta", "..."], ["Roberta", "So what was the noise?"], ["Norb", "It's a hum. It's in B flat. It's right under my bedroom, and it only stops when the water's hot."], ["Roberta", "...I'll send somebody."]],
-		"truth": "A mapmaker made up a street to catch thieves, and I borrowed it, so I could write to the government. It took them sixty years to spring the trap. It caught me.",
+		"truth": "A mapmaker made up a street to catch thieves, and years ago I borrowed it, to write to City Hall. I forgot. My mother didn't. The trap took sixty years to go off, and it caught me.",
 		"end": "City Hall's had another letter, from number 16. It's very polite. It's about number 14.",
 		"post": ["TOWN PLOWED LAWN FOR DECADES", "\"It was a very clear lawn,\" says clerk", "City Hall has confirmed that Trivet Lane doesn't exist. Residents are asked to stop writing in. Both of them."]},
 
 	{"id": "cl_polite", "from": 4, "turn": 14, "sticker": "television", "tell": 0, "title": "The Last Second",
 		"client": {"who": "Brad", "rank": 4, "pay": 26, "office": true, "yes": "Sick. Don't put me in the paper, bro.", "no": "Okay. I'll just keep being wrong, then.",
-			"door": [["Brad", "Bro. Is this place REAL?"], ["Norb", "What do you want, Brad?"], ["Brad", "I've got a stalker, bro. A super polite one."], ["Brad", "Every video I put up, there's one comment. It's never mean. It's just right. \"The sun isn't a hologram. Page 88.\" That's the whole thing."], ["Norb", "So block them."], ["Brad", "I went and got the book, bro. It WAS on page 88."],
+			"door": [["Brad", "Bro. Is this place real?"], ["Norb", "What do you want, Brad?"], ["Brad", "I've got a stalker, bro. A super polite one."], ["Brad", "Every video I put up, there's one comment. It's never mean. It's just right. \"The sun isn't a hologram. Page 88.\" That's the whole thing."], ["Norb", "So block them."], ["Brad", "I went and got the book, bro. It WAS on page 88."],
 				["Norb", "..."], ["Brad", "I've got forty-one thousand subscribers, and somebody out there knows stuff. I need to know who I'm up against."]]},
-		"lead": "Somebody corrects every video Brad puts up, politely, with a page number. They're always right. He'd like me to find out who. I'd like to shake their HAND.",
+		"lead": "Somebody corrects every video Brad puts up, politely, with a page number. They're always right. He'd like me to find out who. I'd like to shake their hand.",
 		"stops": [
-			{"at": "bradvan", "place": "pudding", "hint": "Brad does his editing in his van, on Maple Street. The comments are all in there. Read them.", "got": "The comments come right after the last second of every video. There's never been one after eight at night.",
-				"talk": [["Norb", "\"The pyramids are not a battery. Page 212.\" \"Sharks are a good deal older than that. Page 12.\""], ["Norb", "They come in right after the last second. So whoever it is, they watch the WHOLE thing. Even the part where he forgets to turn it off."], ["Norb", "And there's never been one after eight at night. That's when somebody locks up."]]},
+			{"at": "bradvan", "place": "pudding", "hint": "Brad does his editing in his van, on Maple Street. The comments are all in there. Read them.", "got": "The comments come right after the last second of every video. There's never been one after six at night.",
+				"talk": [["Norb", "\"The pyramids are not a battery. Page 212.\" \"Sharks are a good deal older than that. Page 12.\""], ["Norb", "They come in right after the last second. So whoever it is, they watch the WHOLE thing. Even the part where he forgets to turn it off."], ["Norb", "And there's never been one after six at night. That's when somebody locks up."]]},
 			{"at": "libshelf2", "place": "pudding", "hint": "Page 212 of WHAT? The library's on Maple Street. The answer's on a shelf.", "got": "There's a small, sharp pencil dot next to everything Brad's gotten wrong. The books are all back in order.",
-				"talk": [["Norb", "\"The Pyramids: What They Were Not.\" Page 212. There's a dot in the margin. It's pencil. You could thread a needle with that dot."], ["Norb", "And \"Sharks.\" Page 12. The same dot."], ["Norb", "Somebody's come in here, looked up every single thing he said, and put the books back in ORDER. That isn't a stalker. That's staff."]]},
+				"talk": [["Norb", "\"The Pyramids: What They Were Not.\" Page 212. There's a dot in the margin. It's pencil. You could thread a needle with that dot."], ["Norb", "And \"Sharks.\" Page 12. The same dot."], ["Norb", "Somebody's come in here, looked up every single thing he said, and put the books back in order. That isn't a stalker. That's staff."]]},
 			{"at": "@" + QUILL, "place": "pudding", "hint": "I know somebody with a pencil like that. Ms. Quill, at the library, on Maple Street. She won't like being asked.", "got": "Ms. Quill's seen all two hundred and six of them. She says the one about sharks was nearly good.",
 				"talk": [["Norb", "Ms. Quill. Do you ever watch anything, on the computer?"], [QUILL, "This is a library, Mr. Plunkett."]], "mini": "clients:quill",
 				"then": [[QUILL, "You will tell him, I suppose."], ["Norb", "He's a client."], [QUILL, "Then tell him that the one about sharks was nearly good."]]}],
@@ -137,7 +138,7 @@ const CASES := [
 		"talk": [["Brad", "Did you find him? Is he big?"], ["Norb", "How many people watch your videos to the very end, Brad?"], ["Brad", "It says one, bro. I figured it was a glitch."]],
 		"q": ["It's a rival channel. They're after your van", "It's Ms. Quill, and she's on your side", "It's me. I've been doing it in my sleep"], "right": 1,
 		"wrong": ["Nobody's after the van, bro. I've had it for sale.", "", "No way. Yours have way more capitals."],
-		"after": [["Brad", "The LIBRARY lady?"], ["Norb", "She's seen all of them. She started at the beginning."], ["Brad", "Bro. My mom skips to the end."], ["Brad", "So what's she want? Is it a takedown?"], ["Norb", "She wants you to look things up. She says the shark one was nearly good."], ["Brad", "..."], ["Brad", "She said NEARLY?"]],
+		"after": [["Brad", "The LIBRARY lady?"], ["Norb", "She's seen all of them. She started at the beginning."], ["Brad", "Bro. My mom skips to the end."], ["Brad", "So what's she want? Is it a takedown?"], ["Norb", "She wants you to look things up. She says the shark one was nearly good."], ["Brad", "..."], ["Brad", "She said nearly?"]],
 		"truth": "Ms. Quill's been correcting Brad because she thinks he could get better. That's two hundred and six videos, and she hasn't given up. I've met people who gave up on me in one.",
 		"end": "Brad's put a new one up. He says where he got everything, with the page. There's one comment. It says, \"Improving.\" He's had it printed. It's on the van.",
 		"extra": "She isn't out to sink him. She'd like him to look things up.",
@@ -146,11 +147,11 @@ const CASES := [
 	{"id": "cl_forty", "from": 5, "turn": 16, "sticker": "key", "tell": 2, "title": "Forty Cold Ones",
 		"client": {"who": DALE, "rank": 5, "pay": 30, "office": true, "yes": "I'd shake on it, son, but there's a window.", "no": "I understand. I'd sooner not know, myself.",
 			"door": [[DALE, "Shut the door, son."], ["Norb", "Is this about the pie?"], [DALE, "It isn't always about the pie."], [DALE, "I've got a box in my cabinet. Forty cases. It's every one we never solved, back to 1971. There's a man coming from Columbus to count them."], ["Norb", "And you don't want him to see how many there are."],
-				[DALE, "I'd be glad to show him. The box is empty. Somebody's taken all forty."], ["Norb", "Who'd steal a box of things that nobody KNOWS?"], [DALE, "I can't report it, son. It'd be forty-one."]]},
+				[DALE, "I'd be glad to show him. The box is empty. Somebody's taken all forty."], ["Norb", "Who'd steal a box of things that nobody knows?"], [DALE, "I can't report it, son. It'd be forty-one."]]},
 		"lead": "The Sheriff had forty cases that nobody ever solved, in a box. Somebody's taken all of them, and there's a man coming from Columbus to count what's in it.",
 		"stops": [
 			{"at": "swampfile", "place": "pudding", "hint": "The Sheriff's filing cabinet, in his office on Maple Street. That's where the box was.", "got": "There's a slip in every empty folder, with the time on it, to the minute.",
-				"talk": [["Norb", "The lock's fine. The folders are all here. There's just nothing in them."], ["Norb", "No. There's a slip in each one. \"Borrowed, 2:14 PM.\" \"Borrowed, 2:15 PM.\" There's forty of them."], ["Norb", "That's the tidiest robbery I've ever seen. They've written down the MINUTES."]]},
+				"talk": [["Norb", "The lock's fine. The folders are all here. There's just nothing in them."], ["Norb", "No. There's a slip in each one. \"Borrowed, 2:14 PM.\" \"Borrowed, 2:15 PM.\" There's forty of them."], ["Norb", "That's the tidiest robbery I've ever seen. They've written down the minutes."]]},
 			{"at": "@" + STEVE, "place": "pudding", "hint": "Regular Steve's always out on Maple Street, looking normal. If somebody walked off with forty files, it went right by him.", "got": "It all left in a red wagon, under a blanket. Whoever was pulling it paid Steve in butterscotch.",
 				"talk": [["Norb", "Steve. Somebody left the Sheriff's with a lot of paper. Did you see them?"]], "mini": "clients:steve",
 				"then": [[STEVE, "THE WAGON WENT THAT WAY. IT WENT SLOWLY. IT STOPPED TO LOOK AT A BIRD."]]},
@@ -188,12 +189,12 @@ const GRILLS := {
 		"rounds": [
 			["I SAW NOTHING. I SEE A NORMAL AMOUNT OF NOTHING.", "He's standing extremely still. He's decided that's what innocent looks like.", "\"You're not in trouble, Steve.\"", "\"I KNOW you saw something.\"", 0, "OH. THEN I SAW A GREAT DEAL.", "THEN YOU DO NOT NEED ME. GOOD DAY."],
 			["THERE WAS A WAGON. IT WAS RED. THE PAPER HAD A BLANKET ON.", "He's showing you the blanket. He's tucking it in.", "\"That's a big help. Who was pulling it?\"", "\"WHO WAS PULLING IT?\"", 0, "I MAY NOT SAY. I WAS ASKED TO BE DISCREET. I DO NOT KNOW WHAT IT IS, BUT I AGREED TO BE IT.", "YOU ARE LOUD. NOW WE ARE BOTH LOUD."],
-			["SHE GAVE ME A CANDY. I DID NOT SAY \"SHE.\"", "He's put a hand over a mouth. It's your mouth.", "\"That was nice of her. What kind was it?\"", "\"You said SHE.\"", 0, "BUTTERSCOTCH. IT WAS IN HER SLEEVE. HOW DO THEY KEEP THEM IN THERE.", "THAT WAS A SNEEZE. I HAVE SNEEZED A WORD."]]},
+			["SHE GAVE ME A CANDY. I DID NOT SAY \"SHE.\"", "He's put a hand over a mouth. It's your mouth.", "\"That was nice of her. What kind was it?\"", "\"You said 'she.'\"", 0, "BUTTERSCOTCH. IT WAS IN HER SLEEVE. HOW DO THEY KEEP THEM IN THERE.", "THAT WAS A SNEEZE. I HAVE SNEEZED A WORD."]]},
 }
 
-const FACTS := [["basement", "Somebody knocked, and asked for me by NAME. I've had to write it down, so I know what it says when they do."], "A detective's allowed to say no. I've never seen one do it. They just sigh, and get their coat.",
+const FACTS := [["basement", "Somebody knocked, and asked for me by name. I've had to write it down, so I know what it says when they do."], "A detective's allowed to say no. I've never seen one do it. They just sigh, and get their coat.",
 	["@Marlene", "The first banks were temples. You'd give your money to a priest. Now it's a woman with a purse. It's better."], ["@Roberta", "Every map leaves something out. It's usually me."]]
-const MEDALS := {"cl_all": ["By Appointment", "Six clients. Every one of them came to ME. I'm thinking of getting a doorbell that's just mine.", "Close a case for everybody who comes asking."]}
+const MEDALS := {"cl_all": ["By Appointment", "Six clients. Every one of them came to me. I'm thinking of getting a doorbell that's just mine.", "Close a case for everybody who comes asking."]}
 
 static var now := {} # who's here: g, at (which place), id, wait, path, who (the person), there
 
@@ -265,7 +266,7 @@ static func tick(g: Game, dt: float) -> void:
 static func come(g: Game, c: Dictionary) -> void:
 	now = {"g": g, "at": g.place, "id": c.id, "name": c.client.who, "ask": c.client if c.id == "" else {}, "wait": 3.4, "path": PackedVector3Array(), "who": null, "there": false, "said": 0.0}
 	Sound.play("ding")
-	g.bark("That's the door. MY door." if g.place.key != "basement" else "That's the front door. ...Mother says it's for ME." if sub("known").is_empty() else Fresh.of(["That's the front door. Mother says it's for me.", "Somebody's asked for me at the door. Mother's showing them down.", "There's somebody here for me. I can hear Mother telling them to watch the third step."]))
+	g.bark("That's the door. MY door." if g.place.key != "basement" else "That's the front door. ...Mother says it's for me." if sub("known").is_empty() else Fresh.of(["That's the front door. Mother says it's for me.", "Somebody's asked for me at the door. Mother's showing them down.", "There's somebody here for me. I can hear Mother telling them to watch the third step."]))
 
 
 static func _go(g: Game, dt: float) -> void:
@@ -381,7 +382,7 @@ const LANE := Vector3(46.6, 0, 171.6)
 
 
 static func people(p: Place) -> void:
-	if p.key == "up_town": _keep(p, "cl_bench", on("cl_dollar"), BENCH, "A bench", "It's got a good view of the bank. You could sit here and not look like you were waiting for ANYBODY.", "bench")
+	if p.key == "up_town": _keep(p, "cl_bench", on("cl_dollar"), BENCH, "A bench", "It's got a good view of the bank. You could sit here and not look like you were waiting for anybody.", "bench")
 	if p.key != "pudding": return
 	_keep(p, "cl_sign", on("cl_sale"), SIGN, "A sign on the lawn", "\"FOR SALE.\" It's been knocked in with a shoe.")
 	_keep(p, "cl_rock", on("cl_sale"), ROCK, "A rock", "It's a very calm rock.")

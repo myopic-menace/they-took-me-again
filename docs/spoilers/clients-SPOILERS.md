@@ -7,7 +7,7 @@ As his name gets around, people ask for him at the door and come down to the bas
 | A Dollar Too Much (`cl_dollar`) | Marlene | 2 (60) | There's too much in the bank's drawer. People are taking the pens and are too polite not to pay. |
 | Not For Sale (`cl_sale`) | Enid | 2 (60) | Some Kid is using old FOR SALE signs to look for his tortoise. The tortoise is the rock in her petunias. |
 | The Same Case Twice (`cl_twice`) | Both Petersons | 3 (120) | Each does the other's chores at night, because he thinks his brother has a bad back. Both of them hired Norb. |
-| Number 14, Trivet Lane (`cl_street`) | Roberta | 4 (200) | A mapmaker made the street up, to catch copiers. The man at number 14 who writes in is Norb. |
+| Number 14, Trivet Lane (`cl_street`) | Roberta | 4 (200) | A mapmaker made the street up, to catch copiers. The man at number 14 is Norb: nine years ago he wrote ten years of complaints in a week, and Mom still mails one a month. |
 | The Last Second (`cl_polite`) | Brad, at the office | 4 | Ms. Quill corrects every video, because she thinks he could get better. |
 | Forty Cold Ones (`cl_forty`) | The Sheriff, at the office | 5 (300) | Mrs. Hendershot took his forty unsolved cases home and solved them. Most of them were her own calls. |
 

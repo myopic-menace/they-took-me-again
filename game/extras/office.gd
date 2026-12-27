@@ -30,8 +30,8 @@ const ASKS := [
 		"q": ["Somebody's collecting them", "You're standing on it", "You've left it at home"], "right": 1, "no": ["THEN WHY HAS HE LEFT YOURS.", "", "I LOOKED. THERE WAS ONLY THE LAMPS'."], "after": [["Regular Steve", "WILL IT COME OUT."], ["Norb", "At about four."], ["Regular Steve", "I WILL WAIT. I HAVE BROUGHT IT A SANDWICH."]]},
 	{"id": "tape", "who": "Kiran", "say": [["Kiran", "There's a guy on my security tape, man. Every night. He tries the door."], ["Norb", "What time?"], ["Kiran", "One minute after I lock it."], ["Norb", "And where are you?"], ["Kiran", "Outside. I've just locked it."]],
 		"q": ["It's you. You're checking", "He's hiding behind you", "The tape's from tomorrow"], "right": 0, "no": ["", "I turned around, man. He turned around.", "It's got last week's haircut on it."], "after": [["Kiran", "..."], ["Kiran", "He IS wearing my jacket. I thought that was part of it."]]},
-	{"id": "toast", "who": "Some Kid", "say": [["Some Kid", "Somebody ate my homework."], ["Norb", "Have you got a dog?"], ["Some Kid", "No."], ["Norb", "What was it on?"], ["Some Kid", "Toast."], ["Norb", "I mean what was it ABOUT?"], ["Some Kid", "It was about toast."]],
-		"q": ["Your teacher. She was hungry", "It's still out there", "You did. It was toast"], "right": 2, "no": ["She's gluten free. It's on the board.", "How far can it GET?", ""], "after": [["Some Kid", "I was only checking it."]]},
+	{"id": "toast", "who": "Some Kid", "say": [["Some Kid", "Somebody ate my homework."], ["Norb", "Have you got a dog?"], ["Some Kid", "No."], ["Norb", "What was it on?"], ["Some Kid", "Toast."], ["Norb", "I mean what was it about?"], ["Some Kid", "It was about toast."]],
+		"q": ["Your teacher. She was hungry", "It's still out there", "You did. It was toast"], "right": 2, "no": ["She's gluten free. It's on the board.", "How far can it get?", ""], "after": [["Some Kid", "I was only checking it."]]},
 	{"id": "note", "who": "Mr. Underhill", "say": [["Mr. Underhill", "I've had a letter. It says, \"I know it was you.\""], ["Norb", "Was it?"], ["Mr. Underhill", "I took a dish back. I'd washed it. I left it on her step, and I ran."], ["Norb", "Is it signed?"], ["Mr. Underhill", "\"Come to supper.\""]],
 		"q": ["It's blackmail", "It's a thank-you note", "It's from the dish"], "right": 1, "no": ["For how much? She's put \"six thirty.\"", "", "It was a very ordinary dish."], "after": [["Mr. Underhill", "There wasn't a flower on it. They've usually got a flower on."], ["Mr. Underhill", "...What does one wear?"]]},
 	{"id": "help", "who": "Brad", "say": [["Brad", "Bro, there's a tiny guy in my dashboard. He keeps saying, \"They're lying to you.\""], ["Norb", "All the time?"], ["Brad", "Just at night. Just when I've got the radio on."], ["Norb", "...What station?"]],
@@ -134,9 +134,9 @@ static func use(s: Story, id: String) -> bool:
 			await g.go("pudding", "sh_cm", 0.0)
 			g.ui.fade(0.0, 0.4)
 		"of_desk": g.bark(Fresh.of(["It's got my name on it. It's got an exclamation point. I've never had one of those.", "This is where they ask me things. I've put a pencil here. It's very sharp.", "I'm sitting at a counter in a closed comic shop. I've never been so official.", "There's a drawer. There's meatloaf in the drawer."]))
-		"of_shelf": g.bark("There's room on it for six. I'll need something from everybody." if Clients.every().all(func(c: Dictionary) -> bool: return not Clients.done(c.id)) else Fresh.of(["It's something from everybody who ever asked. I dust it. I don't dust anything ELSE.", "People think you get paid in money. That's just the part that folds."]))
+		"of_shelf": g.bark("There's room on it for six. I'll need something from everybody." if Clients.every().all(func(c: Dictionary) -> bool: return not Clients.done(c.id)) else Fresh.of(["It's something from everybody who ever asked. I dust it. I don't dust anything else.", "People think you get paid in money. That's just the part that folds."]))
 		"of_hero": g.bark(Fresh.of(["He's cardboard. He's got one leg behind him, like he's leaving. He's been leaving since they opened.", "He came with the place. He was here first, so I ask him things. He's a very good listener. He's flat.", "\"No. 1.\" No. 1 of what? There was only ever the one."]))
-		"of_rack0", "of_rack5": g.bark(Fresh.of(["It's all issue one. Nobody in here ever finds out what happens.", "\"To be continued.\" It wasn't.", "This one ends with him hanging off a building. That was years ago. He must be so TIRED."]))
+		"of_rack0", "of_rack5": g.bark(Fresh.of(["It's all issue one. Nobody in here ever finds out what happens.", "\"To be continued.\" It wasn't.", "This one ends with him hanging off a building. That was years ago. He must be so tired."]))
 		_: return false
 	return true
 
@@ -146,7 +146,7 @@ static func terms(s: Story) -> void:
 	g.lock()
 	if not box().has("read"):
 		box()["read"] = 1
-		await g.talk([["Norb", "\"FOR RENT. One shop. Would suit one careful person.\""], ["Norb", "I'm the most careful person I know. I've got a lock on my SOAP."],
+		await g.talk([["Norb", "\"FOR RENT. One shop. Would suit one careful person.\""], ["Norb", "I'm the most careful person I know. I've got a lock on my soap."],
 			["Norb", "\"$%d, in three parts. The tenant must be the authority on something. The tenant must have %s letters saying so. FIRST PUDDING SAVINGS.\"" % [total(), ["no", "one", "two", "three", "four", "five", "six"][writers().size()]]],
 			["Norb", "My own front door. Nobody'd have to go through my mother."]])
 	if not known() or letters() < writers().size():
@@ -164,7 +164,7 @@ static func terms(s: Story) -> void:
 		i = await g.ask(["Pay $%d. That's part %d of three" % [price(n), n + 1], "Not yet"])
 		s.right = -1
 	else:
-		await g.talk([["Norb", ["The first part's $%d. That's more than I've got. It's more than I've ever had at one TIME.", "The lights are $%d. I'll have to come back when I can afford to see.", "The sign's $%d. It's the last part. I can wait. I've waited in worse places."][n] % price(n)]])
+		await g.talk([["Norb", ["The first part's $%d. That's more than I've got. It's more than I've ever had at one time.", "The lights are $%d. I'll have to come back when I can afford to see.", "The sign's $%d. It's the last part. I can wait. I've waited in worse places."][n] % price(n)]])
 		Purse.want("the office", price(n))
 	if i == 0 and Purse.spend(price(n), "the office"):
 		Sound.play("paper")
@@ -198,7 +198,7 @@ static func _keys(s: Story) -> void:
 	await g.walk(g.norb, g.place.nearest_free(Vector3(11.4, 0, 7.8)))
 	g.face(mom, g.norb)
 	g.face(g.norb, mom)
-	await g.talk([["Norb", "Mom? It's locked. I've got the only key."], ["Mom", "I know, hon. I've been here since two."], ["Norb", "They left everything. They left the RACKS."], ["Mom", "I had the counter painted."], ["Norb", "..."], ["Norb", "It says \"NORB!\""], ["Mom", "The man charges by the letter. I got you the good one at the end."]])
+	await g.talk([["Norb", "Mom? It's locked. I've got the only key."], ["Mom", "I know, hon. I've been here since two."], ["Norb", "They left everything. They left the racks."], ["Mom", "I had the counter painted."], ["Norb", "..."], ["Norb", "It says \"NORB!\""], ["Mom", "The man charges by the letter. I got you the good one at the end."]])
 	Sound.play("win")
 	g.ui.toast("The office is yours", "Some people won't come to a basement. They'll come here. So will anybody with a small thing on their mind.", UI.AMBER)
 
