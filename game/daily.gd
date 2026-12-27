@@ -148,14 +148,7 @@ static func who(id: String) -> Array:
 static func deal(day: String, places: Array) -> Dictionary:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = ("a conspiracy a day " + day).hash()
-	# the pages go round in one order, so that no two are the same until he's had them all
-	var n := int(Time.get_unix_time_from_datetime_string(day) / 86400.0)
-	var round_ := n / PAGES.size()
-	var order := range(PAGES.size())
-	var mix := RandomNumberGenerator.new()
-	mix.seed = round_ + 77
-	_shuffle(order, mix)
-	var p: Array = PAGES[order[n % PAGES.size()]]
+	var p: Array = _page_on(day)
 	while true:
 		var kinds := [0, 1, 2, 3]
 		_shuffle(kinds, rng)
@@ -288,10 +281,24 @@ static func use(s: Story) -> void:
 	await _start(s, today())
 
 
-## Some day before today, any time in ten years.
+## Some day before today, any time in ten years. One with a page he hasn't had, for as long as there are any.
 static func a_day_gone() -> String:
-	var t := int(Time.get_unix_time_from_datetime_string(today())) - randi_range(1, 3650) * 86400
-	return Time.get_date_string_from_unix_time(t)
+	var had: Array = G.daily.get("pages", [])
+	var day := ""
+	for i in 400:
+		day = Time.get_date_string_from_unix_time(int(Time.get_unix_time_from_datetime_string(today())) - randi_range(1, 3650) * 86400)
+		if _page_on(day)[0] not in had: break
+	return day
+
+
+## The pages go round in one order, so that no two are the same until he's had them all.
+static func _page_on(day: String) -> Array:
+	var n := int(Time.get_unix_time_from_datetime_string(day) / 86400.0)
+	var order := range(PAGES.size())
+	var mix := RandomNumberGenerator.new()
+	mix.seed = n / PAGES.size() + 77
+	_shuffle(order, mix)
+	return PAGES[order[n % PAGES.size()]]
 
 
 static func _start(s: Story, day: String) -> void:
@@ -432,7 +439,7 @@ class Page extends Mini:
 			while Kit.bold.get_string_size(q[1], HORIZONTAL_ALIGNMENT_LEFT, -1, size_).x > 248: size_ -= 1
 			text(c.position + Vector2(11, 26), q[1], size_, Color(UI.TEXT, 0.35) if gone else UI.AMBER, Kit.bold)
 			for k in 4:
-				text(c.position + Vector2(11 + (k % 2) * 118, 58 + (k / 2) * 38 - 9), Daily.KINDS[k][0], 13, Color(UI.DIM, 0.8), Kit.bold)
+				text(c.position + Vector2(11 + (k % 2) * 118, 58 + (k / 2) * 38 - 9), Daily.KINDS[k][0], 15, UI.DIM, Kit.bold)
 				text(c.position + Vector2(11 + (k % 2) * 118, 58 + (k / 2) * 38 + 9), Daily.KINDS[k][1][q[3][k]], 19, Color(UI.TEXT, 0.35) if gone else UI.TEXT)
 			if gone:
 				draw_line(c.position + Vector2(8, 8), c.end - Vector2(8, 8), Color(red, 0.8), 4)

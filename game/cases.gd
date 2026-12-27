@@ -126,7 +126,7 @@ const TOWN := [
 		"at": "@Kiran", "hint": "Put it to Kiran.", "talk": [["Norb", "Say it. Say what we both know about birds."], ["Kiran", "Okay. ONE bird. I built it. His name's Gerald."], ["Norb", "And he's following somebody. Don't tell me who. I'll work it out."]],
 		"doubt": {"mini": "turns:gerald", "then": [["Kiran", "So who've you got, man?"], ["Norb", "I had six people, and I crossed out five. That's just not enough people."]]},
 		"q": ["The mayor. He never moves.", "The goose. It knows what it did.", "Some poor man who never goes out"], "right": 2,
-		"wrong": ["Gerald would fall asleep, man. He's a drone. He'd still find a way.", "I'm not putting a camera near that goose. It'd want to DIRECT.", ""],
+		"wrong": ["Gerald would fall asleep, man. He's a drone. He'd still find a way.", "I'm not putting a camera near that goose. It'd want to direct.", ""],
 		"after": [["Kiran", "...Yeah. Yeah, man. Some guy."], ["Norb", "And who's paying for this?"], ["Kiran", "They all chipped in. They just like to know when he leaves the house."], ["Norb", "How often do you charge it?"], ["Kiran", "The battery lasts a day. I haven't charged it since March."],
 			["Norb", "That poor man. Doesn't he have any friends?"], ["Kiran", "He's got a ton of friends. They built him a bird."], ["Norb", "Well, somebody should tell him."], ["Kiran", "...Yeah. Somebody should."]],
 		"truth": "Most birds are real. Gerald isn't. He's waiting for some poor man to go outside.", "end": "Gerald's flight log: \"N.P. HAS NOT LEFT. N.P. HAS NOT LEFT. N.P. HAS NOT LEFT.\""},

@@ -142,7 +142,7 @@ func _hall() -> void:
 
 func _raid() -> void:
 	if g.place.folk.has("Guard"): g.cam((g.norb.position + g.place.folk["Guard"].position) / 2.0 + Vector3(1.6, 0, 1.6), 9.0) # him in the doorway, and nobody under the words
-	await talk([[null, "alert"], ["Guard", "ATTENTION. ROUTINE ELBOW INSPECTION. EVERYBODY PLEASE HAVE ALL FOUR ELBOWS READY."], ["Norb", "I've got two. I've got two, and one of them clicks."], ["Guard", "WE WILL NOT BE INSPECTING THE EXHIBITS. THEY HAVE BEEN THROUGH ENOUGH."], ["Norb", "There's an armchair over there. \"HUMAN AT REST.\" And it's empty."], ["Norb", "I've done ELEVEN YEARS of this. For nothing. I'd have done it for a frame."]])
+	await talk([[null, "alert"], ["Guard", "ATTENTION. ROUTINE ELBOW INSPECTION. EVERYBODY PLEASE HAVE ALL FOUR ELBOWS READY."], ["Norb", "I've got two. I've got two, and one of them clicks."], ["Guard", "WE WILL NOT BE INSPECTING THE EXHIBITS. THEY HAVE BEEN THROUGH ENOUGH."], [func() -> void: g.cam(Vector3(17.6, 0, 18.4), 9.0)], ["Norb", "There's an armchair over there. \"HUMAN AT REST.\" And it's empty."], ["Norb", "I've done ELEVEN YEARS of this. For nothing. I'd have done it for a frame."]])
 	g.cam_back() # he walks over to the armchair by himself
 
 
@@ -302,6 +302,7 @@ class Tongue extends Mini:
 	var out := 0
 	var cry := 0.0
 	var word := ""
+	var held := false
 
 	func matters() -> int: return 2
 
@@ -319,6 +320,8 @@ class Tongue extends Mini:
 			turn = randf_range(1.6, 2.6) if look else randf_range(1.2, 2.0)
 		at += dt / 4.4
 		urge += dt * ((-0.42 if air > 0.0 else 0.1) if hold else Settings.by(0.2, 0.3) + n * 0.03)
+		if held and not hold: urge += 0.07 # it nearly gets out, every time he lets go
+		held = hold
 		air = clampf(air + dt * (-0.26 if hold else 0.62), 0.0, 1.0)
 		urge = maxf(0.0, urge)
 		if urge >= 1.0: _burst("Well, actually...")

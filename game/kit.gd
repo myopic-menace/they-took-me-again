@@ -45,10 +45,13 @@ func _enter_tree() -> void:
 	rs.global_shader_parameter_add("home_rect", rs.GLOBAL_VAR_TYPE_VEC4, Vector4.ZERO)
 	rs.global_shader_parameter_add("see_round", rs.GLOBAL_VAR_TYPE_FLOAT, 0.0)
 	rs.global_shader_parameter_add("mains", rs.GLOBAL_VAR_TYPE_FLOAT, 1.0)
+	rs.global_shader_parameter_add("dead_block", rs.GLOBAL_VAR_TYPE_VEC4, Vector4.ZERO)
 	rs.global_shader_parameter_add("mist", rs.GLOBAL_VAR_TYPE_FLOAT, 0.0)
 	rs.global_shader_parameter_add("fog_colour", rs.GLOBAL_VAR_TYPE_VEC4, Vector4(0.4, 0.45, 0.5, 1))
 	rs.global_shader_parameter_add("snow_mask", rs.GLOBAL_VAR_TYPE_SAMPLER2D, seen_a)
 	rs.global_shader_parameter_add("far_off", rs.GLOBAL_VAR_TYPE_VEC4, Vector4.ZERO)
+	var ts := TextServerManager.get_primary_interface()
+	(pc as FontVariation).opentype_features = {ts.name_to_tag("liga"): 0, ts.name_to_tag("clig"): 0} # every letter's as wide as the next, "ff" and "fi" too
 	solid = ShaderMaterial.new()
 	solid.shader = load("res://shaders/world.gdshader")
 	building = ShaderMaterial.new()

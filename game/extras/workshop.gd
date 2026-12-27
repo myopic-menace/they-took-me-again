@@ -762,7 +762,7 @@ static func _seat(s: Story, who: String) -> void:
 		["The Chair, 1978", "There's something of yours in the back, sir. A man left it. We had a vote about it."]])
 	put("adjourned")
 	g.place.unlock("ws_meetarch")
-	g.ui.toast("The meeting's over", "It ran forty six years over. The door at the back's open.", UI.GREEN)
+	g.ui.toast("The meeting's over", "It ran forty years over. The door at the back's open.", UI.GREEN)
 
 
 # ================================================================ the balloon
@@ -791,7 +791,7 @@ static func _crew(s: Story, who: String) -> void:
 		if i == 0: await say(s, [["Weatherman Nell", "Oh, I HOPED you'd say that."], ["Weatherman Dell", "We'd only be underfoot."], ["Weatherman Nell", "We'll keep an eye on you. We always have. You left your dish light on, last Tuesday. We didn't like to say."]])
 		else: await say(s, [["Weatherman Dell", "..."], ["Weatherman Dell", "Down."], ["Weatherman Nell", "I left a pie in the oven, Dell."], ["Weatherman Dell", "We'll follow you. We'll just get our coats. Is there still a park?"], ["Norb", "It's got a pond in it. There's no ducks."], ["Weatherman Nell", "Then it's just how we left it."]])
 		return
-	await say(s, [[["Weatherman Dell", "Tonight: dark. Tomorrow: a bit of light, then dark."]], [["Weatherman Nell", "You wave at us sometimes. With a coat hanger. We always wave back."]], [["Weatherman Dell", "There's a sandwich on top of the bus. It's been there since spring. We're ROOTING for it."]]][_next("crew", 3)] if at("crew") == 1 else [["Weatherman Nell", "We're just getting our coats. It's been fifty years. They're under everything."]])
+	await say(s, [[["Weatherman Dell", "Tonight: dark. Tomorrow: a bit of light, then dark."]], [["Weatherman Nell", "You wave at us sometimes. With a coat hanger. We always wave back."]], [["Weatherman Dell", "There's a sandwich on top of the bus. It's been there since spring. We're ROOTING for it."]]][_next("crew", 3)] if at("crew") == 1 else [["Weatherman Nell", "We're just getting our coats. It's been forty four years. They're under everything."]])
 
 
 static func _sky(s: Story, id: String) -> void:

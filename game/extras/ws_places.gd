@@ -62,7 +62,7 @@ static func storage(p: Place) -> void:
 	p.put("armchair", 6.0, 4.8, 0, {"c": "7a5a4a"})
 	p.put("rug", 6.4, 5.6, 0, {"w": 2.8, "d": 2.0, "c": "7a4a4a"})
 	p.put("lamp", 4.7, 3.7)
-	p.put("tv", 8.0, 5.2, 270, {}, u("wl_onetv", "His television", "It isn't plugged in. There's no plug. He says it's a good one tonight."))
+	p.put("tv", 8.0, 5.2, 270, {"still": true}, u("wl_onetv", "His television", "It isn't plugged in. There's no plug. He says it's a good one tonight."))
 	p.put("bed", 5.0, 6.7, 90, {"c": "5a6a7a"})
 	# ---- two: there's a rota
 	p.put("ws_ties", 11.6, 3.7, 0, {}, u("wl_ties", "The same outfit, six times", "Three for the week. Three for the wash. It's a uniform. They're a team."))
@@ -232,7 +232,7 @@ static func meeting(p: Place) -> void:
 	p.put("ws_weight", 8.3, 6.3, 20, {}, u("ws_weight", "The paperweight", "", {"free": true, "y": 0.79, "reach": 1.9}))
 	p.put("podium", 14.8, 3.2, 320, {}, u("wl_flip", "A flip chart, sort of", "\"SYNERGY\". It's been crossed out. Under it, it says \"FRANK\"."))
 	p.put("counter", 3.0, 2.5, 0, {"on": "coffee"}, u("wl_urn", "Coffee", "It isn't hot. It isn't cold. It's got a skin. It's got a skin on the skin."))
-	p.put("clock", 9.4, 2.06, 0, {}, u("wl_meetclock", "The clock", "It stopped at five to five. In 1978. They're all still looking at it."))
+	p.put("clock", 9.4, 2.06, 0, {"still": true}, u("wl_meetclock", "The clock", "It stopped at five to five. In 1978. They're all still looking at it."))
 	p.put("window", 12.6, 2.05, 0, {}, {"free": true})
 	p.put("plant", 16.2, 9.9)
 	p.put("ws_motions", 20.5, 2.08, 0, {}, u("ws_motions", "Three motions, framed", "", {"free": true, "reach": 2.0}))

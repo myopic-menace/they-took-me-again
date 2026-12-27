@@ -25,7 +25,7 @@ const CROWD := {
 	"Woman With A Basket": [Vector3(15.2, 0, 7.8), "There's honey on my list. I didn't write how.", "I'll wait for the jar."],
 	KID: [Vector3(13.2, 0, 12.0), "Are there bees in your hat? Can I see? Can I see?", "Is this where the bees go? No? Then what's HERE?"]}
 
-const JOB := {"key": KEY, "side": "sd_swarm", "fit": FIT, "busy": {},
+const JOB := {"key": KEY, "clock": "BEE O'CLOCK", "side": "sd_swarm", "fit": FIT, "busy": {},
 	"look": {"sd_sw_bees": {"verb": "Look at the bees", "says": "It's the size of a pillow, and it's humming. They're all facing in. That's a meeting. I know a meeting when I see one.", "note": "They've all settled on one branch, facing in.", "again": "They're waiting to hear. Forty thousand of them, and nobody's pushing."}},
 	"out": [[["Norb", "..."]]]}
 

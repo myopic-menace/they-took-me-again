@@ -162,10 +162,19 @@ func _track() -> void:
 
 ## The one under the mouse, if there is one.
 func _under(e: InputEvent) -> int:
+	var pointer := mouse_at(e) - sheet.position
+	if not Rect2(Vector2.ZERO, sheet.size).has_point(pointer): return -1
+	var best := -1
+	var distance := 14.0
 	for i in open_.size():
 		var a: Variant = Game.me.story.target(open_[i][1])
-		if a != null and spot(a.x, a.z).distance_to(mouse_at(e) - sheet.position) < 14.0: return i
-	return -1
+		if a == null: continue
+		var gap := spot(a.x, a.z).distance_to(pointer)
+		# Several leads can send him to the same person. Honour the one he's previewing.
+		if gap < distance or (i == sel and best >= 0 and gap == distance):
+			distance = gap
+			best = i
+	return best
 
 
 func _input(e: InputEvent) -> void:
@@ -183,10 +192,18 @@ func _input(e: InputEvent) -> void:
 		for i in WORLD.size():
 			if known(WORLD[i][0]) and mouse_at(e).distance_to(area.position + WORLD[i][2]) < 34: at_ = i
 	elif page != 1 and e.is_action_pressed("g_bag") and open_.size() > 1: _look_at(sel + 1)
+	elif page == 0 and place.w + place.d > 110 and e.is_action_pressed("g_lecture"):
+		_look_at(sel)
 	elif page != 1 and e is InputEventMouseMotion:
-		if _under(e) >= 0: sel = _under(e)
+		var hit := _under(e)
+		if hit >= 0: sel = hit
+	elif page != 1 and e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+		var hit := _under(e)
+		if hit > 0:
+			sel = hit
+			_track()
 	elif page == 1 and not away.is_empty() and e.is_action_pressed("g_use"): _track()
-	elif page != 1 and sel > 0 and (e.is_action_pressed("g_use") or e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and _under(e) == sel): _track()
+	elif page != 1 and sel > 0 and e.is_action_pressed("g_use"): _track()
 	elif e.is_action_pressed("g_back") or e.is_action_pressed("g_map") or e.is_action_pressed("g_use"):
 		end()
 	else:
@@ -468,17 +485,23 @@ func _here() -> void:
 	var me := Game.me.norb.position
 	var here := spot(me.x, me.z)
 	var c := _aim() # what the arrow's on
-	taken = [Rect2(here + Vector2(-14, -32), Vector2(58, 46))] # these three go on last, and on top
-	for id: String in [st.goal_id(), c] + ([open_[sel][1]] if sel > 0 else []):
-		var a: Variant = st.target(id) if id != "" else null
-		if a != null:
-			var o := on_paper(spot(a.x, a.z))
-			var long := 142.0
-			taken.append(Rect2(o + Vector2(-17 if o.x + long < sheet.size.x else 17 - long, -17), Vector2(long, 42)))
+	var to := Game.me.norb.facing() # which way he's looking
+	var ahead := (spot(me.x + to.x, me.z + to.z) - here).normalized()
+	var me_at := Vector2(16, -10) if ahead.x < 0.1 or ahead.y > 0.3 else Vector2(-46, -10) # on the side he isn't facing
+	var flags := [] # these go on last, and on top
+	if not street.is_empty(): flags.append([street[0], Color("d8860a"), street[1] if not all else ""])
+	if sel > 0: flags.append([st.target(open_[sel][1]), Color("b86a10"), "THIS ONE"])
+	if c != st.goal_id() and not _same_edge(st.goal_id(), c): flags.append([st.target(st.goal_id()), Color("a83028"), "STORY" if not all else ""])
+	if sel == 0 or not _same_edge(open_[sel][1], c): flags.append([st.target(c), Color("2a7a4a"), "GO HERE" if Track.bound() == place.key else "THIS WAY"])
+	flags = flags.filter(func(f: Array) -> bool: return f[0] != null)
+	taken = [Rect2(here - Vector2(14, 14), Vector2(28, 28)), Rect2(here + me_at + Vector2(-3, -21), Vector2(38, 26))]
 	taken.append(Rect2(0, sheet.size.y - 46, 190, 46)) # and these have the bottom corners
 	taken.append(Rect2(0 if all else sheet.size.x - 330, sheet.size.y - 40, 330, 40))
 	if place.key == "pudding": _names(ink)
 	_compass(ink)
+	_beside.clear()
+	for f: Array in flags: taken.append(Rect2(on_paper(spot(f[0].x, f[0].z)) - Vector2(17, 17), Vector2(34, 34)))
+	for f: Array in flags: _find_room(f[0], f[2])
 	for n: Array in written(place.key) if not all else Streets.parts():
 		var s: String = n[2]
 		var q := spot(n[0], n[1])
@@ -496,16 +519,12 @@ func _here() -> void:
 		Pointed.sketch(self)
 		Wayside.sketch(self) # and what somebody's told him about
 	_others(st)
-	if not street.is_empty(): _ring(street[0], Color("d8860a"), street[1] if not all else "")
-	if sel > 0: _flag(open_[sel][1], Color("b86a10"), "THIS ONE")
-	if c != st.goal_id() and not _same_edge(st.goal_id(), c): _flag(st.goal_id(), Color("a83028"), "STORY" if not all else "")
-	if sel == 0 or not _same_edge(open_[sel][1], c): _flag(c, Color("2a7a4a"), "GO HERE" if Track.bound() == place.key else "THIS WAY")
+	for i in flags.size():
+		if i == 0 and not street.is_empty() or not Otherwise.lost(Game.me): _ring(flags[i][0], flags[i][1], flags[i][2])
 	var q := here
 	var r := 11.0 + sin(t * 5.0) * 2.0
 	sheet.draw_line(q + Vector2(-r, -r), q + Vector2(r, r), Color("1a1a1e"), 5)
 	sheet.draw_line(q + Vector2(r, -r), q + Vector2(-r, r), Color("1a1a1e"), 5)
-	var to := Game.me.norb.facing() # which way he's looking
-	var ahead := (spot(me.x + to.x, me.z + to.z) - here).normalized()
 	q += ahead * 27.0
 	sheet.draw_colored_polygon(PackedVector2Array([q + ahead * 9, q - ahead * 6 + ahead.orthogonal() * 9, q - ahead * 6 - ahead.orthogonal() * 9]), Color("1a1a1e"))
 	q = here
@@ -514,7 +533,7 @@ func _here() -> void:
 		var long := Kit.ui.get_string_size(way, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x + 22
 		sheet.draw_rect(Rect2(8, sheet.size.y - 42, long, 34), Color(0.05, 0.05, 0.06, 0.88))
 		sheet.draw_string(Kit.ui, Vector2(18, sheet.size.y - 18), way, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, UI.TEXT)
-	scrap(q + (Vector2(16, -10) if ahead.x < 0.1 or ahead.y > 0.3 else Vector2(-46, -10)), "ME", 26, Color("1a1a1e")) # on the side he isn't facing
+	scrap(q + me_at, "ME", 26, Color("1a1a1e"))
 
 
 ## What the streets are called, written along them, or past the end of them on the page with all of town.
@@ -639,15 +658,33 @@ func scrap(at: Vector2, words: String, px: int, c: Color) -> void:
 	sheet.draw_string(Kit.hand, at, words, HORIZONTAL_ALIGNMENT_LEFT, -1, px, c)
 
 
-func _flag(id: String, c: Color, words: String) -> void:
-	if Otherwise.lost(Game.me): return
-	var a: Variant = Game.me.story.target(id)
-	if a != null: _ring(a, c, words)
+var _beside := {} # what a mark says -> where that goes, from the middle of its ring
+
+
+## The words go on whichever side of a mark has the least on it already: names of streets, other marks, and him.
+func _find_room(a: Vector3, words: String) -> void:
+	if words == "": return
+	var q := on_paper(spot(a.x, a.z))
+	var wide := Kit.hand.get_string_size("THIS WAY" if q != spot(a.x, a.z) else words, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x
+	var paper := Rect2(Vector2.ZERO, sheet.size)
+	var least := INF
+	var best := Rect2()
+	for o: Vector2 in [Vector2(20, 20), Vector2(-20 - wide, 20), Vector2(20, -6), Vector2(-20 - wide, -6), Vector2(-wide / 2, 42), Vector2(-wide / 2, -25)]:
+		var r := Rect2(q + o + Vector2(-3, -19), Vector2(wide + 6, 24))
+		if not paper.encloses(r): continue
+		var under := 0.0
+		for w: Rect2 in taken: under += r.intersection(w).get_area()
+		if under >= least: continue
+		least = under
+		best = r
+		_beside[words] = o
+	if least < INF: taken.append(best)
 
 
 func _ring(a: Vector3, c: Color, words: String) -> void:
 	var to := spot(a.x, a.z)
 	var q := on_paper(to)
+	var at: Vector2 = _beside.get(words, Vector2(20, 20))
 	if q != to and page == 0 and drawn.z > 0.0 and look == Vector2.ZERO: return # it's what he's drawn that matters, till he looks around
 	if q == to: sheet.draw_arc(q, 15 + sin(t * 4.0) * 2, 0, TAU, 24, c, 4)
 	else: # off the edge of the paper, that way
@@ -655,10 +692,7 @@ func _ring(a: Vector3, c: Color, words: String) -> void:
 		var tip := q + d * (12.0 + sin(t * 4.0) * 3.0)
 		sheet.draw_colored_polygon(PackedVector2Array([tip, tip - d * 26 + d.orthogonal() * 13, tip - d * 26 - d.orthogonal() * 13]), c)
 		words = words.replace("GO HERE", "THIS WAY").replace("GOES HERE", "THIS WAY")
-	var wide := Kit.hand.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x
-	var me := spot(Game.me.norb.position.x, Game.me.norb.position.z)
-	var left := q.x + 26 + wide > sheet.size.x or q.x - 26 - wide > 0 and Rect2(q + Vector2(17, 0), Vector2(wide + 6, 26)).intersects(Rect2(me - Vector2(18, 34), Vector2(60, 64)))
-	if words != "": scrap(q + Vector2(-20 - wide if left else 20.0, 20), words, 24, c)
+	if words != "": scrap(q + at, words, 24, c)
 
 
 func _everywhere(ink: Color) -> void:

@@ -225,7 +225,9 @@ static func there() -> bool: return G.did("case_pie") and not list().is_empty()
 
 
 static func people(p: Place) -> void:
-	if p.key != "pudding" or not there() or p.things.has(ID): return
+	if p.key != "pudding": return
+	if hers() and not Game.me.robot: catch_up() # a game from before there was a book has one on the table from the start
+	if not there() or p.things.has(ID): return
 	p.put("al_book", AT[0], AT[1], 0, {}, {"id": ID, "name": "Mom's photo album", "reach": 1.7, "free": true})
 
 

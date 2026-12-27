@@ -18,7 +18,8 @@ const LIST := [
 	["tr_cake", "A cake with his name on", 25, "It isn't his birthday. That's what makes it suspicious.", "mom"],
 	["tr_jar", "$5, out of the jar", 5, "Real money, for stars. It's the best exchange rate in the county.", "jar"]]
 const JAR := 5
-const SAYS := {"tr_allow1": "\"Don't spend it all on one little man, hon.\"", "tr_allow2": "\"You drive a hard bargain, sweetheart.\"", "tr_soles": "\"Lift your foot. The other one.\"", "tr_tires": "\"I used the pump from the air mattress.\"", "tr_lunch": "\"There's a note in it, hon. Read it when you're out.\"", "tr_hem": "\"Stand up straight. ...That's straight?\"", "tr_curtain": "\"It was a tablecloth. Don't look for the gravy.\"", "tr_jar": "\"There you are, hon. It's a bit sticky.\""}
+const ALL := ["tr_all", "The whole jar", 5, "Every five stars that he's got, for $5 each, in one go. She'll need a bigger jar.", "jar"]
+const SAYS := {"tr_allow1": "\"Don't spend it all on one little man, hon.\"", "tr_allow2": "\"You drive a hard bargain, sweetheart.\"", "tr_soles": "\"Lift your foot. The other one.\"", "tr_all": "\"That was the good jar, sweetie.\"", "tr_tires": "\"I used the pump from the air mattress.\"", "tr_lunch": "\"There's a note in it, hon. Read it when you're out.\"", "tr_hem": "\"Stand up straight. ...That's straight?\"", "tr_curtain": "\"It was a tablecloth. Don't look for the gravy.\"", "tr_jar": "\"There you are, hon. It's a bit sticky.\""}
 const SCENES := {
 	"tr_cards": [["Mom", "Have you got any sevens, sweetheart?"], ["Norb", "..."], ["Norb", "How did you know?"], ["Mom", "You looked at your sevens, hon."], ["Norb", "I've got my hat DOWN now. ...Have you got any queens?"], ["Mom", "Go fish."],
 		["Norb", "You've got three. I can see them in your glasses."], ["Mom", "Then that's cheating, Norbert."], ["Norb", "That's INTELLIGENCE."], ["Mom", "And have you got any fours?"], ["Norb", "..."], ["Norb", "I'd like a lawyer."]],
@@ -32,7 +33,7 @@ const FACTS := ["Go Fish has got fifty two cards and one rule. It's the only gam
 
 static func has(id: String) -> bool: return id in G.owned
 static func find(id: String) -> Array:
-	for q: Array in LIST: if q[0] == id: return q
+	for q: Array in LIST + [ALL]: if q[0] == id: return q
 	return []
 
 
@@ -43,10 +44,10 @@ static func offers() -> Array:
 			"tr_allow1": return Today.ready()
 			"tr_allow2": return Today.ready() and has("tr_allow1")
 			"tr_tires": return Bike.built()
-		return true)
+		return true) + ([ALL] if G.points >= JAR * 3 else [])
 
 
-static func cost(r: Array) -> int: return int(r[2]) if not find(r[0]).is_empty() else NewTown.price(r[0])
+static func cost(r: Array) -> int: return G.points / JAR * JAR if r[0] == "tr_all" else int(r[2]) if not find(r[0]).is_empty() else NewTown.price(r[0])
 
 
 ## What each thing on today's list pays.
@@ -85,9 +86,10 @@ static func tick(g: Game, dt: float) -> void:
 static func take(id: String) -> String:
 	var q := find(id)
 	if q[4] == "mom" and not Game.me.place.folk.has("Mom"): return "Mom's out. It wouldn't be the same with an empty chair."
-	G.points -= int(q[2])
+	var n := cost(q)
+	G.points -= n
 	Sound.play("win")
-	if q[4] == "jar": Purse.earn(Game.me, JAR)
+	if q[4] == "jar": Purse.earn(Game.me, n)
 	else: G.owned.append(id)
 	return SAYS.get(id, "")
 
@@ -131,6 +133,12 @@ static func robot(g: Game) -> void:
 		page.queue_free()
 		await g.get_tree().process_frame
 		await scene(s, then)
+	var had := Purse.cash()
+	G.points = 43
+	take("tr_all")
+	need.call(G.points == 3 and Purse.cash() == had + 40 and ALL not in offers(), "the whole jar")
+	Extras.box("purse").clear()
+	Purse.earn(g, JAR)
 	need.call(daily() == 8 and Purse.cash() == JAR and Wind.lasts() > breath * 1.25, "it doesn't do what it says")
 	# what he couldn't afford is what he's saving for
 	Extras.box("purse").clear()

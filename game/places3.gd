@@ -234,7 +234,7 @@ static func _arcade(p: Place) -> void:
 	p.put("claw", 65.2, 6.0, 0, {"c": "4a8ac8"})
 	p.put("prizes", 64.6, 11.2, 0, {}, u("prizes", "Prize counter", "One comb: sixty five tickets. One radio: nine million tickets. Somebody's reserved the disco lights.", {"reach": 1.9}))
 	for i in 3:
-		p.put("arcade", 52.7, 9.0 + i * 1.7, 90, {"c": "5a2a6a", "t": "OUT OF ORDER"})
+		p.put("arcade", 52.7, 9.0 + i * 1.7, 90, {"c": "5a2a6a", "t": "OUT OF ORDER", "still": true})
 	p.put("bulb", 57.0, 9.0, 0, {"lc": "a08aff", "e": 1.4, "r": 7.0}, {"free": true})
 	p.put("bulb", 63.0, 14.0, 0, {"lc": "ff8ad0", "e": 1.2, "r": 7.0}, {"free": true})
 

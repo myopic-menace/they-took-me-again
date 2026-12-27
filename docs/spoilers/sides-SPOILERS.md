@@ -347,3 +347,13 @@ borrowing left shoes with her nephew's car until one fits. His does. She sells t
 In the front room, after the first finished side mission. Whatever he brings home goes through the wash in his coat, so Mom's put it out, with a card for each. She
 knows more than he thinks (she'd signed the slip before he finished asking), and she never says so. A new mission needs a line in `THINGS` and a shape in `_thing`.
 When all of them are on it there's a blank card with a pen by it. That one's his to write, and it's about her. She has it laminated.
+
+## Limit One (sd_limit.gd)
+The day out with Mom, and the only one there is. She's got coupons that are limit one per customer, and she's feeding forty people at bingo, so
+she needs a man who isn't related to her. She takes Norb. They go to Grommet & Daughter and to Prime Suspects as strangers, in front of people
+who've known them both for thirty years, and at Bruno's she can't leave him alone (the small game: let her fix him, and let go before Bruno looks up).
+On the way he learns three things about her: the stair she won't have oiled, because it tells her he's home; the sideways chicken she always
+takes, because somebody should; and the switchboard, where she joined people up with red cord. Then there's a coupon from 1994 at the back of the book: "ONE
+BANANA SPLIT. MOTHER AND SON. BOTH MUST BE PRESENT." It never ran out. He's present. Wanda, who's been told all day that they've
+never met, wants proof, and what he's learned is the proof. There's one cherry, and it's limit one per customer.
+She goes home when the stores shut, and they carry on the next day. The picture for the album is taken on the line about the cherry. Pays $10.

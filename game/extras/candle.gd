@@ -30,7 +30,7 @@ const CASES := [
 		"stops": [
 			{"at": "cake", "place": "pudding", "hint": "Start with the cake. It's still in the bingo hall. It's chicken. It keeps.", "talk": [["Norb", "Thirty four candles. I counted them on the night. I was EMOTIONAL, but I counted."], ["Norb", "And thirty five holes."], ["Norb", "There's a hole, right at the back, with nothing in it. There's wax around the edge."], ["Norb", "So it was lit. Somebody lit a candle on my cake, and then they took it away."], ["Norb", "I've been six years finding out who runs this town. And there's been a candle thief in it the whole time."]]},
 			{"at": "@Wanda", "place": "pudding", "hint": "Wanda made it. She's at the diner. Ask her if she can count.", "talk": [["Norb", "How many candles did you put on my cake, Wanda?"], ["Wanda", "Thirty five, sugar."], ["Norb", "I was thirty four."], ["Wanda", "You were. It's one over. It's always one over. It's on the order."], ["Norb", "Since when?"], ["Wanda", "Since your first one, I guess. \"Norbert's cake, and pop one extra on the back.\" I never asked what for."], ["Norb", "And where does it go?"], ["Wanda", "Well, that's the funny thing. It's always gone before anybody cuts it. That, and the end piece."], ["Norb", "A candle AND an end piece. Somebody out there is having a whole separate party."]]},
-			{"at": "@Mrs. Hendershot", "place": "pudding", "hint": "The night of my party. Somebody left with a candle. Mrs. Hendershot's next door. She'll have it to the minute.", "talk": [["Norb", "The night of my party, Mrs. Hendershot. After. Who was around?"], ["Mrs. Hendershot", "Let me see. 11:02, the Sheriff walked into your gate. 11:04, he said sorry to it."], ["Mrs. Hendershot", "11:20. Kitchen light on. 11:21. Kitchen light off."], ["Mrs. Hendershot", "11:22. One small flame. Back step of the Plunkett house. Four minutes."], ["Norb", "A FLAME? That's a SIGNAL! Who to?"], ["Mrs. Hendershot", "It's the same every year, dear. I've got thirty of them."], ["Norb", "THIRTY? You never SAID!"], ["Mrs. Hendershot", "No. Some things you write down, Norbert, and some things you only see."], ["Norb", "Who was it?"], ["Mrs. Hendershot", "..."], ["Mrs. Hendershot", "I should go and ask your father."]]},
+			{"at": "@Mrs. Hendershot", "place": "pudding", "hint": "The night of my party. Somebody left with a candle. Mrs. Hendershot's next door. She'll have it to the minute.", "talk": [["Norb", "The night of my party, Mrs. Hendershot. After. Who was around?"], ["Mrs. Hendershot", "Let me see. 11:02, the Sheriff walked into your gate. 11:04, he said sorry to it."], ["Mrs. Hendershot", "11:20. Kitchen light on. 11:21. Kitchen light off."], ["Mrs. Hendershot", "11:22. One small flame. Back step of the Plunkett house. Four minutes."], ["Norb", "A FLAME? That's a SIGNAL! Who to?"], ["Mrs. Hendershot", "It's the same whenever there's been a cake, dear. I've got thirty of them."], ["Norb", "THIRTY? You never SAID!"], ["Mrs. Hendershot", "No. Some things you write down, Norbert, and some things you only see."], ["Norb", "Who was it?"], ["Mrs. Hendershot", "..."], ["Mrs. Hendershot", "I should go and ask your father."]]},
 			{"at": "@Dad", "place": "basement", "hint": "\"Ask your father.\" He's in the basement, at his bench.", "talk": [["Norb", "Dad. Every October, on the same night, somebody lights one candle on our back step. In the dark. On her own."], ["Norb", "So I'm going to ask you this straight."], ["Norb", "Is Mother a witch?"], ["Dad", "..."], ["Dad", "What night's this, son?"], ["Norb", "My birthday."], ["Dad", "Oh, heck."], ["Dad", "Is it still the same day?"], ["Norb", "Is what still the same day?"], ["Dad", "Give me a hand, champ. I've lost a toaster."]], "story": "cn_bench"}],
 		"at": "@Mom", "place": "pudding", "hint": "One thing left. It's only for the file. Mom's in the kitchen.", "talk": [["Mom", "You've got your pencil out, hon."], ["Norb", "It's the last page. It's the bit that says \"WHY\"."], ["Mom", "And what've you got?"]],
 		"q": ["She was HIDING it. She hides everything", "She forgot", "She gave it to me"], "right": 2,
@@ -41,7 +41,7 @@ const CASES := [
 const JOBS := [
 	["cn_j_wanda", "See Wanda about a cake", "At the diner. She's made thirty four of mine. She must know what MOTHER likes.", "@Wanda"],
 	["cn_j_dale", "Tell the Sheriff a secret", "At the station, past the square. He's never kept one. We'll have to build up to it.", "@Sheriff Buckley"],
-	["cn_j_ida", "Ask Mrs. Hendershot what she saw", "She's next door, in her yard. Thirty years, with binoculars.", "@Mrs. Hendershot"],
+	["cn_j_ida", "Ask Mrs. Hendershot what she saw", "She's next door, in her front room. Thirty years, with binoculars.", "@Mrs. Hendershot"],
 	["cn_j_glorna", "Ask Glorna. She's at the lanes", "Pudding Lanes, along from the bingo hall. She's Mother's best friend. If anybody knows, SHE knows.", "@Glorna"]]
 const HUNT := [
 	["cn_found", "Find Dad's toaster", "In Mom's storage, the green door past the stairs. She'd have put it somewhere soft.", "cn_blanket"],
@@ -444,7 +444,13 @@ func _hide() -> void:
 	await _open()
 	await talk([["Dad", "I've left you the last eight. It was only right."], ["Norb", "I've GOT it. Nobody talk. It's going out of my ear."]])
 	await g.play(CandleGames.play("drum2"))
-	await talk([["Dad", "..."], ["Dad", "Well, I'll be. That's how it goes."], ["Norb", "Why's everybody standing in the light? She'll be down in ten MINUTES!"], ["Sheriff Buckley", "Where do you want us, Norbert?"], ["Norb", "HIDDEN."], ["Wanda", "Sugar, we've hid from you six years running. We know how to hide."], ["Norb", "That was a bingo hall, Wanda. This is a basement. There are SIGHT LINES."]])
+	await talk([["Dad", "..."], ["Dad", "Well, I'll be. That's how it goes."]])
+	g.lock()
+	g.cam(Vector3(6.0, 0, 5.8), 9.5)
+	await g.walk(g.norb, Vector3(6.2, 0, 7.4), 3.4)
+	g.norb.turn(deg_to_rad(200))
+	g.loose()
+	await talk([["Norb", "Why's everybody standing in the light? She'll be down in ten MINUTES!"], ["Sheriff Buckley", "Where do you want us, Norbert?"], ["Norb", "HIDDEN."], ["Wanda", "Sugar, we've hid from you six years running. We know how to hide."], ["Norb", "That was a bingo hall, Wanda. This is a basement. There are SIGHT LINES."]])
 	await g.play(CandleGames.play("hide"))
 	g.lock()
 	Sound.play("clunk")

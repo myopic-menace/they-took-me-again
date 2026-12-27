@@ -11,6 +11,7 @@ global uniform float snow;
 global uniform float wet; // rained on
 global uniform float mist;
 global uniform float mains; // 0 when the power's out: nothing's lit that's plugged in (extras/bigday.gd)
+global uniform vec4 dead_block; // x, z, and the far corner, of a block that's got no power (extras/storm.gd)
 global uniform float indoors; // 1 while he's in a house, and in between on the way through the door
 global uniform float daylight; // 1 with the sun up, 0 at night
 global uniform vec4 home_rect; // that house: x, z, and the far corner
@@ -194,8 +195,8 @@ vec3 lawn(vec3 c) {
 }
 
 // Snow doesn't come and go all at once. It lies in patches, and the patches meet.
-float patchy() {
-	float deep = snow * (world_at.y > 2.3 ? 1.15 : 1.0); // nobody walks on a roof: in the middle of winter it's white all over
+float patchy(bool roof) {
+	float deep = snow * (roof || world_at.y > 2.3 ? 1.15 : 1.0); // nobody walks on a roof: in the middle of winter it's white all over
 	if (deep > 0.99) return 1.0;
 	vec2 q = world_at.xz * 0.5; vec2 i = floor(q); vec2 f = fract(q); f = f * f * (3.0 - 2.0 * f);
 	float lump = mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);

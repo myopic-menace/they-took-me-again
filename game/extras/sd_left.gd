@@ -125,7 +125,7 @@ static func first(s: Story, id: String) -> bool:
 	var g := s.g
 	g.lock()
 	await g.talk([[HER, "Hello! Three beds, two baths, motivated seller. Don't look down."], ["Norb", "I'm looking down."], [HER, "I did ask."], ["Norb", "You've got one shoe on. And there's an ANTENNA coming out of your purse."],
-		[HER, "My left one went down the storm drain at nine o'clock this morning. I've got three houses to show. You can't show a house in one shoe. People look at the shoe."],
+		[HER, "My left one went down the storm drain first thing this morning. I've got three houses to show. You can't show a house in one shoe. People look at the shoe."],
 		["Norb", "So you took everybody else's."], [HER, "One each! It's my nephew's car. And I leave the right ones. If I took two, that would be stealing."], ["Norb", "And one?"], [HER, "One's a sample."],
 		["Norb", "There's seven shoes here."], [HER, "There's a boot, a clog, three slippers and a child's roller skate. None of them's a seven and a half."], [HER, "And whatever THIS is."], ["Norb", "That's my sandal. My mother ordered it. It's got ARCH SUPPORT."]])
 	var i := clampi(await g.ask(["Try it on", "I'd like it back", "What's the house like?"]), 0, 2)

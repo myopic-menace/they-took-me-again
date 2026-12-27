@@ -312,8 +312,10 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			if tag != "": m.box(v(0, 1.25, 0.3), v(0.9, 0.4, 0.04), Color("ffd24a")).say(v(0, 1.25, 0.33), v(0, 0, 0), tag, 0.12, INKY)
 		"up_machine": # one blink for every message
 			m.size = v(0.5, 0.8, 0.45)
-			m.box(v(0, 0.3, 0), v(0.46, 0.6, 0.4), WOOD, 1).soft(v(0, 0.67, 0), v(0.4, 0.13, 0.3), 0.03, Color("3a3a44")).box(v(-0.06, 0.745, 0), v(0.2, 0.015, 0.14), Color("6a6a78")).ball(v(0.13, 0.75, 0.06), v(0.022, 0.02, 0.022), RED if int(o.get("on", 0)) else Color("4a2020"), 0, 2.4 if int(o.get("on", 0)) else 0.0, 5, 8)
-			if int(o.get("on", 0)): m.light(v(0.13, 0.95, 0.1), Color("ff5040"), 0.35, 1.4)
+			m.box(v(0, 0.3, 0), v(0.46, 0.6, 0.4), WOOD, 1).soft(v(0, 0.67, 0), v(0.4, 0.13, 0.3), 0.03, Color("3a3a44")).box(v(-0.06, 0.745, 0), v(0.2, 0.015, 0.14), Color("6a6a78")).ball(v(0.13, 0.75, 0.06), v(0.022, 0.02, 0.022), Color("4a2020"))
+		"up_blink":
+			m.size = v(0, 0, 0)
+			m.ball(v(0.13, 0.755, 0.06), v(0.03, 0.028, 0.03), RED, 0, 2.6, 5, 8).light(v(0.13, 0.95, 0.1), Color("ff5040"), 0.5, 1.6)
 		"up_kettle":
 			m.size = v(0, 0, 0)
 			m.cyl(v(0, 0, 0), 0.13, 0.1, 0.2, STEEL).ball(v(0, 0.22, 0), v(0.09, 0.03, 0.09), INKY).bar(v(0.12, 0.1, 0), v(0.22, 0.2, 0), 0.02, STEEL)

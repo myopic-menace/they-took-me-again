@@ -254,6 +254,7 @@ class Tongue extends Mini:
 	var left := LONG
 	var gap := 1.2 # till she reads the next
 	var gasp := 0.0
+	var was := false
 	var good := 0
 	var says := ""
 	var her := "It says here to read them slowly, and look at you."
@@ -282,6 +283,8 @@ class Tongue extends Mini:
 			return
 		left -= dt
 		gasp = maxf(0.0, gasp - dt)
+		if was and not down: urge += 0.09 * ease # it nearly gets out, every time he lets go
+		was = down
 		if down and gasp <= 0.0:
 			urge = maxf(0.0, urge - dt * 0.5)
 			air -= dt * 0.44

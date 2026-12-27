@@ -58,7 +58,7 @@ static func note() -> Dictionary:
 	if has("v") and has("a"): return {"hint": "V.'s Virgil. A.'s Alma. Neither of them knows. Tell Rosalind Tibbs, at the newspaper.", "at": "@" + ROSA}
 	var slow := G.seconds - float(sub().get("t", 0.0)) > (50.0 if Settings.level == 0 else 120.0)
 	if has("rosa"): return {"hint": "\"A. MEET ME AT THE BUST. SUNDAY, NOON. V.\" He was at the bus. She was at the bust." + (" There can't be many Vs in this town, or many As. And they'd remember it." if not slow else "") + ("" if not slow else " So who in this town starts with a V, and is still waiting for buses?" if not has("v") else "") + (" And who starts with an A, and is the right age? Try where people play cards." if slow and not has("a") else "")}
-	if count() == 5: return {"hint": "S, O, R, R, Y. Somebody at the Pudding Post put that in there by hand. One letter a day.", "at": "sv_nw_door"}
+	if count() == 5: return {"hint": "S, O, R, R, Y. Somebody at the Pudding Post put that in there by hand. One letter a day.", "at": "@" + ROSA}
 	var l: Array = []
 	for i in 5: if not found(i): l.append(BOXES[i][2])
 	return {"hint": "%s. There's one old paper left in each of the yellow boxes. There's still %s.%s" % [letters(), " and ".join([", ".join(l.slice(0, -1)), l[-1]]) if l.size() > 1 else l[0], _near() if slow else ""]}

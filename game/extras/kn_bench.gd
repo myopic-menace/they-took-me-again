@@ -49,6 +49,9 @@ static func join(g: Game, bench: Vector3, turn: float) -> bool:
 	var way := p.path(from, p.nearest_free(bench + side * 0.45 + front * 0.9))
 	var t := 0.0
 	while is_instance_valid(n) and g.place == p and t < 9.0 and not g.robot:
+		if g.get_tree().paused:
+			await g.get_tree().process_frame
+			continue
 		var dt := g.get_process_delta_time()
 		t += dt
 		if KnFolk.step(n, way, 2.4 if q.who == "Kid In A Cape" else 1.5, dt): break

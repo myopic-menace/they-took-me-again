@@ -15,6 +15,9 @@ const RANKS := [
 	[200, "Quoted In The Post", "There's a framed page over the cabinet.", "They quoted me. They got it right. I've read it six times, in case it changed."],
 	[300, "The Local Expert", "People tire him out 10% less.", "It's easier, when they already know who you are. I don't have to do the beginning."],
 	[420, "The Authority", "Every case he closes pays 1 more Good Boy Point.", "The Authority. On what? They didn't say. So: EVERYTHING."],
+	[700, "Quoted Back At Himself", "The Post pays $3 more for every case.", "A man at the bus stop told me a fact today. It was one of mine. He got it nearly right."],
+	[1100, "Asked For By Name", "People tire him out 20% less.", "They don't ask for a detective any more. They ask for Norb. There's only one of those. I've checked."],
+	[1600, "The Man In The Basement", "He can run a quarter longer.", "I started out as A man in a basement. Now I'm THE man in the basement. It's one word. It took me the whole town."],
 ]
 const GOLD := Color("ffd05a")
 ## What each thing he gets is for, wherever it's shown. The card has room for no more than this.
@@ -73,7 +76,9 @@ static func along(cred: int) -> float:
 
 
 ## How fast people tire him out.
-static func people_() -> float: return 0.9 if rank() >= 5 else 1.0
+static func people_() -> float: return 0.8 if rank() >= 8 else 0.9 if rank() >= 5 else 1.0
+static func fee() -> int: return 3 if rank() >= 7 else 0
+static func breath() -> float: return 1.25 if rank() >= 9 else 1.0
 
 
 ## Good Boy Points for closing this one. A long one's worth more.
@@ -366,7 +371,7 @@ static func hat(which: String, m: Kit.Mesher, y: float) -> bool:
 
 ## The three things he collects, where each one goes, and what's worth having it for: for the notices, and for the page in the
 ## pause menu. Somebody who's had them for hours is told as well, once.
-const WHERE := {"points": "Spend them at Mom's chart, in the kitchen.", "cred": "More of it raises his rank. Ranks come with perks.", "cash": "For the shops in town. Cases and odd jobs pay."}
+const WHERE := {"points": "Spend them at Mom's chart, in the kitchen.", "cred": "More of it raises his rank. Ranks come with perks.", "cash": "For the shops in town. Every case pays."}
 const EVERY := 45.0 # seconds between them
 static var _calm := 0.0
 
@@ -423,5 +428,5 @@ static func _hello(g: Game, _dt: float) -> void:
 		if HUSHED.any(func(h: String) -> bool: return h in w): continue
 		var whose := w if KNOWS.has(w) else w.get_slice(",", 0) # "Some Kid, busy" is still Some Kid
 		box()["hush"] = G.seconds + 150.0
-		g.bark(Fresh.of(KNOWS.get(whose, HELLO)[rank() / 2 * 2]), who)
+		g.bark(Fresh.of(KNOWS.get(whose, HELLO)[mini(rank() / 2 * 2, 6)]), who)
 		return

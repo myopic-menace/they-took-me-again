@@ -143,7 +143,7 @@ static func fit(home: String, r: HsHomes.Fit) -> void:
 			r.put("rug", 3.0, 3.2, 0, {"w": 3.0, "d": 1.8, "c": "8a9aa4"}, "", "", "", {"free": true})
 			r.put("shelf", 0.35, 2.0, 90, {"of": "books", "c": "e8e0d0", "n": 5}, "books", "The bookshelf", "\"BOOK.\" \"BOOK.\" \"BOOK.\" \"BOOK 2.\" I'd like to know what happened at the end of book.")
 			r.put("picture", 4.6, 0.07, 0, {"w": 0.8, "h": 0.6, "c": "a8c0c8"}, "photo", "The family", "It says \"8 x 10, $4.99\" across the baby.")
-			r.put("tv", 0.5, 4.2, 90, {}, "tv", "The TV", "It's cardboard. It's a PICTURE of a TV. ...It's still better than channel nine.")
+			r.put("tv", 0.5, 4.2, 90, {"still": true}, "tv", "The TV", "It's cardboard. It's a PICTURE of a TV. ...It's still better than channel nine.")
 			r.put("fridge", 6.0, 0.45, 0, {}, "fridge", "The fridge", "")
 			r.put("counter", 6.95, 0.45, 0, {"c": "f0ece4"})
 			r.put("stove", 7.9, 0.45, 0, {}, "oven", "The oven", "")

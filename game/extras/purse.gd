@@ -104,7 +104,7 @@ const LATE := 60 # the most he's sent for the ones he closed before it paid for 
 
 ## What closing a case is worth in dollars. Most of them are near home, so the walk on its own came to nothing.
 static func fee(g: Game, c: Dictionary, clean: bool) -> int:
-	return Gear.fee() + Stock.fee() + CASE * (1 if Cases.part(c.id) == 1 else 2) + (Clean.worth(c) if clean else 0) + Perks.more("case") + fare(g, c.stops + [c])
+	return Gear.fee() + Stock.fee() + Standing.fee() + CASE * (1 if Cases.part(c.id) == 1 else 2) + (Clean.worth(c) if clean else 0) + Perks.more("case") + fare(g, c.stops + [c])
 
 
 ## What he's owed for the ones he'd closed before any of them paid, not counting this one. It's only ever sent once.

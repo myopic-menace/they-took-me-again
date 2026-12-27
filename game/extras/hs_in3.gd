@@ -116,7 +116,7 @@ static func fit(home: String, r: HsHomes.Fit) -> void:
 			r.put("rug", 4.5, 3.0, 0, {"w": 4.4, "d": 2.6, "c": "7a3a5a"}, "", "", "", {"free": true})
 			r.put("hs_in_podium", 3.4, 2.0, 0, {"c": "c8483a", "who": "RHODA"}, "hers", "Her podium", "She's got her name on it, in lights. It's holiday lights. It's still her name.")
 			r.put("hs_in_podium", 5.7, 2.0, 0, {"c": "3a6ac8", "who": "GUEST"}, "buzzer", "The other podium", "", {"reach": 1.5})
-			r.put("tv", 0.45, 4.6, 90, {}, "tv", "The TV", "\"Half Right.\" It's paused. The man's got his hand up. He's had it up since I came in.")
+			r.put("tv", 0.45, 4.6, 90, {"still": true}, "tv", "The TV", "\"Half Right.\" It's paused. The man's got his hand up. He's had it up since I came in.")
 			r.put("shelf", 0.35, 2.2, 90, {"of": "books", "n": 5}, "tapes", "Her tapes", "\"HALF RIGHT, 1 TO 40.\" It goes on like that. There's one with no number on it, and it's been put in backward.")
 			r.put("couch", 7.6, 5.6, 180, {"c": "8a6a4a"})
 			r.put("lamp", 8.5, 0.5)
@@ -311,6 +311,7 @@ static func _piece(s: Story) -> void:
 		HsHomes.put("pieces", n + 1)
 		_sky(HsHomes.at_home(g.place, "jigsaw"))
 		await Workshop.say(s, [["Truman", ["There. Click. That's the best sound there is.", "That's the ground done. There isn't any ground, but that's where it'd be.", "That's it. That's the middle of the sky. I used to have to find it with a compass."][n]]])
+		if n == 0: g.bark("There's something blue stuck to my shoe. I'm keeping it. It's evidence.")
 		return
 	await Workshop.say(s, [["Truman", "One left. Just the one. And it isn't here."], ["Truman", "I've had the rug up. I've been through the vacuum. I've written to the ocean man."], ["Norb", "What does it look like?"], ["Truman", "Blue. About so big. Two knobs."],
 		["Norb", "...I found something like that the first day. It was on my shoe. I thought it was evidence."], [func() -> void: Sound.play("tick")], ["Truman", "..."], ["Truman", "Well, would you look at that."]])

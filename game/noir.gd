@@ -489,6 +489,7 @@ class Bass extends Mini:
 	const BEAT := 0.52
 	var hit := []
 	var good := 0
+	var stray := 0 # presses with nothing to press them for
 	var running := 0
 	var wob := 0.0
 	var said := "Hit it when it hits the line."
@@ -512,7 +513,7 @@ class Bass extends Mini:
 				hit[i] = -1
 				running = 0
 				said = ["That was a rest. I was resting.", "Jazz is the notes you DON'T play.", "I'm behind the beat. On purpose."][i % 3]
-		if t > when(WALK.size() - 1) + 0.9: end(clampf(float(good) / WALK.size() * 1.15, 0.2, 1.0))
+		if t > when(WALK.size() - 1) + 0.9: end(clampf(float(good) / WALK.size() * 1.15 - maxf(0.0, stray - 4.0) * 0.03, 0.2, 1.0)) # anybody can hit them all by never stopping
 
 	func _input(e: InputEvent) -> void:
 		if ended or t < 0.6 or not Mini.pressed(e): return
@@ -526,6 +527,7 @@ class Bass extends Mini:
 				Sound.play("bassnote", -2.0, pow(2.0, WALK[i] / 12.0))
 				if good % 8 == 0: said = ["Smooth. Like a buttered banister.", "They're swaying. Mrs. Hendershot's swaying.", "I'm so cool, I need a second coat.", "My fingers hurt. So do the ears of everybody in the room."][good / 8 % 4]
 				return
+		stray += 1
 		Sound.play("bonk", -14.0)
 
 	func _draw() -> void:

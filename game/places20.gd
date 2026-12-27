@@ -36,7 +36,7 @@ static func court(p: Place) -> void:
 	p.put("lamppost", 9.0, 32.6, 0)
 	p.put("lamppost", 34.0, 32.6, 0)
 	p.put("jd_sign", 20.0, 33.0, 0)
-	p.put("copcar", 42.0, 36.4, 90)
+	p.put("car", 42.0, 36.4, 90, {"c": "d8d4c4", "police": 1})
 	# ---- the lobby
 	p.put("jd_book", 11.2, 23.0, 0, {}, u("jd_book", "Visitors' book", "", {"reach": 1.7}))
 	p.put("jd_justice", 18.4, 22.6, 0, {}, u("jd_justice", "Justice", "She's got a blindfold, and scales. Somebody's put a sandwich in one side. Justice is leaning."))

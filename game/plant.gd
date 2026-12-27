@@ -677,6 +677,7 @@ class Belt extends Mini:
 	var next := 0.6
 	var press := 0.0
 	var good := 0
+	var blank := 0 # thumps with nothing under them
 	var combo := 0
 	var best := 0
 	var said := ""
@@ -707,7 +708,7 @@ class Belt extends Mini:
 					combo = 0
 					say_("That one's just going out as a blob.")
 		things = things.filter(func(q: Array) -> bool: return q[1] > -60.0)
-		if out >= N and things.is_empty(): end(float(good) / (N - 3), 0.2)
+		if out >= N and things.is_empty(): end(clampf(float(good) / (N - 3) - maxf(0.0, blank - 3.0) * 0.05, 0.0, 1.0), 0.2)
 
 	func say_(w: String) -> void:
 		said = w
@@ -735,6 +736,7 @@ class Belt extends Mini:
 						Sound.play("bonk", -4.0)
 						say_({"turnip": "That was a turnip. Why's there a turnip?", "shoe": "That was a shoe. It's a left one. It's STILL a left one.", "egg": "That was an egg. ...Whose egg?"}[q[0]])
 					return
+			blank += 1
 			say_("Nothing there. Just the belt. The belt's a star now.")
 
 	func thing(c: Vector2, kind: String) -> void:

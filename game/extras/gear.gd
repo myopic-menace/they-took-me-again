@@ -108,6 +108,13 @@ static func need(g: Game, id: String) -> bool:
 static func where(id: String) -> String: return "$%d at %s. Norb's got $%d." % [price(id), shop(id).trim_suffix("."), Purse.cash()]
 
 
+## "Grommet & Daughter, the hardware store, on Maple Street": enough to find it on the map.
+static func whereabouts(id: String) -> String:
+	var n := shop(id).trim_suffix(".")
+	if n.begins_with("The "): n = "the" + n.substr(3) # it comes after "at"
+	return "%s, on %s" % [n + KIND.get(id, ""), _street(id)]
+
+
 # ================================================================ what the story needs
 
 const FILM := 8
@@ -217,7 +224,7 @@ static func _sub(id: String) -> String:
 		var n: int = Treats.find(COAT)[2]
 		return "Mom can do it, for %d Good Boy Points." % n + ("" if G.points >= n else " Norb's got %d. Chores and cases both pay in points." % G.points)
 	var cost := at_level(FILM) if id == "ge_film" else price(_of(id))
-	var at := "Kiran's selling it, by the jukebox." if id == "ge_film" else "It's at %s, on %s." % [shop(_of(id)).trim_suffix(".") + KIND.get(_of(id), ""), _street(_of(id))]
+	var at := "Kiran's selling it, by the jukebox." if id == "ge_film" else "It's at %s." % whereabouts(_of(id))
 	return "%s $%d." % [at, cost] + ("" if Purse.cash() >= cost else " Norb's got $%d. %s" % [Purse.cash(), "Cases, odd jobs and side missions all pay." if Pace.open("odd") else "Every case he closes pays."])
 
 
