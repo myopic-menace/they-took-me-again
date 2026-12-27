@@ -318,6 +318,8 @@ class Ankle extends Turns.Desk:
 	var done := -1.0
 	var call_ := ""
 	var stomp := 9.0
+	var pushed := 0 # how many times he's put it down himself
+	var again := 0
 
 	func begin() -> void:
 		var beat: Array = SdPair.PALS[o.who].beat
@@ -341,6 +343,7 @@ class Ankle extends Turns.Desk:
 		if ended or done >= 0.0 or trip > 0.0 or now() < 0: return
 		var off: float = clock - due[now()]
 		if off < -0.5: return # there's nothing under it yet
+		pushed += 1
 		if absf(off) <= near_(): _down(true)
 		else: _down(false)
 
@@ -358,6 +361,16 @@ class Ankle extends Turns.Desk:
 		said = ["That was MY foot.", "We've each gone a different way. We're a star.", "Other one! The OTHER one! ...That one.", "I think that was all three."][slips % 4]
 		good = false
 		Sound.play("bonk", -6.0)
+
+	func _back() -> void:
+		again += 1
+		pushed = 0
+		slips = 0
+		clock = -1.6
+		due.clear()
+		hit.clear()
+		begin()
+		said = "They've all gone past us. Back to the rope. When the print gets to it, I put my foot down."
 
 	func _input(e: InputEvent) -> void:
 		if ended: return
@@ -385,6 +398,7 @@ class Ankle extends Turns.Desk:
 		clock += dt
 		if now() >= 0 and clock - due[now()] > near_(): _down(false)
 		if now() < 0:
+			if pushed == 0 or again == 0 and Settings.level > 0 and hit.count(1) < 5: return _back() # that wasn't a race, that was falling over
 			done = 0.0
 			say("SECOND! ...Out of two.")
 			end(clampf(1.0 - slips * 0.06, 0.35, 1.0), 2.6)
@@ -501,6 +515,16 @@ static func robot(g: Game) -> void:
 		await s.use("@" + JOG)
 		if not over() or p.folk.has(JOG) or p.folk.has(COAT) or p.folk[who].has_meta("pal"): bad.call("it isn't over, with %s" % who)
 		await s.use("sd_pr_sign")
+	var m := Ankle.new({"who": "Brad"}) # by hand: standing there isn't racing, and pressing is
+	m.begin()
+	for i in 6000: m.step(0.02)
+	if m.done >= 0.0 or m.again == 0: bad.call("they come second without taking a step")
+	m._back()
+	for i in 6000:
+		m.auto()
+		if m.now() >= 0: m.step(0.02)
+	if m.now() >= 0: bad.call("they never get there")
+	m.free()
 	if g.busy != 0: bad.call("he's stuck")
 	print("ROBOT we lost to a coat")
 	G.extra.erase("sides")

@@ -30,9 +30,9 @@ const CASES := [
 		"at": "@Man With A Ladder", "place": "pudding", "hint": "It's got two feet, and paint from every house in town, and somebody carries it. He goes up and down Gravy Boulevard, past the diner. He always says, \"Watch your head.\"",
 		"talk": [[HIM, "Watch your head."], ["Norb", "You stop at Circuit Barn at noon. You never go in."], [HIM, "It doesn't do corners."], ["Norb", "I told everybody it was the pigeon."], [HIM, "...I saw. He's got a sign."]],
 		"q": ["It was YOU. You've been up on every roof in town", "It's the LADDER. It's been working alone", "He does the stars. You do the WORDS"], "right": 2,
-		"wrong": ["I've never been up there. I've met one rung.", "It isn't much of a talker.", ""],
+		"wrong": ["EVERY roof? I'd need a lie down after one.", "It isn't much of a talker.", ""],
 		"after": [[HIM, "Well. He can't spell."], [HIM, "I was just standing there one day, holding it. And he walked up."], ["Norb", "He walked?"], [HIM, "He doesn't care for flying. He likes a rung."], [HIM, "He gets to the top, and he has a good look around. Then he comes down, and I ask him."],
-			["Norb", "And he pecks."], [HIM, "Once for each star. I say what I think he meant."], [HIM, "I've lived here all my life. I'd never seen the top of any of it."], ["Norb", "..."], ["Norb", "And then I got him a sign."],
+			["Norb", "And he pecks."], [HIM, "Once for each star. I say what I think he meant."], [HIM, "I've lived here all my life. I'd never seen the top of most of it."], ["Norb", "..."], ["Norb", "And then I got him a sign."],
 			[HIM, "It's all right. He's done very well."], [HIM, "We'd got to four hundred and six."], ["Norb", "Bring the ladder."], [HIM, "Where to?"], ["Norb", "The statue. He can have his job back. And YOU'RE going up."], [HIM, "Who'll hold it?"], ["Norb", "I will."]],
 		"encore": {"mini": "one_star:hold", "then": [[HIM, "He gave you four, you know. The first time."], ["Norb", "It says two. \"Man in hat. Two stars.\""], [HIM, "I took two off."], ["Norb", "WHY?"], [HIM, "You never look up."]]},
 		"truth": "A pigeon gives the stars, and a man who's scared of heights holds the ladder and does the words. The first time, I stopped looking when it got funny.",
@@ -263,7 +263,7 @@ class Hold extends Turns.Desk:
 	const PIC := Vector2(848, 384)
 	const TOP := 9
 	const EACH := 1.35 # a rung
-	const UP := ["That's one. I know that one.", "Is that two? It feels like two.", "This one's new.", "I can see the top of a hedge.", "I can see somebody's gutter. I've DONE that gutter.", "Are you still there?", "There's a hat on the statue. I never knew what was IN it.", "That's eight. My dad never did eight.", ""]
+	const UP := ["That's one. I know that one.", "Is that two? It feels like two.", "This one's new.", "I can see the top of a hedge.", "I can see somebody's gutter. I've DONE that gutter.", "Are you still there?", "There's a hat on the statue. I never knew what was IN it.", "That's eight. Dad always shut his eyes. I can see why.", ""]
 	const TALK := [["Norb", "Well? What's it like?"], [HIM, "..."], [HIM, "It's windy."], ["Norb", "How many stars?"], [HIM, "Give me a minute. I'm not done."]]
 	var view: SubViewport
 	var ladder: Node3D
@@ -350,7 +350,7 @@ class Hold extends Turns.Desk:
 			if part >= 1.0:
 				part = 0.0
 				rung += 1
-				said = "\"%s\"" % UP[rung - 1]
+				said = "\"%s\"" % ("It was bolted to something, the last time." if rung == 3 and Sides.at("sd_rungs") == Sides.DONE else UP[rung - 1])
 				good = true
 				Sound.play("tick", -8.0)
 				if rung >= TOP:
