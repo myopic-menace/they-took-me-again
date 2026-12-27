@@ -163,6 +163,8 @@ class Say extends ShJob:
 	var them: Array = []
 	var picked := {}
 
+	func teach() -> Array: return ["Every flower means something. It's written under it.", "Pick the ones that say what the customer means, up to three.", "Then tie the ribbon."]
+
 	func box_(i: int) -> Rect2: return Rect2(36 + (i % 5) * 164, 172 + (i / 5) * 136, 152, 128)
 
 	func deal() -> void:

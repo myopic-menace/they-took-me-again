@@ -8,14 +8,17 @@ extends RefCounted
 const LIST := [
 	["tr_allow1", "An allowance", 8, "Everything on today's list pays $6, not $4. It's not an allowance. It's a retainer.", "good"],
 	["tr_cards", "A game of cards", 8, "Go Fish, with Mom. I've got a system. It's a face. I don't make one.", "mom"],
-	["tr_soles", "New soles for his sandals", 10, "He can run for longer before he has to stop. They're cut from a tire.", "good"],
-	["tr_tires", "Air in his bicycle tires", 12, "The bicycle's a bit faster. It turns out it isn't supposed to be the same air since 1988.", "good"],
+	["tr_soles", "New soles for his sandals", 10, "He can run a third longer before he has to stop. They're cut from a tire.", "good"],
+	["tr_lunch", "A packed lunch", 10, "It's in the coat, every day he goes out. When he's nearly out of fizz, it's like starting over. She cuts the crusts off. He's asked her not to tell people.", "good"],
+	["tr_hem", "The coat, taken up an inch", 12, "It doesn't swish any more. Guards have to be closer to notice him. There's an inch of evidence left over.", "good"],
+	["tr_tires", "Air in his bicycle tires", 12, "The bicycle's a good bit faster. It turns out it isn't supposed to be the same air since 1988.", "good"],
 	["tr_cocoa", "Cocoa at the window", 14, "Two mugs. One street. She says it isn't a stakeout. We'll see.", "mom"],
 	["tr_allow2", "A raise", 20, "Everything on today's list pays $8. I made a chart about it. She put a star on the chart.", "good"],
+	["tr_curtain", "A curtain for the basement window", 22, "He sleeps. So whatever he does teaches him more, and his skills go up a third faster. The street lamp's taking it badly.", "good"],
 	["tr_cake", "A cake with his name on", 25, "It isn't his birthday. That's what makes it suspicious.", "mom"],
-	["tr_jar", "$5, out of the jar", 4, "Real money, for stars. It's the best exchange rate in the county.", "jar"]]
+	["tr_jar", "$5, out of the jar", 5, "Real money, for stars. It's the best exchange rate in the county.", "jar"]]
 const JAR := 5
-const SAYS := {"tr_allow1": "\"Don't spend it all on one little man, hon.\"", "tr_allow2": "\"You drive a hard bargain, sweetheart.\"", "tr_soles": "\"Lift your foot. The other one.\"", "tr_tires": "\"I used the pump from the air mattress.\"", "tr_jar": "\"There you are, hon. It's a bit sticky.\""}
+const SAYS := {"tr_allow1": "\"Don't spend it all on one little man, hon.\"", "tr_allow2": "\"You drive a hard bargain, sweetheart.\"", "tr_soles": "\"Lift your foot. The other one.\"", "tr_tires": "\"I used the pump from the air mattress.\"", "tr_lunch": "\"There's a note in it, hon. Read it when you're out.\"", "tr_hem": "\"Stand up straight. ...That's straight?\"", "tr_curtain": "\"It was a tablecloth. Don't look for the gravy.\"", "tr_jar": "\"There you are, hon. It's a bit sticky.\""}
 const SCENES := {
 	"tr_cards": [["Mom", "Have you got any sevens, sweetheart?"], ["Norb", "..."], ["Norb", "How did you know?"], ["Mom", "You looked at your sevens, hon."], ["Norb", "I've got my hat DOWN now. ...Have you got any queens?"], ["Mom", "Go fish."],
 		["Norb", "You've got three. I can see them in your glasses."], ["Mom", "Then that's cheating, Norbert."], ["Norb", "That's INTELLIGENCE."], ["Mom", "And have you got any fours?"], ["Norb", "..."], ["Norb", "I'd like a lawyer."]],
@@ -49,8 +52,33 @@ static func cost(r: Array) -> int: return int(r[2]) if not find(r[0]).is_empty()
 ## What each thing on today's list pays.
 static func daily() -> int: return Today.PAY + 2 * (int(has("tr_allow1")) + int(has("tr_allow2")))
 ## How much longer he can run, and how much faster it rolls.
-static func soles() -> float: return 1.1 if has("tr_soles") else 1.0
-static func tires() -> float: return 1.06 if has("tr_tires") else 1.0
+static func soles() -> float: return 1.33 if has("tr_soles") else 1.0
+static func tires() -> float: return 1.15 if has("tr_tires") else 1.0
+static func hem() -> float: return 0.85 if has("tr_hem") else 1.0
+static func curtain() -> float: return 1.33 if has("tr_curtain") else 1.0
+
+
+const LUNCH := 600.0 # seconds of walking about, from one lunch to the next
+const NOTES := ["The note says, \"Wear the hat. It's windy. Mom.\" I'm WEARING the hat.", "The note says, \"There's a cookie at the bottom.\" There was. That's a good source.", "The note says, \"Did you call your aunt?\" I ate the note.", "The note says, \"You don't have to finish it.\" I finished it.",
+	"There's no note. ...There's a drawing of a sandwich. It says, \"In case.\"", "The note says, \"Share it with somebody.\" I showed it to a bird.", "The note says, \"Home by supper.\" That's a threat, with crusts off."]
+static var _t := 0.0
+
+## He eats it when he needs it, wherever he is, and without being told.
+static func tick(g: Game, dt: float) -> void:
+	_t += dt
+	if _t < 1.0: return
+	_t = 0.0
+	if not has("tr_lunch") or G.fizz > 0.2 or G.hero != "Norb" or G.special != "" or g.busy > 0 or g.tied() or not g.guards.is_empty() or G.place == "basement": return
+	var b := Extras.box("treats")
+	var next := float(b.get("lunch", 0.0))
+	if G.seconds < next and next < G.seconds + LUNCH + 1.0: return
+	b["lunch"] = G.seconds + LUNCH
+	b["n"] = int(b.get("n", 0)) + 1
+	G.fizz = 1.0
+	G.nerve = 1.0
+	Sound.play("item")
+	g.ui.toast("A packed lunch", "Full of fizz again. There'll be another one later.", Purse.GREEN)
+	g.bark(NOTES[(int(b.n) - 1) % NOTES.size()])
 
 
 ## He can pay for it, and he's picked it. What Mom says, or "" if there's a scene to come, and the page shuts for it.
@@ -103,7 +131,7 @@ static func robot(g: Game) -> void:
 		page.queue_free()
 		await g.get_tree().process_frame
 		await scene(s, then)
-	need.call(daily() == 8 and Purse.cash() == JAR and Wind.lasts() > breath * 1.05, "it doesn't do what it says")
+	need.call(daily() == 8 and Purse.cash() == JAR and Wind.lasts() > breath * 1.25, "it doesn't do what it says")
 	# what he couldn't afford is what he's saving for
 	Extras.box("purse").clear()
 	Purse.earn(g, 10)
@@ -111,4 +139,11 @@ static func robot(g: Game) -> void:
 	need.call(Purse.so_far() == "$10 of $30 for The Gong", "how far he's got: " + Purse.so_far())
 	Purse.earn(g, 25, "")
 	need.call(Purse.so_far() == "he's got $35" and Purse.spend(30, "The Gong") and Purse.saving().is_empty() and Purse.cash() == 5, "he's got it, and he's still saving")
+	G.place = "pudding"
+	Extras.box("treats").clear()
+	for i in 2: # one, and then not another one straight away
+		G.fizz = 0.1
+		_t = 1.0
+		tick(g, 0.1)
+		need.call((G.fizz == 1.0) == (i == 0), "lunch, number %d" % i)
 	print("TREATS all ", LIST.size())
