@@ -125,14 +125,14 @@ Source: main at 23d65fda9b0b936cb5b26a9660cdf95a4add095a. All portraits are 1024
 ## Additional variants
 
 - [x] `norb-bare.png` — no hat, natural hairline and same ponytail
-- [ ] `face-norb-beige.png` — fresh repaint matching existing variant
-- [ ] `face-norb-black.png` — fresh repaint matching existing variant
-- [ ] `face-norb-cow.png` — fresh repaint matching existing variant
-- [ ] `face-norb-fishbowl.png` — fresh repaint matching existing variant
-- [ ] `face-norb-nine.png` — fresh repaint matching existing variant
-- [ ] `face-norb-pajamas.png` — fresh repaint matching existing variant
-- [ ] `face-norb-shower.png` — fresh repaint matching existing variant
-- [ ] `face-norb-sixteen.png` — fresh repaint matching existing variant
+- [x] `face-norb-beige.png` — fresh repaint matching existing variant
+- [x] `face-norb-black.png` — fresh repaint matching existing variant
+- [x] `face-norb-cow.png` — fresh repaint matching existing variant
+- [x] `face-norb-fishbowl.png` — fresh repaint matching existing variant
+- [x] `face-norb-nine.png` — fresh repaint matching existing variant
+- [x] `face-norb-pajamas.png` — fresh repaint matching existing variant
+- [x] `face-norb-shower.png` — fresh repaint matching existing variant
+- [x] `face-norb-sixteen.png` — fresh repaint matching existing variant
 
 ## Additional hats
 
