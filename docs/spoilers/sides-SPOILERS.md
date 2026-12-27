@@ -296,6 +296,17 @@ gives more time), or hide in the coats while Cyril does his rounds (creep from o
 
 Inside the lid: "NO. 212. IT'S MINE. I PUT IT BACK." Cyril drew his own ticket in front of the whole fire department, and said it was jammed so they wouldn't talk. The ticket book
 says Bea bought the other four he had to sell. She wanted the canoe. He gives it to her, and he's got the paddle.
+## The Picture Desk (sd_desk.gd)
+Josephine writes the whole Pudding Post by herself, and her camera fell in the press (it's on page four of every copy). So she puts a card on the
+newspaper box in the square for every picture she needs, and Norb takes it. It begins after the three story photos are posted. There are ten, one
+at a time, over most of the game (GATE: how many cases he's closed). Each card has three marks: two and she can print it, three and it pays double.
+Both ways make a front page, with his own photo on it and his name spelled wrong.
+
+What each wants of him: a pigeon on the statue (stand still and wait), both Petersons side by side (line them up from one end), a sunset (be there when it
+touches the ground), City Hall with no line (stand by the door and one forms; from farther back it goes away), the Jogging Man (turn with him),
+the kite in front of the sun (stand in its shadow), Duchess looking at the camera (explain something, and she looks round; nobody can see her, so it's a
+leash and a collar), the motel sign (at night THE SECOND WIND flickers down to THE END), the water tower (all of it in), and himself (the timer: point,
+press, run). On the last, if he stands still, Mom comes out and gets in it too. That's the only one where they spell his name right. It's on her shelf, laminated.
 
 ## Mom's Shelf (momshelf.gd)
 In the front room, after the first finished side mission. Whatever he brings home goes through the wash in his coat, so Mom's put it out, with a card for each. She

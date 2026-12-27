@@ -69,9 +69,9 @@ static func thumb(im: Image, seed_: int) -> void:
 			im.set_pixel(px, y, im.get_pixel(px, y).lerp(c, smoothstep(1.1, 0.85, d)))
 
 
-static func keep(im: Image, id: String) -> void:
+static func keep(im: Image, id: String, clean := false) -> void:
 	DirAccess.make_dir_recursive_absolute(dir())
-	thumb(im, absi(id.hash()))
+	if not clean: thumb(im, absi(id.hash()))
 	im.save_png(path(id))
 	_kept.erase(id)
 	if id.begins_with("own"):
