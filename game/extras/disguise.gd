@@ -38,7 +38,7 @@ static func dressed(l: Dictionary, id: String) -> Dictionary:
 ## What it's called, what he says about it, and where it comes from: [name, his words, a hint if he hasn't got it].
 const WHAT := {
 	"hv": ["The orange vest", "It's a vest, a hard hat and a clipboard. I could walk into the White House. I'd be asked to look at a pipe.", "Somewhere they're always digging."],
-	"st": ["The apron", "It's got two pockets and a paper hat. I've been asked where the rice is four times. I KNEW.", "Somewhere with a register."],
+	"st": ["The apron", "It's got two pockets and a paper hat. I've been asked where the rice is four times. I knew.", "Somewhere with a register."],
 	"dl": ["The brown shorts", "It comes with a parcel. You can't go anywhere without the parcel. The parcel does all the talking.", "Somewhere with a lot of stamps."],
 	"tr": ["The vacation shirt", "There's a pineapple on it. Nobody's ever been afraid of a man with a pineapple on him.", "Somebody who's only visiting."],
 	"gu": ["The night guard's uniform", "It's got a badge that says \"BADGE\". Nobody reads it. That's all right. It isn't very good.", "Somewhere that sells old uniforms."],
@@ -52,7 +52,7 @@ const NOT_HERE := ["ship", "home", "quest", "zib", "moon", "audit", "dream", "no
 const KEEPS := ["disguise"]
 ## The ones he buys: [the store, dollars before the challenge setting, where it stands from the store's corner, what he says when he's looking at it, who's asking and what they say when it's his].
 const SOLD := {
-	"hv": ["hw", 14, [4.4, 6.5], "It's a vest, a hard hat and a clipboard. It says \"ONE SIZE\". It doesn't say one size of WHAT.", [["Birdie", "What are you digging?"], ["Norb", "Nothing."], ["Birdie", "Then you'll want the clipboard."]]],
+	"hv": ["hw", 14, [4.4, 6.5], "It's a vest, a hard hat and a clipboard. It says \"ONE SIZE\". It doesn't say one size of what.", [["Birdie", "What are you digging?"], ["Norb", "Nothing."], ["Birdie", "Then you'll want the clipboard."]]],
 	"gu": ["ar", 28, [2.2, 6.6], "A guard's uniform. It's pressed. It's got a badge, a tie, and somebody else's posture.", [["Edith", "That belonged to a man who guarded a bridge."], ["Norb", "What happened to the bridge?"], ["Edith", "Nothing. He was very good."]]],
 	"tx": ["ta", 55, [2.0, 6.6], "A black tie suit, with a top hat. Somebody ordered it and never came. That's a whole movie, right there.", [["Winona", "It was ordered for a man who changed his mind."], ["Norb", "About the suit?"], ["Winona", "He never said. You have his shoulders."]]]}
 
@@ -329,9 +329,9 @@ const MOM := {
 	"dl": [["Mom", "Is that parcel for me?"], ["Norb", "There's nothing IN it. It's a prop."], ["Mom", "I'll take the box, hon. I've got Christmas to think of."]],
 	"tr": [["Mom", "That was your uncle's shirt."], ["Norb", "Which uncle?"], ["Mom", "The one in the pictures, sweetie. Waving."]],
 	"gu": [["Mom", "Will you be warm enough in that?"], ["Norb", "I'm GUARDING, Mother."], ["Mom", "You can guard with a scarf on."]],
-	"sc": [["Mom", "Doctor. My son spends a lot of time in the basement."], ["Norb", "It's ME."], ["Mom", "I know, hon. I just wanted to hear what you'd say."]],
+	"sc": [["Mom", "Doctor. My son spends a lot of time in the basement."], ["Norb", "It's me."], ["Mom", "I know, hon. I just wanted to hear what you'd say."]],
 	"bw": [["Mom", "Take that off in the house. You'll have something in there."], ["Norb", "There's no BEES, Mother."], ["Mom", "I meant crumbs."]],
-	"tx": [["Mom", "Stand still. Let me look."], ["Norb", "It's for a CASE."], ["Mom", "I'm sure it is. I'm getting the camera anyway."]]}
+	"tx": [["Mom", "Stand still. Let me look."], ["Norb", "It's for a case."], ["Mom", "I'm sure it is. I'm getting the camera anyway."]]}
 
 
 ## For whoever goes by (lf_walk.gd).
@@ -354,3 +354,39 @@ static func caught(s: Story) -> bool: return await Undercover.thrown_out(s)
 
 
 static func tick(g: Game, dt: float) -> void: Undercover.step(g, dt)
+
+
+# ================================================================ a test
+
+static func robot(g: Game) -> void:
+	var bad := func(t: String) -> void: push_error("ROBOT FAILED: disguises, " + t)
+	G.extra.erase("disguise")
+	G.extra.erase("sides")
+	await g.go("pudding", "sh_hw_in")
+	if wearing() != "" or not owned().is_empty(): bad.call("he's got one before anybody's given him one")
+	if g.place.things.has("dg_hv"): bad.call("they're for sale before he's ever had one")
+	var from := {} # which mission each is for
+	for f: GDScript in Undercover._files(): from[f.JOB.fit] = f
+	for id: String in WEAR:
+		if not from.has(id): bad.call("nothing's for " + id)
+		if not SOLD.has(id) and not FileAccess.get_file_as_string(from[id].resource_path).contains("Disguise.give(g, FIT"): bad.call("nobody gives him " + id)
+		if not ResourceLoader.exists("res://art/face-norb-as-%s.webp" % id): bad.call("there's no painting of " + id)
+		for l: Dictionary in [WHAT, HAIL, MOM]: if not l.has(id): bad.call("no words for " + id)
+		give(g, id, true)
+		change(g, id)
+		if wearing() != id or g.norb_look().get("outfit", "") != id: bad.call("he can't put on " + id)
+		if not fools(id, from[id].JOB.key, "Anybody"): bad.call("%s fools nobody" % id)
+		hold(id, true)
+		if wearing() != "": bad.call("he's got on something they've taken: " + id)
+		hold(id, false)
+		put_on(g, "")
+		if g.norb_look().has("outfit"): bad.call("he can't take off " + id)
+	people(g.place)
+	if g.place.things.has("dg_hv"): bad.call("he can buy one he's got")
+	put_on(g, "gu")
+	doubt = 0.5
+	busy()
+	if doubt > 0.2: bad.call("looking busy doesn't help")
+	put_on(g, "")
+	G.extra.erase("disguise")
+	print("ROBOT eight outfits, and it's him in all of them")

@@ -7,7 +7,7 @@ extends RefCounted
 ## Sides.sub("sd_guest"): saw, said, k, out (undercover.gd), life {who: which answer he gave}, over (only Wanda's left), told, miss
 
 const SIDE := {"id": "sd_guest", "n": 5.15, "title": "Table For Five", "sticker": "question", "ahead": true,
-	"lead": "First Pudding Savings has a dinner in the lobby, once a month. They order five pies. Four come back as crumbs. One comes back WHOLE.",
+	"lead": "First Pudding Savings has a dinner in the lobby, once a month. They order five pies. Four come back as crumbs. One comes back whole.",
 	"truth": "Nobody's ever met Mr. Pembroke, because there isn't one. The room's only for parties of five or more, and there were four of them."}
 const KEY := "sdbank"
 const FIT := "tx"
@@ -27,11 +27,11 @@ const LIFE := {
 		"re": ["Lighthouses! Of course. I can hear it in your voice. You've got a bit of a foghorn.", "Buttons. I knew it was something small and round.", "Trains! That's it. You've got a very steady rhythm, for a retired man."],
 		"back": "I was telling everybody about your work. How long is it you've been in...", "then": ["I've BEEN to one of yours. I climbed it. The view was mostly up.", "I've got one of yours on. It's this one. It's never let me down.", "I took one of yours, once. To the end. I didn't want to get off."]},
 	PEN: {"q": "You've missed fifteen years of dinners. Where have you BEEN?", "a": ["At sea", "On hold", "In Toledo"],
-		"re": ["At sea. For fifteen years. That's nearly all of it, isn't it?", "On HOLD? With who? Never mind. I've been there too.", "Toledo. That's an hour away. ...No, I don't blame you."],
+		"re": ["At sea. For fifteen years. That's nearly all of it, isn't it?", "On hold? With who? Never mind. I've been there too.", "Toledo. That's an hour away. ...No, I don't blame you."],
 		"back": "I've put you down on the seating chart as \"away\". But I never wrote down where. Was it...", "then": ["I wrote to you there. It must have got wet.", "I tried to call you. It was busy. Well. It WOULD be.", "I went to Toledo to look for you. I found a very good sandwich."]},
 	CUP: {"q": "And what have you done with your horse, dear?", "a": ["He's much faster now", "He was always a dog", "We don't speak"],
 		"re": ["Faster! At his age. I must slow down.", "A dog. That explains the photograph.", "Oh, dear. And you were so close. I nearly spilled."],
-		"back": "We were all so worried about your horse, dear. Tell them what it was. I always get it wrong.", "then": ["I rode him once. I didn't spill a drop.", "I threw him a stick, at Easter. I thought he was being POLITE.", "He's written to me, you know. He's sorry. He can't spell it."]}}
+		"back": "We were all so worried about your horse, dear. Tell them what it was. I always get it wrong.", "then": ["I rode him once. I didn't spill a drop.", "I threw him a stick, at Easter. I thought he was being polite.", "He's written to me, you know. He's sorry. He can't spell it."]}}
 
 const JOB := {"key": KEY, "side": "sd_guest", "fit": FIT,
 	"busy": {
@@ -42,7 +42,7 @@ const JOB := {"key": KEY, "side": "sd_guest", "fit": FIT,
 		"sd_gt_rule": {"verb": "Read the sign", "says": "\"LOBBY AVAILABLE FOR PRIVATE DINNERS. PARTIES OF FIVE OR MORE. NO EXCEPTIONS.\" Somebody's underlined \"five\".", "note": "The lobby's only for parties of five or more. No exceptions.", "again": "Parties of five or more. There's four of them, and me."},
 		"sd_gt_photos": {"verb": "Look at the photographs", "nosy": true, "says": "It's one of these dinners, every year for fifteen years. Four people, and an empty chair. In every one, they've left a bit of room for him.", "note": "Fifteen years of photographs. Four people, and a chair.", "again": "In this one, somebody's got an arm around the chair."}},
 	"never": [],
-	"out": [[[PEN, "Excuse me. Are you on the list?"], ["Norb", "I'm..."], [PEN, "I've GOT the list."]], [[CUP, "I don't believe we've met, dear."], ["Norb", "We've met for YEARS."], [CUP, "Then I'd have remembered your shoes."]]]}
+	"out": [[[PEN, "Excuse me. Are you on the list?"], ["Norb", "I'm..."], [PEN, "I've GOT the list."]], [[CUP, "I don't believe we've met, dear."], ["Norb", "We've met for years."], [CUP, "Then I'd have remembered your shoes."]]]}
 
 
 static func sub() -> Dictionary: return Sides.sub(SIDE.id)
@@ -180,7 +180,7 @@ static func first(s: Story, id: String) -> bool:
 		if ready_(): await _dinner(s)
 		else:
 			g.face(g.place.folk[HOST], g.norb)
-			g.bark(Fresh.of(["Mr... Pembroke. You CAME. How... nice. Do say hello to everyone.", "Do mingle, Mr. Pembroke. It's a wonderful room. It's got such high... it's high."]), g.place.folk[HOST])
+			g.bark(Fresh.of(["Mr... Pembroke. You came. How... nice. Do say hello to everyone.", "Do mingle, Mr. Pembroke. It's a wonderful room. It's got such high... it's high."]), g.place.folk[HOST])
 	return true
 
 
@@ -255,7 +255,7 @@ static func _dinner(s: Story) -> void:
 	g.norb.pose = "sit"
 	g.cam(Vector3(8.6, 0.8, 7.0), 6.5)
 	g.ui.fade(0.0, 0.5)
-	await g.talk([[CUP, "To Mr. Pembroke! Who we all know so WELL."], [PIANO, "He sat right next to me, in 2016."], [PEN, "He did NOT. He sat next to me."], ["Norb", "(They're ALL lying.)"], ["Norb", "(So am I. It's going very well.)"]])
+	await g.talk([[CUP, "To Mr. Pembroke! Who we all know so well."], [PIANO, "He sat right next to me, in 2016."], [PEN, "He did not. He sat next to me."], ["Norb", "(They're ALL lying.)"], ["Norb", "(So am I. It's going very well.)"]])
 	for who: String in LIFE:
 		var q: Dictionary = LIFE[who]
 		while true:
@@ -281,7 +281,7 @@ static func _dinner(s: Story) -> void:
 		var k := await g.ask(["You ate him", "You made him up", "You ARE him"])
 		g.hush()
 		if k == 1: break
-		await g.talk([["Norb", ["You ate him.", "", "You're HIM."][k]], [HOST, "I sell houses."]])
+		await g.talk([["Norb", ["You ate him.", "", "You're him."][k]], [HOST, "I sell houses."]])
 	await g.talk([["Norb", "You made him up. The lobby's for five or more. There were only ever four of you."], [HOST, "It was one Friday. I needed a name, and there was a street map on the desk."], [HOST, "Then one of them said she'd MET him. I couldn't very well say she hadn't."],
 		["Norb", "And then they ALL had."], [HOST, "They've got such lovely stories about him. I've been terrified for fifteen years that he'd turn up."], ["Norb", "And tonight he did."], [HOST, "And he does lighthouses." if int(life()[PIANO]) == 0 else "And he does buttons." if int(life()[PIANO]) == 1 else "And he's retired. From trains."]])
 	var k := await g.ask(["He's been called away. He sends his love", "He'll come when he can"])

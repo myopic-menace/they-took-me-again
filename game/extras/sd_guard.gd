@@ -7,7 +7,7 @@ extends RefCounted
 ## Sides.sub("sd_guard"): saw, said, k, out (undercover.gd), slip {who: 1}, knows {who: 1}, over (only the Sheriff's left), told
 
 const SIDE := {"id": "sd_guard", "n": 4.15, "title": "Four Guards", "sticker": "locked", "ahead": true,
-	"lead": "There are four guards on the box factory at night. The Sheriff called the factory. The factory hasn't got a guard. It's got BOXES.",
+	"lead": "There are four guards on the box factory at night. The Sheriff called the factory. The factory hasn't got a guard. It's got boxes.",
 	"truth": "None of them's a guard. The first one only wanted somewhere to be at night. The other three thought the job was open."}
 const KEY := "sdboxes"
 const FIT := "gu"
@@ -21,11 +21,11 @@ const FACTS := ["Nobody guards a thing that's worth nothing. So if you want peop
 
 ## Who they are when nobody's looking: [where they walk, what they do, what he writes down, what he could say they are, which is right, what they say to that]
 const WHO := {
-	LOLLY: [[Vector3(4.0, 0, 3.6), Vector3(9.0, 0, 3.6), Vector3(9.0, 0, 7.4)], ["Hold it. Hold it. ...All right, sweetheart, WALK.", "Both ways, hon. Even in here."], "She held up a hand and stopped the traffic. There's no traffic. It's a box factory.",
+	LOLLY: [[Vector3(4.0, 0, 3.6), Vector3(9.0, 0, 3.6), Vector3(9.0, 0, 7.4)], ["Hold it. Hold it. ...All right, sweetheart, walk.", "Both ways, hon. Even in here."], "She held up a hand and stopped the traffic. There's no traffic. It's a box factory.",
 		["A crossing guard", "A traffic cop", "A choir director"], 0, "...Thirty years, on the corner of Custard and Third. They put in a light."],
 	SUIT: [[Vector3(18.0, 0, 3.4), Vector3(18.0, 0, 7.6), Vector3(13.4, 0, 7.6)], ["My greatest strength? Guarding. My greatest weakness? ...Guarding too much.", "Firm handshake. Eye contact. Thank you for seeing me, sir."], "He shook hands with a stack of boxes. He asked it when he'd hear back.",
 		["The boss", "A man looking for a job", "A shoe salesman"], 1, "I came in to ask if they were hiring. She said, \"You're late.\" So I stood over there."],
-	SUB: [[Vector3(4.0, 0, 11.8), Vector3(4.0, 0, 16.2), Vector3(9.4, 0, 16.2)], ["I'll wait. ...I can wait all night.", "Who can tell me how many sides a box has? Anybody? The BOX?"], "He told the boxes he'd wait for quiet. They were quiet. He waited anyway.",
+	SUB: [[Vector3(4.0, 0, 11.8), Vector3(4.0, 0, 16.2), Vector3(9.4, 0, 16.2)], ["I'll wait. ...I can wait all night.", "Who can tell me how many sides a box has? Anybody? The box?"], "He told the boxes he'd wait for quiet. They were quiet. He waited anyway.",
 		["A librarian", "A judge", "A substitute teacher"], 2, "I only ever get called on Mondays. Here they need somebody every night."],
 	BUS: [[Vector3(17.6, 0, 11.6), Vector3(17.6, 0, 16.0), Vector3(12.8, 0, 16.0)], ["Next stop, crates. Crates, next.", "Watch the doors, folks. Move all the way to the back."], "He walked past the crates, and he called the stop. Then he waited for somebody to get off.",
 		["A bus driver", "A pilot", "An usher"], 0, "I get off at eight at night, and I'm wide awake. I'd only drive around. I saw a light on."]}
@@ -44,7 +44,7 @@ const JOB := {"key": KEY, "side": "sd_guard", "fit": FIT,
 			"no": [[["Norb", "You're fired."], [SUIT, "...From WHAT, sir? I mean. Yes, sir."]], [["Norb", "Who are you?"], [SUIT, "I'm the... Aren't you supposed to KNOW, sir?"]], []]},
 		{"who": SUB, "q": "You'll have read the log. When did somebody last take a box?", "a": ["Never. Not one", "Last night", "What's a box?"], "right": 0, "know": "sd_gu_log", "yes": [["Norb", "Never. Not one."], [SUB, "Correct. You may sit down. ...Sir."]],
 			"no": [[], [["Norb", "Last night."], [SUB, "Did you read the log, or did you look at the cover?"]], [["Norb", "What's a box?"], [SUB, "It's what's all around you."]]]}],
-	"out": [[[BUS, "Hey. You with the badge. What's it say?"], ["Norb", "\"Badge.\""], [BUS, "...Off. Next stop."]], [[LOLLY, "Hold it right there, sweetheart."], ["Norb", "I was just..."], [LOLLY, "Now turn around. And WALK."]]]}
+	"out": [[[BUS, "Hey. You with the badge. What's it say?"], ["Norb", "\"Badge.\""], [BUS, "...Off. Next stop."]], [[LOLLY, "Hold it right there, sweetheart."], ["Norb", "I was just..."], [LOLLY, "Now turn around. And walk."]]]}
 
 static var _t := {} # who: how long he's been watching, and they don't know
 static var _hush := 0.0
@@ -185,7 +185,7 @@ static func door(s: Story, lot: String) -> bool:
 		g.bark("\"NIGHT WATCH. RING FOR BOXES.\" They've got their own sign now." if over() else "They're on duty in there. For real, this time. Dale's got to hear about it.")
 		return true
 	if not Disguise.has(FIT):
-		g.bark("There's somebody in there. I can hear them being on duty. I'm not going in as ME.")
+		g.bark("There's somebody in there. I can hear them being on duty. I'm not going in as me.")
 		return true
 	if not open() and not await Undercover.till(g, 21.0, "It's shut, and there's nobody in there. The guards come on at 9 at night."): return true
 	return await Undercover.enter(g, JOB, "in", 180.0) or true
@@ -246,7 +246,7 @@ static func _whistle(s: Story) -> void:
 		p.face_to(g.norb.position)
 		i += 1
 	g.cam(g.norb.position + Vector3(0, 0.6, -1.0), 7.0)
-	await g.talk([[SUIT, "Is this the review, sir?"], ["Norb", "Something like that."], [LOLLY, "We'd like to say it's been an honor, working for the company."], ["Norb", "I'm going to go down the line. And I'm going to say what you ARE."]])
+	await g.talk([[SUIT, "Is this the review, sir?"], ["Norb", "Something like that."], [LOLLY, "We'd like to say it's been an honor, working for the company."], ["Norb", "I'm going to go down the line. And I'm going to say what you are."]])
 	for who: String in WHO:
 		g.face(g.norb, g.place.folk[who])
 		while true:

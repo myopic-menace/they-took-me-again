@@ -19,14 +19,14 @@ const FACTS := ["A swarm's the calmest a bee ever gets. It's got no house. There
 
 ## Where each of them is standing, and what they say when he comes at them, and once they're far enough.
 const CROWD := {
-	"One Peterson": [Vector3(11.2, 0, 11.0), "I was here first.", "I can see better from here. Than HIM."],
+	"One Peterson": [Vector3(11.2, 0, 11.0), "I was here first.", "I can see better from here. Than him."],
 	"The Other Peterson": [Vector3(14.9, 0, 10.8), "He's in my spot. Oh. It's him. I'm going.", "This was my spot all along."],
 	"Paperboy": [Vector3(10.8, 0, 8.2), "Extra! Extra! He's coming this way!", "Bees Move! Boy Moves Too!"],
-	"Woman With A Basket": [Vector3(15.2, 0, 7.8), "There's honey on my list. I didn't write HOW.", "I'll wait for the jar."],
-	KID: [Vector3(13.2, 0, 12.0), "Are there bees in your HAT? Can I see? Can I see?", "Is this where the bees go? No? Then what's HERE?"]}
+	"Woman With A Basket": [Vector3(15.2, 0, 7.8), "There's honey on my list. I didn't write how.", "I'll wait for the jar."],
+	KID: [Vector3(13.2, 0, 12.0), "Are there bees in your hat? Can I see? Can I see?", "Is this where the bees go? No? Then what's HERE?"]}
 
 const JOB := {"key": KEY, "side": "sd_swarm", "fit": FIT, "busy": {},
-	"look": {"sd_sw_bees": {"verb": "Look at the bees", "says": "It's the size of a pillow, and it's HUMMING. They're all facing in. That's a meeting. I know a meeting when I see one.", "note": "They've all settled on one branch, facing in.", "again": "They're waiting to hear. Forty thousand of them, and nobody's pushing."}},
+	"look": {"sd_sw_bees": {"verb": "Look at the bees", "says": "It's the size of a pillow, and it's humming. They're all facing in. That's a meeting. I know a meeting when I see one.", "note": "They've all settled on one branch, facing in.", "again": "They're waiting to hear. Forty thousand of them, and nobody's pushing."}},
 	"out": [[["Norb", "..."]]]}
 
 static var _said := {}
@@ -212,14 +212,14 @@ static func _seen_through(g: Game, silly: bool) -> void:
 	var l := back().keys()
 	var who: String = l[-1] if not l.is_empty() else "Paperboy"
 	if not l.is_empty() and Settings.level > 0: back().erase(who)
-	g.ui.bark(g.place.folk[who], Fresh.of(["Oh, it's only NORB.", "He's explaining something. It's fine, everybody."] if silly else ["He's running! Is it a race?", "Beekeepers don't run. That's just a man in a hat."]), Color("ffd890"), 2.6)
+	g.ui.bark(g.place.folk[who], Fresh.of(["Oh, it's only Norb.", "He's explaining something. It's fine, everybody."] if silly else ["He's running! Is it a race?", "Beekeepers don't run. That's just a man in a hat."]), Color("ffd890"), 2.6)
 
 
 static func _begin(s: Story) -> void:
 	var g := s.g
 	g.lock()
 	await g.talk([[KEEPER, "You're not afraid of bees, are you, hon?"], ["Norb", "I'm afraid of who they report to."], [KEEPER, "That'd be her. She's gone. She took one hive with her, and they're in a tree by the road. All forty thousand."],
-		["Norb", "What do they WANT?"], [KEEPER, "A bigger place. I've got a box for them. But there's a crowd. I say, \"Step back, please,\" and they say, \"Oh, aren't they lovely,\" and they step IN."], ["Norb", "You need somebody frightening."],
+		["Norb", "What do they want?"], [KEEPER, "A bigger place. I've got a box for them. But there's a crowd. I say, \"Step back, please,\" and they say, \"Oh, aren't they lovely,\" and they step in."], ["Norb", "You need somebody frightening."],
 		[KEEPER, "I need the SUIT to be frightening. I only wear the hat. They all know me. This was my husband's. He hated it. He sold insurance."], ["Norb", "And they'd move, for that?"], [KEEPER, "Honey, I'd move."]])
 	if not Disguise.has(FIT): Disguise.give(g, FIT)
 	Sides.begin(g, SIDE.id)

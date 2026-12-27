@@ -16,12 +16,12 @@ const KID := "Teenager"
 const OLD := "Grandpa With A Thermos"
 const HER := "Woman With A Basket"
 const LOOK := {"sd_ap_rota": 1, "sd_ap_map": 1, "sd_ap_tags": 1, "sd_ap_box": 1, "sd_ap_locker": 1}
-const FACTS := ["Every store has a door that says \"Employees Only.\" It never says only WHAT.", "Put on an apron, and you know where the rice is. I don't know how it works. It isn't in the pockets."]
+const FACTS := ["Every store has a door that says \"Employees Only.\" It never says only what.", "Put on an apron, and you know where the rice is. I don't know how it works. It isn't in the pockets."]
 
 const JOB := {"key": KEY, "side": "sd_apron", "fit": FIT,
 	"busy": {
 		"sd_ap_flat": ["Flatten a box", "That's one more box that isn't hiding anything.", "There's a knack to it. You have to let it think it's still a box.", "Flat. I've read the bottom, too. It says \"BOTTOM\"."],
-		"sd_ap_mop": ["Mop a bit", "I've mopped it. I've been over the same yard twice, like a professional.", "It's a very clean floor. I'm only introducing it to more water.", "There's a wheel on it that squeaks. Everybody knows where I am. That's fine. I'm MOPPING."],
+		"sd_ap_mop": ["Mop a bit", "I've mopped it. I've been over the same yard twice, like a professional.", "It's a very clean floor. I'm only introducing it to more water.", "There's a wheel on it that squeaks. Everybody knows where I am. That's fine. I'm mopping."],
 		"sd_ap_cans": ["Face the cans", "They're all looking the same way now. It's a bit much, if you're standing in front.", "One of these was backward. I didn't ask it why.", "Labels out. That's the first thing they teach you. It's also the last."]},
 	"look": {
 		"sd_ap_rota": {"verb": "Read the schedule", "says": "Monday, Wednesday, Friday. Somebody's written a \"W\" at five to four, with a circle around it. There's nobody here that starts with a W.", "note": "The schedule: a \"W\", three days a week, at five to four.", "again": "Five to four. \"W.\" In a circle."},
@@ -39,7 +39,7 @@ const JOB := {"key": KEY, "side": "sd_apron", "fit": FIT,
 	"out": [[[KID, "Hey. You don't work here."], ["Norb", "I'm new."], [KID, "I'm new. You're, like, a stranger in an apron."]], [[OLD, "Son, did somebody hire you?"], ["Norb", "...It was more of a loan."], [OLD, "Then you'd better go and see her about it."]]]}
 
 ## In the store: her way around, and what goes there. [aisle, what it is, what she says when she's found it, what she says when she can't]
-const STOPS := [["ca", "The peaches", "Peaches. And right there in front of me.", "They've moved the peaches. Or they've moved ME."],
+const STOPS := [["ca", "The peaches", "Peaches. And right there in front of me.", "They've moved the peaches. Or they've moved me."],
 	["ce", "The oatmeal", "Oatmeal! It says so. It practically yells it.", "Is this oatmeal? It might be a very serious cereal."],
 	["co", "The eggs", "Twelve eggs. I can see every one of them.", "These could be eggs. I won't open it. In case they aren't."],
 	["ba", "The flour", "There's my flour. This is the easiest store in town.", "It's a white bag. That's as far as I've got."]]
@@ -208,7 +208,7 @@ static func first(s: Story, id: String) -> bool:
 static func door(s: Story, lot: String) -> bool:
 	if lot != "gr_staff" or not Sides.on(SIDE.id): return false
 	if has("crew"):
-		s.g.bark("They've sent me out front. With a CART." if not has("over") else "I've handed in my notice. In my head.")
+		s.g.bark("They've sent me out front. With a cart." if not has("over") else "I've handed in my notice. In my head.")
 		return true
 	return await Undercover.enter(s.g, JOB, "in", 180.0) or true
 
@@ -235,7 +235,7 @@ static func _crew(s: Story) -> void:
 		if g.place.folk.has(who): await g.walk(g.place.folk[who], g.place.nearest_free(g.norb.position + (Vector3(1.3, 0, 0.7) if who == KID else Vector3(-1.2, 0, 1.0))), 2.6)
 	for who: String in [KID, OLD]: g.face(g.place.folk[who], g.norb)
 	g.face(g.norb, g.place.folk[OLD])
-	await g.talk([[OLD, "You read slow, son. You read all of it, though."], ["Norb", "I'm... thorough. Who's W?"], [KID, "She comes in three days a week. With, like, a basket."], [OLD, "Used to be she'd pick up a can, and she'd put it in. Then she'd pick up a can, and hold it out here. And then out HERE."],
+	await g.talk([[OLD, "You read slow, son. You read all of it, though."], ["Norb", "I'm... thorough. Who's W?"], [KID, "She comes in three days a week. With, like, a basket."], [OLD, "Used to be she'd pick up a can, and she'd put it in. Then she'd pick up a can, and hold it out here. And then out here."],
 		[KID, "And then she'd put it back and buy bread. For a month. Because you can tell it's bread."], ["Norb", "...She can't read the labels."], [OLD, "She hasn't said so. So we haven't either."],
 		["Norb", "Why don't you tell Geneva?"], [KID, "Because she'd be super nice about it. On the loudspeaker."], ["Norb", "..."], ["Norb", "She's on the schedule for today."], [OLD, "She is. And my knee's gone, and he's got a chemistry test."], [KID, "It's you, new guy."]])
 	sub()["crew"] = 1
@@ -263,7 +263,7 @@ static func _cart(s: Story) -> void:
 		shift = {"i": 0, "put": {}, "got": {}, "carry": -1, "path": PackedVector3Array(), "t": 0.0, "lap": 0, "still": 2.5}
 		g.face(g.norb, g.place.folk[HER])
 		Sound.play("bell", -8.0)
-		await g.talk([[HER, "Good afternoon, everybody. I'm only here for four things."], ["Norb", "(She's EARLY.)"]])
+		await g.talk([[HER, "Good afternoon, everybody. I'm only here for four things."], ["Norb", "(She's early.)"]])
 		g.loose()
 		g.ui.toast("One shelf ahead", "Take a thing from the cart, and put it where it goes before she gets there. Not while she's looking.", Color("ffb070"))
 	if shift.carry >= 0:
@@ -300,7 +300,7 @@ static func _put(g: Game, k: String) -> void:
 	_signs(g.place, shift.carry)
 	shift.carry = -1
 	Sound.play("item")
-	g.bark(Fresh.of(["Eye level. Label out. I was never here.", "There. That's been there for YEARS.", "Down. Turned. Gone."]))
+	g.bark(Fresh.of(["Eye level. Label out. I was never here.", "There. That's been there for years.", "Down. Turned. Gone."]))
 
 
 static func tick(g: Game, dt: float) -> void:
@@ -355,7 +355,7 @@ static func _arrives(g: Game, her: Person, k: String) -> void:
 		shift.i = (int(shift.i) + 1) % STOPS.size()
 		if shift.i == 0:
 			shift.lap += 1
-			if not g.robot: g.bark("She's going around again. She thinks it's HER.")
+			if not g.robot: g.bark("She's going around again. She thinks it's her.")
 		if not shift.got.has(STOPS[shift.i][0]): break
 
 
@@ -378,7 +378,7 @@ static func _done(g: Game) -> void:
 	if g.place.folk.has(BOSS):
 		g.face(her, g.place.folk[BOSS])
 		g.face(g.place.folk[BOSS], her)
-	await g.talk([[HER, "Four things, and I found every one."] if laps == 0 else [HER, "Four things. I had to go around again. I wasn't paying attention."], [BOSS, "You always do, hon."], [HER, "It's this store. At the other place, everything's so SMALL."], [BOSS, "Small how?"], [HER, "Oh, just in general."]])
+	await g.talk([[HER, "Four things, and I found every one."] if laps == 0 else [HER, "Four things. I had to go around again. I wasn't paying attention."], [BOSS, "You always do, hon."], [HER, "It's this store. At the other place, everything's so small."], [BOSS, "Small how?"], [HER, "Oh, just in general."]])
 	await g.walk(her, c + Vector3(12.5, 0, 13.0), 3.0)
 	g.place.drop(HER)
 	g.cam_back()

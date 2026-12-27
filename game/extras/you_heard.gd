@@ -93,7 +93,7 @@ const HEARD := {
 		"Ms. Quill": [["Ms. Quill", "City Hall has replied to me, Mr. Plunkett. I wrote to them about the gutter."], ["Norb", "When?"], ["Ms. Quill", "There was a different gutter."]],
 		"Sheriff Buckley": [["Sheriff Buckley", "City Hall sent me a letter, son. \"RECEIVED.\" That's all it said."], ["Norb", "What did you send them?"], ["Sheriff Buckley", "A Christmas card."]]},
 	"sd_swarm": {
-		"Wanda": [["Wanda", "I hear you moved forty thousand bees."], ["Norb", "I moved five PEOPLE. The bees were very reasonable."], ["Wanda", "Sugar, that's been my experience too."]]},
+		"Wanda": [["Wanda", "I hear you moved forty thousand bees."], ["Norb", "I moved five people. The bees were very reasonable."], ["Wanda", "Sugar, that's been my experience too."]]},
 	"sd_guard": {
 		"Gus": [["Gus", "Four new ones for breakfast. Six in the morning."], ["Norb", "What do they have?"], ["Gus", "They stand up when I bring the toast."]],
 		"Kiran": [["Kiran", "Dude, I took a shortcut by the box factory, and a guy told me to wait for quiet."], ["Norb", "Did you?"], ["Kiran", "It was actually pretty nice."]]},

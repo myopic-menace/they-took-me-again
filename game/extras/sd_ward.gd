@@ -30,7 +30,7 @@ const ILL := {
 const JOB := {"key": KEY, "side": "sd_ward", "fit": FIT,
 	"busy": {"sd_wd_steth": ["Listen to the wall", "It's a good strong wall. I nodded at it. Everybody relaxed.", "I listened to it again. I said \"Mm-hm.\" A man in bed two said, \"Is it serious?\"", "Still a wall. I wrote \"wall\"."]},
 	"look": {
-		"sd_wd_chart": {"verb": "Read the charts", "says": "Three charts. In at seven, every night. Out by breakfast. Under \"Treatment\" it says \"none\". Under \"Seconds\" it says \"yes\".", "note": "They come in at seven, and they're better by breakfast. There's a box for \"Seconds\", and it says \"yes\".", "again": "In at seven, out by breakfast. Nobody's this punctual about being ILL."},
+		"sd_wd_chart": {"verb": "Read the charts", "says": "Three charts. In at seven, every night. Out by breakfast. Under \"Treatment\" it says \"none\". Under \"Seconds\" it says \"yes\".", "note": "They come in at seven, and they're better by breakfast. There's a box for \"Seconds\", and it says \"yes\".", "again": "In at seven, out by breakfast. Nobody's this punctual about being ill."},
 		"sd_wd_menu": {"verb": "Read the menu", "says": "\"8 PM: VANILLA PUDDING. OVERNIGHT PATIENTS ONLY.\" Somebody's drawn a small heart next to it. In a very shaky hand.", "note": "\"8 PM: Vanilla pudding. Overnight patients only.\"", "again": "Overnight patients only. There's three hearts on it now, if you look at it sideways."},
 		"sd_wd_cart": {"verb": "Look at the cart", "says": "Three little dishes. They've been licked so clean that I can see my face. I look like a doctor.", "note": "There are three dishes on the cart, and they've been licked clean.", "again": "They don't need washing. That's a saving, for a hospital."}},
 	"out": [[["Norb", "..."]]]}
@@ -49,7 +49,7 @@ static func gate(p: Place) -> Vector3: return p.nearest_free(p.things[HALL].at +
 static func note() -> Dictionary:
 	if G.place != KEY and known(): return {"hint": "I know what they've got, all three of them. Nurse Ginny's at the desk in the hospital, day and night.", "at": "@" + GINNY}
 	if G.place != KEY: return {"hint": "The three of them come in at 7 in the evening. It's at the hospital, down the hallway that says \"WARDS\". I've got the coat.", "at": HALL}
-	if heard().size() < ILL.size(): return {"hint": "They'll tell a doctor anything, as long as he doesn't talk. So I'm not going to explain ANYTHING. %d of %d." % [heard().size(), ILL.size()], "at": "@" + ILL.keys().filter(func(who: String) -> bool: return not heard().has(who))[0], "place": KEY}
+	if heard().size() < ILL.size(): return {"hint": "They'll tell a doctor anything, as long as he doesn't talk. So I'm not going to explain anything. %d of %d." % [heard().size(), ILL.size()], "at": "@" + ILL.keys().filter(func(who: String) -> bool: return not heard().has(who))[0], "place": KEY}
 	if not known(): return {"hint": "They've all got it at eight, and it's gone by breakfast. There's a menu, a cart, and a row of charts. I'll read the room.", "at": "", "place": KEY}
 	return {"hint": "I know what they've got. Nurse Ginny's back at the front desk.", "at": "sd_wd_out", "place": KEY}
 
@@ -148,7 +148,7 @@ static func first(s: Story, id: String) -> bool:
 			if await Undercover.enter(g, JOB, "in", 180.0) and new:
 				sub()["met"] = 1
 				g.lock()
-				await g.talk([[BENCH, "Doctor!"], [TOM, "Is it the doctor?"], [LOT, "It's a DOCTOR."], ["Norb", "(Don't explain anything. Just don't explain anything.)"]])
+				await g.talk([[BENCH, "Doctor!"], [TOM, "Is it the doctor?"], [LOT, "It's a doctor."], ["Norb", "(Don't explain anything. Just don't explain anything.)"]])
 				g.loose()
 			return true
 		return false
@@ -189,8 +189,8 @@ static func _listen(g: Game, who: String) -> void:
 static func _begin(s: Story) -> void:
 	var g := s.g
 	g.lock()
-	await g.talk([[GINNY, "Norbert. You're good at things that nobody's ever heard of."], ["Norb", "It's most of what I do."], [GINNY, "I've got three beds taken, every night. They come in at seven, and they won't tell me what's wrong. \"I'll wait for the doctor.\" He goes home at SIX."],
-		["Norb", "And then?"], [GINNY, "And then it's morning, and they're fine, and they leave. Last night a boy came in with a real arm, and I had to put him on two chairs."], ["Norb", "They'd tell a doctor."], [GINNY, "They'd tell a COAT. There's a spare one behind the door. It's been there since before the door."],
+	await g.talk([[GINNY, "Norbert. You're good at things that nobody's ever heard of."], ["Norb", "It's most of what I do."], [GINNY, "I've got three beds taken, every night. They come in at seven, and they won't tell me what's wrong. \"I'll wait for the doctor.\" He goes home at six."],
+		["Norb", "And then?"], [GINNY, "And then it's morning, and they're fine, and they leave. Last night a boy came in with a real arm, and I had to put him on two chairs."], ["Norb", "They'd tell a doctor."], [GINNY, "They'd tell a coat. There's a spare one behind the door. It's been there since before the door."],
 		["Norb", "What do I say?"], [GINNY, "He mostly says \"Mm-hm.\""], ["Norb", "..."], ["Norb", "And what else?"], [GINNY, "Nothing else, Norbert. That's going to be the hard part."]])
 	if not Disguise.has(FIT): Disguise.give(g, FIT)
 	g.loose()
@@ -207,13 +207,13 @@ static func _report(s: Story) -> void:
 		if k == 1: break
 		Sound.play("bonk", -10.0)
 		await g.talk([[["Norb", "It's something that's going around."], [GINNY, "What is? Hats?"]], [], [["Norb", "There's nothing wrong with them."], [GINNY, "I KNOW that. I want to know what they're after."]]][k])
-	await g.talk([["Norb", "It's pudding. It comes around at eight, and it's only for people who are staying the night."], [GINNY, "..."], [GINNY, "It's from a BOX."], ["Norb", "One of them's drawn a heart on the menu."],
-		[GINNY, "I put a bit of nutmeg in it. I didn't think anybody'd noticed."], ["Norb", "They noticed. One of them's elbow HUMS."]])
+	await g.talk([["Norb", "It's pudding. It comes around at eight, and it's only for people who are staying the night."], [GINNY, "..."], [GINNY, "It's from a box."], ["Norb", "One of them's drawn a heart on the menu."],
+		[GINNY, "I put a bit of nutmeg in it. I didn't think anybody'd noticed."], ["Norb", "They noticed. One of them's elbow hums."]])
 	var k := await g.ask(["Sell it at the front desk", "Give it to anybody who asks"])
 	g.hush()
 	sub()["told"] = k
 	await g.talk([[["Norb", "Sell it up here. Fifty cents. Then nobody's got to be ill for it."], [GINNY, "With a sign?"], ["Norb", "\"NO SYMPTOMS NECESSARY.\""]],
-		[["Norb", "If anybody asks for one, give them one. Then nobody's got to be ill for it."], [GINNY, "They'd only have to ASK?"], ["Norb", "It's the last thing they'd think of."]]][k])
+		[["Norb", "If anybody asks for one, give them one. Then nobody's got to be ill for it."], [GINNY, "They'd only have to ask?"], ["Norb", "It's the last thing they'd think of."]]][k])
 	await g.talk([[GINNY, "You kept quiet the whole time?" if int(sub().get("slip", 0)) == 0 else "And you didn't explain anything?"], ["Norb", "Not one word. It was like holding my breath." if int(sub().get("slip", 0)) == 0 else "...I explained a small amount."],
 		[GINNY, "Keep the coat. And here, it's from the drawer. That's three beds I've got back. There's one left over, if you're hungry."], ["Norb", "..."], ["Norb", "Is that the nutmeg?"], ["Norb", "...My knee feels strange."]])
 	Sound.play("munch")

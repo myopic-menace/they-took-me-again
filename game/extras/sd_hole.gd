@@ -22,10 +22,10 @@ const FACTS := ["If you hold a clipboard, people tell you things. If you WRITE o
 ## Where they stand about, where they end up, what he could tell them, which one works, and what comes of the rest.
 const CREW := {
 	BACK: {"walk": [Vector3(12.6, 0, 8.6), Vector3(12.6, 0, 4.6), Vector3(8.6, 0, 8.4)], "post": Vector3(13.4, 0, 2.6), "turn": 180.0, "ask": "What'll it be, boss?", "a": ["Shut the valve", "Open the valve", "Back up a little"], "right": 1,
-		"yes": [[BACK, "Open it! You got it."], ["Norb", "(He's turning it the wrong way.)"], ["Norb", "(It's SHUT. That's it. That's the way you talk to him.)"]],
+		"yes": [[BACK, "Open it! You got it."], ["Norb", "(He's turning it the wrong way.)"], ["Norb", "(It's shut. That's it. That's the way you talk to him.)"]],
 		"no": [[[BACK, "Shut it! You got it."], ["Norb", "...That's MORE water."], [BACK, "It always goes the other way on me."], ["Norb", "Put it back how it was."]], [], [[BACK, "Backing up! Backing up. ...Boss, that's the wall."], ["Norb", "How is it?"], [BACK, "It's about as far as I go."]]]},
 	CUPS: {"walk": [Vector3(5.4, 0, 8.8), Vector3(9.4, 0, 6.4)], "post": Vector3(7.2, 0, 2.6), "turn": 180.0, "ask": "Morning. I'd shake your hand, but I'm holding these.", "a": ["Put those down", "Dig", "Catch the drip"], "right": 2,
-		"yes": [[CUPS, "In a cup?"], ["Norb", "In a cup."], [CUPS, "I've got a CUP."], ["Norb", "I know you have."]],
+		"yes": [[CUPS, "In a cup?"], ["Norb", "In a cup."], [CUPS, "I've got a cup."], ["Norb", "I know you have."]],
 		"no": [[["Norb", "Put those down."], [CUPS, "Down where?"], ["Norb", "On the ground."], [CUPS, "It's a hole. There isn't any ground. There's only sides."]], [["Norb", "Dig."], [CUPS, "With what?"], ["Norb", "With your hands."], [CUPS, "..."], [CUPS, "They've got cups in them."]], []]},
 	ARM: {"walk": [Vector3(3.8, 0, 5.6), Vector3(3.8, 0, 8.6)], "post": Vector3(9.6, 0, 3.0), "turn": 200.0, "ask": "Say the word, chief.", "a": ["Hold up the lamp", "Hold up a minute", "Give me a hand"], "right": 0,
 		"yes": [[ARM, "Up here? Or higher?"], ["Norb", "There. Don't move."], [ARM, "I've been training for this my whole life."]],
@@ -41,7 +41,7 @@ const JOB := {"key": KEY, "side": "sd_hole", "fit": FIT,
 		"sd_ho_cards": {"verb": "Look at the time cards", "says": "Three of them clock in at six and out at nine. There's a fourth card. \"FOREMAN.\" He clocked out one spring, and he never clocked in again.", "note": "There are three men and four time cards. The foreman clocked out six years ago.", "again": "\"FOREMAN.\" Out. That's the last thing it says. I hope he's fishing."}},
 	"quiz": [
 		{"who": CUPS, "q": "Are you the new foreman?", "a": ["I'm the foreman", "What happened to the old one?", "I'm a passenger"], "right": 0, "yes": [["Norb", "I'm the foreman."], [CUPS, "Oh, good. We saved you a cup."]],
-			"no": [[], [["Norb", "What happened to the old one?"], [CUPS, "...Aren't you supposed to tell US?"]], [["Norb", "I'm a passenger."], [CUPS, "In a HOLE?"]]]},
+			"no": [[], [["Norb", "What happened to the old one?"], [CUPS, "...Aren't you supposed to tell US?"]], [["Norb", "I'm a passenger."], [CUPS, "In a hole?"]]]},
 		{"who": BACK, "q": "How'd we do yesterday, boss?", "a": ["You were late", "Same as today", "Yesterday was Sunday"], "right": 1, "know": "sd_ho_board", "yes": [["Norb", "Same as today."], [BACK, "That's what we're going for!"]],
 			"no": [[["Norb", "You were late."], [BACK, "We were six on the dot. ...Did you READ the card?"]], [], [["Norb", "Yesterday was Sunday."], [BACK, "Was it? We dug."]]]},
 		{"who": ARM, "q": "That pipe. Is that ours, chief?", "a": ["Never seen it before", "It's the city's", "That's why we're here"], "right": 2, "know": "sd_ho_joint", "yes": [["Norb", "That's why we're here."], [ARM, "Huh. I figured it was in the way."]],
@@ -64,7 +64,7 @@ static func note() -> Dictionary:
 	if has("over"): return {"hint": "The drip's fixed, and so is the hole. Irma's at Spin Cycle till 10. She ought to know who called it in.", "at": "@" + IRMA}
 	if not Disguise.has(FIT): return {"hint": "They only talk to a vest. The hardware store sells them. That's %s." % Disguise.where(FIT), "at": "dg_hv"}
 	if G.place != KEY: return {"hint": "The hole's outside Spin Cycle, the laundromat. They dig it at 6 in the morning, and by 9 it's filled in.", "at": HOLE}
-	if not known(): return {"hint": "They think I'm the foreman. So I'd better find out what we're DOING. The orders, the time cards, the pipe.", "at": "", "place": KEY}
+	if not known(): return {"hint": "They think I'm the foreman. So I'd better find out what we're doing. The orders, the time cards, the pipe.", "at": "", "place": KEY}
 	if set_().size() < CREW.size(): return {"hint": "One loose joint. I need the water shut off, a light on it, and something under the drip. They'll do whatever I say. They'll do EXACTLY what I say.", "at": "@" + CREW.keys().filter(func(who: String) -> bool: return not set_().has(who))[0], "place": KEY}
 	return {"hint": "It's dry, it's lit, and somebody's holding a cup under it. It's time to fix the pipe.", "at": "sd_ho_joint", "place": KEY}
 
@@ -207,7 +207,7 @@ static func use(s: Story, id: String) -> bool:
 	match id:
 		HOLE: await _climb(g)
 		"sd_ho_out": await Undercover.leave(g, JOB)
-		"sd_ho_valve": g.bark("It's shut. He opened it. I'm not going to think about it too hard." if set_().has(BACK) else "One way's OPEN, and one way's SHUT. It's rusted solid. It'd take somebody who does this every day.")
+		"sd_ho_valve": g.bark("It's shut. He opened it. I'm not going to think about it too hard." if set_().has(BACK) else "One way's OPEN, and one way's shut. It's rusted solid. It'd take somebody who does this every day.")
 		"sd_ho_joint":
 			if set_().size() == CREW.size(): await _fix(s)
 			elif known(): g.bark("I can't fix it like this. " + " ".join([[BACK, "The water's on."], [ARM, "I can't see it."], [CUPS, "It's dripping on my sandals."]].filter(func(q: Array) -> bool: return not set_().has(q[0])).map(func(q: Array) -> String: return q[1])))
@@ -319,7 +319,7 @@ static func _fix(s: Story) -> void:
 	await g.wait(0.6)
 	Sound.play("wash", -8.0)
 	g.norb.pose = "stand"
-	await g.talk([[BACK, "Shut! ...Boss, why's it running?"], ["Norb", "You did it perfectly."], [CUPS, "Is that it, then? Is that the drip?"], ["Norb", "That's the drip. You can go home."], [ARM, "..."], [ARM, "Chief, what do we do TOMORROW?"]])
+	await g.talk([[BACK, "Shut! ...Boss, why's it running?"], ["Norb", "You did it perfectly."], [CUPS, "Is that it, then? Is that the drip?"], ["Norb", "That's the drip. You can go home."], [ARM, "..."], [ARM, "Chief, what do we do tomorrow?"]])
 	await g.talk([[CUPS, "We only do what's on the board."], [ARM, "The old foreman wrote it. Day one, we dug. It got late, so we filled her in, so nobody'd fall. He wrote \"AS YESTERDAY\". Then it was his last day."], [BACK, "We had a cake. We'd have liked to have it down here."],
 		["Norb", "So it's got to say something."]])
 	g.norb.position = g.place.nearest_free(Vector3(3.4, 0, 2.6))
@@ -331,7 +331,7 @@ static func _fix(s: Story) -> void:
 	Sound.play("paper", -4.0)
 	await g.wait(0.5)
 	await g.talk([[[CUPS, "\"DAY OFF.\" ...What about the day after?"], ["Norb", "..."], [ARM, "\"As yesterday,\" chief?"], ["Norb", "As yesterday."], [BACK, "That's the best foreman we ever had."]],
-		[[ARM, "\"THE POTHOLE ON BUTTER STREET.\" There's a HOLE in it already!"], [CUPS, "We could skip right to the filling in."], ["Norb", "And then the next one. There's a list. I've been keeping it for years."], [BACK, "I knew he was a real one."]]][k])
+		[[ARM, "\"THE POTHOLE ON BUTTER STREET.\" That one's half done!"], [CUPS, "We could skip right to the filling in."], ["Norb", "And then the next one. There's a list. I've been keeping it for years."], [BACK, "I knew he was a real one."]]][k])
 	sub()["over"] = 1
 	g.loose()
 	Sides.found(g, SIDE.id, "One drip, a quarter turn, and nobody to say \"stop\". Irma's got water. She ought to hear why she didn't.")
@@ -344,7 +344,7 @@ static func _begin(s: Story) -> void:
 	g.lock()
 	await g.talk([[IRMA, "You look like a man who gets up early, honey."], ["Norb", "I haven't been to bed."], [IRMA, "There's a hole out front. Three fellas dig it at six in the morning, and they shut my water off. By nine they've filled it in, and they go home."], ["Norb", "What's it for?"],
 		[IRMA, "That's what I'd like to know. Six YEARS of it. Before work is when folks want to wash a shirt. They come in, they look at my machines, and they go to work in the shirt."], ["Norb", "Did you ask them?"],
-		[IRMA, "They said, \"As yesterday, ma'am.\" So I called the city. The city says it hasn't got a hole."], ["Norb", "They'd talk to one of their own."], [IRMA, "They'd talk to a VEST. The hardware store's got one on a hook."], ["Norb", "..."], ["Norb", "I'll need a clipboard."]])
+		[IRMA, "They said, \"As yesterday, ma'am.\" So I called the city. The city says it hasn't got a hole."], ["Norb", "They'd talk to one of their own."], [IRMA, "They'd talk to a vest. The hardware store's got one on a hook."], ["Norb", "..."], ["Norb", "I'll need a clipboard."]])
 	g.loose()
 	Sides.begin(g, SIDE.id)
 

@@ -16,31 +16,31 @@ const PILOT := "Retired Pilot"
 const GROUP := ["Darla", "Lamar", "Woman Who's New Here"]
 const NEWS := {"disguise": {"when": ["board", 7], "in": "pudding", "thing": "@Mrs. Hendershot", "say": ["Somebody's pointing at my house", "Mrs. Hendershot saw them. She's got it in the log, with times. She'd like a word."], "c": "ffb070"}}
 const HOURS := [8.0, 21.0]
-const FACTS := ["A tourist's the only spy who tells you where he's from.", "You can stand anywhere in the world with a camera and a map upside down, and somebody will come and tell you EVERYTHING.",
+const FACTS := ["A tourist's the only spy who tells you where he's from.", "You can stand anywhere in the world with a camera and a map upside down, and somebody will come and tell you everything.",
 	["@Retired Pilot", "He says a town looks the same from thirty thousand feet as it does from nine years old. You only see the big parts."]]
 
 ## Where it stops, and what's said there. "ask": the three things he could say; one's a tourist, one's putting it right, and one's something
 ## only somebody from around here would know. "no" is what happens to those.
 const STOPS := [
-	{"at": Vector3(96.5, 0, 32.4), "look": "statue", "says": [[PILOT, "Folks, if you'll look out the left side, that's Ezekiel Pudding. Founder of the town."], [PILOT, "He isn't bronze. That's what they tell you. He's holding his breath."], ["Norb", "(He's BRONZE. There's a receipt.)"], ["Norb", "(Don't say it. You're on vacation.)"]],
+	{"at": Vector3(96.5, 0, 32.4), "look": "statue", "says": [[PILOT, "Folks, if you'll look out the left side, that's Ezekiel Pudding. Founder of the town."], [PILOT, "He isn't bronze. That's what they tell you. He's holding his breath."], ["Norb", "(He's bronze. There's a receipt.)"], ["Norb", "(Don't say it. You're on vacation.)"]],
 		"ask": ["He's bronze. Since 1911", "How long can he hold it?", "Was that before they moved the bench?"], "right": 1,
 		"yes": [["Norb", "How long can he hold it?"], [PILOT, "Good question, sir. We're at a hundred and seven years. We believe that's the record."], ["Lamar", "I did a minute once. In Toledo."]],
 		"no": [[["Norb", "He's bronze. Since 1911. It's on the..."], [PILOT, "It's on the what, sir?"], ["Norb", "...Postcard."]], [], [["Norb", "Was that before they moved the bench?"], [PILOT, "What bench would that be, sir?"], ["Norb", "...Any bench. I like a bench."]]]},
-	{"at": Vector3(33.4, 0, 46.2), "look": "duckpond", "says": [[PILOT, "On your right, the duck pond. You'll notice the sign says there's no ducks."], [PILOT, "That's what the ducks want. They're all still here. They're on the bottom. Standing."], ["Norb", "(They MIGRATED. I wrote a whole paper.)"]],
+	{"at": Vector3(33.4, 0, 46.2), "look": "duckpond", "says": [[PILOT, "On your right, the duck pond. You'll notice the sign says there's no ducks."], [PILOT, "That's what the ducks want. They're all still here. They're on the bottom. Standing."], ["Norb", "(They migrated. I wrote a whole paper.)"]],
 		"ask": ["Is Lambert down there?", "Ducks float. It's their whole thing", "What are they waiting for?"], "right": 2,
 		"yes": [["Norb", "What are they waiting for?"], [PILOT, "Clearance, sir."], ["Darla", "Aren't we all, hon."]],
 		"no": [[["Norb", "Is Lambert down there?"], [PILOT, "...Who's Lambert?"], ["Norb", "It's what I'd CALL one. If I met one. For the first time."]], [["Norb", "Ducks float. It's their whole thing."], [PILOT, "You sound pretty sure about that, sir."], ["Norb", "I've read about ducks. On the plane."]], []]},
 	{"at": Vector3(30.8, 0, 36.4), "look": "idadoor", "says": [[PILOT, "Keep it down here, folks. This is the lookout post."], [PILOT, "The lady in that window's seen every single thing that ever happened on this street. She writes it all down. She's on our side."], ["Norb", "(...Whose side?)"], ["Darla", "Should we wave?"]],
-		"ask": ["Does she ever wave back?", "Watch the sprinkler. It minds nobody", "Her name's Ida. She's the NEIGHBOR"], "right": 0,
+		"ask": ["Does she ever wave back?", "Watch the sprinkler. It minds nobody", "Her name's Ida. She's the neighbor"], "right": 0,
 		"yes": [["Norb", "Does she ever wave back?"], [PILOT, "Not once, sir. That's how you know she's on duty."], ["Woman Who's New Here", "I think it's lovely. I'd like somebody to be looking."]],
-		"no": [[], [["Norb", "Watch the sprinkler. It minds nobody."], [PILOT, "It isn't on, sir."], ["Norb", "No. But you can TELL."]], [["Norb", "Her name's Ida. She's the..."], [PILOT, "She's the what?"], ["Norb", "She looks like an Ida. Don't you think she looks like an Ida?"]]]},
+		"no": [[], [["Norb", "Watch the sprinkler. It minds nobody."], [PILOT, "It isn't on, sir."], ["Norb", "No. But you can tell."]], [["Norb", "Her name's Ida. She's the..."], [PILOT, "She's the what?"], ["Norb", "She looks like an Ida. Don't you think she looks like an Ida?"]]]},
 	{"at": Vector3(11.6, 0, 37.0), "look": "", "says": []}]
 
 const LEGS := { # on the way to each of them
 	1: [[PILOT, "We'll be cruising at about two miles an hour."], ["Lamar", "Is this the way to Toledo?"], ["Darla", "He'll say, Lamar. When we get there."], ["Woman Who's New Here", "I live here. I think. I'm hoping we pass it."], [PILOT, "Folks, that's Butter Street under the left wing."], ["Darla", "You remind me of somebody, hon. He was nervous too."]],
 	2: [[PILOT, "Just a short hop, this one. No beverage service."]],
 	3: [[PILOT, "And we've begun our final descent. Hats on, please."]]}
-const QUIET := [[[PILOT, "Nothing to see here. We're just some folks standing by a statue."], ["Norb", "What were you SAYING? Before I walked up?"], [PILOT, "We're in a holding pattern, sir. Until the local traffic's cleared."], ["Norb", "(Local traffic. That's ME.)"]],
+const QUIET := [[[PILOT, "Nothing to see here. We're just some folks standing by a statue."], ["Norb", "What were you saying? Before I walked up?"], [PILOT, "We're in a holding pattern, sir. Until the local traffic's cleared."], ["Norb", "(Local traffic. That's me.)"]],
 	[[PILOT, "Good day to you, sir. Lovely sidewalk."], ["Darla", "He was in the middle of a sentence, hon. It was a good one."], [PILOT, "It'll keep, ma'am."]]]
 const OFF := [[PILOT, "Folks, I'm hearing we may have a local on board."], ["Norb", "Who? WHERE?"], [PILOT, "We'll just head back to the gate. Next departure's in a minute or two."]]
 const ENDS := ["That's me. I'm the boy", "Say nothing. Buy a copy"]
@@ -175,7 +175,7 @@ static func _stop(s: Story) -> void:
 			await _off(s)
 			g.loose()
 			return
-		g.bark(Fresh.of(["(That was close. I don't KNOW anything. I'm from Away.)", "(A tourist doesn't know. A tourist ASKS.)"]))
+		g.bark(Fresh.of(["(That was close. I don't KNOW anything. I'm from Away.)", "(A tourist doesn't know. A tourist asks.)"]))
 		g.ui.toast("He nearly gave himself away", "A tourist wouldn't put him right, or know a name. Once more, and the tour's off.", UI.AMBER)
 		g.loose()
 		return
@@ -199,7 +199,7 @@ static func _off(s: Story) -> void:
 	var at: Vector3 = STOPS[stop()].at
 	g.norb.position = g.place.nearest_free(at + Vector3(4.5, 0, 1.5))
 	g.ui.fade(0.0, 0.5)
-	g.bark("They've been around the block, and come back. So have I. I've got a new WALK.")
+	g.bark("They've been around the block, and come back. So have I. I've got a new walk.")
 
 
 static func _set_off(g: Game, to: int) -> void:
@@ -265,7 +265,7 @@ static func _home(s: Story) -> void:
 	g.cam(Vector3(11.6, 0.6, 36.2), 7.0)
 	if p.things.has("frontdoor"): g.face(pilot, p.things.frontdoor.node)
 	pilot.pose = "point"
-	await g.talk([[PILOT, "And this is it, folks. This is headquarters."], ["Norb", "(That's my HOUSE.)"], [PILOT, "There's a boy who lives here. He's nine. He's worked it all out."], [PILOT, "He's going to tell everybody. Just as soon as he's allowed out after supper."], ["Norb", "..."]])
+	await g.talk([[PILOT, "And this is it, folks. This is headquarters."], ["Norb", "(That's my house.)"], [PILOT, "There's a boy who lives here. He's nine. He's worked it all out."], [PILOT, "He's going to tell everybody. Just as soon as he's allowed out after supper."], ["Norb", "..."]])
 	pilot.pose = "stand"
 	g.face(pilot, g.norb)
 	await g.talk([["Norb", "Where did you get all this?"], [PILOT, "Library sale, sir. Ten cents."], ["Norb", "(It's a pamphlet. It's stapled on the wrong side. It's in crayon.)"],

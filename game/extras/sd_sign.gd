@@ -7,7 +7,7 @@ extends RefCounted
 ## Sides.sub("sd_sign"): saw, k (undercover.gd), found {who: 1}, over (only Odessa's left)
 
 const SIDE := {"id": "sd_sign", "n": 3.45, "title": "Sign Here", "sticker": "question", "ahead": true,
-	"lead": "There's a parcel nobody'll sign for. It's been to City Hall nine times. Every time, the coffee's hot and the room's EMPTY.",
+	"lead": "There's a parcel nobody'll sign for. It's been to City Hall nine times. Every time, the coffee's hot and the room's empty.",
 	"truth": "Nothing's received till it's been stamped \"RECEIVED\". They'd lost the stamp. The new one was in the parcel."}
 const KEY := "sdmail"
 const FIT := "dl"
@@ -28,7 +28,7 @@ const SPOTS := {
 	"sd_sg_curtain": ["Look behind the curtain", "", "It's a window. They could have gone OUT of it. ...No. It's painted shut. So they're still in here."]}
 const FOUND := {
 	CLIP: [[CLIP, "I'm a plant."], ["Norb", "You've got a clipboard."], [CLIP, "I'm an OFFICE plant."], ["Norb", "I need a signature."], [CLIP, "I can't sign for it. If I sign for it, I've got to stamp it."]],
-	RUSH: [[RUSH, "I'm just leaving."], ["Norb", "You're in a coat rack."], [RUSH, "I'm leaving very SLOWLY."], ["Norb", "Can you sign for this?"], [RUSH, "I'd love to. But it wouldn't count. And then it'd be my fault that it's here."]],
+	RUSH: [[RUSH, "I'm just leaving."], ["Norb", "You're in a coat rack."], [RUSH, "I'm leaving very slowly."], ["Norb", "Can you sign for this?"], [RUSH, "I'd love to. But it wouldn't count. And then it'd be my fault that it's here."]],
 	LUNCH: [[LUNCH, "..."], ["Norb", "I can see your shoes."], [LUNCH, "Those are the desk's."], ["Norb", "The desk's eating a sandwich."], [LUNCH, "...It's been a long morning, for a desk."]]}
 
 const JOB := {"key": KEY, "side": "sd_sign", "fit": FIT,
@@ -51,9 +51,9 @@ static func gate(p: Place) -> Vector3: return p.nearest_free(p.things[HALL].at +
 
 
 static func note() -> Dictionary:
-	if has("over"): return {"hint": "It's been signed for, and it's been STAMPED. Odessa's at the post office till 5. She'll want the slip.", "at": "@" + ODESSA}
+	if has("over"): return {"hint": "It's been signed for, and it's been stamped. Odessa's at the post office till 5. She'll want the slip.", "at": "@" + ODESSA}
 	if G.place != KEY: return {"hint": "The parcel's for the mail room at City Hall. That's past the lady at the window, down the dark hallway. They're in from 8 to 5.", "at": HALL}
-	if found().size() < FOUND.size(): return {"hint": "The coffee's hot, and there's nobody here. They saw the shorts. They're HIDING. %d of %d." % [found().size(), FOUND.size()], "at": "", "place": KEY}
+	if found().size() < FOUND.size(): return {"hint": "The coffee's hot, and there's nobody here. They saw the shorts. They're hiding. %d of %d." % [found().size(), FOUND.size()], "at": "", "place": KEY}
 	if not known(): return {"hint": "That's all of them. None of them can sign, and it's got something to do with a stamp. I'll read what's on the walls.", "at": "", "place": KEY}
 	return {"hint": "I think I know what's in the box. I'll put it on the desk, and tell them.", "at": "sd_sg_mugs", "place": KEY}
 
@@ -228,13 +228,13 @@ static func _box(s: Story) -> void:
 	g.norb.position = g.place.nearest_free(g.place.spots.desk)
 	g.norb.turn(PI, true)
 	g.cam(Vector3(6.6, 0.8, 4.9), 6.0)
-	await g.talk([["Norb", "I can't open it. That's a federal crime. But I can say what's IN it."], [RUSH, "You're the delivery man."], ["Norb", "I'm THOROUGH."]])
+	await g.talk([["Norb", "I can't open it. That's a federal crime. But I can say what's IN it."], [RUSH, "You're the delivery man."], ["Norb", "I'm thorough."]])
 	while true:
 		var k := await g.ask(["Rubber bands", "Your stamp", "A bill"])
 		g.hush()
 		if k == 1: break
 		Sound.play("bonk", -10.0)
-		await g.talk([[["Norb", "It's rubber bands."], [CLIP, "We've got rubber bands. We've got a DRAWER."]], [], [["Norb", "It's a bill."], [LUNCH, "Then we REALLY haven't received it."]]][k])
+		await g.talk([[["Norb", "It's rubber bands."], [CLIP, "We've got rubber bands. We've got a drawer."]], [], [["Norb", "It's a bill."], [LUNCH, "Then we REALLY haven't received it."]]][k])
 	await g.talk([["Norb", "It's your stamp. You ordered a new one."], [CLIP, "..."], [CLIP, "It's been here nine times."], ["Norb", "And you couldn't take it, because you hadn't got a stamp."], [RUSH, "Well, open it! Somebody OPEN it!"]])
 	Sound.play("rustle", -2.0)
 	await g.wait(0.7)
@@ -248,7 +248,7 @@ static func _box(s: Story) -> void:
 	await g.talk([[CLIP, "Here's one from two years ago. \"Dear Mayor. About the sky.\""], ["Norb", "..."], [CLIP, "It's from an N. Plunkett. Do you know him? You deliver around there."], ["Norb", "I've seen him about."]])
 	Sound.play("stamp", 0.0)
 	await g.wait(0.5)
-	await g.talk([["Norb", "(It says RECEIVED.)"], ["Norb", "(I've been RECEIVED.)"]])
+	await g.talk([["Norb", "(It says received.)"], ["Norb", "(I've been received.)"]])
 	sub()["over"] = 1
 	g.loose()
 	Sides.found(g, SIDE.id, "They couldn't take the parcel without the stamp, and the stamp was in the parcel. It's been signed for. Odessa needs the slip.")
@@ -270,8 +270,8 @@ static func _begin(s: Story) -> void:
 static func _report(s: Story) -> void:
 	var g := s.g
 	g.lock()
-	await g.talk([[ODESSA, "You haven't got a box."], ["Norb", "I've got a slip. It's been signed three times."], [ODESSA, "And STAMPED? They haven't stamped a thing in two years."], ["Norb", "That's what was in it."], [ODESSA, "..."],
-		[ODESSA, "It was the STAMP?"], ["Norb", "They were hiding from it."], [ODESSA, "Twenty-six years, and that's the best one. That beats the boy with the postage on."], [ODESSA, "That's what a carrier gets for nine trips. You did it in one. Next."], ["Norb", "There's nobody el..."], [ODESSA, "NEXT."]])
+	await g.talk([[ODESSA, "You haven't got a box."], ["Norb", "I've got a slip. It's been signed three times."], [ODESSA, "And stamped? They haven't stamped a thing in two years."], ["Norb", "That's what was in it."], [ODESSA, "..."],
+		[ODESSA, "It was the stamp?"], ["Norb", "They were hiding from it."], [ODESSA, "Twenty-six years, and that's the best one. That beats the boy with the postage on."], [ODESSA, "That's what a carrier gets for nine trips. You did it in one. Next."], ["Norb", "There's nobody el..."], [ODESSA, "NEXT."]])
 	Purse.earn(g, 14, "Nine trips, at the going rate.")
 	g.loose()
 	Sides.finish(g, SIDE.id)

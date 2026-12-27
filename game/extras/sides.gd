@@ -101,10 +101,10 @@ const WORD := {
 	"sd_apron": "Geneva's looking for somebody. At Spoon & Save. She's got a clipboard, and it's all question marks.",
 	"sd_sign": "Odessa's got a parcel at the post office that won't stay delivered.",
 	"sd_swarm": "The honey lady's in a state. She's at the farmers' market. That's every other day, till three.",
-	"sd_guard": "The Sheriff's been asking about the box factory. He never asks about BOXES.",
+	"sd_guard": "The Sheriff's been asking about the box factory. He never asks about boxes.",
 	"sd_hole": "They're digging outside the laundromat again. Pickle Street. Poor Irma's got no water till nine.",
 	"sd_guest": "Wanda's been staring at a pie since breakfast. Somebody sent it back.",
-	"sd_ward": "They've run out of beds at the hospital. Nurse Ginny can't work out what anybody's GOT.",
+	"sd_ward": "They've run out of beds at the hospital. Nurse Ginny can't work out what anybody's got.",
 }
 ## What he says when he's about to walk past one that's waiting: the thing it starts with, and only what can be seen from there.
 const PASSING := {

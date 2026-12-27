@@ -59,7 +59,7 @@ static func notes(j: Dictionary) -> Array: return j.look.keys().filter(func(id: 
 static func enter(g: Game, j: Dictionary, spot := "in", turn := 0.0) -> bool:
 	if not Disguise.has(j.fit): return false
 	if Disguise.held(j.fit):
-		g.bark("Somebody's still got %s. I'm not going in there as MYSELF." % (Disguise.name_of(j.fit) as String).to_lower())
+		g.bark("Somebody's still got %s. I'm not going in there as myself." % (Disguise.name_of(j.fit) as String).to_lower())
 		return false
 	if Disguise.out_of(j.key):
 		g.bark(Fresh.of(["Not yet. They're still looking at the door.", "I'll give them a minute. People forget a face. They never forget a coat."]))
