@@ -928,6 +928,8 @@ class Goblins extends Mini:
 	var said := ""
 	var who := ""
 
+	func teach() -> Array: return ["Roll as often as you dare. The gold goes in the pot.", "Stop, and what's in the pot is yours.", "Three goblins in one turn, and you lose the pot."]
+
 	func begin() -> void:
 		who = o.who
 		have = [6 if Settings.level == 0 else 0, 0]

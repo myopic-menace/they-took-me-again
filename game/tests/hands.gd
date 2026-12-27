@@ -1340,6 +1340,7 @@ func helped(run: Callable) -> void:
 	page().end(1.0)
 	await frames(100)
 	for late: Mini in [Mini2.Mow.new({}), ConGames.Tote.new({}), ConGames.Aisle.new({}), CandleGames.Hide.new({}), Trouble.Fuses.new({})]: # the ones worked out when they begin
+		if not late.teach().is_empty(): G.flags[Mini.How.key(late.teach())] = true # he's read how it's played
 		run.call(late)
 		await frames(60)
 		var had: Variant = late.get("left")
