@@ -25,7 +25,7 @@ const EXCUSES := {
 		["Sir? The pad's for luggage.", ["\"I'm luggage.\"", "...So you are. Wide load. Mind the door."], ["\"I'm stretching my legs.\"", "They look long enough to me, sir."], ["\"I'm lost.\"", "Then it's lucky I found you."]],
 		["Have we met, sir?", ["(Arms out. Be a coat rack.)", "...Could you hold this? It's only till six."], ["\"Never.\"", "You said that last time."], ["\"At lunch.\"", "Lunch is the other way, sir. I'll walk with you."]]],
 	"lanyard": [
-		["What's this cow doing in the corridor?", ["\"Moo.\"", "Fair enough."], ["\"I'm looking for the bathroom.\"", "Cows don't ASK."], ["\"What cow?\"", "That's just what a cow would say, if it was up to something."]],
+		["What's this cow doing in the corridor?", ["\"Moo.\"", "Fair enough."], ["\"I'm looking for the bathroom.\"", "Cows don't ask."], ["\"What cow?\"", "That's just what a cow would say, if it was up to something."]],
 		["This cow's standing up.", ["(Look at nothing. Chew.)", "...I could watch that all day. Where was I?"], ["\"It's a back thing.\"", "It talks. I'm not filling in that form twice."], ["(Get down on all fours.)", "Now there's a sandal sticking out of it."]]],
 	"records": [
 		["Mr. Elver? From Payroll?", ["\"I'm on my way to fix your pay.\"", "Straight on, sir. Don't let me keep you. PLEASE don't let me keep you."], ["\"Who?\"", "It's on your lanyard, sir."], ["\"I'm a cow.\"", "We're all tired, Mr. Elver."]],
@@ -37,11 +37,11 @@ const EXCUSES := {
 		["Sir. Are you here?", ["\"No.\"", "Good. Neither am I."], ["\"Yes.\"", "Then I'll have to have seen you. That's a whole form."], ["\"Who wants to know?\"", "Nobody, sir. That's the department."]],
 		["Sir. That's a very noticeable robe.", ["\"I'm on my way to find a beige one.\"", "The cloakroom's across the corridor. We never spoke."], ["\"Thank you.\"", "It wasn't a compliment, sir. We don't stock them."], ["\"It's camouflage.\"", "For WHERE, sir?"]]],
 	"blend": [
-		["You were nearly interesting just then, sir.", ["\"It won't happen again.\"", "I've already forgotten what it was."], ["\"I've got a theory about that.\"", "A theory, sir? In a CORRIDOR?"], ["\"Look behind you!\"", "I never look, sir. It only leads to seeing."]],
+		["You were nearly interesting just then, sir.", ["\"It won't happen again.\"", "I've already forgotten what it was."], ["\"I've got a theory about that.\"", "A theory, sir? In a corridor?"], ["\"Look behind you!\"", "I never look, sir. It only leads to seeing."]],
 		["Do we know each other?", ["\"I hope not.\"", "That's how I like it."], ["\"I'm new.\"", "New gets noticed, sir."], ["\"I'm Norbert.\"", "That's a name, sir. We don't do those."]]],
 	"gas": [
 		["Where are you walking to, sir?", ["\"Another room.\"", "There are several. Good luck."], ["\"The green door.\"", "There isn't a green door, sir. I'd know. I painted it."], ["\"Somewhere exciting.\"", "Not in this building, sir."]],
-		["Did you just sniff, sir?", ["\"No more than usual.\"", "Then I won't write it down."], ["\"I smell a cover-up.\"", "That's the carpet, sir."], ["\"I smell the TRUTH.\"", "That's upstairs, sir. It's a mattress store."]]],
+		["Did you just sniff, sir?", ["\"No more than usual.\"", "Then I won't write it down."], ["\"I smell a cover-up.\"", "That's the carpet, sir."], ["\"I smell the truth.\"", "That's upstairs, sir. It's a mattress store."]]],
 	"fj_halls": [
 		["Evening, sir. Can I help you?", ["\"Just looking.\"", "That's what it's for, sir. Take your time."], ["\"I was never here.\"", "Oh. Only, we count everybody in, sir. Come and be uncounted."], ["\"This isn't a robbery.\"", "What isn't, sir? ...Would you like a sit down?"]],
 		["You're crawling, sir.", ["\"I've dropped something.\"", "I'll watch where I step, then."], ["\"It's for my back.\"", "There's a bench for that, sir. This way."], ["\"No, I'm not.\"", "You're still doing it, sir."]]],
@@ -56,7 +56,7 @@ const EXCUSES := {
 		["I can hear your sandals, sweetheart.", ["\"I'm getting some fresh air.\"", "On your own? Outdoors? ...I won't say another word."], ["\"What sandals?\"", "They're the ones on your feet, hon."], ["\"Where are you going?\"", "Only out, sweetie. Go on, it's chilly."]]],
 	"z_wand": [
 		["It's YOU again.", ["\"I forgot to take a leaflet.\"", "...You can't go home without a leaflet. Go on."], ["\"I'm an exhibit.\"", "Then you're in the wrong case. Come along."], ["\"Are you closing already?\"", "We closed at SIX, Zib."]],
-		["Zib. It's ten at night.", ["\"There's a word spelled wrong on a sign.\"", "Not AGAIN. Go and see to it. Quietly."], ["\"Humans get up at night.\"", "And look where it's got them."], ["\"I only want to hold it.\"", "That's what you said about the stapler."]]],
+		["Zib. It's ten at night.", ["\"There's a word spelled wrong on a sign.\"", "Not again. Go and see to it. Quietly."], ["\"Humans get up at night.\"", "And look where it's got them."], ["\"I only want to hold it.\"", "That's what you said about the stapler."]]],
 }
 
 static var _step := ""
