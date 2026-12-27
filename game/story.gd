@@ -715,25 +715,7 @@ func _not_yet(k: String, id: String) -> bool:
 		await _case_talk([["Norb", s.amiss[id]]])
 		return true
 	if s.has("either") and id != s.at: G.looked["either_" + k] = 1
-	if s.has("hours") and (G.hour < s.hours[0] or G.hour > s.hours[1]):
-		g.lock()
-		await say("Norb", s.early)
-		right = 0
-		var i := await g.ask(["Wait here till it's %s" % _clock(s.wait), "Come back later"])
-		right = -1
-		g.hush()
-		if i == 1:
-			g.loose()
-			return true
-		await g.ui.fade(1.0, 0.6)
-		g.set_hour(float(s.wait), true)
-		await g.wait(0.4)
-		await g.ui.fade(0.0, 0.6)
-		g.loose()
-	return false
-
-
-func _clock(h: float) -> String: return "%d %s" % [(int(h) + 11) % 12 + 1, "in the morning" if h < 12.0 else "at night"]
+	return await Waits.stop(self, s)
 
 
 func _case(k: String) -> void:
@@ -973,6 +955,7 @@ func look(id: String) -> void:
 	var q: Dictionary = g.place.things[id]
 	if q.has("door") and q.door.lock != "":
 		Sound.play("locked")
+		if await Waits.door(self, id): return
 		g.bark(q.door.lock)
 		return
 	if G.hero != "Norb":
@@ -1179,7 +1162,7 @@ func case_id() -> String:
 	var n := Cases.next(G.follow) if G.follow != "" and cases_open() and Dreams.on == "" else {}
 	if n.is_empty() or case_wait(G.follow) != "": return ""
 	if n.has("amiss") and not g.robot and G.place == n.get("place", "pudding") and _tried(G.follow, n) < 2 and _beside(n.at): return "" # he's in the room, looking for it. The arrow's back once he's been wrong twice
-	return _way(n.get("place", "pudding"), n.at)
+	return Waits.stand_in(g.place, _way(n.get("place", "pudding"), n.at))
 
 
 ## The town's one big place: from the other end of it, he still needs to be shown the way home.
@@ -1206,7 +1189,7 @@ func case_wait(k: String) -> String:
 func case_hint(k: String) -> String:
 	var why := case_wait(k)
 	var n := Cases.next(k)
-	return why if why != "" else str(n.get("hint", "")) + (Controls.words(" Needs the camera: {photo}, close up.") if n.has("snap") else "")
+	return why if why != "" else str(n.get("hint", "")) + Aim.note(n) + Waits.note(g, n)
 
 
 ## The way to something in another place, if he knows it by now: [the place, the thing], or nothing if he'd have to find his own way.

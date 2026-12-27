@@ -2020,15 +2020,17 @@ func photo() -> void:
 	if story.no_camera():
 		bark(Fresh.of(["The camera's under the cow. I can't get to it without getting to all of me.", "I'm a cow. Cows don't take pictures. They only look like they're about to."] if story.now.id in ["cow47", "lanyard", "records"] else ["The camera's at reception. In a little tray, with my keys.", "They took my camera. They gave me a ticket for it. It's got nine digits."]))
 		return
+	var want := Aim.near(self) # what a mission's asked for comes before anything he only happens to be nearer to
+	var up := Aim.high(self, want)
+	if up != Vector3.ZERO and Lens.missing(self, Cases.next(G.follow)): return
 	lock()
 	norb.pose = "hold"
 	await wait(0.25)
 	Sound.play("camera")
 	snap_flash()
 	var hit := ""
-	var far := Aim.NEAR
+	var far := Aim.NEAR * Lens.zoom()
 	var at := Vector3.ZERO
-	var want := Aim.near(self) # what a mission's asked for comes before anything he only happens to be nearer to
 	if want != "":
 		hit = want
 		at = Aim.spot(self, want)
@@ -2049,7 +2051,7 @@ func photo() -> void:
 	norb.visible = false # he's behind the camera, and it's all white anyway
 	await get_tree().process_frame
 	await get_tree().process_frame
-	var im := Photos.look(stage, at if hit != "" else them.position if them else norb.position)
+	var im: Image = await Lens.look(stage, at + up) if up != Vector3.ZERO else Photos.look(stage, at if hit != "" else them.position if them else norb.position)
 	norb.visible = locker == "" # through the slats, he's still in there
 	var new := hit != "" and Photos.tex(hit) == null
 	if im:
