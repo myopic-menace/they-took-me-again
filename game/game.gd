@@ -2016,6 +2016,7 @@ func photo() -> void:
 	if story.no_camera():
 		bark(Fresh.of(["The camera's under the cow. I can't get to it without getting to all of me.", "I'm a cow. Cows don't take pictures. They only look like they're about to."] if story.now.id in ["cow47", "lanyard", "records"] else ["The camera's at reception. In a little tray, with my keys.", "They took my camera. They gave me a ticket for it. It's got nine digits."]))
 		return
+	if await SdDesk.photo(self): return # one for the paper: he looks through it
 	lock()
 	norb.pose = "hold"
 	await wait(0.25)
