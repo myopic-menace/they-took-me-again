@@ -206,7 +206,7 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 				for z: float in [-0.7, 0.7]:
 					m.bar(v(x, 0, z), v(x, 2.3, 0), 0.04, Color("5a88a0"))
 			m.bar(v(-1.3, 2.3, 0), v(1.3, 2.3, 0), 0.045, Color("5a88a0"))
-			for x: float in [-0.6, 0.6]:
+			for x: float in ([] if o.has("bare") else [-0.6, 0.6]): # TryIt hangs seats that move
 				for dx: float in [-0.2, 0.2]:
 					m.bar(v(x + dx, 2.3, 0), v(x + dx, 0.5, 0), 0.01, STEEL, 0, 0, 4)
 				m.box(v(x, 0.5, 0), v(0.46, 0.04, 0.2), BLACK)

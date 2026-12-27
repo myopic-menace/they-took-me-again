@@ -343,7 +343,7 @@ static func _grounds(p: Place, id: String, x: int, z: int, yard := Rect2i()) -> 
 			_yard(p, id, x, z, {"c": "7a9ab0"}, yard)
 			p.put("cv_flag", x + 12.6, z + 14.0, 0, {"c": "3a6a9a"})
 			p.put("cv_court", x + 22.0, z + 14.0, 0, {}, {"free": true})
-			p.put("swing", x + 4.6, z + 15.4)
+			p.put("swing", x + 4.6, z + 15.4, 0, {"bare": 1})
 			p.put("hoop", x + 30.0, z + 12.6, 0)
 			p.put("bench", x + 9.0, z + 12.0, 0)
 			for k: float in [2.0, 8.6]: p.put("tree", x + k, z + 17.4, 0, {"n": int(k), "s": 0.8})
