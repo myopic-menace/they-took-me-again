@@ -262,7 +262,7 @@ func fill() -> void:
 	var night: bool = Hours.dark(g._light_to)
 	for who: String in WHO:
 		var w: Dictionary = WHO[who]
-		if w.in != place.key or (night and w.get("day", false)) or not _about(who):
+		if w.in != place.key or not _waits(who) and (night and w.get("day", false) or not _about(who)):
 			continue
 		var at := Vector3(w.at[0], 0, w.at[1]) if w.has("at") else _stop(who)
 		_join(who, were.get(who, place.nearest_free(at)))
@@ -293,6 +293,10 @@ func _join(who: String, at: Vector3) -> void:
 	crew.append({"p": p, "who": who, "w": w, "path": PackedVector3Array(), "wait": randf() * 6.0, "said": randf() * 10.0, "with": 0.0, "last": at})
 
 
+## Whether he's been told where to find them, and they're not to be anywhere else till he has.
+func _waits(who: String) -> bool: return place != null and place.key == "pudding" and Clients.spot(who) != Vector3.INF
+
+
 ## Whether somebody's out at this hour, or he needs them to be.
 func _about(who: String) -> bool:
 	var q: Array = WHO[who].get("out", [])
@@ -308,10 +312,12 @@ func _up(kind: String, night: bool) -> bool:
 
 ## The street changes over as it gets late, or early. Nobody comes or goes where he can see it.
 func _change_over() -> void:
+	for who: String in WHO:
+		if WHO[who].in == place.key and not place.folk.has(who) and _waits(who) and (g.robot or _stop(who).distance_to(g.norb.position) > 15.0 and not place.seen(_stop(who))): _join(who, place.nearest_free(_stop(who)))
 	if g.robot or not Hours.going(g) or not Hours.whole(): return
 	var me := g.norb.position
 	for c: Dictionary in crew.duplicate():
-		if _about(c.who) or not is_instance_valid(c.p) or c.p.position.distance_to(me) < 15.0 or place.seen(c.p.position): continue
+		if _about(c.who) or _waits(c.who) or not is_instance_valid(c.p) or c.p.position.distance_to(me) < 15.0 or place.seen(c.p.position): continue
 		crew.erase(c)
 		place.drop(c.who)
 	for who: String in WHO:
@@ -333,8 +339,7 @@ func _change_over() -> void:
 
 
 func _stop(who: String) -> Vector3:
-	var there := Clients.spot(who) # somebody he's been told where to find waits there
-	if there != Vector3.INF and place.key == "pudding": return there
+	if _waits(who): return Clients.spot(who)
 	var l: Array = WHO[who].get("goes", GOES.get(place.key, []))
 	if l.is_empty():
 		var v: Array = place.spots.values()
