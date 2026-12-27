@@ -816,7 +816,7 @@ func addresses() -> void:
 				if s in str(q.get("hint", "")) and not s in said and not names.any(func(b: String) -> bool: return b != s and b in str(q.hint)): bad_.append("%s: \"%s\" but it's %s" % [c.id, q.hint, said])
 	check(bad_.is_empty(), "every case in town has an address, and the hint agrees: " + "\n".join(bad_))
 	var known: GDScript = load("res://tests/known.gd")
-	var old: Array = known.wrong(known.live(g.place))
+	var old: Array = known.wrong(known.live(g.place)) + known.astray(known.away(g.place))
 	check(old.is_empty(), "and it's written down for when he's in the basement (if not, run known.tscn with --write): " + "\n".join(old))
 	var town: Place = g.places.pudding
 	var ids := Cases.LIST.map(func(c: Dictionary) -> String: return c.id).filter(func(k: String) -> bool: return Track.where(k) == "pudding" and not str(Cases.next(k).at).begins_with("@")) # people go for walks

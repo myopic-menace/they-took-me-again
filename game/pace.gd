@@ -26,6 +26,10 @@ const DRY := 420.0 # and when nothing's turned up for this long, the next one do
 const AHEAD := 3 # as long as it's no more than this many short of them
 const PICK := 5 # the next case is one of the next few in line: whichever's least like what he's just done, and what he's got waiting
 const AFIELD := 2 # how many that go to the other end of town can wait at once. The rest are kept for later
+const STEPS := 12 # the first this many each take him a little farther than the last: the street outside, then one over, and so on
+const FIRST := 30.0 # meters from the front door, for the very first
+const STRIDE := 9.0 # and how much farther, each time
+const SETTLED := 3 # and nothing's across town until he's closed this many
 const QUIET := 20.0 # and it waits for a real gap, so that notices don't come one on top of another
 
 ## What isn't in extras/, and has to be told some time.
@@ -156,13 +160,16 @@ static func _change(l: Array, had: Array) -> Dictionary:
 	var low := 9999
 	var last: Array = (box().get("last", []) as Array).map(Cases.find)
 	var out := had.filter(far).size()
-	var few: Array = l.slice(0, PICK)
-	if out == 0 and not few.any(far): few += l.filter(far).slice(0, 1) # there's always a reason to cross town, if there's one left
+	var nth := Cases.closed() + had.size()
+	var early := nth < STEPS
+	var few: Array = l if early else l.slice(0, PICK)
+	if not early and out == 0 and not few.any(far): few += l.filter(far).slice(0, 1) # there's always a reason to cross town, if there's one left
 	for c: Dictionary in few:
 		var n := 0
 		for b: Dictionary in had: n += alike(c, b)
 		for i in last.size(): n += alike(c, last[i]) * (2 if i == last.size() - 1 else 1)
-		if far(c): n += -8 if out == 0 else 0 if out < AFIELD else 8 # it's a big town, and he's been hanging around the house. But there aren't many of them, and they've got to last
+		if early: n += off_by(c, FIRST + STRIDE * nth) + mini(l.find(c) / 3, 4) + (20 if far(c) and Cases.closed() < SETTLED else 0)
+		elif far(c): n += -8 if out == 0 else 0 if out < AFIELD else 8 # it's a big town, and he's been hanging around the house. But there aren't many of them, and they've got to last
 		if n < low:
 			low = n
 			best = c
@@ -170,18 +177,21 @@ static func _change(l: Array, had: Array) -> Dictionary:
 
 
 const FAR := 120.0 # meters from the front door
-static var _where := {} # how far from there each thing in town is, kept for when he's somewhere else
+
+## How far from there a case ever takes him in town, or 0 if it's all somewhere else. It's written down, for when he's down in the basement.
+static func reach(c: Dictionary) -> float:
+	var most := 0.0
+	for q: Dictionary in c.get("stops", []) + [c]:
+		if q.get("place", "pudding") == "pudding": most = maxf(most, float(Known.AWAY.get((q.get("at", "") as String).trim_prefix("pudding:"), 0.0)))
+	return most
+
+
+## How badly a case fits, when it ought to go about that far. One that's somewhere else altogether neither helps nor hurts.
+static func off_by(c: Dictionary, want: float) -> int: return 5 if reach(c) == 0.0 else roundi(absf(reach(c) - want) / 8.0)
+
 
 ## Whether it takes him to the other end of town.
-static func far(c: Dictionary) -> bool:
-	if c.is_empty(): return false
-	var p: Place = Game.me.place if Game.me else null
-	for q: Dictionary in c.stops:
-		if q.get("place", "pudding") != "pudding": continue
-		var at: String = (q.at as String).trim_prefix("pudding:")
-		if p != null and p.key == "pudding" and p.things.has(at) and p.spots.has("porch"): _where[at] = (p.things[at].at as Vector3).distance_to(p.spots["porch"])
-		if float(_where.get(at, 0.0)) > FAR: return true
-	return bool(c.get("far", false)) # for one whose things only turn up once it's begun
+static func far(c: Dictionary) -> bool: return reach(c) > FAR or bool(c.get("far", false)) # some say so themselves, if their things only turn up once it's begun
 
 
 ## Which case he's just closed, for the next one to be a change from.
