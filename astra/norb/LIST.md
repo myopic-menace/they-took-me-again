@@ -15,14 +15,14 @@ Source: main at 23d65fda9b0b936cb5b26a9660cdf95a4add095a. All portraits are 1024
 
 ## Fedoras and trilbies
 
-- [ ] `hat-dayfedora.png` — The Day Fedora: Cream. For weddings, boats, and lying. (game/loot.gd)
-- [ ] `hat-camofedora.png` — The Camo Fedora: I put it down once. It took me a week. (game/loot.gd)
-- [ ] `hat-denimfedora.png` — The Denim Fedora: It's got a pocket. On the hat. (game/loot.gd)
-- [ ] `hat-doublefedora.png` — The Double Fedora: A fedora, with a fedora on. For when one brim's not ENOUGH brim. (game/loot.gd)
-- [ ] `hat-leopardfedora.png` — The Leopard Fedora: Somebody's aunt is missing this. (game/loot.gd)
-- [ ] `hat-hivisfedora.png` — The Safety Fedora: You can see it from space. I asked. (game/loot.gd)
-- [ ] `hat-tenderfedora.png` — The Breaded Fedora: Buttermilk. Panko. Three hundred and fifty degrees. Do not wear near raccoons. (game/loot.gd)
-- [ ] `hat-pizzafedora.png` — The Corrugated Fedora: Handmade, from one extra large pepperoni. It's still a bit warm. (game/loot.gd)
+- [x] `hat-dayfedora.png` — The Day Fedora: Cream. For weddings, boats, and lying. (game/loot.gd)
+- [x] `hat-camofedora.png` — The Camo Fedora: I put it down once. It took me a week. (game/loot.gd)
+- [x] `hat-denimfedora.png` — The Denim Fedora: It's got a pocket. On the hat. (game/loot.gd)
+- [x] `hat-doublefedora.png` — The Double Fedora: A fedora, with a fedora on. For when one brim's not ENOUGH brim. (game/loot.gd)
+- [x] `hat-leopardfedora.png` — The Leopard Fedora: Somebody's aunt is missing this. (game/loot.gd)
+- [x] `hat-hivisfedora.png` — The Safety Fedora: You can see it from space. I asked. (game/loot.gd)
+- [x] `hat-tenderfedora.png` — The Breaded Fedora: Buttermilk. Panko. Three hundred and fifty degrees. Do not wear near raccoons. (game/loot.gd)
+- [x] `hat-pizzafedora.png` — The Corrugated Fedora: Handmade, from one extra large pepperoni. It's still a bit warm. (game/loot.gd)
 - [ ] `hat-woolfedora.png` — The Knitted Fedora: Mom made it. She says it's a hat, hon, not a "statement". (game/loot.gd)
 - [ ] `hat-goofedora.png` — The Goo Fedora: It's alive. It LIKES me. (game/loot.gd)
 - [ ] `hat-moonfedora.png` — The Crater Fedora: One small brim for man. (game/loot.gd)
