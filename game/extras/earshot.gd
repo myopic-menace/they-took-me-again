@@ -36,15 +36,17 @@ static var _room := -9 # the room he was in, and the ones out of _here that can 
 static var _now: Array = []
 static var _wet := 0.0 # how near the water is, looked at now and then
 static var _again := 0
+static var _at := {} # where the things he hears are, so that each is heard from its own side
 
 
 ## Every frame, and while he's talking as well: a fountain doesn't stop to listen.
 static func listen(g: Game) -> void:
 	if Sound.quiet: return
-	var say := func(id: String, n: String, db: float, pitch: float) -> void: Sound.layer(id, n, db, pitch)
+	var say := func(id: String, n: String, db: float, pitch: float) -> void: Sound.layer(id, n, db, pitch, Sound.side(_at[id]) if _at.has(id) else 0.0)
 	var m: Mini = g.game_on if is_instance_valid(g.game_on) else null
 	if m != null and not m.page_only:
 		var s := Ambience.game(m)
+		if s != "here": _at.clear()
 		if s != "here": return pictured(m, s, say) # it's somewhere else, and so are its sounds
 	hear(g.place, g.norb.position, g.hour, g.life.cars, say)
 
@@ -91,6 +93,7 @@ static func hear(p: Place, me: Vector3, hour: float, cars: Array, say: Callable)
 		if k <= 0.0 or k <= float(best.get(q[0], [0.0])[0]) or (not p.things.has(q[6]) if q[7] == null else not is_instance_valid(q[7])): continue
 		best[q[0]] = [k, q]
 	for n: String in best:
+		_at["near_" + n] = best[n][1][5]
 		say.call("near_" + n, n, float(best[n][1][2]) + fades(best[n][0]) - (9.0 if p.sky and r >= 0 and not best[n][1][4] else 0.0), float(best[n][1][3]))
 	if p.sky and r < 0: _outside(p, me, hour, say)
 	var loud := 0.0
@@ -100,6 +103,7 @@ static func hear(p: Place, me: Vector3, hour: float, cars: Array, say: Callable)
 		var k := near(me, c.n.position, CARRIES) * clampf(0.35 + float(c.v) * 0.11, 0.0, 1.0)
 		if k > loud:
 			loud = k
+			_at["car"] = c.n.position
 			fast = c.v
 	if loud > 0.0: say.call("car", "car", -7.0 + fades(loud) - (10.0 if p.inside >= 0 else 0.0), clampf(0.7 + fast * 0.05, 0.7, 1.2))
 	if Bike.on and Bike.speed > 0.4: say.call("wheels", "wheels", -14.0 + fades(clampf(Bike.speed / 7.0, 0.0, 1.0)), clampf(0.5 + Bike.speed * 0.09, 0.5, 1.4))
@@ -123,6 +127,7 @@ static func _outside(p: Place, me: Vector3, hour: float, say: Callable) -> void:
 		var r := Rect2(Streets.GROUNDS[id][0])
 		var on := Vector2(me.x, me.z).clamp(r.position, r.end)
 		var k := near(me, Vector3(on.x, 0, on.y), 16.0)
+		_at["works"] = Vector3(on.x, 0, on.y)
 		if k > 0.0: say.call("works", "press", -15.0 + fades(k), WORKS[id])
 
 
