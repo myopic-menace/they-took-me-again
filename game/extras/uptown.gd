@@ -381,7 +381,7 @@ static func _shop(s: Story, n: int) -> void:
 		g.bark("I've got two hands and a robe pocket. They're full. I've got to give something to somebody first.")
 		return
 	var o: Array = []
-	for q: Array in l: o.append("%s ($%d)" % [q[1], q[2]])
+	for q: Array in l: o.append("%s ($%d%s)" % [q[1], q[2], Purse.short(q[2])])
 	g.lock()
 	await g.say("Norb", "Aisle %d. I've got $%d. Let's see what they WANT me to want." % [n, Purse.cash()])
 	var i := await g.ask(o + ["(Just looking)"])

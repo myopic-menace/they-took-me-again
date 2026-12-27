@@ -102,6 +102,7 @@ static func place(key: String, p: Place) -> void:
 
 ## In some parts of the story the clock stands still, and nobody shuts on him by day (Hours.trading).
 static func open(id: String) -> bool:
+	if Gear.wanted(id) and (not AfterHours.on() or G.hour >= 6.5 and G.hour < 20.5): return true # the story needs something from there. At night he can wait at the door
 	return Hours.trading(info(id).hours[0], info(id).hours[1])
 
 
@@ -257,7 +258,7 @@ static func buy(s: Story, thing: String) -> void:
 	if Lair.has(thing):
 		g.bark("I've got mine. It's at home, being LOOKED at.")
 		return
-	if await pick(g, ["Norb", "%s It's $%d. (He's got $%d.)" % [info(id).wants, PRICES[thing], Purse.cash()]], ["Buy it: $%d" % PRICES[thing]], "(Keep looking at it)") < 0: return
+	if await pick(g, ["Norb", "%s It's $%d. (He's got $%d.)" % [info(id).wants, PRICES[thing], Purse.cash()]], ["Buy it: $%d%s" % [PRICES[thing], Purse.short(PRICES[thing])]], "(Keep looking at it)") < 0: return
 	if await short(s, id, PRICES[thing], q[1]): return
 	Lair.sub("own")[thing] = true
 	Sound.play("win")

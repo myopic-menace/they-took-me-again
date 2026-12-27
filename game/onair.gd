@@ -312,7 +312,10 @@ class Dial extends Mini:
 			middle(r.get_center() + Vector2(0, 30), ["...shhhkkk...", "...kkkssshhh...", "...ssskkkrrr..."][int(t * 2.0) % 3], 24, UI.DIM, Kit.pc)
 		# the logbook
 		var p := Rect2(area.position + Vector2(550, 176), Vector2(300, 300))
-		draw_rect(p, Color("efe8d2"))
+		Filing.sheet(self, p, Filing.PAPER.darkened(0.07), 0.012)
+		Filing.sheet(self, p)
+		Filing.ruled(self, p.position + Vector2(12, 48), 276, 15, 17)
+		Filing.tape(self, p.position + Vector2(150, 1), -0.03)
 		text(p.position + Vector2(14, 26), "LOGBOOK  %d/%d" % [OnAir.found(), OnAir.STATIONS.size()], 20, Color("a83028"), Kit.bold)
 		text(p.position + Vector2(178, 26), Airwaves.tally(), fit(Kit.hand, Airwaves.tally(), 17, 112), Color("2a7a4a"), Kit.hand)
 		for i in OnAir.STATIONS.size():

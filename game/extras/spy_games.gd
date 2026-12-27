@@ -55,6 +55,8 @@ class Decode extends Mini:
 	var bad := 0.0
 	var rest := 0.0
 
+	func teach() -> Array: return ["Every letter's been moved along the alphabet.", "Turn the ring till the marked word is a real word.", "Each word's been moved by a different amount."]
+
 	func begin() -> void:
 		words = (o.msg as String).split(" ")
 		for w: String in words:

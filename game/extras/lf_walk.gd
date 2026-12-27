@@ -2,7 +2,7 @@ class_name Walks
 extends RefCounted
 ## How people get along the sidewalks of the new streets. There are only ever a few, near him, and they come and go where he can't see it.
 ## Somebody walks along one side of a street till there's a corner, and then goes straight over, turns, or crosses to the other side.
-## They look before they cross, and cars stop for them as well (see lf_traffic.gd). Traffic.tick() calls step(), so they carry on
+## They look before they cross, and cars stop for them as well (see lf_traffic.gd). Traffic.run() calls step(), so they carry on
 ## while he's talking to somebody else.
 
 const FAR := 46.0 # somebody this far off has gone home
@@ -309,7 +309,7 @@ static func try_out(g: Game) -> void:
 		g.norb.position = p.nearest_free(at)
 		var had := {}
 		for i in 60 * 30:
-			Traffic.tick(g, 1.0 / 30.0)
+			Traffic.run(g, 1.0 / 30.0)
 			most = maxi(most, _out.size())
 			for w: Dictionary in _out:
 				if had.has(w.who): moved += had[w.who].distance_to(w.p.position)

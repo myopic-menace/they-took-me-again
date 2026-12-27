@@ -238,7 +238,9 @@ static func _somewhere(g: Game) -> Array:
 
 # ---------------------------------------------------------------- every frame. life.gd calls it, so they don't stop while he's talking
 
-static func tick(g: Game, dt: float) -> void:
+## Not called "tick": extras.gd calls every one of those as well, so the cars and the people went twice as fast until he talked to
+## somebody, and cars from town turned up in other places.
+static func run(g: Game, dt: float) -> void:
 	var p := g.place
 	Walks.step(g, dt)
 	TownParade.step(g, dt)

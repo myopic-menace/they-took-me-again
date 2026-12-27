@@ -182,6 +182,8 @@ class Session extends Mini:
 	var rest := 0.0
 	var gone := -1 # whose tail stopped
 
+	func teach() -> Array: return ["Say yes or no to each motion.", "Lean one way first. The dots show who it matters to.", "Keep all four tails going. If one stops, it's over."]
+
 	func begin() -> void:
 		tails = tails.map(func(v: float) -> float: return v + (1.0 if Settings.easy else 0.0))
 		shown_ = tails.duplicate()
