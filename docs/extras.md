@@ -95,3 +95,5 @@ Hold it still for tests and pictures with `Seasons.hold = 2.7`.
   the thing itself a glow of 0.02 or more, which snow doesn't settle on. `Seasons.white(place)` says whether there's any about.
   Paint roads with pattern 7 whichever way they go: the ground works out which way the tire tracks run.
 - Nothing he needs should wait for one season, and nobody says what month it is: some cases do, and they'd disagree.
+
+Anything that makes Norb slower goes through `needs.gd`: a row in `Needs.SLOW` and a line in `Needs.has`. The worst one counts and they never add up, so he's never slower than the smallest number there. What makes him faster stays in `Traits.pace`.

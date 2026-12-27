@@ -1,13 +1,15 @@
 class_name Moods
 extends RefCounted
 ## What's up with him: the little squares in the top right corner, what each one does, and what gets rid of it.
-## All of them are small, and none of them can stop him getting anywhere. What it says is in WHAT, and how much is just under it.
+## All of them are small but being out of fizz (needs.gd), and none of them can stop him getting anywhere. What it says is in WHAT, and how much is just under it.
 
 const READ := 8.0 # seconds the small print stays, when one turns up
 ## id: [what it does, what clears it]. Short: it has to fit in the corner, too.
 const WHAT := {
-	"fizz": ["Soon he can't run.", "Buy food, or eat some."],
-	"dry": ["Eat, drink or take a break.", ""],
+	"fizz": ["Soon he's slow and can't run.", "Buy food, or eat some."],
+	"dry": ["Eat or drink something.", "Or stand still a while."],
+	"tired": ["Yawns, and walks slower.", "Lie down, or find a bench."],
+	"rested": ["Fizz lasts longer.", "Till this evening."],
 	"sun": ["Running uses more fizz.", "Go indoors."],
 	"damp": ["Running uses less fizz.", "Dries off indoors."],
 	"nerve": ["Explaining is slower.", "Rest at home, or eat."],
@@ -60,8 +62,10 @@ static func small(id: String, between := " ") -> String:
 ## What he's got just now: [id, name, colour, glyph].
 static func now(g: Game) -> Array:
 	var l: Array = []
-	if G.fizz <= 0.05: l.append(["dry", "Out of fizz: can't run", "6fbf5f", "F"])
+	if Needs.dry or G.fizz <= Needs.EMPTY: l.append(["dry", "Out of fizz: slow, can't run", "6fbf5f", "F"])
 	elif G.fizz < 0.45: l.append(["fizz", "Low on fizz" if G.fizz > 0.2 else "Nearly out of fizz", "6fbf5f", "F"])
+	if Needs.has("tired"): l.append(["tired", "Tired: slow", "8a9ae8", "Z"])
+	elif Needs.rested(): l.append(["rested", "Slept well", "8a9ae8", "Z"])
 	if on("sun"): l.append(["sun", "Mild sun exposure" if G.sun < 0.65 else ("Sun exposure" if G.sun < 0.95 else "Medium rare"), "e8a040", "S"])
 	if on("damp"): l.append(["damp", "Damp" if g._damp < 0.6 else ("Moist" if g._damp < 0.95 else "Soggy, below the hat"), "6a9ad8", "W"])
 	if on("nerve"): l.append(["nerve", "Socially tired" if G.nerve > 0.3 else "Peopled out", "c86ad0", "N"])

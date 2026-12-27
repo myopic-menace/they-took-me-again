@@ -962,7 +962,7 @@ func moods() -> void:
 	g._damp = 0.0
 	for k: String in ["pants", "hat"]: G.looks.erase(k)
 	G.fizz = 0.0
-	check(not row.call("dry").is_empty() and "can't run" in row.call("dry")[1], "out of fizz says he can't run")
+	check(not row.call("dry").is_empty() and "slow, can't run" in row.call("dry")[1], "out of fizz says he's slow and can't run")
 	G.fizz = 0.3
 	check(not row.call("fizz").is_empty() and row.call("dry").is_empty(), "low on fizz is only a warning")
 	G.fizz = 1.0
@@ -1562,6 +1562,31 @@ func winded() -> void:
 			check(going > 4.2, "level %d: with %s going on he doesn't tire, %.2f" % [k, what, going])
 			await frames(4)
 			await undisturbed.call()
+	await undisturbed.call()
+	var walks: Array = []
+	for f: float in [1.0, 0.0]: # out of fizz he's slow, he can't run, and it doesn't come back till he stops
+		Wind.reset()
+		G.fizz = f
+		if f == 0.0: Input.action_press("g_run")
+		var top := 0.0
+		var quiet := 0
+		stick(Vector2(1, 0))
+		for i in 240:
+			g.norb.position = at
+			await frames(1)
+			quiet = 0 if g.busy else quiet + 1
+			if g.busy and i % 10 == 0: await press(JOY_BUTTON_A)
+			stick(Vector2(1, 0))
+			if quiet > 60: top = maxf(top, g.norb.speed)
+		walks.append(top)
+		Input.action_release("g_run")
+	check(walks[1] > 1.5 and walks[1] < walks[0] * 0.75, "out of fizz he walks slower: %.2f, not %.2f" % [walks[1], walks[0]])
+	check(Needs.dry and Moods.now(g).any(func(m: Array) -> bool: return m[0] == "dry"), "and it's up in the corner")
+	stick(Vector2.ZERO)
+	await undisturbed.call()
+	await frames(60 * 17)
+	check(not Needs.dry, "standing still a while is enough to go on: %.2f" % G.fizz)
+	G.fizz = 1.0
 	Settings.level = was
 	Wind.reset()
 	G.save(true)

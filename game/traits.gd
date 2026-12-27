@@ -92,7 +92,7 @@ static func pace(run: bool, sneaking: bool) -> float:
 
 
 static func thirst() -> float:
-	return (0.5 if has("camel") else 1.0) * (1.6 if has("thirsty") else 1.0) * Snacks.k("thirst")
+	return (0.5 if has("camel") else 1.0) * (1.6 if has("thirsty") else 1.0) * Snacks.k("thirst") * Needs.thirst()
 
 
 static func people() -> float:
@@ -104,7 +104,7 @@ static func noticed() -> float:
 
 
 static func bores() -> float:
-	return (1.35 if has("lecturer") else 1.0) * (1.0 + level("explain") * 0.05) * Snacks.k("bores") * Moods.bores()
+	return (1.35 if has("lecturer") else 1.0) * (1.0 + level("explain") * 0.05) * Snacks.k("bores") * Moods.bores() * Needs.bores()
 
 
 static func food() -> float:
