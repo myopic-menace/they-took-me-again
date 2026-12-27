@@ -1316,6 +1316,11 @@ func _process(dt: float) -> void:
 		elif not g.place.spots.has(to) and not g.story._busy_enter: # still on the way there
 			fail("no such thing: %s in %s" % [to, G.place])
 		return
+	var shut := AfterHours.opens(AfterHours.behind(g.place, to))
+	if shut >= 0.0: # he waits at the door till it opens
+		Hours.skip(g, shut)
+		AfterHours.settle(g)
+		return
 	var q: Dictionary = g.place.things[to]
 	if g._in_reach(to) < 90.0:
 		if (id == "lecture" and to == g.story.goal_id() and to == "@Brad") or g.story.now.get("hold", "") == to:
