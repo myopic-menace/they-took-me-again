@@ -343,6 +343,7 @@ static func _props(p: Place, id: String) -> void:
 		"motel":
 			_n["sign"] = _prop(p, "dk_sign", SIGN)
 			_n["end"] = _prop(p, "dk_end", SIGN)
+			for k: String in ["sign", "end"]: p.goes_with(_n[k], p._whose.get(Vector2i(floori(SIGN.x), floori(SIGN.z)), "")) # it's on the front of the motel
 
 
 static func _prop(p: Place, kind: String, at: Vector3) -> Node3D:
