@@ -1748,6 +1748,13 @@ func _sort_part(n: Node) -> void:
 	_claim(n, id)
 
 
+## Something put on a building later on. It goes down with it, and comes up with it.
+func goes_with(n: Node3D, id: String) -> void:
+	if not _parts.has(id): return # it's all being gathered up yet
+	_claim(n, id)
+	if _round.has(id): _swap(id, true)
+
+
 func _claim(n: Node, id: String, up := false) -> void: # `up` is for what's on the roof
 	_built[n] = true
 	if n is Label3D: _parts[id][1].append([n, false])

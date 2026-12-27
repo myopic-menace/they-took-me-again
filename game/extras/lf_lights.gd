@@ -68,6 +68,7 @@ static func settle(p: Place, at: Vector3, all := false) -> void:
 		if on and q[3] == null:
 			q[3] = _panes(q[0], q[2])
 			p.add_child(q[3])
+			p.goes_with(q[3], q[0])
 			BigDay.pane(q[3])
 			if not all: return # one at a time
 		if q[3] != null: q[3].visible = on
