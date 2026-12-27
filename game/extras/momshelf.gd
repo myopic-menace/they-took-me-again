@@ -35,6 +35,9 @@ const THINGS := {
 	"sd_career": ["A Permission Slip", "He needed a parent or guardian. I'd signed it before he finished asking.", "She should've READ it. It could've been anything."],
 	"sd_inch": ["The Good Yardstick", "This one's for best. The one for pants is in my sewing box, and it stays there.", "It's perfect. It's exactly as long as it is."],
 	"sd_sample": ["A Fan Letter", "He asked me if I'd ever met a John Sample. I said, \"Eat your peas, hon.\"", "He's the only one who ever wrote. He knew it was cold."],
+	"sd_noon": ["A Garden Spoon", "I've still got the note Miss Mott sent home. \"He was very good. He leaned.\"", "You knew? You've known since 1992?"],
+	"sd_mine": ["A Lump Of Coal", "I tried to light it. It's the sports section.", "It's the finest fake coal I've ever seen. They used glue."],
+	"sd_eyes": ["A Thermos Cup", "It's Morris's. He says Norbert was never there, and that he left it behind.", "I wasn't. I did."],
 	"sd_him": ["A Folded Note", "I've never seen this before in my life.", "She's never seen it before in her life. ...She underlined it."],
 	"sd_shovel": ["A Pie Box, Flat", "It was in his coat, and it was soaking wet. He says it's part of a wall.", "It's load bearing."],
 	"sd_likeness": ["A Carrot", "I went to put it in the stew, and he said it was somebody's nose.", "It's EVIDENCE of a nose."],
@@ -203,9 +206,10 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 	m.box(Vector3(0, 0.72, -0.15), Vector3(1.74, 1.4, 0.03), wood.darkened(0.25))
 	for y: float in [0.1, 0.55, 1.0, 1.45]: m.box(Vector3(0, y, 0), Vector3(1.82 if y > 1.4 else 1.72, 0.045, 0.34 if y > 1.4 else 0.31), wood.lightened(0.08))
 	var i := 0
+	var row := maxi(10, ceili(THINGS.size() / 3.0)) # ten on each, or closer together once there are more than 30
 	for id: String in o.get("has", []): # from the top, as they come
 		if not THINGS.has(id): continue
-		m.at(Vector3(-0.756 + (i % 10) * 0.168, 1.025 - (i / 10) * 0.45, 0.0)) # ten on each, so it holds 30
+		m.at(Vector3(-0.756 + (i % row) * 1.512 / (row - 1), 1.025 - (i / row) * 0.45, 0.0))
 		_thing(m, id)
 		m.box(Vector3(0, 0.03, 0.125), Vector3(0.13, 0.055, 0.008), Color("f6f0de"))
 		i += 1
@@ -250,6 +254,9 @@ static func _thing(m: Kit.Mesher, id: String) -> void:
 		"sd_likeness": m.at(Vector3(-0.09, 0.03, 0), Vector3(0, 0, -86)).cyl(Vector3.ZERO, 0.035, 0.004, 0.2, Color("f08a2a"), 0, 0, 10).at().bar(Vector3(-0.09, 0.03, 0), Vector3(-0.14, 0.07, 0), 0.008, Color("5a9a4a"))
 		"sd_nine14": m.cyl(Vector3(0, 0, 0), 0.03, 0.03, 0.05, Color("b8bcc0"), 0, 0, 10).cyl(Vector3(0, 0.05, 0), 0.028, 0.028, 0.07, Color("d8f0f0"), 0, 0.15, 10).cyl(Vector3(0, 0.12, 0), 0.03, 0.03, 0.05, Color("b8bcc0"), 0, 0, 10)
 		"sd_cord": m.cyl(Vector3.ZERO, 0.02, 0.02, 0.05, Color("b8bcc0"), 0, 0, 8).ball(Vector3(0, 0.1, 0), Vector3(0.045, 0.06, 0.045), Color("ffe9a8"), 0, 0.7, 6, 10)
+		"sd_noon": m.bar(Vector3(0.03, 0.02, 0), Vector3(-0.02, 0.2, 0), 0.01, steel).ball(Vector3(-0.034, 0.25, 0), Vector3(0.036, 0.055, 0.015), steel).ball(Vector3(0.03, 0.02, 0), Vector3(0.05, 0.03, 0.05), Color("6a9450"))
+		"sd_mine": m.ball(Vector3(0, 0.07, 0), Vector3(0.085, 0.07, 0.075), Color("1c1c22"), 13, 0, 4, 6).box(Vector3(0.02, 0.09, 0.066), Vector3(0.06, 0.035, 0.012), Color("d8d0b8"))
+		"sd_eyes": m.cyl(Vector3.ZERO, 0.05, 0.062, 0.11, Color("c83a2a"), 0, 0, 12).cyl(Vector3(0, 0.1, 0), 0.052, 0.052, 0.012, Color("3a2418"), 0, 0, 12)
 		"sd_him": m.box(Vector3(0, 0.07, 0.02), Vector3(0.16, 0.13, 0.01), paper).box(Vector3(0, 0.07, -0.02), Vector3(0.16, 0.13, 0.01), paper.darkened(0.12))
 
 

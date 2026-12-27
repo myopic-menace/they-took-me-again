@@ -12,6 +12,7 @@ const TEXT := Color("e4e0d2")
 const DIM := Color("9a978c")
 const GREEN := Color("8affc8")
 const AMBER := Color("ffc864")
+const STREET := Color("ffb040") # the yellow arrow over something in the street, and the box that says what it is
 ## People who are things: [the prop, how high its face is, how much of it to show]
 const FACES := {"Commander Biscuits": ["cat", 0.2, 0.62], "The Chair": ["rs_chair", 1.05, 1.15], "The Dragon (Norb)": ["rs_dragon", 2.4, 2.9], "The Tutorial": ["sm_tutor", 1.8, 1.9], "Maurice": ["t_maurice", 2.2, 2.9], "Deborah": ["t_spider", 1.35, 1.7], "Goose": ["goosemayor", 1.45, 0.62], "The Tender King": ["tenderking", 2.6, 2.3], "The Crumb": ["crumb", 0.5, 1.2], "The First Gnome": ["biggnome", 1.25, 1.5], "The Judge": ["hatjudge", 2.45, 2.8], "My Pants": ["pantspodium", 1.9, 1.5], "My Chair": ["gamechair", 0.9, 1.4]}
 const NAMES := {"Commander Biscuits": "ffb060", "Judge Pike": "d8b878", "The Chair": "ffb070", "The Dragon (Norb)": "ff6a5a", "Skullcrusher": "ff9a6a", "Not The Sheriff": "a8a8c0", "The Tutorial": "ffd04a", "Blorb": "8affc8", "Norb, narrating": "c8c8c0", "Mom, singing": "ff5a5a", "Goose": "9ac0ff", "The Tender King": "ffc060", "The Judge": "ff9a8a", "The First Gnome": "ff9a7a", "Mom": "ff9ab8", "Mom, bowling": "ff9ab8", "Barb": "ff9ab8", "Little Norb": "8affc8", "Little Zib": "8ad8e8", "Dale, 1989": "e8c878", "Norb": "8affc8", "Sheriff Buckley": "e8c878", "Zib": "8ad8e8", "Blad": "ffb060", "Professor Gloob": "c8d0ff", "A human": "8affc8", "Glorna": "ffb0d0", "Plorb": "c8a8ff", "The Auditor": "ff8a7a", "Regular Steve": "d8c08a", "Cow 47": "e8e4d8", "Guard": "a0e0a8"}
@@ -76,6 +77,9 @@ var case_sub: Label
 var goal_tag: HBoxContainer
 var second := false # the story is what he isn't tracking
 var case_box: PanelContainer
+var street_box: PanelContainer # see street()
+var street_label: Label
+var street_sub: Label
 var walked := 0.0 # for how long he's been walking, which is when those two get out of the way
 var _told := "" # what they said last
 var target: Variant = null # where the goal is, on screen
@@ -125,10 +129,10 @@ func _refit() -> void:
 	var k := 1.25 if Settings.large else 1.0
 	for l: Control in find_children("*", "Control", true, false):
 		if l.has_meta("px"): size_of(l, l.get_meta("px"))
-	for b: Control in [goal_box, case_box]: b.offset_right = 20 + 380 * k
+	for b: Control in [goal_box, case_box, street_box]: b.offset_right = 20 + 380 * k
 	for l: Control in [goal_tag, goal_label]: l.custom_minimum_size.x = 380 * k - 24
-	for l: Control in [case_tag, case_label, case_sub]: l.custom_minimum_size.x = 380 * k - 18
-	for b: Control in [goal_box, case_box]: b.set_deferred("size", Vector2.ZERO)
+	for l: Control in [case_tag, case_label, case_sub, street_label, street_sub]: l.custom_minimum_size.x = 380 * k - 18
+	for b: Control in [goal_box, case_box, street_box]: b.set_deferred("size", Vector2.ZERO)
 	clock.offset_left = -300 * k
 	toasts.offset_right = 20 + 420 * k
 	way_out.offset_left = -520 * k
@@ -189,6 +193,18 @@ func _ready() -> void:
 		l.custom_minimum_size.x = 362
 	for l: Control in [case_tag, case_label, case_sub]: cv.add_child(l)
 	case_box.visible = false
+	street_box = panel(Color(0.045, 0.045, 0.055, 0.86), Color(STREET, 0.8), 9)
+	_place(street_box, [0, 0, 0, 0], [20, 18, 400, 0])
+	var sv := VBoxContainer.new()
+	sv.add_theme_constant_override("separation", 0)
+	street_box.add_child(sv)
+	street_label = words("", 22, STREET, Kit.bold)
+	street_sub = words("", 19, TEXT)
+	for l: Label in [street_label, street_sub]:
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.custom_minimum_size.x = 362
+		sv.add_child(l)
+	street_box.visible = false
 	# clock and moods, top right
 	clock = words("", 26, AMBER, Kit.pc)
 	clock.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9)) # amber on snow isn't a time, it's a rumor
@@ -795,6 +811,28 @@ func case_line(text: String, sub: String) -> void:
 		case_box.size.y = 0
 
 
+## Something that's going on in the street, and what it wants of him, for as long as it's there. The yellow arrow's over it.
+func street(text: String, sub: String) -> void:
+	if text != "" and text != street_label.text: street_box.modulate.a = 0.0
+	street_box.visible = text != ""
+	if text == "": return
+	street_label.text = text
+	if street_sub.text != sub: street_sub.text = sub
+
+
+## It goes under whatever else is in that corner, and up into the corner itself while that's out of the way.
+func _street(dt: float) -> void:
+	if not street_box.visible: return
+	var y := 18.0
+	for b: Control in [goal_box, case_box]:
+		if b.visible and (b.modulate.a > 0.05 or walked <= 0.4): y = maxf(y, b.position.y + b.size.y + 8.0)
+	if street_box.modulate.a <= 0.0: street_box.position.y = y
+	street_box.position.y = move_toward(street_box.position.y, y, dt * 500.0)
+	var hidden := over.get_child_count() > 0 or talk.visible
+	street_box.modulate.a = 0.0 if hidden else maxf(0.02, move_toward(street_box.modulate.a, 1.0, dt * 4.0))
+	if street_box.size.y > street_box.get_combined_minimum_size().y: street_box.size.y = 0
+
+
 var _later: Array = [] # news there's no room for yet
 
 
@@ -1059,7 +1097,7 @@ func _process(dt: float) -> void:
 		for c: Array in barks: # two people talking at once, one over the other and not on top of each other
 			if c == b: break
 			if Rect2(l.position, l.size).intersects(c[1].get_rect()): l.position.y = maxf(8.0, c[1].position.y - l.size.y)
-		for box_: Control in [goal_box, case_box]:
+		for box_: Control in [goal_box, case_box, street_box]:
 			if not box_.visible or not Rect2(l.position, l.size).intersects(box_.get_rect()): continue
 			var under_ := Rect2(Vector2(l.position.x, box_.position.y + box_.size.y + 4.0), l.size)
 			if barks.slice(0, barks.find(b)).any(func(c: Array) -> bool: return under_.intersects(c[1].get_rect())): l.position.x = box_.position.x + box_.size.x + 8.0 # somebody's words are there already
@@ -1093,6 +1131,7 @@ func _process(dt: float) -> void:
 	for b: Control in [goal_box, case_box]: # a tall question pushes the news up over these
 		var covered := talk.visible and toasts.get_children().any(func(t: Control) -> bool: return t.get_global_rect().intersects(b.get_global_rect()))
 		b.modulate.a = 0.0 if under else move_toward(b.modulate.a, 0.0 if covered or walked > 0.4 else 1.0, dt * (6.0 if covered or walked <= 0.4 else 2.0))
+	_street(dt)
 	toasts.process_mode = Node.PROCESS_MODE_DISABLED if full else Node.PROCESS_MODE_INHERIT
 	if not _later.is_empty() and not full: _next_news()
 	if goal_box.visible and goal_box.size.y > goal_box.get_combined_minimum_size().y:
@@ -1106,7 +1145,7 @@ func _process(dt: float) -> void:
 ## there's less room, and more in the way.
 func _clear_of(l: Label, before: Array) -> Vector2:
 	var full: Array = before.map(func(c: Array) -> Rect2: return c[1].get_rect())
-	for box_: Control in [goal_box, case_box, prompt]:
+	for box_: Control in [goal_box, case_box, street_box, prompt]:
 		if box_.visible: full.append(box_.get_rect())
 	if prompt.visible: full.append(about)
 	if moods.get_child_count() > 0: full.append(_mood_rect())
@@ -1155,7 +1194,7 @@ func _draw_shots() -> void:
 	for q: Array in Aim.wanted(g.story):
 		if q[0] == g.aim: continue
 		var at := stage.to_screen(g.place.things[q[0]].at + Vector3(0, 1.8, 0)) - Vector2(0, 50)
-		if [goal_box, case_box].any(func(b: Control) -> bool: return b.visible and b.get_rect().grow(18.0).has_point(at)): continue
+		if [goal_box, case_box, street_box].any(func(b: Control) -> bool: return b.visible and b.get_rect().grow(18.0).has_point(at)): continue
 		if Rect2(Vector2.ZERO, size).grow(-24.0).has_point(at): Aim.sign_(_arrow, at, GREEN)
 
 
@@ -1181,7 +1220,7 @@ func _point(at: Vector3, col: Color) -> void:
 func points(at: Vector3) -> Array:
 	var p := stage.to_screen(at)
 	var r := Rect2(Vector2(70, 90), (size - Vector2(140, 170)).max(Vector2.ONE))
-	var boxes: Array = [goal_box, case_box].filter(func(b: Control) -> bool: return b.visible).map(func(b: Control) -> Rect2: return b.get_rect().abs().grow(20))
+	var boxes: Array = [goal_box, case_box, street_box].filter(func(b: Control) -> bool: return b.visible).map(func(b: Control) -> Rect2: return b.get_rect().abs().grow(20))
 	var under := func(v: Vector2) -> bool: return boxes.any(func(b: Rect2) -> bool: return b.has_point(v))
 	if r.has_point(p) and not under.call(p - Vector2(0, 14)): return [p - Vector2(0, 14), Vector2.ZERO]
 	var c := size / 2

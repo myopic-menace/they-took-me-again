@@ -38,6 +38,11 @@ jobs:
         run: |
           HOME=$(mktemp -d) timeout 400 godot --headless --fixed-fps 60 --path game res://tests/midst.tscn 2>&1 | tee midst.log
           grep -q "MIDST PASSED" midst.log && ! grep -q "SCRIPT ERROR" midst.log
+      - name: He never walks by himself, whatever's been left held down
+        if: matrix.part == 1
+        run: |
+          HOME=$(mktemp -d) timeout 400 godot --headless --fixed-fps 60 --path game res://tests/adrift.tscn 2>&1 | tee adrift.log
+          grep -q "ADRIFT PASSED" adrift.log && ! grep -q "SCRIPT ERROR" adrift.log
       - name: Nobody walks through anybody
         if: matrix.part == 1
         run: |
