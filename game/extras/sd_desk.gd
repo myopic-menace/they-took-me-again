@@ -856,7 +856,7 @@ static func robot(g: Game) -> void:
 		if i == JOBS.size() - 1: break
 		if card_up(): bad.call("there's another card straight away")
 		sub()["next"] = 0.0
-		sub().print[1] = 0.0
+		if sub().has("print"): sub().print[1] = 0.0
 		_press()
 		if not Post.issues().any(func(l: Array) -> bool: return l[0] == "dk_" + q.id): bad.call("it isn't in the paper: " + q.id)
 		for k in 40: G.cases["dk_test%d" % k] = -1
