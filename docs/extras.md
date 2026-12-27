@@ -95,3 +95,26 @@ Hold it still for tests and pictures with `Seasons.hold = 2.7`.
   the thing itself a glow of 0.02 or more, which snow doesn't settle on. `Seasons.white(place)` says whether there's any about.
   Paint roads with pattern 7 whichever way they go: the ground works out which way the tire tracks run.
 - Nothing he needs should wait for one season, and nobody says what month it is: some cases do, and they'd disagree.
+
+## Showing how he knows
+
+From the third case on, Norb names somebody and is then asked which of his clues proves it (`game/extras/proof.gd`). The choices are the
+lines from `Clues.line`, only for stops he's finished, so a line must be true to what its stop showed him.
+
+- The clue that proves a case is the one `Clues.tell` gives. If others are as good, the case says so: `"proves": [1, 3]`, by stop, from 0.
+- A stop's `"no": "line"` is what he's told when he shows that clue and it doesn't prove it. Say what the clue does show, not only "no".
+- It costs a little credibility to be wrong, never on Gentle, never in the main story, and never enough to lose a rank.
+- `static func naming(s: Story, id: String) -> Array` in any extras file adds choices to both questions: rows of `[words, callable]`.
+  `Proof.rule_out(id)` crosses out one wrong clue, and `Proof.spare(id)` says whether there's one left to cross out.
+
+## Getting caught
+
+`game/extras/nabbed.gd`. Being seen in a step with a `"caught"` goes through `Nabbed.by` first.
+
+- A new step with guards needs a row in `Nabbed.EXCUSES`: one for each time he can talk his way out, with what he's asked and three things
+  to say, the one that works first. Which one works must be something he can tell from who's asking. Two rows is enough.
+- Its `"caught"` says a line and then does `await Nabbed.back(s, "spot")`: back to the last place nobody could see him, or to the spot if
+  there isn't one. Don't use `g.go` for that, because it starts the place over.
+- `Nabbed.sharp()` is how hard they're looking (0 to 2, always 0 on Gentle), and `Nabbed.held(id)` whether they've got a thing of his.
+- `static func takeable() -> Array`, `hold(id, on)` and `name_of(id)` in an extras file are things that could be held on to. He always gets
+  them back when that part's over. Never offer anything that part needs.

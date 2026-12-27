@@ -1271,7 +1271,7 @@ func caught() -> void:
 	Badges.seen()
 	g.stage.shake = 0.3
 	if now.has("caught"):
-		await now.caught.call()
+		if not await Nabbed.by(self): await now.caught.call()
 	elif not await Extras.caught(self):
 		await g.wait(0.4)
 		await g.go(G.place, now.get("spot", "cell"))
@@ -2548,10 +2548,13 @@ func _locker(n: int) -> void:
 func _march(spot: String, lines: Array) -> void:
 	var n := int(G.looked.get("caught", 0))
 	G.looked["caught"] = n + 1
+	if spot != "cell": lines = lines.slice(1) # the first of them says where he's going, and it isn't so far any more
 	await say("Guard", (lines.map(func(l: Array) -> String: return l[1]) + (MARCHED if G.place == "ship" else []))[n % (lines.size() + (MARCHED.size() if G.place == "ship" else 0))])
 	g.hush()
-	await g.go(G.place, spot, 180.0)
-	g.ui.fade(0.0, 0.4)
+	if spot == "cell":
+		await g.go(G.place, spot, 180.0)
+		g.ui.fade(0.0, 0.4)
+	else: await Nabbed.back(self, spot)
 
 
 # ================================================================ THREE
@@ -2872,8 +2875,7 @@ func _four() -> Array:
 			G.looked["mom_saw"] = int(G.looked.get("mom_saw", 0)) + 1
 			await say("Norb", ["I'm... taking the trash for a walk.", "I'm not Norbert. I'm a SHRUB, ma'am.", "I'm inspecting the sidewalk. It's... all here."][(int(G.looked.mom_saw) - 1) % 3])
 			g.hush()
-			await g.go("pudding", g.get_place("pudding").spots["porch"] + Vector3(-2.2, 0, -0.2))
-			g.ui.fade(0.0, 0.5),
+			await Nabbed.back(self, g.get_place("pudding").spots["porch"] + Vector3(-2.2, 0, -0.2)),
 		},
 
 	{"id": "bowl", "place": "pudding", "back": "lanes", "goal": "Look around Pudding Lanes", "sub": "Mom came in here, with a hot dish. So where is she?", "at": func() -> String: return "trophies" if "trophy" not in G.clues else "@Regular Steve", "need": ["bowled"], "mom_away": true, "clues": ["trophy", "steve"], "wears": {"shoes": "bowling"}, "gives": ["shoes"],

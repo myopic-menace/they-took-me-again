@@ -107,8 +107,7 @@ func _caught() -> void:
 	G.looked["caught"] = n + 1
 	await say(lines[n % 4][0], lines[n % 4][1])
 	g.hush()
-	await g.go(G.place, "rope", 180.0)
-	g.ui.fade(0.0, 0.4)
+	await Nabbed.back(s, "rope")
 
 
 func steps() -> Array:
