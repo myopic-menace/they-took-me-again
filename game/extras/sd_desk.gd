@@ -49,7 +49,7 @@ const JOBS := [
 		"here": "He's doing laps. If I stand in the middle, he'll have to come past.", "tip": "To get him sharp I've got to turn with him, and keep him in the middle. {photo} to look.",
 		"good": ["JOGGING MAN: FIRST PICTURE", "He's had a face the whole time", "The man who's been running through this town since 2015 has been caught on film. He hasn't seen the photo. We held it up as he went by. He'll catch the rest of it on the next lap."], "good_cap": "He isn't smiling. That's wind.",
 		"plain": ["LOCAL BLUR KEEPS FIT", "May be a man", "Something's been going around the football field. It's about six feet tall, and it breathes hard. The Post's photo rules out a car, a dog, and anybody standing still."], "plain_cap": "The blur, at speed.", "by": "Mr. Plunk"},
-	{"id": "kite", "say": "The kite on Syrup Street, right in front of the sun. It's been up since March.", "where": "Syrup Street, over on the East Side", "at": [183.0, -24.0], "r": 17.0, "pay": [6, 12], "when": [10.0, 15.0, 12.0, "The sun's too low. I need it up there, behind the kite."],
+	{"id": "kite", "say": "The kite on Syrup Street, right in front of the sun. It's been up since March.", "where": "Syrup Street, over on the East Side", "at": [190.0, -24.0], "r": 17.0, "pay": [6, 12], "when": [10.0, 15.0, 12.0, "The sun's too low. I need it up there, behind the kite."],
 		"here": "It's tied to a mailbox. That's either lazy, or it's the best thing I've ever seen.", "tip": "If I stand in the kite's shadow, the sun's behind it. {photo} to look up.",
 		"good": ["KITE BLOCKS SUN", "Sun says it can go around", "A kite that's been up since March went in front of the sun on Syrup Street, and it was evening for one man. The owner's tied it to his mailbox. He says it's easier than getting it down."], "good_cap": "Kite, in front. Sun, behind.",
 		"plain": ["KITE STILL UP", "Owner: \"I've been meaning to\"", "A kite on Syrup Street hasn't come down since March. It's tied to a mailbox. The owner says he knows he should do something about it, but it's doing so well."], "plain_cap": "The kite, minding its own business.", "by": "Herbert Plunkett"},
@@ -329,9 +329,10 @@ static func _props(p: Place, id: String) -> void:
 	match id:
 		"pigeon": _n["bird"] = _prop(p, "dk_bird", HAT + Vector3(9, 8, -7))
 		"kite":
-			_n["box"] = _prop(p, "mailbox", at_(job()) + Vector3(1.6, 0, 2.4))
+			_n["box"] = _prop(p, "mailbox", at_(job()) + Vector3(-1.6, 0, 2.4))
 			_n["kite"] = _prop(p, "dk_kite", KITE)
-			_n["shadow"] = _prop(p, "dk_shadow", at_(job()))
+			_n["shadow"] = Node3D.new() # where the kite's own shadow is
+			p.add_child(_n.shadow)
 			_n["line"] = _prop(p, "dk_line", at_(job()))
 		"motel":
 			_n["sign"] = _prop(p, "dk_sign", SIGN)
@@ -361,7 +362,7 @@ static func _clear(p: Place) -> void:
 
 const HAT := Vector3(96.5, 3.16, 29.5)
 const PERCH := Vector3(96.5, 3.4, 29.5) # on top of it
-const KITE := Vector3(183.0, 8.0, -24.0)
+const KITE := Vector3(190.0, 8.0, -24.0)
 const SIGN := Vector3(279.0, 3.0, 199.98)
 const DOOR := Vector3(152.0, 0, 87.6)
 const LANE := Vector2(9.0, 6.0) # how far around the fifty he runs
@@ -398,7 +399,6 @@ static func act(g: Game, dt: float, up := false) -> void:
 			k.position = KITE + Vector3(sin(t * 0.7) * 0.16, sin(t * 1.1) * 0.12, cos(t * 0.6) * 0.12)
 			var w := Finder.sun_way(g.hour)
 			k.basis = Basis.looking_at(Vector3(w.x, clampf(w.y, 0.35, 0.8), w.z).normalized()) * Basis.from_euler(Vector3(0.3, sin(t * 0.5) * 0.15, sin(t * 0.9) * 0.14)) # its back to the sun, as near as makes no difference
-			_n.shadow.visible = w.y > 0.3 and g.stage.cloud < 0.6
 			_n.shadow.position = Vector3(k.position.x - w.x / maxf(w.y, 0.2) * k.position.y, 0.03, k.position.z - w.z / maxf(w.y, 0.2) * k.position.y)
 		"duchess":
 			var l: Node3D = _n.get("leash")
@@ -724,10 +724,7 @@ static func prop(kind: String, m: Kit.Mesher, _o: Dictionary) -> bool:
 				m.box(at, Vector3(0.17, 0.07, 0.03), Color("4a8ac8") if i % 2 else Color("f4ecd4"), 0, 0.12).bar(at, Vector3(sin((i + 1) * 1.3) * 0.12, -1.22 - i * 0.24, 0), 0.008, Color("f4ecd4"), 0, 0, 4)
 		"dk_line":
 			m.size = Vector3.ZERO
-			m.bar(Vector3(1.6, 1.1, 2.4), Vector3(0, 8.0, 0), 0.01, Color("f4f0e4"), 0, 0.2, 4)
-		"dk_shadow":
-			m.size = Vector3.ZERO
-			m.quad(Vector3(0, 0, -0.95), Vector3(-0.7, 0, 0), Vector3(0, 0, 0.95), Vector3(0.7, 0, 0), Color(0.09, 0.11, 0.1), 0, 0.03)
+			m.bar(Vector3(-1.6, 1.1, 2.4), Vector3(0, 8.0, 0), 0.01, Color("f4f0e4"), 0, 0.2, 4)
 		"dk_leash":
 			m.size = Vector3.ZERO
 			m.bar(Vector3.ZERO, Vector3(0.0, -0.44, 1.02), 0.018, Color("c83a4a"))

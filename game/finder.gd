@@ -368,7 +368,9 @@ static func sun_way(h: float) -> Vector3:
 	var d: Array = Hours.sun()
 	var gone := (h - float(d[0])) / (float(d[1]) - float(d[0]))
 	var high := sun_up(h) * 0.72
-	return Vector3(cos(gone * PI) * cos(high), sin(high), 0.55 * sin(clampf(gone, 0.0, 1.0) * PI)).normalized()
+	var low := Vector3(cos(gone * PI) * cos(high), sin(high), 0.55 * sin(clampf(gone, 0.0, 1.0) * PI)).normalized()
+	var to := Basis.from_euler(Vector3(deg_to_rad(-22.0 - sun_up(h) * 34.0), deg_to_rad(lerpf(100.0, -40.0, clampf(gone, 0.0, 1.0))), 0)).z # stage.gd's, so it's where the shadows say it is
+	return low.lerp(to, smoothstep(0.15, 0.6, sun_up(h))).normalized()
 
 
 func _haze() -> Color:
