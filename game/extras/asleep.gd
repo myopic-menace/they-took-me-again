@@ -13,7 +13,7 @@ const CASES := [
 						["bin", 1.9, -1.7, "The trash. It's been taken out.", "It's empty. It's never empty. But he could have done that at ANY time."], ["washer", -1.2, -1.9, "The washing machine.", "There's one shirt in it. It's sitting very nicely. It's not a witness."]],
 					"folk": [["Norb", 0.4, 0.2, "Me.", "That's only me. Standing up, with my eyes shut and a duster. I know where I was. I want to know who ELSE was there.", "shamble"]]},
 				"talk": [["Norb", "So he waits till I'm asleep. He gets me out of the bed. He makes the bed. And then he puts me back."], ["Norb", "There's only one person who's ever made that bed."]]}],
-		"at": "@Mom", "place": "pudding", "hint": "Go up and see Mom. Take the chart.", "talk": [["Norb", "Mother. Sit down. I've got a chart."], ["Mom", "Oh, it's lovely, hon. Is that my nose?"], ["Norb", "You're the only suspect. There were going to be others. I ran out of pen."]],
+		"at": "@Mom", "place": "pudding", "hint": "Go up and see Mom. Take the chart.", "talk": [["Norb", "Mother. Stay there. I've got a chart."], ["Mom", "Oh, it's lovely, hon. Is that my nose?"], ["Norb", "You're the only suspect. There were going to be others. I ran out of pen."]],
 		"doubt": {"mini": "turns:mom", "then": [["Norb", "They're all true. Every one. She's innocent."], ["Mom", "Is that good, sweetie?"], ["Norb", "It's a disaster. I used the big paper."]]},
 		"q": ["It's a very tidy BURGLAR", "The basement's doing it ITSELF", "It's ME. In my SLEEP."], "right": 2,
 		"wrong": ["He'd have taken something, hon. He wouldn't have left a coaster.", "It's had thirty years to start, sweetie.", ""],

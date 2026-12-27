@@ -17,7 +17,7 @@ const SETS := {
 		"folk": [["Dot", -3.4, 0.9, "Dot. On her break.", "She's allowed a break. Is she? She's never had one."]]},
 	## lines: [who, what's said], and false after it if it doesn't matter: that one's only said once. sign: what's on the door.
 	"book": {"kind": "listen", "title": "THE STAFF ROOM", "sign": "STAFF",
-		"lines": [["MS. QUILL", "No, it isn't in. It hasn't been in for six years."], ["SOMEBODY", "My cousin's got it till Friday."], ["SOMEBODY", "Did you try the soup today?", false], ["MS. QUILL", "Then it's promised to the bowling alley."], ["SOMEBODY", "I only got as far as step nine."]]},
+		"lines": [["SOMEBODY ELSE", "No, it isn't in. It hasn't been in for six years."], ["SOMEBODY", "My cousin's got it till Friday."], ["SOMEBODY", "Did you try the soup today?", false], ["SOMEBODY ELSE", "Then it's promised to the bowling alley."], ["SOMEBODY", "I only got as far as step nine."]]},
 }
 
 

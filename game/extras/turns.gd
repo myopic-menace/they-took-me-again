@@ -10,7 +10,7 @@ const SETS := {
 	"sample": {"kind": "squeak", "title": "ONE SMALL SAMPLE", "ask": "It's not breathing in if it's for science.",
 		"words": ["This", "is a", "SERIOUS", "inquiry.", "I'm a", "calm", "and", "ordinary", "man."], "name": "NORBERT PLUN...", "last": "\"...KETT!\" ...Who SAID that?"},
 	"elbow": {"kind": "sink", "title": "WHAT TENDERS?", "who": "Wanda", "ask": "I've got three papers. One of them's got her NAME on it, more or less.",
-		"papers": ["Every tender at the Gulp 'n' Go, sold. For quarters, and one pie.", "Forty bags, all empty. And the honey mustard's still sealed.", "She patted a tender. She told it \"not yet\"."],
+		"papers": ["Every tender at the Gulp 'n' Go, sold. For quarters, and one pie.", "Forty bags, all empty. And the honey mustard's still sealed.", "By the dumpster, Wanda patted a tender. She told it, \"Not yet.\""],
 		"says": [["I haven't bought a tender since June, hon. I lost my taste for them.", 0, "It's a very common pie, sugar. Lots of people have that pie."],
 			["All right. We had a rush on. Folks came in and ate everything.", 1, "...They like them dry, hon."],
 			["I'd never let you go without, Norbert. You know that.", -1, "There's a basket under the counter. It's had your name on it since Monday."],

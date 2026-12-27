@@ -298,6 +298,16 @@ func person(who: String, x: float, z: float, turn := 0.0, pose := "stand", name_
 	return p
 
 
+## Whoever has that line. Some stand in a second spot under a longer name ("Tyler, in line"): then it's the nearest one of them. If
+## they're all at the other end of town, it's a voice on the telephone, and nobody.
+func speaker(who: String, from: Vector3) -> Person:
+	var best: Person = null
+	for id: String in folk:
+		if id != who and not id.begins_with(who + ", ") or not is_instance_valid(folk[id]): continue
+		if best == null or folk[id].position.distance_to(from) < best.position.distance_to(from): best = folk[id]
+	return best if best and best.position.distance_to(from) < 40.0 else null
+
+
 func drop(who: String) -> void:
 	if folk.has(who):
 		if is_instance_valid(folk[who]): folk[who].queue_free() # the built game stops dead if it's asked of somebody who's gone already
