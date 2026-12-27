@@ -1,6 +1,6 @@
 extends Control
 ## Pictures of what's changed on the way home, of what there is to stop for along the streets, and of anything else in town by its id.
-## res://tests/wayside.tscn -- --window --out=/tmp/way [--only=home,stops] [--kinds=phone,boots] [--ids=nk_sign,gnome7] [--hour=15] [--zoom=6]
+## res://tests/wayside.tscn -- --window --out=/tmp/way [--only=home,stops,drift] [--kinds=phone,boots] [--ids=nk_sign,gnome7] [--hour=15] [--zoom=6]
 func _ready() -> void:
 	Controls.set_up()
 	set_anchors_and_offsets_preset.call_deferred(Control.PRESET_FULL_RECT)
@@ -47,6 +47,41 @@ func _ready() -> void:
 		WayHome.people(p)
 		ids += WayHome.sub("at").keys()
 	ids = ids.filter(func(id: String) -> bool: return ids.find(id) % parts == part)
+	if "stops" in only:
+		var i := 0
+		for id: String in Wayside.STOPS:
+			if id not in Wayside.open(): Wayside.open().append(id)
+			for n in 4: # as he finds it each time, and for good
+				i += 1
+				if i % parts != part: continue
+				Wayside.sub("n")[id] = n
+				Wayside.sub("at")[id] = -INF
+				Wayside.sub("c")[id] = [n % 3, (n + 1) % 2]
+				Wayside._put(p, id)
+				var at: Vector3 = p.things[id].at
+				g.norb.position = p.nearest_free(at + Vector3(-1.9, 0, 1.9 if id != "wy_garage" else 3.4))
+				await _take(g, "%s/%s%d.png" % [out, id, n], at, hour, zoom)
+		if part == 0:
+			Wayside.people(p)
+			for off in 2:
+				if off: G.extra.wayside["rail"] = 1
+				Wayside._rail(p)
+				await _take(g, "%s/rail%d.png" % [out, off], p.things.wy_rail.at, hour, zoom)
+			g.norb.position = p.nearest_free(p.things.wy_belt.at + Vector3(-1.5, 0, -1.5))
+			await _take(g, out + "/belt.png", p.things.wy_belt.at, hour, zoom)
+	if "drift" in only: # what goes by, before he's been: from fourteen metres down the street
+		var j := 0
+		for id: String in Wayside.TRAIL:
+			j += 1
+			if j % parts != part: continue
+			if id not in Wayside.open(): Wayside.open().append(id)
+			Wayside.people(p)
+			var at: Vector3 = p.things[id].at
+			var way := -1.0 if at.x > 200.0 or at.x < 0.0 and id == "wy_toast" else 1.0
+			g.norb.position = p.nearest_free(at + Vector3(14.0 * way, 0, 11.0 if id == "wy_lids" else 4.0 if id == "wy_garage" else -2.5))
+			g.loose()
+			for i in 260: await get_tree().process_frame
+			await _take(g, "%s/drift-%s.png" % [out, id], g.norb.position, hour, 9.0)
 	for id: String in ids:
 		if not p.things.has(id):
 			print("NOT THERE ", id)

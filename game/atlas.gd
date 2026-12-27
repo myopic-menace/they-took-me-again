@@ -462,7 +462,8 @@ func _here() -> void:
 		sheet.draw_string(Kit.hand, q, s, HORIZONTAL_ALIGNMENT_LEFT, -1, 21, ink)
 	if place.key == "pudding":
 		Sides.sketch(self) # what he's marked on it for a mission
-		Pointed.sketch(self) # and what somebody's told him about
+		Pointed.sketch(self)
+		Wayside.sketch(self) # and what somebody's told him about
 	_others(st)
 	if sel > 0: _flag(open_[sel][1], Color("b86a10"), "THIS ONE")
 	if c != st.goal_id() and not _same_edge(st.goal_id(), c): _flag(st.goal_id(), Color("a83028"), "STORY" if not all else "")
