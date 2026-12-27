@@ -31,7 +31,7 @@ const CASES := [
 		"stops": [
 			{"at": "up_counter", "place": "up_town", "hint": "First Pudding Savings, in Upper Pudding. Have a look at the counter, where the money turns up.", "got": "The dollars turn up under the blotter, folded very small. There are six pen chains on that counter, and two pens.",
 				"talk": [["Norb", "It's a very clean counter. Six little chains, for six pens. Two pens."], ["Marlene", "They walk off, dear. They always have. I've got a box of them."], ["Norb", "And where do you find the dollars?"], ["Marlene", "Under the blotter. Folded up small."], ["Norb", "Like somebody was hiding it."], ["Marlene", "Like somebody was sorry."]]},
-			{"at": "cl_lean", "place": "up_town", "hint": "Whoever it is comes in while she's open. There's a lamppost outside First Pudding Savings. I'll lean on it, and see who comes out looking pleased with himself.", "got": "Lyle the barber came out of the bank with something in his pocket. It clicks. He's written his own name with it, twice.",
+			{"at": "cl_bench", "place": "up_town", "hint": "Whoever it is comes in while she's open. There's a bench outside First Pudding Savings. I'll sit on it, and see who comes out looking pleased with himself.", "got": "Lyle the barber came out of the bank with something in his pocket. It clicks. He's written his own name with it, twice.",
 				"find": {"kind": "follow", "him": "Lyle", "seed": 7, "notes": ["He's got one hand in his pocket. He's walking like there's an egg in it.", "He's stopped. He's written his own name on a receipt. He's holding it out to look at it.", "Click. Click. He's shut his eyes. Click."]},
 				"talk": [["Norb", "He went in with a coupon, and he came out with a secret."], ["Norb", "That's not what a robber looks like. That's a man who's bought himself something nice."]]},
 			{"at": "@Gladys", "place": "up_town", "hint": "Gladys at the fire department in Upper Pudding sees everybody go by, and she writes it all in the log. Ask her what she's writing it WITH.", "got": "Gladys has a pen from the bank, with four inches of chain on it. She went pink. She says it's paid for.",
@@ -359,7 +359,7 @@ static func take(g: Game, c: Dictionary, yes: bool) -> void:
 	G.save()
 
 
-static func verb(id: String) -> String: return {"cl_sign": "Look at both sides", "cl_rock": "Look at the rock", "cl_trivet": "Read the sign", "cl_lean": "Lean on it, and wait"}.get(id, "") if not id.begins_with("@") else ""
+static func verb(id: String) -> String: return {"cl_sign": "Look at both sides", "cl_rock": "Look at the rock", "cl_trivet": "Read the sign", "cl_bench": "Sit, and wait"}.get(id, "") if not id.begins_with("@") else ""
 
 
 static func wants(id: String) -> bool: return not now.is_empty() and now.there and not now.has("off") and now.who != null and is_instance_valid(now.who) and id == "@" + str(now.who.who)
@@ -374,14 +374,14 @@ static func at(id: String) -> int: return int(G.cases.get(id, 0)) if G.hero == "
 static func on(id: String) -> bool: return G.hero == "Norb" and G.special == "" and at(id) >= 0 and Cases.is_open(id)
 
 
-const SIGN := Vector3(9.4, 0, 173.4)
-const ROCK := Vector3(13.6, 0, 172.8)
-const LEAN := Vector3(42.4, 0, 17.4)
-const LANE := Vector3(46.0, 0, 170.0)
+const SIGN := Vector3(8.3, 0, 172.4)
+const ROCK := Vector3(3.0, 0, 171.8)
+const BENCH := Vector3(35.4, 0, 17.0)
+const LANE := Vector3(46.6, 0, 171.6)
 
 
 static func people(p: Place) -> void:
-	if p.key == "up_town": _keep(p, "cl_lean", on("cl_dollar"), LEAN, "A lamppost", "It's a very good lamppost. You could lean on it and not look like you were waiting for ANYBODY.", "lamppost")
+	if p.key == "up_town": _keep(p, "cl_bench", on("cl_dollar"), BENCH, "A bench", "It's got a good view of the bank. You could sit here and not look like you were waiting for ANYBODY.", "bench")
 	if p.key != "pudding": return
 	_keep(p, "cl_sign", on("cl_sale"), SIGN, "A sign on the lawn", "\"FOR SALE.\" It's been knocked in with a shoe.")
 	_keep(p, "cl_rock", on("cl_sale"), ROCK, "A rock", "It's a very calm rock.")
@@ -438,8 +438,9 @@ static func prop(kind: String, m: Kit.Mesher, _o: Dictionary) -> bool:
 			m.size = Vector3(0.4, 2.0, 0.4)
 			m.bar(Vector3.ZERO, Vector3(0, 2.3, 0), 0.045, Color("8a9094")).box(Vector3(0, 2.2, 0), Vector3(1.15, 0.26, 0.04), Color("2f6a48"), 0, 0.03).say(Vector3(0, 2.2, 0.026), Vector3.ZERO, "TRIVET LN", 0.2, Color("f4f4ec"))
 			m.box(Vector3(0.0, 1.2, 0.06), Vector3(0.22, 0.3, 0.012), Color("f0d878"), 0, 0.03)
-			m.box(Vector3(0.0, 0.02, 1.5), Vector3(1.6, 0.03, 2.6), Color("9a9a94"), 13, 0.02)
-			for x: float in [-0.9, 0.9]: m.box(Vector3(x, 0.04, 1.5), Vector3(0.12, 0.08, 2.6), Color("c8c4b8"), 0, 0.02)
+			m.box(Vector3(0.0, 0.012, 1.45), Vector3(1.7, 0.02, 2.5), Color("7cb050")) # the best lawn in town
+			for i in 4: m.box(Vector3(-0.64 + i * 0.425, 0.024, 1.45), Vector3(0.21, 0.006, 2.5), Color("8cc05c"))
+			for x: float in [-0.92, 0.92]: m.box(Vector3(x, 0.05, 1.45), Vector3(0.13, 0.1, 2.5), Color("c8c4b8"), 0, 0.02)
 		_: return false
 	return true
 

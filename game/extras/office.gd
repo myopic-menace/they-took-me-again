@@ -291,10 +291,10 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 		"of_front":
 			m.size = Vector3.ZERO
 			var paid_ := int(o.get("paid", 0))
-			if paid_ < 3: m.box(Vector3(0, 1.62, 0.1), Vector3(0.5, 0.4, 0.02), Color("f4efe2"), 0, 0.05).say(Vector3(0, 1.62, 0.115), Vector3.ZERO, "FOR\nRENT" if paid_ == 0 else "LEASED", 0.15 if paid_ == 0 else 0.12, Color("c83a30"))
+			m.box(Vector3(0, 1.62, 0.2), Vector3(0.62, 0.46, 0.02), Color("f4efe2"), 0, 0.05).say(Vector3(0, 1.62, 0.215), Vector3.ZERO, "FOR\nRENT" if paid_ == 0 else "LEASED" if paid_ < 3 else "OPEN", 0.15 if paid_ == 0 else 0.12, Color("c83a30"))
 			if paid_ >= 2:
-				for w: Array in [[-3.0, 2.8], [2.5, 1.8]]: m.box(Vector3(w[0], 1.35, 0.03), Vector3(w[1], 0.9, 0.02), Color("ffe0a0"), 0, 0.9).light(Vector3(w[0], 1.3, 0.9), Color("ffd890"), 1.3, 4.0)
-			if paid_ >= 3: m.box(Vector3(0, 2.75, 0.22), Vector3(5.0, 0.62, 0.05), Color("e8b83a"), 0, 0.3).say(Vector3(0, 2.75, 0.26), Vector3.ZERO, "NORB INVESTIGATES", 0.36, Color("b8283a"))
+				for w: Array in [[-3.0, 2.8], [2.5, 1.8]]: m.box(Vector3(w[0], 1.35, 0.03), Vector3(w[1], 0.9, 0.02), Color("ffd890"), 0, 0.35).light(Vector3(w[0], 1.3, 0.9), Color("ffd890"), 1.3, 4.0)
+			if paid_ >= 3: m.box(Vector3(0, 2.42, 0.26), Vector3(5.3, 0.8, 0.05), Color("e8b83a"), 0, 0.3).say(Vector3(0, 2.42, 0.3), Vector3.ZERO, "NORB INVESTIGATES", 0.36, Color("b8283a"))
 		_: return false
 	return true
 
