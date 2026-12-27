@@ -183,7 +183,7 @@ func frame(title: String, hint: String) -> void:
 	draw_rect(area, UI.LINE, false, 2.0)
 	var said_ := way_out(hint) if corner else [hint, ""]
 	var px := 30
-	if Settings.large and said_[1] != "": # a very long one stops short of the way out
+	if said_[1] != "": # a very long one stops short of the way out
 		var room := area.size.x - 70 - Kit.ui.get_string_size(said_[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x
 		while px > 20 and Kit.bold.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > room: px -= 1
 	text(area.position + Vector2(24, 40), title, px, UI.GREEN, Kit.bold)
