@@ -26,7 +26,15 @@ const FACTS := ["The first flashlights only worked for a second or two. That's w
 
 static func box() -> Dictionary: return Extras.box("gear")
 static func has(id: String) -> bool: return box().get("own", {}).has(id)
-static func worn(id: String) -> bool: return has(id) # everything he owns, for now. What he owns and what it does are kept apart
+## Whether it's doing him any good. What he owns and what it does are kept apart: somebody may be holding on to it for him.
+static func worn(id: String) -> bool: return has(id) and not box().get("held", {}).has(id)
+## Somebody's holding on to it till that part's over (true), or he's got it back.
+static func hold(id: String, on: bool) -> void:
+	if not box().has("held"): box()["held"] = {}
+	if on: box().held[id] = true
+	else: box().held.erase(id)
+## What could be taken off him now. Never what the story's just had him buy.
+static func takeable() -> Array: return ORDER.filter(func(id: String) -> bool: return worn(id) and str(Game.me.story.now.get("id", "")) != "ge_" + id)
 static func many() -> int: return ORDER.filter(has).size()
 static func medal(id: String) -> bool: return id == "ge_all" and many() == ORDER.size()
 static func name_of(id: String) -> String: return ALL[id][0]
