@@ -18,6 +18,8 @@ func _ready() -> void:
 			for q: Dictionary in Town.ASKS: Town.box().merge({q.id: 2, q.id + "_a": int(a.substr(7)), q.id + "_b": 1 + int(a.substr(7)) % 2})
 		if a.begins_with("--day="): RealDays.now_ = a.get_slice("=", 1) # as it is on that day
 		if a.begins_with("--shots="): spec = a.get_slice("=", 1).split(":")
+	var fix := "" # --fix=0 is the broken things as they are, --fix=1 is once they're repaired
+	for a in OS.get_cmdline_user_args(): if a.begins_with("--fix="): fix = a.get_slice("=", 1)
 	var i := 0
 	var places := {}
 	var all: PackedStringArray = []
@@ -52,6 +54,12 @@ func _ready() -> void:
 			G.cases["numbers"] = -1
 			EarlyOn.box().merge({"penny": 2 * mini(early, 1), "slab": 2 * mini(early, 1), "slab_a": maxi(early - 1, 0), "slab_ch": 6})
 			EarlyOn.people(p)
+		if fix != "":
+			G.hero = "Norb"
+			G.chapter = 7
+			for id: String in FixUp.ORDER: FixUp.box()[id + ("_ok" if fix == "1" else "_met")] = true
+			for id: String in FixUp.ORDER: FixUp.box()[id] = maxi(int(FixUp.box().get(id, 0)), 1)
+			FixUp.people(p)
 		if RealDays.now_ != "":
 			RealDays.hang(p)
 			RealDays.put_out(p, RealDays.today())
