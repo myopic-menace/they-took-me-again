@@ -336,10 +336,24 @@ static func inside(p: Place, id: String) -> Array:
 
 static var _through := [null, 0, []] # the last place's things, how many, and which of them can be gone through
 
+## Rooms he never gets into, whatever's in them.
+const SHUT := {"ship": "Bridge"}
+## Places he only goes to in the story. Once that's over, whatever he hasn't found there has turned up somewhere else.
+const GONE := {"ship": "home", "bunker": "pudding"}
+
+static func shut(p: Place, id: String) -> bool:
+	return SHUT.has(p.key) and p.rooms.any(func(r: Dictionary) -> bool: return r.name == SHUT[p.key] and Rect2(r.rect).has_point(Vector2(p.things[id].at.x, p.things[id].at.z)))
+
+
+static var still := false # for the test: as if it weren't over
+static func over() -> bool: return not still and Game.me != null and Game.me.story != null and Game.me.story.at_least("after")
+
+
 ## Which container a hat is in: the one it names, or else one picked for good. If he'd been through that one before the hat
 ## was in it (an older version kept hats in odder places), it's in the next one along.
 static func where(p: Place, h: Array) -> String:
 	var at: String = h[3]
+	if h[0] not in G.owned and over() and GONE.has(at.trim_suffix(":")): at = GONE[at.trim_suffix(":")] + ":"
 	if at.get_slice(":", 0) != p.key:
 		return ""
 	var id := at.get_slice(":", 1)
@@ -355,6 +369,10 @@ static func where(p: Place, h: Array) -> String:
 		var out := func(k: String) -> bool: return not p.pens.any(func(q: Dictionary) -> bool: return (q["in"] as Rect2).has_point(Vector2(p.things[k].at.x, p.things[k].at.z)))
 		if good.any(out): good = good.filter(out)
 		if all.any(out): all = all.filter(out)
+		if SHUT.has(p.key):
+			good = good.filter(func(k: String) -> bool: return not shut(p, k))
+			all = all.filter(func(k: String) -> bool: return not shut(p, k))
+			if good.is_empty(): good = all
 	good.sort()
 	all.sort()
 	var n := absi(NewTown.drawer(h[0]))

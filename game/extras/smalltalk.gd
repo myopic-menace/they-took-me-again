@@ -5,11 +5,11 @@ extends RefCounted
 ## people he only meets on a mission are in smalltalk_away.gd.
 ##
 ## One thing to say is a list of lines. They're the other person's, unless there's a ">" in front: those are Norb's. It can
-## start with "#night", "#day", "#rain" or "#busy" (he's closed eight cases), for one that only makes sense then. Add new ones at
+## start with "#night", "#day", "#fair", "#rain" or "#busy" (he's closed eight cases), for one that only makes sense then. Add new ones at
 ## the end of somebody's list, because a save remembers which ones he's had by their number.
 
 const FACTS := ["Small talk was invented so you'd have something to do while the kettle SPIES on you.", "You ask somebody how they are, they've got four seconds. Then it's a conversation.", "\"How are you?\" isn't a question. I answered it once. It took forty minutes, and he'd left.", "Two people in a parking lot can say goodbye for forty minutes. I've TIMED it. It was my mother.", ["@Wanda", "Never ask what's in the pie. Ask who's asking what's in the pie."]]
-const WHEN := ["#night", "#day", "#rain", "#busy"]
+const WHEN := ["#night", "#day", "#rain", "#busy", "#fair"]
 
 
 static func box() -> Dictionary: return Extras.box("smalltalk")
@@ -20,6 +20,7 @@ static func now(g: Game, when: String) -> bool:
 	match when:
 		"#night": return night
 		"#day": return not night
+		"#fair": return not night and not now(g, "#rain")
 		"#rain": return g.weather != null and g.weather.kind in ["rain", "storm"] and g.weather.outside()
 		"#busy": return Cases.closed() >= 8
 	return true

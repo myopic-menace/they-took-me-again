@@ -203,7 +203,7 @@ const ANY_TOPICS := [
 
 ## What Mom's got ready, when he's beaten nearly everybody else.
 const FINAL := {"it": "WHETHER HE NEEDS A JACKET", "says": "I've heard you've been winning, sweetie. Take a jacket.", "well": ["Well, actually, cold's only a lack of heat. I've got a lack of a lack.", "Well, ACTUALLY, I'm already in a coat. It's got a lining, Mother."],
-	"note": ["The low tonight's fifty four. I've stood in fifty two. In sandals.", "The jacket's got a TOGGLE, Mom. I'm a grown man. I can't be seen with a toggle."],
+	"note": ["I've been out in worse than this, Mother. In sandals.", "The jacket's got a TOGGLE, Mom. I'm a grown man. I can't be seen with a toggle."],
 	"won": "You're right, sweetie. You don't need one. You're a grown man, and you'll know if you're cold.", "lost": "It's in your hand, hon. You've been holding it since \"well\"."}
 
 const TITLES := [[0, "Unheard"], [1, "Man With A Point"], [3, "Town Pedant"], [6, "Pedant, First Class"], [10, "County Pedant"], [15, "Pedant Without Borders"], [22, "The Actually"]]

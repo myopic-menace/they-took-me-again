@@ -154,8 +154,8 @@ static func _box(s: Story) -> void:
 	var first := at("was_" + k) == 0
 	put("was_" + k)
 	put("on_" + k)
+	G.points += 3 if first else maxi(0, n - at("best_" + k))
 	put("best_" + k, maxi(at("best_" + k), n))
-	G.points += 3 if first else 1
 	Sound.play("win")
 	g.ui.toast("CARRIED. " + "★".repeat(n) + "☆".repeat(3 - n), MOTIONS[k][2], UI.GREEN)
 	if first: await Workshop.say(s, [["Joan, minutes", "\"That %s.\" Carried." % v.words()], [["The Chair, 1978", "Well, that's done. It's probably done already."], ["Roger", "I'd like it noted that I liked that one."], ["The Intern", "I've never carried anything before. I've only ever carried coffee."], ["Somebody's Husband", "They used to be about paper clips, you know. This is much better."]][carried() % 4]])

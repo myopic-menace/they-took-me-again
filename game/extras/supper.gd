@@ -113,7 +113,7 @@ const ASKS := [
 	["Do you want me to knock when I bring the laundry down?", ["\"Two short and one long.\"", "I've got a basket, sweetie. You'll get one thump."], ["\"No. You can just come in.\"", "Well. I'll still cough on the third step."]],
 	["What were you humming, on the stairs?", ["\"It's stuck. Somebody put it there.\"", "It's the grocery store, hon. It got me too."], ["\"I didn't know I was.\"", "You do it when you're happy. I don't bring it up."]],
 	["If you had the whole day, and nobody needed anything, what would you do?", ["\"File.\"", "I'll get you the good folders."], ["\"...This. Mostly.\"", "Pass me your plate. You're getting seconds."]],
-	["Did you lock the shed?", ["\"I locked it twice.\"", "So it's open, then. I'll go."], ["\"I locked it, and I said good night to it.\"", "Your father always did that."]],
+	["Did you lock the shed?", ["\"I locked it twice.\"", "So it's open, then. I'll go."], ["\"I locked it, and I said good night to it.\"", "That's your father all over."]],
 	["I found your old lunch box. Do you want it?", ["\"Is the note still in it?\"", "It says \"BE NICE TO BRAD.\" I'll leave it in."], ["\"I've been LOOKING for that. It's got a map in the lid.\"", "I know. I've been dusting around the map."]],
 	["Do I worry too much, do you think?", ["\"Somebody's got to. You're very GOOD at it.\"", "I had a lot of practice. You climbed things."], ["\"You can take Sundays off.\"", "I'll try it. I'll worry about it on Saturday."]],
 	["Would you say you've got a best friend, hon?", ["\"I've got CONTACTS.\"", "I set out a chair for one of those."], ["\"I think I might have a few.\"", "I know. I've been buying the bigger loaf."]],

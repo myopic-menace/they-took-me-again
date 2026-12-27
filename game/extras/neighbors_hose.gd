@@ -37,6 +37,7 @@ class Sunny extends Mini:
 	var arm := 0.0 # how long he goes on wiping
 	var did: Array = [] # who's been waved at today: 1, or -1 once he's gone by
 	var hits := 0
+	var dry := 0 # squirts that nobody drove into
 	var all := 0
 	var rest := 1.6
 	var hit_one := true
@@ -84,6 +85,7 @@ class Sunny extends Mini:
 					Sound.play("pop", -5.0, 1.0 + 0.08 * i)
 					poof(area.position + Vector2(DAYS[day][2][i][1], 190), "", UI.GREEN, 8)
 			if arm <= 0.0 and not hit_one:
+				dry += 1
 				aside = EMPTY[(day + int(x)) % EMPTY.size()]
 				aside_for = 1.8
 		for i in did.size():
@@ -92,7 +94,7 @@ class Sunny extends Mini:
 				Sound.play("bonk", -12.0)
 		if x > 1010.0:
 			if day == DAYS.size() - 1:
-				end(clampf(float(hits) / all, 0.0, 1.0), 0.5)
+				end(clampf(float(hits) / all - maxf(0.0, dry - 3.0) * 0.06, 0.0, 1.0), 0.5)
 				return
 			day += 1
 			rest = 1.5

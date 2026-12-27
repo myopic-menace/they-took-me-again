@@ -316,7 +316,7 @@ static func place(key: String, p: Place) -> void:
 	p.put("mn_soup", 30.0, 19.0, 0, {}, u("mn_soup", "Soup", "", {"reach": 2.4}))
 	p.put("bd_van", 8.0, 27.6, 90, {}, u("mn_van", "Kiran's van", "", {"reach": 2.8}))
 	for i in 8: p.ground(22 + i * 3, 23, 1, 5, Color("d8d8d0"), 0)
-	for q: Array in [[24.0, 26.0, "8a3a3a"], [33.0, 26.0, "3a5a7a"], [39.0, 26.0, "c8b070"]]: p.put("car", q[0], q[1], 90, {"c": q[2]})
+	for q: Array in [[24.5, 26.0, "8a3a3a"], [33.5, 26.0, "3a5a7a"], [39.5, 26.0, "c8b070"]]: p.put("car", q[0], q[1], 0, {"c": q[2]})
 	for q: Array in [[4.4, 16.4], [15.0, 21.4], [26.0, 21.4], [41.6, 20.0]]: p.put("lamppost", q[0], q[1])
 	p.put("tent", 35.4, 19.4, 20)
 	for i in 5: p.put("cc_rope", 10.4 + i * 3.0, 11.0, 0, {}, {})

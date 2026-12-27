@@ -126,7 +126,7 @@ const AGAIN := {
 	"squeeze": "A box for a tape. \"ME, BEING THE RECORD.\"",
 	"forecast": "A note on the faucet: \"HE'D BE SO DISAPPOINTED.\"",
 	"hangup": "Earl's writing something down. He says it's the score.",
-	"carton": "Gus says it's a different boy. Same hat.",
+	"carton": "A different notice. Somebody's drawn a little horse on it.",
 	"knock": "A music stand: \"NORBERT, OVERHEAD. ARRANGED FOR BROOM.\"",
 	"gator": "She's circled a listing. \"ONE BATH. QUIET STREET.\"",
 	"hoa": "All the fines are crossed out. There's a circle around ours: \"WINNER?\"",

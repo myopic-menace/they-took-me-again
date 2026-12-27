@@ -34,7 +34,7 @@ const SIGNS := ["\"The truth is out there. I'm in here.\"", "\"Sent from my moth
 const RIVALS := {
 	"FirstGuy": {"patience": 15, "of": [2, 1, 3, 2], "way": "hurry", "note": "Types fast. Less time to answer",
 		"ask": ["first to ask: why", "wait is this the hat guy", "are we fighting? first"], "story": ["one time i was second. i dont talk about it"], "shrug": ["first to not care", "k", "lol"], "dig": ["ur post count is 4000 and ur nods are like 12", "first to notice: the cape"],
-		"topic": {"it": "WHAT YOU GET FOR BEING FIRST", "says": "first", "well": ["Well, actually, you were first to say \"first\". The first THING was my post.", "Well, ACTUALLY, zeroth."], "note": ["The first man to do anything was usually eaten.", "Your oldest post is from 2007. It says \"second\". I've got a screenshot."],
+		"topic": {"it": "WHAT YOU GET FOR BEING FIRST", "says": "first", "well": ["Well, actually, you were first to say \"first\". The first THING was my post.", "Well, ACTUALLY, zeroth."], "note": ["The first man to do anything was usually eaten.", "Your post from 2008 says \"second\". I've got a screenshot."],
 			"won": "ok. ok. second. thats what u wanted? second. it feels kind of nice actually", "lost": "first to win"}},
 	"SourceGuy": {"patience": 20, "of": [5, 1, 1, 1], "way": "diary", "note": "Checks every footnote",
 		"ask": ["Source?", "And the source for that source?", "Is that peer reviewed, or just reviewed?", "Page number?", "Which edition?"], "story": ["I once traced a rumor back to a parrot. The parrot was citing somebody."], "shrug": ["Unverified.", "Citation needed."], "dig": ["You've cited yourself nineteen times. Twice you disagreed."],
@@ -71,7 +71,7 @@ const PROMOS := [[],
 	[["SYSTEM", "Welcome, DEPUTY MODERATOR! You may now move things to where they belong."], ["TruthHound_88", "Things? Or people?"], ["SYSTEM", "It has never come up."]],
 	[["GasMan_Dale", "Congratulations, Norbert."], ["TruthHound_88", "...That's it? No gas?"], ["GasMan_Dale", "I'm being nice. I can feel it building."]],
 	[["SYSTEM", "Welcome, SENIOR MODERATOR! You get a discount at participating pharmacies."], ["TruthHound_88", "I'm THIRTY FOUR."], ["SYSTEM", "Lift with the knees."]],
-	[["Admin", "WELL, YOU'VE DONE IT. IT'S ALL YOURS"], ["TruthHound_88", "Who ARE you? Who's been paying for this?"], ["Admin", "IT'S FOUR DOLLARS A MONTH. IT COMES OUT WITH THE PHONE"], ["TruthHound_88", "Since 1999? For nine people? WHY?"],
+	[["Admin", "WELL, YOU'VE DONE IT. IT'S ALL YOURS"], ["TruthHound_88", "Who ARE you? Who's been paying for this?"], ["Admin", "IT'S FOUR DOLLARS A MONTH. IT COMES OUT WITH THE PHONE"], ["TruthHound_88", "Since 2007? For nine people? WHY?"],
 		["Admin", "YOU WERE UP SO LATE, TALKING TO NOBODY. I THOUGHT IF THERE WAS A PLACE, SOMEBODY MIGHT COME"], ["TruthHound_88", "..."], ["TruthHound_88", "Mom?"], ["Admin", "HOW DO YOU TURN OFF THE BIG LETTERS ON THIS ONE"], ["TruthHound_88", "Leave them on. ...I like them."]],
 ]
 

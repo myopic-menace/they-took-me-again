@@ -599,15 +599,18 @@ func _roofed(id: String, r: Rect2i) -> Array:
 	var out: Array = []
 	if mine.is_empty(): return [Rect2(r)]
 	for z in range(r.position.y, r.end.y):
-		var from := -1
+		var from := 0
+		var open := false # not "from < 0": there's town west of zero
 		for x in range(r.position.x, r.end.x + 1):
 			var has := x < r.end.x and mine.any(func(k: Rect2i) -> bool: return k.has_point(Vector2i(x, z)))
-			if has and from < 0: from = x
-			elif not has and from >= 0:
+			if has and not open:
+				open = true
+				from = x
+			elif not has and open:
 				var above: Array = out.filter(func(k: Rect2) -> bool: return k.position.x == from and k.end.x == x and k.end.y == z)
 				if above.is_empty(): out.append(Rect2(from, z, x - from, 1))
 				else: out[out.find(above[0])] = Rect2(from, above[0].position.y, x - from, above[0].size.y + 1)
-				from = -1
+				open = false
 	return out
 
 
