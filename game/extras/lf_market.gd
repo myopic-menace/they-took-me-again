@@ -96,6 +96,7 @@ static func settle(g: Game, p: Place, me: Vector3) -> void:
 	var near: bool = mid.distance_to(me) < 52.0
 	for who: String in WHERE:
 		var there_: bool = p.folk.has(who)
+		if there_ and p.folk[who].has_meta("busy"): continue # somebody's mission has her, wherever that is
 		if on() and near:
 			if there_: continue
 			var at := Vector3(c.x + WHERE[who].x, 0, c.y + WHERE[who].y)

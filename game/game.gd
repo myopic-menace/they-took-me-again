@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.77.3"
+const VERSION := "0.77.4"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -188,6 +188,7 @@ func studio() -> void:
 
 func title(shown := true) -> void:
 	if G.due and playing: G.save(true) # that was the end of it
+	if HmSits.on and HmSits.on.g == self: HmSits.on.away() # or its note's still up in the next one
 	playing = false
 	busy = 0
 	_sitting += 1
@@ -391,6 +392,7 @@ func _from_title() -> void:
 	for c in ui.over.get_children(): c.queue_free()
 	_hover(Vector3.INF)
 	begin()
+	errand = (G.extra.get("way", []) as Array).duplicate() # what he'd asked the way to
 	if not robot: Saves.wear.call_deferred(self)
 
 
@@ -655,7 +657,7 @@ const SCUFF := {"stepgrass": -6.0, "stepdirt": -5.0, "stepwet": -5.0, "stepmetal
 func _footstep() -> void:
 	if place == null or norb == null: return
 	var n: String = UNDERFOOT.get(place.underfoot(norb.position), "step")
-	if place.sky and place.inside < 0 and weather.amount > 0.4: n = "stepwet"
+	if weather.soaked(): n = "stepwet" # not in fog, or on snow
 	if Racket.step(self): return # a board that creaks, or gravel: it sees to what that sounds like
 	Sound.play(n, SCUFF.get(n, 0.0) + (-24.0 if norb.sneaking else -19.0 if norb.speed < 3.0 else -13.0), randf_range(0.88, 1.12))
 
@@ -1008,7 +1010,7 @@ func _stuck(m: Mini, secs := 75.0) -> void:
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	m.add_child(p)
 	p.reset_size()
-	p.position = Vector2((m.size.x - p.size.x) / 2.0, (m.get_transform().affine_inverse() * Vector2(0, 14)).y)
+	p.position = Vector2((m.size.x - p.size.x) / 2.0, (m.get_transform().affine_inverse() * (Vector2(0, 14) if not Settings.large else Vector2(0, size.y - 48.0))).y - (p.size.y if Settings.large else 0.0)) # with large text the page has its name up there
 	p.modulate.a = 0.0
 	var tw := p.create_tween()
 	tw.tween_property(p, "modulate:a", 1.0, 0.3)
@@ -1649,7 +1651,7 @@ func _process(dt: float) -> void:
 	ui.street.callv(Trouble.says())
 	ui.tracking("ERRAND" if way_to != "" else Track.kind(G.follow if on_case else Track.STORY) if Track.here() and todays[0] == "" else "", ("%s The notebook" if Track.book() else "%s The Files") % Controls.key("board") if Track.choice() and Hints.wanted("track", self) else "", on_case, story.now.get("only_case", "") == "" or not on_case)
 	var hh := int(hour) % 24
-	ui.clock.text = "%d:%02d %s" % [(hh + 11) % 12 + 1, int(fmod(hour, 1.0) * 60), "AM" if hh < 12 else "PM"] if place.sky and place.key not in ["home", "hill", "lake", "fair"] or place.key == "basement" else {"home": "HALF PAST GOO", "moon": "STILL THURSDAY", "mall": "ALWAYS NOON", "hill": "LATE", "lake": "BUG O'CLOCK", "fair": "TENDER O'CLOCK", "office": "OFFICE HOURS", "plant": "TOUR TIME", "airport": "NOW BOARDING", "sim": "12:00 12:00", "noir": "8:14, STILL", "lint": "LAUNDRY DAY", "dream": "ZZZ O'CLOCK", "school": "PAST THE BELL", "under": "3:33 AM", "zib": "HALF PAST GOO", "con": "HUMAN O'CLOCK"}.get(place.key, Extras.table("PLACES").get(place.key, {}).get("clock", "??:??"))
+	ui.clock.text = "%d:%02d %s" % [(hh + 11) % 12 + 1, int(fmod(hour, 1.0) * 60), "AM" if hh < 12 else "PM"] if place.sky and place.key not in ["home", "hill", "lake", "fair"] or place.key == "basement" else {"home": "HALF PAST GOO", "moon": "STILL THURSDAY", "mall": "ALWAYS NOON", "hill": "LATE", "lake": "BUG O'CLOCK", "fair": "TENDER O'CLOCK", "office": "OFFICE HOURS", "plant": "TOUR TIME", "airport": "NOW BOARDING", "sim": "12:00 12:00", "noir": "8:14, STILL", "lint": "LAUNDRY DAY", "dream": "ZZZ O'CLOCK", "school": "PAST THE BELL", "under": "3:33 AM", "zib": "HALF PAST GOO", "con": "HUMAN O'CLOCK"}.get(place.key, Extras.table("PLACES").get(place.key, {}).get("clock", Undercover.job_at(place.key).get("clock", "??:??")))
 	if busy == 0 and ui.over.get_child_count() == 0:
 		Hints.tick(self, dt)
 		var talked := ui.barks.any(func(q: Array) -> bool: return q[1].visible and q[1].get_rect().intersects(ui.hint_box.get_rect().grow(4.0))) # never over what somebody's saying

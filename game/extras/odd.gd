@@ -140,7 +140,7 @@ const JOBS := {
 		[["Lonesome Lou", "And we're back, folks. We've been off since Sunday, it turns out."], ["Norb", "Did anybody call?"], ["Lonesome Lou", "Nobody could've got through. That's what I'm going to tell myself."]]],
 	"n_pip": ["knot", "Ranger Pip", "KITE DAY! IT WAS LAST SATURDAY! THEY'RE STILL UP!", {"knot": "kites"},
 		[["Ranger Pip", "Thirteen kites! One sky!"], ["Norb", "Where are the kids?"], ["Ranger Pip", "Oh, they went home. They tied them to me."]],
-		[["Ranger Pip", "My feet are on the ground! Both of them!"], ["Norb", "They weren't?"], ["Ranger Pip", "Not since Tuesday!"]]],
+		[["Ranger Pip", "My feet are on the ground! Both of them!"], ["Norb", "They weren't?"], ["Ranger Pip", "Not since Saturday!"]]],
 	"n_gary": ["knot", "Gary", "MALL LIGHTS. ALL OF THEM. THE OTHER GUY PUT THEM AWAY. THERE ISN'T ANOTHER GUY.", {"knot": "more"},
 		[["Gary", "Three hundred feet. I wound it around my arm."], ["Norb", "And then?"], ["Gary", "And then I needed my arm."]],
 		[["Gary", "I'm going to write down how you did that."], ["Norb", "I moved the ends."], ["Gary", "Slower."]]]}

@@ -21,7 +21,7 @@ const OVER := {
 	"nk_rhyme3": ["There's a poem on Noodle Street, out at the west end. It's one line to a sign. You've got to walk it.", ["", ""], 2],
 	"bsc_spoon": ["That big spoon on Custard Street's got stones all around it. In a ring. I've never asked.", ["biscuit", "box"], 2],
 	"nb_maple": ["I walked under the maple on Maple Street, and it asked me for a password.", ["nb", "up"], 2],
-	"pk_oak": ["There are strings hanging out of the big oak in the little park. They GO somewhere.", ["", ""], 2],
+	"pk_oak": ["There are strings hanging out of the big oak in the little park on Custard Street. They GO somewhere.", ["", ""], 2],
 	"es_light": ["Last Street's got a lighthouse, and a man up it. He says it's the sea that's late.", ["", ""], 2],
 	"es_float": ["There's a fellow fishing off the end of a pier, south of Last Street. It's a lawn.", ["", ""], 2],
 	"dz_band": ["There's a gnome with an accordion on Last Street. He's got a cup out.", ["loose", "dz_band"], 3],

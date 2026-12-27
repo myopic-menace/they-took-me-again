@@ -1168,12 +1168,12 @@ func _fold(id: String, down: bool) -> void:
 			_cut(l, h, not down)
 		for dd in doors:
 			if dd.house == k: (dd.leaf as Node3D).scale.y = 0.16 if down else 1.0
-		if not h.has("hung"): h["hung"] = _hung(Rect2(q))
-		_put_away(h.hung, down)
+		if down and not h.has("hung"): h["hung"] = _hung(Rect2(q)) # there's a lot to look through, and most of them never are
+		if h.has("hung"): _put_away(h.hung, down)
 		if down: folded[k] = true
 		else: folded.erase(k)
-	if not houses[id].has("front"): houses[id]["front"] = _in_front(Rect2(r))
-	_put_away(houses[id].front, down)
+	if down and not houses[id].has("front"): houses[id]["front"] = _in_front(Rect2(r))
+	if houses[id].has("front"): _put_away(houses[id].front, down)
 
 
 var folded := {} # the houses that are cut down because he's in the one behind them
@@ -1413,7 +1413,7 @@ func _hide_unseen(me: Vector2i, near: int) -> void:
 const TREES := ["tree", "pine", "pk_oak", "nb_maple"]
 ## Things he walks up to because of how tall they are. They stay whole, or four cows come down to one as soon as he's next to them.
 const SIGHTS := ["wy_garage", "cowstack", "bsc_spoon", "dinosaur", "watertower", "es_light", "sv_mast", "radiotower", "ferrisbase", "pk_rocket", "hollowtree", "silo",
-	"cv_fountain", "pk_tomb", "dessie", "bk_treecar", "ew_big", "nk_noodle", "tp_pot", "ah_clock"]
+	"cv_fountain", "pk_tomb", "dessie", "bk_treecar", "ew_big", "nk_noodle", "tp_pot", "ah_clock", "st_tree"]
 const AIRY := ["fairstall", "ticketbooth", "bandstand", "gradstage", "pk_bandroof", "bus", "cv_ambulance", "et_truck", "ld_truck", "cx_truck", "rangertruck", "fj_tow", "satvan", "oh_corn"] # what he sees past, even so, or it's only a truck
 const VAST := 200.0 # square metres. Everything up to a shop is smaller
 const ROUND := 24.0 # how close a building has to be to be in the way of anything

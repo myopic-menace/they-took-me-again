@@ -74,6 +74,7 @@ static func _stand(p: Place) -> void:
 	if here and not p.folk.has(HER):
 		var a := p.nearest_free(lawn())
 		p.person(HER, a.x, a.z, 20).set_meta("sd_fork", true)
+		p.folk[HER].set_meta("busy", true)
 	elif not here and p.folk.has(HER) and p.folk[HER].has_meta("sd_fork") and not p.seen(p.folk[HER].position): p.drop(HER)
 
 

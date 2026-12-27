@@ -73,11 +73,13 @@ const ECHO := {
 	"sd_likeness": {"Lady With A Leash": "Duchess won't walk past the snow Sheriff, dear. She thinks she's done something.", "Paperboy": "Snowman takes statement! Sheriff says it's INADMISSIBLE!"},
 	"sd_nine14": {"One Peterson": "I was making a sandwich at 9:14. I had no idea HE was.", "The Other Peterson": "I'd only gotten up for a sandwich.", "Jogging Man": "I run during the commercials! That was ALL of us?"},
 	"sd_cord": {"Lady With A Leash": "We had Duchess's blanket on that cord, dear. She's never slept so well.", "Man With A Ladder": "One of those nineteen cords is mine. I'm not asking for it back."},
+	"sd_lent": {"Lady With A Leash": "They were both out there sawing, dear. The tree had been GONE for an hour.", "Some Kid": "They let me hold the leaf."},
 	"sd_mine": {"Paperboy": "There's a mine in Pudding Falls, and there ISN'T! Page one!", "Man With A Ladder": "My dad was down that mine. Three years. He said the hours were good, and the rocks were always the same."},
 	"sd_draw": {"Man With A Ladder": "I finally got to look at the roof of Bea's car. It's a different color.", "Paperboy": "Raffle DRAWN! Forty seven years late! Man wins a canoe, gives it BACK!"},
 	"sd_eyes": {"Jogging Man": "They've got a camera on the lunch line now! I was in it TWICE!", "Paperboy": "Nobody breaks into water works! That's what it SAYS! Nobody did it!"},
 	"sd_noon": {"Some Kid": "We get nine minutes extra at lunch. Don't TELL anybody. ...Did we?", "Jogging Man": "Passed you in the park! You were made of TIN!", "Lady With A Leash": "There's a little tin man on the sundial, dear. Duchess waits for him to finish."},
 	"sd_desk": {"One Peterson": "We weren't together. It was the angle.", "Lady With A Leash": "Duchess has her picture up at home, dear. She doesn't think it's her.", "Paperboy": "Your name's in the paper! Down the SIDE! In tiny letters!"},
+	"sd_limit": {"Jogging Man": "Saw a man swear he'd never met his MOTHER! Ran home! Called MINE!", "Man With A Ladder": "I saw you out with a lady. You want to hang on to that one. She carries snacks."},
 	"sd_him": {"One Peterson": "I was at your party. By the dip. That was ME, not him.", "The Other Peterson": "If he says he was by the dip, that was me."},
 	"sd_apron": {"Lady With A Leash": "They've put the rice back where it goes, dear. Duchess noticed first.", "Jogging Man": "Bought one banana! The boy asked if I'd found everything! I SAID, \"I'M STILL LOOKING!\""},
 	"sd_sign": {"Paperboy": "City Hall ANSWERS letters now! Mine just says \"RECEIVED\"!", "Man With A Ladder": "I put in for a permit when I had hair. It came back stamped on Friday."},
@@ -134,6 +136,7 @@ const WORD := {
 	"sd_draw": "There's a car with a canoe on it, out front of the fire station. It's had it on for a while.",
 	"sd_eyes": "Old Morris is out by the water works gate, on Skillet Road. They're letting him go on Monday. It's cameras.",
 	"sd_desk": "There's a lady at the newspaper box, in the square. She keeps looking at people's hands.",
+	"sd_limit": "Your mother's been going around buying ONE of everything. She didn't look happy about it.",
 	"sd_him": "There's a note in the little park. I'm not to say who it's about.",
 	"sd_tour": "Mrs. Hendershot's been looking for you. She's got the log out. She's underlined something.",
 	"sd_apron": "Geneva's looking for somebody. At Spoon & Save. She's got a clipboard, and it's all question marks.",
@@ -147,6 +150,7 @@ const WORD := {
 	"sd_likeness": "There's a snowman outside the Sheriff's. I told it about my neighbor. It was very patient.",
 	"sd_nine14": "There's a truck from the power company on Maple Street, by Spoon Lane. There's a man next to it. He looks lost.",
 	"sd_cord": "Somebody's got a LAMP on, over on Biscuit Street. The Sheriff's had forty calls.",
+	"sd_lent": "There's a tree down on Custard Street, and a Peterson on each side of it. Neither of them's gone home.",
 }
 ## What he says when he's about to walk past one that's waiting: the thing it starts with, and only what can be seen from there.
 const PASSING := {
@@ -190,6 +194,7 @@ const PASSING := {
 	"sd_draw": ["@Bea Lockhart", "There's a CANOE on that car. There's no lake for a mile."],
 	"sd_eyes": ["@Morris Teague", "That's a night watchman. He's watching me already."],
 	"sd_desk": ["@Josephine", "She's by the paper box, and she isn't buying a paper."],
+	"sd_limit": ["@Mom", "She's got her coat out, and she's looking at me."],
 	"sd_him": ["sd_him_note", "Somebody's dropped a note. Or LEFT one."],
 	"sd_tour": ["@Mrs. Hendershot", "She's got the log open. She's holding her place in it."],
 	"sd_apron": ["@Geneva", "She's counting the shelves. She doesn't like what she's getting."],
@@ -202,6 +207,7 @@ const PASSING := {
 	"sd_shovel": ["sd_sh_sled", "Those kids are shoveling. For whom?"],
 	"sd_likeness": ["sd_li_cop", "That's the Sheriff. No. That's snow."],
 	"sd_nine14": ["sd_ni_truck", "That's the power company. He's reading the manual."],
+	"sd_lent": ["st_tree_custard", "That tree was standing up yesterday."],
 }
 const SEES := 15.0 # meters
 const SAYS_AGAIN := 900.0 # seconds till he says the same one again

@@ -135,8 +135,10 @@ static func note(e: InputEvent) -> void:
 			_style = _maker(Input.get_joy_name(e.device))
 			if _style != was: Caps.set_up()
 		pad = true
+		if Input.mouse_mode == Input.MOUSE_MODE_VISIBLE: Input.mouse_mode = Input.MOUSE_MODE_HIDDEN # it'd sit in the middle of the picture
 	elif e is InputEventKey or e is InputEventMouseButton:
 		pad = false
+	if e is InputEventMouse and Input.mouse_mode == Input.MOUSE_MODE_HIDDEN: Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
 static func _maker(name_: String) -> String:

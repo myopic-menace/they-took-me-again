@@ -197,8 +197,8 @@ func _opening() -> void:
 	G.cred = 500 # everybody's heard of him
 	Extras.box("office")["mine"] = 1
 	for party in 2: # and every case turns up, whatever he does first
-		while not (_fresh().is_empty() and Clients.due().is_empty()) and n < 500:
-			if not Clients.due().is_empty(): Clients.sub("known")[Clients.due().id] = 1 # they've knocked
+		while not (_fresh().is_empty() and Clients.due().is_empty() and PhoneIn.job().is_empty()) and n < 500:
+			for c: Dictionary in [Clients.due(), PhoneIn.job()]: if not c.is_empty(): Clients.sub("known")[c.id] = 1 # they've knocked, or they've called
 			if not _fresh().is_empty(): G.cases[_fresh().pick_random()] = -1
 			Pace.look_round(s)
 			n += 1

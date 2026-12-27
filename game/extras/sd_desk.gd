@@ -88,7 +88,11 @@ static func sub() -> Dictionary: return Sides.sub(SIDE.id)
 static func num() -> int: return int(sub().get("i", 0))
 static func state() -> int: return int(sub().get("st", IDLE))
 static func job() -> Dictionary: return JOBS[mini(num(), JOBS.size() - 1)]
-static func out() -> bool: return Sides.on(SIDE.id) and num() < JOBS.size() and state() != IDLE
+static func out() -> bool: return Sides.on(SIDE.id) and num() < JOBS.size() and state() != IDLE and not _racing()
+## The Jogging Man's on that very field with a bag on his head, waiting to be caught (sd_pair.gd).
+static func _racing() -> bool: return job().id == "jogger" and Sides.on("sd_pair") and SdPair.raced()
+## Whether he's handed in the picture of that already, good or not.
+static func shot(id: String) -> bool: return JOBS.slice(0, num()).any(func(q: Dictionary) -> bool: return q.id == id)
 static func card_up() -> bool: return Sides.on(SIDE.id) and state() == IDLE and num() < JOBS.size() and G.seconds >= float(sub().get("next", 0.0)) and Cases.closed() >= GATE[num()] and (Hours.whole() or not (job().has("sun") or job().has("night")))
 static func at_(q: Dictionary) -> Vector3: return Vector3(q.at[0], 0, q.at[1])
 static func here(g: Game) -> bool: return out() and _there(g.place) and g.norb != null and g.place.inside < 0 and g.norb.position.distance_to(at_(job())) < job().r
@@ -109,6 +113,7 @@ static func note() -> Dictionary:
 	if state() == GOT:
 		if int(sub().got) == 2: return {"hint": "Got it, and it's a good one. It goes in the newspaper box, in the square on Maple Street.", "at": "newsbox"}
 		return {"hint": "She can use it. It goes in the newspaper box, in the square. Or I can go back for a good one, and that pays $%d." % q.pay[1], "at": "newsbox"}
+	if _racing(): return {"hint": "He's on that field right now, with a BAG on his head. I'll sort that out first. Then I'll take his picture.", "at": ""}
 	if Game.me != null and here(Game.me): return {"hint": "Needs the camera: " + Controls.words(q.tip), "at": "dk_shot"}
 	return {"hint": "Needs the camera: %s %s." % [short(q), q.where], "at": "dk_shot"}
 
@@ -182,7 +187,7 @@ static func use(s: Story, id: String) -> bool:
 	if id != "@" + HER or Sides.at(SIDE.id) != Sides.WAITING or not can(s.g.place): return false
 	var g := s.g
 	g.lock()
-	await g.talk([[HER, "Is that a camera?"], ["Norb", "Who's asking?"], [HER, "The Pudding Post. That's me. All of it. Mine fell in the press."], ["Norb", "Is it broken?"], [HER, "It's on page four. In every copy."],
+	await g.talk([[HER, "Is that a camera?"], ["Norb", "Who's asking?"], [HER, "The Pudding Post. That's me. Nearly all of it. Mine fell in the press."], ["Norb", "Is it broken?"], [HER, "It's on page four. In every copy."],
 		["Norb", "So what do you want with mine?"], [HER, "I can write the paper, or I can go and look at things. I can't do both. I've got eight pages, and I've drawn the last three pictures myself."], ["Norb", "What's it pay?"],
 		[HER, "It's on the card, and so is what I need. Three marks. Get two, and I can print it. Get all three, and it's good, and it pays double."], ["Norb", "That's very clear."], [HER, "I've worked with photographers."],
 		[HER, "The cards go up here, on the box. Put the picture in the slot, and take the envelope you've earned."], ["Norb", "You'd TRUST me?"], [HER, "It's three dollars, hon."]])
@@ -295,7 +300,8 @@ static func tick(g: Game, dt: float) -> void:
 	if here(g) and g.busy == 0 and not sub().get_or_add("here", {}).has(job().id):
 		sub().here[job().id] = 1
 		Sound.play("clue", -8.0)
-		g.bark(job().here)
+		var been: Array = {"motel": ["theend", "I know what it says at night. I know who it's for. But they want a picture. ...It flickered."], "pigeon": ["birds", "Another pigeon. In this square. They've sent a second one. I'll wait for it to sit down."]}.get(job().id, [""])
+		g.bark(been[1] if RightTime.closed(been[0]) else job().here)
 
 
 ## Whoever and whatever it needs, before he gets there.

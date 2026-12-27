@@ -447,7 +447,7 @@ class Page extends Workshop.Paper:
 		draw_line(r.position + Vector2(76, 16), r.position + Vector2(76, 566), Color(0.8, 0.3, 0.3, 0.35), 1.5)
 		hand(r.position + Vector2(92, 62), "TODAY", 38, Color("8a2a2a"))
 		var what: String = TableDays.DAYS[TableDays.on()].name if TableDays.on() not in ["", "none"] else ""
-		hand(r.position + Vector2(200, 60), "" if what == "" else "(%s)" % what, 24)
+		hand(r.position + Vector2(104 + Kit.hand.get_string_size("TODAY", HORIZONTAL_ALIGNMENT_LEFT, -1, 38).x, 60), "" if what == "" else "(%s)" % what, 24)
 		if Today.num("good") > 0: hand(r.position + Vector2(472, 60), "Good days: %d" % Today.num("good"), 25)
 		var green := Color("2a6a3a")
 		for i in 3:

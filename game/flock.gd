@@ -445,7 +445,7 @@ func _paverly() -> void:
 	await say("Mr. Paverly", "I just like it when there's a hole, and then there isn't one.")
 	await say("Norb", "...")
 	await say("Norb", "Sir. Mister. I'm speaking as a bush. This town's got thirty four potholes. I've fallen in every one.")
-	await say("Mr. Paverly", "Forty ONE?")
+	await say("Mr. Paverly", "Thirty four?")
 	await say("Norb", "Nobody's touched them since 1996. There's one on Pickle Street with a FISH in it.")
 	p.pose = "stand"
 	await say("Mr. Paverly", "Oh, Mr. Mayor. I'd do that for nothing.")

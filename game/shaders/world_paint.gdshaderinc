@@ -61,7 +61,7 @@ void fragment() {
 		if (kind != 6 && kind != 7 && kind != 19 && world_at.y < 0.12) lie *= mix(trodden() * 0.55, 0.62 + 0.3 * trodden(), max(snow - 1.0, 0.0)); // so that he can see where the paths go
 		vec3 white = mix(vec3(0.62, 0.70, 0.86), vec3(0.41, 0.48, 0.60), turf.w) * (0.93 + 0.09 * hash(floor(world_at.xz * 28.0)) + 0.05 * hash(floor(world_at.xz * 0.8)));
 		if (kind == 6) white *= 1.12; // nobody's been on the lawn
-		c = kind == 19 ? mix(c, ice(white), clamp(lie, 0.0, 1.0) * min(snow, 1.0)) : mix(c, white, clamp(lie, 0.0, 1.0) * patchy());
+		c = kind == 19 ? mix(c, ice(white), clamp(lie, 0.0, 1.0) * min(snow, 1.0)) : mix(c, white, clamp(lie, 0.0, 1.0) * patchy(kind == 3)); // some roofs come right down to the ground
 	}
 	if (wet > 0.01 && UV2.y < 0.01) c = rained_on(c, kind);
 	float seen = sight(at);
@@ -75,10 +75,11 @@ void fragment() {
 	float grey = dot(c, vec3(0.3, 0.5, 0.2));
 	ALBEDO = mix(vec3(grey), c, 0.35 + 0.65 * seen) * seen;
 	float lit = UV2.y;
-	if (mains < 1.0 && world_at.y < 500.0) lit *= mix(candle > 1.5 ? 1.0 : candle * (0.86 + 0.14 * sin(TIME * (5.0 + own * 4.0) + own * 40.0)), 1.0, mains);
-	if (mains < 1.0 && world_at.y < 500.0 && UV2.y > 0.3) { // a bulb that's off is only glass, and a candle's redder than a lamp
-		ALBEDO *= mix(candle > 1.5 ? 1.0 : 0.22, 1.0, mains);
-		if (candle < 1.5) c = mix(c, c * vec3(1.15, 0.62, 0.28), candle * (1.0 - mains));
+	float power = world_at.x > dead_block.x && world_at.z > dead_block.y && world_at.x < dead_block.z && world_at.z < dead_block.w ? 0.0 : mains;
+	if (power < 1.0 && world_at.y < 500.0) lit *= mix(candle > 1.5 ? 1.0 : candle * (0.86 + 0.14 * sin(TIME * (5.0 + own * 4.0) + own * 40.0)), 1.0, power);
+	if (power < 1.0 && world_at.y < 500.0 && UV2.y > 0.3) { // a bulb that's off is only glass, and a candle's redder than a lamp
+		ALBEDO *= mix(candle > 1.5 ? 1.0 : 0.22, 1.0, power);
+		if (candle < 1.5) c = mix(c, c * vec3(1.15, 0.62, 0.28), candle * (1.0 - power));
 	}
 	EMISSION = c * lit * seen + flash.rgb * flash.a * 0.35;
 	if (mist > 0.01 && world_at.y < 500.0) {

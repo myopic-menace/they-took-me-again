@@ -31,7 +31,7 @@ const DURING := [
 	[["tv_arrive", "tv_tour"], "Gus", [["Gus", "They want one of my cows. For the background."], ["Norb", "Which one?"], ["Gus", "Thirty Two. I told her, just stand there, like you always do."], ["Gus", "...She's OVERTHINKING it."]]],
 	[["cn_town"], "Kiran", [["Kiran", "I'd go with batteries. Nobody ever GIVES you batteries, man. You've always got to get your own."], ["Norb", "It's her BIRTHDAY, Kiran."], ["Kiran", "The good ones, then."]]],
 	[["cn_town"], "Some Kid", [["Some Kid", "I made my mom a card. It had a horse on it."], ["Norb", "Does she like horses?"], ["Some Kid", "It was supposed to be her."]]],
-	[["cn_town"], "Ms. Quill", [["Ms. Quill", "Your mother's had the same book out since 1994. \"A Quiet Weekend In Vermont.\""], ["Norb", "Is it any good?"], ["Ms. Quill", "I couldn't say, Mr. Plunkett. She's on page nine."]]],
+	[["cn_town"], "Ms. Quill", [["Ms. Quill", "Your mother has a second book out, since 1994. \"A Quiet Weekend In Vermont.\""], ["Norb", "Is it any good?"], ["Ms. Quill", "I couldn't say, Mr. Plunkett. She's on page nine."]]],
 	[["cn_town"], "Dot", [["Dot", "She comes in for the paper, your mom. Asks me how I am."], ["Norb", "And how ARE you?"], ["Dot", "..."], ["Dot", "She waits for the answer, is what I mean."]]],
 	[["cn_town"], "Brad", [["Brad", "I get my mom socks, bro. Every year."], ["Norb", "Does she like them?"], ["Brad", "She puts them all on at once. For the whole day."]]],
 	[["cn_town"], "Gus", [["Gus", "You can't go wrong with a calf."], ["Norb", "Where would she put it?"], ["Gus", "Well. You've got a basement."]]],

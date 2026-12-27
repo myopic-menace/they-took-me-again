@@ -25,7 +25,7 @@ const GOODS := {
 	"scarf": ["A big man's scarf", 5, "noticed", 0.85, "roll", "6a5a8a", "8a7aaa", "I'm in here somewhere."],
 	"drops": ["Throat drops", 4, "bores", 1.2, "tin", "a83a4a", "f4e0c8", "I was going to stop talking around four. That's over."],
 	"powder": ["Foot powder", 5, "pace", 1.08, "bottle", "e8f0f0", "5a9ab8", "My feet are dry. They've never been dry. They're running ahead."],
-	"laces": ["Bootlaces, from 1944", 4, "pace", 1.08, "roll", "5a4a30", "3a3020", "I haven't got boots. I've tied them on anyway."],
+	"laces": ["Bootlaces, from 1944", 4, "pace", 1.08, "roll", "5a4a30", "3a3020", "They're too long for anything I own. I've tied them on anyway."],
 	"cork": ["Burnt cork", 4, "noticed", 0.85, "tin", "3a3430", "8a6a48", "It goes under the eyes. I look like a man who's been told something."],
 	"visor": ["The visor from a movie about golf", 4, "sun", 1.4, "roll", "e8f0d0", "4a9a5a", "It's a hat with the hat taken out. The rest still works."],
 	"specs": ["Red and blue glasses", 5, "drawers", 0.12, "card", "d84a4a", "4a6ad8", "Everything's coming at me. INCLUDING what's down the back of the couch."],
@@ -61,6 +61,15 @@ const DOES := {"people": "People tire him out less", "drawers": "He finds someth
 ## The same, when it's Norb who's saying it.
 const MINE := {"people": "People would tire me out less", "drawers": "I'd find something in more drawers", "pace": "I'd walk faster. I'd RUN faster", "noticed": "Guards would have to be closer to notice me", "bores": "I'd explain, and they'd drop off sooner",
 	"sun": "The sun would take longer to get to me", "thirst": "My Fizz would last longer", "fee": "Every case I closed would pay $1 more"}
+
+
+## The rare ones help for good, and most of them only a little, so that's what it says.
+static func help(id: String, own := false) -> String:
+	var q := row(id)
+	var s: String = (MINE if own else DOES)[q[2]]
+	if RARE.has(id) and q[3] is float and absf(q[3] - 1.0) < 0.1:
+		for w: String in ["less", "faster", "sooner", "longer"]: s = s.replace(" " + w, " a little " + w)
+	return s
 
 
 static func box() -> Dictionary: return Extras.box("stock")
@@ -175,7 +184,7 @@ static func use(s: Story, id: String) -> bool:
 	var cost := price(now, store)
 	var one := RARE.has(now)
 	if one: await g.talk([[Shops.info(store).who, q[9]]])
-	var words := "%s. %s, %s." % [q[0], MINE[q[2]], "for good" if one else "for a quarter of an hour"]
+	var words := "%s. %s, %s." % [q[0], help(now, true), "for good" if one else "for a quarter of an hour"]
 	if not one and using() != "": words += " (Instead of: %s.)" % GOODS[using()][0].to_lower()
 	if await Shops.pick(g, ["Norb", words], ["Buy it: $%d%s" % [cost, Purse.short(cost)]], "(Leave it there)") < 0: return true
 	if out(store) != now: return true # it's gone midnight
@@ -185,7 +194,7 @@ static func use(s: Story, id: String) -> bool:
 	else:
 		sub("sold")[store] = TownDays.day()
 		box()["what"] = {"id": now, "till": G.seconds + LASTS}
-	g.ui.toast(q[0], DOES[q[2]] + (". It's his for good, and it doesn't need a pocket." if one else ", for a quarter of an hour."), Color("f0d060") if one else Color("e8b070"))
+	g.ui.toast(q[0], help(now) + (". It's his for good, and it doesn't need a pocket." if one else ", for a quarter of an hour."), Color("f0d060") if one else Color("e8b070"))
 	g.bark(q[7])
 	_lay(g.place, store)
 	G.save()

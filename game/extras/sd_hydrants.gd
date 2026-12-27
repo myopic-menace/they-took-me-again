@@ -32,7 +32,7 @@ const EYES := ["An eye. WINKING.", "A man in a very good hat", "Somebody small a
 const KINDS := ["", "wink", "hat", "zib"]
 const DONE_IT := [
 	[["Gladys", "Winking. That's sassy. She'll like that."], ["Norb", "It's not sassy. It's a signal. It means \"I know, and I know you know.\""], ["Gladys", "That's what sassy IS, rookie."]],
-	[["Gladys", "Is that you?"], ["Norb", "It's a man in a hat. It could be anybody."], ["Gladys", "He's got your chins."], ["Norb", "...He's got my bearing."]],
+	[["Gladys", "Is that you?"], ["Norb", "It's a man in a hat. It could be anybody."], ["Gladys", "He's got your squint."], ["Norb", "...That's not a squint. That's vigilance."]],
 	[["Gladys", "Who's that, then?"], ["Norb", "I'm not at liberty to say. He's got a nice WAVE, though."], ["Gladys", "He's missing a finger."], ["Norb", "He isn't."]],
 ]
 const SEEN := [

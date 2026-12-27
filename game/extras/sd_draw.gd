@@ -42,7 +42,7 @@ static func note() -> Dictionary:
 	if has("way"): return {"hint": "I can get in the back room. There's the drum, and there's the book that says who bought what.", "at": ("sd_dr_book" if has("drum") else "sd_dr_drum") if G.place == KEY else "sd_dr_door"}
 	if has("hiding"): return {"hint": "He's doing his rounds. Creep from one lot of coats to the next, and get to the door at the back.", "at": "sd_dr_back"}
 	if not has("met"): return {"hint": "The drum's upstairs at the fire station, on Biscuit Street, in the east. There's a door by the fire engine.", "at": "sd_dr_door"}
-	return {"hint": "Cyril Budge won't let anybody in the back room. I could talk my way in, or hide till he does his rounds." + (" Or I could hand him one of my cards." if Gear.has(NEEDS) else " The easy way's a card that says \"BUSY\". They're $%d at %s." % [Gear.price(NEEDS), Gear.shop(NEEDS).trim_suffix(".")]), "at": "@" + CYRIL if G.place == KEY else "sd_dr_door"}
+	return {"hint": "Cyril Budge won't let anybody in the back. I could talk my way in, or hide till he does his rounds." + (" Or I could hand him one of my cards." if Gear.has(NEEDS) else " Or there's \"BUSY\" cards, $%d at %s." % [Gear.price(NEEDS), Gear.whereabouts(NEEDS)]), "at": "@" + CYRIL if G.place == KEY else "sd_dr_door"}
 
 
 static func got() -> Array:
@@ -59,6 +59,7 @@ static func people(p: Place) -> void:
 	if G.hero != "Norb": return
 	if p.key == KEY:
 		if has("way"): p.unlock("sd_dr_back")
+		if has("hiding") and Game.me.guards.is_empty(): sub()["hiding"] = false # he stopped in the middle of it, and it's the desk again
 		if not has("hiding") and Sides.at(SIDE.id) != Sides.DONE and not p.folk.has(CYRIL): _at_desk(p)
 		return
 	if p.key != "pudding" or Sides.at(SIDE.id) == Sides.NONE: return
@@ -201,7 +202,7 @@ static func _desk(s: Story) -> void:
 		await _tells(s)
 		return
 	if has("way"):
-		await g.talk([[CYRIL, {"cards": "Take your time in there. I'd say I'm busy, but you've got the card.", "talk": "Mind the drum, Inspector. It's jammed. I've told you that. It's on the form.", "sneak": "I've been around twice. There's nobody here. ...Good evening."}[str(sub().way)]]])
+		await g.talk([[CYRIL, {"cards": "Take your time in there. I'd say I'm busy, but you've got the card.", "talk": "Mind the drum, %s. It's jammed. I've told you that. It's on the form.", "sneak": "I've been around twice. There's nobody here. ...Good evening."}[str(sub().way)].replace("%s", _title())]])
 		return
 	if not has("met"):
 		await g.talk([[CYRIL, "Raffle's closed."], ["Norb", "I just want to see the drum."], [CYRIL, "The drum's jammed. It jammed on May 8, 1971, at two minutes past eight."], ["Norb", "Has anybody tried to FIX it?"],
@@ -232,9 +233,11 @@ static func _in(g: Game, way: String) -> void:
 static func _talks(g: Game) -> void:
 	g.lock()
 	await g.talk([["Norb", "I'm not here about the raffle. I'm here about... the building."], [CYRIL, "Are you? There's a form for that. I'll read it to you, and then I'll read it back."], ["Norb", "(It doesn't matter what I tell him. It matters that I tell him twice.)"]])
-	var how := await g.play(Lines.new())
+	var form := Lines.new()
+	form.over.connect(func(_how: float) -> void: sub()["title"] = form.called()) # he'll call him that from now on
+	var how := await g.play(form)
 	if how > 0.0:
-		await g.talk([[CYRIL, "Well, that's the same both times. Nobody's ever the same both times."], [CYRIL, "Go on in, Inspector. Don't touch the drum. It's jammed."]])
+		await g.talk([[CYRIL, "Well, that's the same both times. Nobody's ever the same both times."], [CYRIL, "Go on in, %s. Don't touch the drum. It's jammed." % _title()]])
 		Traits.learn("talk", 6.0)
 		await _in(g, "talk")
 		g.loose()
@@ -242,6 +245,10 @@ static func _talks(g: Game) -> void:
 	await g.talk([[CYRIL, "That's not what you said before. I've got it in ink."], ["Norb", "I've got a very common face. That was somebody else."], [CYRIL, "Good night, sir. Mind the third stair."]])
 	await _shown_out(g)
 	g.loose()
+
+
+## What he told him he was, on the form.
+static func _title() -> String: return str(sub().get("title", "Inspector"))
 
 
 static func _shown_out(g: Game) -> void:
@@ -326,7 +333,7 @@ static func _asks(s: Story) -> void:
 static func _tells(s: Story) -> void:
 	var g := s.g
 	g.lock()
-	var how: Array = {"cards": [[CYRIL, "All finished being busy?"]], "talk": [[CYRIL, "All finished, Inspector? How's the building?"]], "sneak": [[CYRIL, "How long have you been in there?"], ["Norb", "I was a coat first."]]}[str(sub().get("way", "cards"))]
+	var how: Array = {"cards": [[CYRIL, "All finished being busy?"]], "talk": [[CYRIL, "All finished, %s? How's the building?" % _title()]], "sneak": [[CYRIL, "How long have you been in there?"], ["Norb", "I was a coat first."]]}[str(sub().get("way", "cards"))]
 	await g.talk(how + [["Norb", "Two hundred and twelve."], [CYRIL, "..."], [CYRIL, "I was going to tell them Monday."], ["Norb", "You won it fair. Why'd you put it back?"],
 		[CYRIL, "I was the one who drew it. I had my hand in the drum, and the whole fire department was watching. And it was me."], [CYRIL, "They'd have talked. So I said it was jammed. It was one word. And then somebody asked if they could see it."],
 		["Norb", "So you sat down."], [CYRIL, "Only till they went home."]])
@@ -387,6 +394,7 @@ class Lines extends Mini:
 		if again[0] == 4: again.reverse() # not the one he's only just said
 		again += [again[1], again[3]]
 
+	func called() -> String: return ASKS[4][2][said[4]] if said.size() > 4 else ASKS[4][2][0]
 	func asking() -> bool: return said.size() < ASKS.size()
 	func which() -> int: return said.size() if asking() else again[mini(n, again.size() - 1)]
 	func may() -> int: return 1 if kind < 1.3 else 2

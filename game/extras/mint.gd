@@ -632,9 +632,10 @@ static func card(m: Mini, at: Vector2, k: float, n: int, o := {}) -> void:
 		m.text(at + Vector2(15, 133 + i * 12.5) * k, STATS[i], m.fit(Kit.ui, STATS[i], roundi(11 * k), 49 * k), Color("4a4238"), Kit.ui)
 		if show.call(Vector2(112, 130 + i * 12.5)) or not o.has("lens"): m.text(at + Vector2(118, 133 + i * 12.5) * k, str(v), roundi(12 * k), Color("8a2f2a"), Kit.bold)
 		m.draw_rect(Rect2(at + Vector2(66, 126 + i * 12.5) * k, Vector2(minf(v, 9) * 5.0, 6) * k), edge.darkened(0.15))
+	var words := Kit.plain(Kit.hand) # the card's drawn bigger as it is
 	var fit := roundi(9 * k)
-	while fit > 5 and Kit.hand.get_multiline_string_size(q[6], HORIZONTAL_ALIGNMENT_LEFT, 124 * k, fit).y > Kit.hand.get_height(fit) * 2.5: fit -= 1
-	m.draw_multiline_string(Kit.hand, at + Vector2(13, 173) * k, q[6], HORIZONTAL_ALIGNMENT_LEFT, 124 * k, fit, 2, Color("2a2420"))
+	while fit > 5 and words.get_multiline_string_size(q[6], HORIZONTAL_ALIGNMENT_LEFT, 124 * k, fit).y > words.get_height(fit) * 2.5: fit -= 1
+	m.draw_multiline_string(words, at + Vector2(13, 173) * k, q[6], HORIZONTAL_ALIGNMENT_LEFT, 124 * k, fit, 2, Color("2a2420"))
 	# the small print, and the pudding
 	if show.call(Vector2(45, 198)):
 		m.text(at + Vector2(12, 201) * k, "%s  %s  %d/36" % [{"name": "GRUB & SONS"}.get(bad, "GRUBB & SONS"), {"year": "(C)1998"}.get(bad, "(C)1989"), n], roundi(7.5 * k), Color("1c1a1e"), Kit.ui)

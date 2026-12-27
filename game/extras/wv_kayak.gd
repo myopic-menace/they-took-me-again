@@ -98,6 +98,7 @@ static func robot(g: Game) -> void:
 			n += 1
 			idle.step(0.05)
 		if not idle.done_: push_error("ROBOT FAILED: river %d, and he's stuck in it" % k)
+		if idle.got >= idle.need(): push_error("ROBOT FAILED: river %d does itself, with %d fish" % [k, idle.got])
 		idle.free()
 
 
@@ -138,7 +139,7 @@ class River extends Mini:
 		var long: float = row[1]
 		for i in WvKayak.FISH:
 			var y := 330.0 + (long - 520.0) * i / (WvKayak.FISH - 1.0)
-			fish.append([Vector2(mid(y) + r.randf_range(-0.62, 0.62) * half(y), y), false])
+			fish.append([Vector2(mid(y) + (1.0 if r.randf() < 0.5 else -1.0) * r.randf_range(0.48, 0.64) * half(y), y), false]) # never where the river would take him anyway
 		for i in int(row[5]):
 			var y := 420.0 + (long - 620.0) * (i + r.randf() * 0.5) / float(row[5])
 			var side := 1.0 if r.randf() < 0.5 else -1.0

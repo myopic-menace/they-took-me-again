@@ -90,7 +90,7 @@ static func _demo(s: Story) -> void:
 
 
 static func medal(id: String) -> bool: return id == "sh_endings" and Shops.sub("vi_seen").size() >= FILMS.size()
-static func left() -> Array: return [["Endings", Shops.sub("vi_seen").size(), FILMS.size(), "The demo set, in Rewind Or Else. A dollar each.", "There's a video store in town."]]
+static func left() -> Array: return [["Film endings", Shops.sub("vi_seen").size(), FILMS.size(), "The demo set, in Rewind Or Else. A dollar each.", "There's a video store in town."]]
 
 
 static func test(s: Story, bad: Callable) -> void:

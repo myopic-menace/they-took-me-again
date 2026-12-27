@@ -43,14 +43,19 @@ static func can(p: Place) -> bool:
 	return LOTS.all(func(k: String) -> bool: return p.things.has("hs_k_" + k))
 
 
+## They all go to bed. One push would get five people up, and he'd be the one standing there.
+static func late() -> bool: return Hours.whole() and (G.hour < 8.0 or G.hour >= 21.5)
+
+
 static func note() -> Dictionary:
-	if many() == LOTS.size(): return {"hint": "It went off five times, and I was looking right at it. I'm going to hide, and I'm going to WATCH one. There's a hedge on Waffle Street, by the third door along." + Crane.note(SIDE.id), "at": "sd_be_hedge"}
+	var bed := " It's too late. I can wait there till morning." if late() else ""
+	if many() == LOTS.size(): return {"hint": "It went off five times, and I was looking right at it. I'm going to hide, and I'm going to WATCH one. There's a hedge on Waffle Street, by the third door along." + bed + Crane.note(SIDE.id), "at": "sd_be_hedge"}
 	var p: Place = Game.me.place
 	var l: Array = LOTS.filter(func(k: String) -> bool: return not has(k))
 	var near: String = l[0]
 	if p.key == "pudding" and Game.me.norb != null:
 		for k: String in l: if at(p, k).distance_to(Game.me.norb.position) < at(p, near).distance_to(Game.me.norb.position): near = k
-	return {"hint": "Waffle Street, up behind the shops on Maple, downtown. It's five doors on the north side, and I've still got %d to ask." % l.size() + Crane.note(SIDE.id), "at": "hs_k_" + near}
+	return {"hint": "Waffle Street, up behind the shops on Maple, downtown. It's five doors on the north side, and I've still got %d to ask." % l.size() + bed + Crane.note(SIDE.id), "at": "hs_k_" + near}
 
 
 static func got() -> Array:
@@ -87,7 +92,7 @@ static func tick(g: Game, dt: float) -> void:
 	var near: String = LOTS[0]
 	for k: String in LOTS: if at(p, k).distance_to(g.norb.position) < at(p, near).distance_to(g.norb.position): near = k
 	var d := at(p, near).distance_to(g.norb.position)
-	if d > 60.0 or many() == LOTS.size():
+	if d > 60.0 or many() == LOTS.size() or late():
 		if p.folk.has(HERE) and d > 12.0: p.drop(HERE)
 		return
 	var next: String = LOTS[1] if near == LOTS[0] else LOTS[0]
@@ -130,7 +135,8 @@ static func use(s: Story, id: String) -> bool:
 	match id:
 		"sd_be_flyer": await _flyer(g)
 		"sd_be_hedge":
-			if Sides.on(SIDE.id) and many() == LOTS.size(): await _hedge(g)
+			if Sides.on(SIDE.id) and many() == LOTS.size():
+				if not late() or not await _wait(s): await _hedge(g)
 			else: g.bark("It's a good hedge. Two adults could hide in that. I'm only saying." if over() else "That's a good hedge. You could watch a whole street from in there.")
 		"@" + HERE: await g.talk([[Crane.WHO, "Shh. I'm listening to the wind."], ["Norb", "What's it saying?"], [Crane.WHO, "Ding."]] if int(sub().get("k", 0)) % 2 == 0 else [["Norb", "Did you ring that?"], [Crane.WHO, "I rang THIS one. That one was already ringing."], ["Norb", "...That's what I said."]])
 		_: return false
@@ -138,8 +144,15 @@ static func use(s: Story, id: String) -> bool:
 	return true
 
 
+## True if he'd rather come back.
+static func _wait(s: Story) -> bool: return await Waits.hold(s, "It's the middle of the night. One push, and that's five people in their slippers. And it'd be ME standing here.", 8.0)
+
+
 static func door(s: Story, lot: String) -> bool:
-	if lot not in LOTS: return false
+	if lot not in LOTS or late() and not Sides.on(SIDE.id): return false
+	if late():
+		await _wait(s)
+		return true
 	var g := s.g
 	g.lock()
 	if over():
@@ -151,8 +164,11 @@ static func door(s: Story, lot: String) -> bool:
 	if not Sides.on(SIDE.id):
 		g.loose()
 		return false
-	await g.say("Norb", "\"THE DING-DONG DELUXE.\" It's got a button. And there's a perfectly good door.")
-	var i := await g.ask(["Ring the bell", "Knock"])
+	var i := 0 # nobody knocks the first time
+	if int(sub().get("rang", 0)) == 0: await g.say("Norb", "\"THE DING-DONG DELUXE.\" It's got a button. I've never NOT pushed a button.")
+	else:
+		await g.say("Norb", "\"THE DING-DONG DELUXE.\" It's got a button. And there's a perfectly good door.")
+		i = await g.ask(["Ring the bell", "Knock"])
 	g.hush()
 	var k := "rang" if i == 0 else "knocked"
 	var n := int(sub().get(k, 0))
@@ -313,6 +329,14 @@ static func robot(g: Game) -> void:
 	await s.use("sd_be_flyer")
 	if not Sides.on(SIDE.id): bad.call("it doesn't begin")
 	G.follow = SIDE.id
+	if Hours.whole():
+		g.set_hour(3.0, true) # they're all in bed
+		s.right = 1
+		await s.use("hs_k_W3")
+		if many() > 0 or int(G.hour) != 3 or "morning" not in note().hint: bad.call("he got them all up")
+		s.right = -1
+		await s.use("hs_k_W3")
+		if many() > 0 or late(): bad.call("he can't wait for the morning")
 	for k: String in LOTS:
 		if not note().at.begins_with("hs_k_") or has(note().at.trim_prefix("hs_k_")): bad.call("he isn't sent to a door")
 		g.norb.position = p.nearest_free(at(p, k) + Vector3(0, 0, 1.2))

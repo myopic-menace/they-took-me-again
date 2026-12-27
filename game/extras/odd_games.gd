@@ -563,7 +563,7 @@ class Wash extends Mini:
 		if on and tank > 0.0 and t > 0.4:
 			if not robot: spray(dt)
 			tank = maxf(0.0, tank - dt / Settings.by(80.0, 52.0))
-			if fmod(t, 0.5) < dt: Sound.play("rain", -22.0)
+			Sound.layer("hose", "rain", -16.0)
 			for i in 3: drops.append([at * PX, Vector2(randf_range(-90, 90), randf_range(-130, 20)), 0.4])
 		tex.update(muck)
 		for d: Array in drops.duplicate():
