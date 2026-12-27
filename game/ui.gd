@@ -641,7 +641,11 @@ func ask(options: Array, first := 0) -> void:
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.add_theme_font_override("font", Kit.ui)
 		size_of(b, 24)
-		b.mouse_entered.connect(func() -> void: _choice = i; _mark())
+		# A new answer can appear under a parked pointer. Only deliberate motion takes the highlight.
+		b.gui_input.connect(func(e: InputEvent) -> void:
+			if e is InputEventMouseMotion and e.relative != Vector2.ZERO and _choice != i and not b.is_queued_for_deletion():
+				_choice = i
+				_mark())
 		b.pressed.connect(func() -> void: if not _too_soon(): _pick(i))
 		choices.add_child(b)
 	_mark.call_deferred()
@@ -726,10 +730,7 @@ func handle(e: InputEvent) -> bool:
 	if not talk.visible:
 		return false
 	if _asking:
-		var n := 0
-		for b in choices.get_children():
-			if b is Button and not b.is_queued_for_deletion():
-				n += 1
+		var n := _options.size()
 		if n == 0:
 			return true
 		if e.is_action_pressed("g_down"):
@@ -741,8 +742,10 @@ func handle(e: InputEvent) -> bool:
 		elif e.is_action_pressed("g_use"):
 			if not _too_soon(): _pick(_choice)
 			return true
-		elif e is InputEventKey and e.pressed and not e.echo and e.keycode >= KEY_1 and e.keycode < KEY_1 + n:
-			_pick(e.keycode - KEY_1)
+		elif e is InputEventKey and e.pressed and not e.echo and e.keycode >= KEY_1 and e.keycode < KEY_1 + mini(n, 9):
+			if not _too_soon(): _pick(e.keycode - KEY_1)
+			return true
+		else:
 			return true
 		_mark()
 		return true
