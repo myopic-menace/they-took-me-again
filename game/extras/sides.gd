@@ -506,7 +506,9 @@ static func first(s: Story, id: String) -> bool:
 ## The ones that want this very thing: to begin with, or for what's next. It's theirs before it's anybody else's in town.
 static func wanting(id: String) -> Array:
 	if G.special != "" or G.hero != "Norb": return []
-	return _sorted().filter(func(f: GDScript) -> bool: return at(f.SIDE.id) in [WAITING, ON] and has(f, "wants") and f.call("wants", id))
+	var now: Dictionary = box().get("at", {})
+	if not now.values().any(func(how: Variant) -> bool: return int(how) in [WAITING, ON]): return []
+	return _sorted().filter(func(f: GDScript) -> bool: return int(now.get(f.SIDE.id, NONE)) in [WAITING, ON] and has(f, "wants") and f.call("wants", id))
 
 
 static func wanted(s: Story, id: String) -> bool:
@@ -526,7 +528,11 @@ static func frame() -> Vector3:
 	return f.call("frame") if f != null and has(f, "frame") else Vector3.ZERO
 
 
-static func has(f: GDScript, what: String) -> bool: return f.get_script_method_list().any(func(m: Dictionary) -> bool: return m.name == what)
+static var _has := {} # it's asked all day long, and going through the whole list each time is slow
+
+static func has(f: GDScript, what: String) -> bool:
+	if not _has.has(f): _has[f] = f.get_script_method_list().map(func(m: Dictionary) -> String: return m.name)
+	return what in _has[f]
 
 
 # ================================================================ in The Files

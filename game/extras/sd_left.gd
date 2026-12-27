@@ -141,6 +141,11 @@ static func first(s: Story, id: String) -> bool:
 	Sound.play("win", -8.0)
 	g.ui.fade(0.0, 0.7)
 	await g.talk([[HER, "SOLD! They said I seemed very grounded!"], ["Norb", "And the other shoes?"], [HER, "Trevor's driving them all home after supper. With a note. I've put \"INSPECTED\"."], [HER, "Here's yours. And that's your share. You were half of the outfit."]])
+	await g.ui.fade(1.0, 0.4) # she's off to the next one, and nobody sees her fold up the signs
+	for gone: String in [CAR, "sd_le_s0", "sd_le_s1", "sd_le_s2"]: g.place.remove(gone)
+	Walks.let_go(g.place, HER)
+	await g.wait(0.3)
+	await g.ui.fade(0.0, 0.5)
 	g.loose()
 	Sides.finish(g, SIDE.id)
 	Purse.earn(g, 21 + Chase.bonus(SIDE.id), "It's a commission. On a house")
