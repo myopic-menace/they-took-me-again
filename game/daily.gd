@@ -439,7 +439,7 @@ class Page extends Mini:
 			while Kit.bold.get_string_size(q[1], HORIZONTAL_ALIGNMENT_LEFT, -1, size_).x > 248: size_ -= 1
 			text(c.position + Vector2(11, 26), q[1], size_, Color(UI.TEXT, 0.35) if gone else UI.AMBER, Kit.bold)
 			for k in 4:
-				text(c.position + Vector2(11 + (k % 2) * 118, 58 + (k / 2) * 38 - 9), Daily.KINDS[k][0], 13, Color(UI.DIM, 0.8), Kit.bold)
+				text(c.position + Vector2(11 + (k % 2) * 118, 58 + (k / 2) * 38 - 9), Daily.KINDS[k][0], 15, UI.DIM, Kit.bold)
 				text(c.position + Vector2(11 + (k % 2) * 118, 58 + (k / 2) * 38 + 9), Daily.KINDS[k][1][q[3][k]], 19, Color(UI.TEXT, 0.35) if gone else UI.TEXT)
 			if gone:
 				draw_line(c.position + Vector2(8, 8), c.end - Vector2(8, 8), Color(red, 0.8), 4)

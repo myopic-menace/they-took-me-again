@@ -107,7 +107,7 @@ static func says() -> Array:
 
 ## Where on the map that is, and what's written by it. [] for what's on its way somewhere else.
 static func spot() -> Array:
-	if says()[0] == "": return []
+	if ev.is_empty() or says()[0] == "": return []
 	match ev.kind:
 		"cow": return [HOME, "COW GOES HERE"] if ev.with else [ev.n.position, "COW"]
 		"power": return [ev.at.things["tb_fuse"].at, "FUSE BOX"] if ev.at.things.has("tb_fuse") else []

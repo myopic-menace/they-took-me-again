@@ -154,6 +154,7 @@ func save(now := false) -> bool:
 	due = false
 	var at: Array = Game.me.standing() if Game.me and special == "" else []
 	if not at.is_empty(): stood = at # in the middle of something, the last place he stood will do
+	if Game.me and special == "": extra["way"] = Game.me.errand.duplicate()
 	var d := {}
 	for k: String in KEPT:
 		d[k] = get(k)

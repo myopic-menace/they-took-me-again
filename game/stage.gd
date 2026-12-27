@@ -259,7 +259,7 @@ func light(hour: float) -> void:
 	if BigDay.dark(place): BigDay.night(self, up)
 	fill.light_color = env.ambient_light_color
 	fill.light_energy = 0.10 + up * 0.1
-	back = Color("2c3a2a").lerp(Color("0a0e16"), 1.0 - up)
+	back = Color("5c6874" if Seasons.white(place) else "2c3a2a").lerp(Color("0a0e16"), 1.0 - up)
 	_lamps(clampf(1.0 - up * 1.4, 0.0, 1.0))
 
 
@@ -304,7 +304,7 @@ func _process(dt: float) -> void:
 	cam.size = big
 	_shelter(dt)
 	env.background_color = back.darkened(lerpf(0.8, 0.55, _day) * indoors)
-	var bg := env.background_color.srgb_to_linear()
+	var bg := env.background_color.lerp(Weather.murk, Weather.thick * 0.85).srgb_to_linear() # what he can't see is lost in the fog
 	RenderingServer.global_shader_parameter_set("far_off", Vector4(bg.r, bg.g, bg.b, 1.0 if place and place.sky else 0.0))
 	_far_side()
 	var target := focus

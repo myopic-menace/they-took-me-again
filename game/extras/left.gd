@@ -190,7 +190,7 @@ class Page extends Mini:
 			if i == at_:
 				draw_rect(r, Color("24352d"))
 				draw_rect(r, UI.GREEN, false, 1.5)
-			text(r.position + Vector2(8, TALL / 2 + 5.5), "?  ?  ?" if new else q[0], px_, UI.DIM if new else UI.AMBER if full else UI.TEXT, Kit.bold)
+			text(r.position + Vector2(8, TALL / 2 + 5.5), "?  ?  ?" if new else q[0], fit(Kit.bold, "" if new else q[0], px_, 192), UI.DIM if new else UI.AMBER if full else UI.TEXT, Kit.bold)
 			var b := Rect2(r.position + Vector2(206, TALL / 2 - 5), Vector2(118, 10))
 			draw_rect(b, Color("2a2e34"))
 			draw_rect(Rect2(b.position, Vector2(b.size.x * q[1] / float(q[2]), b.size.y)), UI.AMBER if full else UI.GREEN)

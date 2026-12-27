@@ -324,7 +324,7 @@ class Dial extends Mini:
 			var s: String = q[2] if have else ("?" if there(q) else "? (not yet)")
 			var px := 17
 			while px > 12 and Kit.hand.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > 272: px -= 1
-			text(p.position + Vector2(14, 46 + i * 15), s, mini(px, 16), Color("23407a") if have else Color("a89c80"), Kit.hand)
+			draw_string(Kit.plain(Kit.hand), p.position + Vector2(14, 46 + i * 15), Controls.tidy(s), HORIZONTAL_ALIGNMENT_LEFT, -1, mini(px, 16), Color("23407a") if have else Color("a89c80")) # no larger: they're as close as they can be
 			if Airwaves.out(q): draw_polyline(PackedVector2Array([p.position + Vector2(278, 40 + i * 15), p.position + Vector2(282, 45 + i * 15), p.position + Vector2(290, 34 + i * 15)]), Color("2a7a4a"), 2.5) # heard to the end tonight
 
 

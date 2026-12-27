@@ -82,8 +82,8 @@ static func tick(g: Game, dt: float) -> void:
 
 static func _out(g: Game) -> void:
 	if g.robot or spared(g) or g.busy: return
-	var n: int = int(box().get("out", 0))
-	box()["out"] = n + 1
+	var n: int = int(box().get("ran_out", 0))
+	box()["ran_out"] = n + 1 # "out" is for being out late
 	if n < 3: g.ui.toast("Out of fizz", "He's slow and can't run. Eat or drink something, or stand still a while.", Color("6fbf5f"))
 	g.bark(FELT[n % FELT.size()])
 

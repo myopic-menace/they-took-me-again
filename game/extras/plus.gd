@@ -15,10 +15,10 @@ const BOXES := ["mint", "blade", "debate", "realm", "errands", "forum", "letters
 const SOME := {"concon": ["best", "book"], "littletown": ["best"], "swapmeet": ["best", "shelf"], "weekender": ["best", "cups"],
 	"derby": ["best", "firsts", "wins"], "murder": ["best", "whole"], "midnight": ["best", "front", "got"], "quiznight": ["best", "wins"], "lockedroom": ["best"], "mime": ["best"]}
 ## But not what's timed by the old game's clock.
-const LEFT := {"lair": ["cleaned", "post"], "snacks": ["on", "until", "rest"], "forum": ["tired", "tired_at"], "shop": ["can", "lots_at"], "badges": ["run"], "nights": ["hour"], "comics": ["until", "s_until"]}
+const LEFT := {"lair": ["cleaned", "post"], "snacks": ["on", "until", "rest"], "forum": ["tired", "tired_at"], "shop": ["can", "lots_at"], "badges": ["run"], "nights": ["hour"], "chill": ["ill", "last"], "comics": ["until", "s_until"]}
 
 ## A case that isn't how he remembers it. `clue` is which stop says something else, and what. `talk` and `hint` are for the last
-## conversation, if the old one leans on the old answer. `post` is the front page.
+## conversation, if the old one leans on the old answer. `besides` is one more stop, its talk, and what goes on the list of clues. `post` is the front page.
 const MIXED := {
 	"pie": {"clue": [2, [["Norb", "A salad. Dale. That's a salad."], ["Sheriff Buckley", "Since June, son. Doctor's orders."], ["Norb", "Then who dropped THIS by the fridge? It's pink. It's a hair curler."], ["Sheriff Buckley", "I couldn't say, Norbert. I really couldn't say."]]],
 		"q": ["The Sheriff. AGAIN.", "My own MOTHER", "The pie. It's leaving by itself."], "right": 1, "wrong": ["He's on salads, hon. He cried at a crouton.", "", "If it could leave, sugar, it'd have gone by now."],
@@ -135,7 +135,8 @@ const MIXED := {
 		"q": ["The hats are too SMALL. I've BROUGHT mine.", "You've BUTTERED them", "They're DUCKING. In CERAMIC."], "right": 1, "wrong": ["Not any more, pal. Some guy complained.", "", "I'd pay to see that. I'd pay me."],
 		"after": [["Lonnie", "Nan does the statue. I get the ends."], ["Norb", "That's cheating."], ["Lonnie", "It's a fair, pal. It's in the small print. The print's buttered, too."], ["Norb", "...What sticks to butter?"], ["Lonnie", "Crumbs, I guess."], ["Norb", "..."], ["Norb", "Lonnie. I'm MADE of crumbs."], [null, "whoosh"], [null, "win"], ["Lonnie", "WE HAVE A WINNER! It's stuck! It's STUCK ON!"], ["Lonnie", "One gnome. Buttered. He's all yours."]],
 		"truth": "The gnomes were buttered. I won with crumbs. It was a home game.", "post": ["GNOME STALL FINED FOR DAIRY", "Champion used \"natural grip\"", "A man has won at Hat A Gnome with a hat he'd been eating over. Officials checked the brim, and found most of a sandwich. The result stands. So does the hat. It won't come off."]},
-	"butter": {"clue": [2, [["Norb", "Four hundred ballots. They voted for me. I remember. I had to go and stand behind a curtain."], ["Norb", "There's two piles, though. \"THE COW.\" Two hundred and one. \"NORBERT.\" A hundred and ninety nine."], ["Norb", "I lost. I lost to the cow. Then why's it ME?"]]],
+	"butter": {"besides": [1, [["Norb", "WHO ORDERED THIS?"], ["Nan", "Folks vote, dear. Every spring. Last year was the cow."], ["Norb", "And this year it was ME? Out of everybody?"], ["Nan", "It was very close, dear."], ["Norb", "...That's what worries me."]], "Folks VOTE for it. It was very close."],
+		"clue": [2, [["Norb", "Four hundred ballots. They voted for me. I remember. I had to go and stand behind a curtain."], ["Norb", "There's two piles, though. \"THE COW.\" Two hundred and one. \"NORBERT.\" A hundred and ninety nine."], ["Norb", "I lost. I lost to the cow. Then why's it ME?"]]],
 		"q": ["...Because they LIKE me. I've read this one.", "It STARTED as the cow", "It's VOODOO. It's just SLOW."], "right": 1, "wrong": ["They do, dear. But they liked her slightly more.", "", "You'd be softer, dear."],
 		"after": [["Nan", "Her head came off, dear. In the heat. I'd already done the body."], ["Norb", "That's a COW'S body?"], ["Nan", "I stood back and looked at what I had left. And I thought, well. That's Norbert."], ["Norb", "..."], ["Nan", "I hardly had to change a thing."], ["Norb", "I only lost by two."], ["Nan", "One of them was yours, dear. You voted for the cow."], ["Norb", "...She's a very good cow."]],
 		"truth": "I'm two thirds cow. I came in second. I voted against myself, and I'd do it again.", "post": ["BUTTER COW NOW MAN", "\"The legs are the same,\" says artist", "A late change has been made to the Butter Room's main exhibit. The cow has been told. She's said to be flattered, except about the neck."]},
@@ -365,6 +366,9 @@ static func mix(c: Dictionary) -> Dictionary:
 			for f: String in ["mini", "play", "then"]: s.erase(f)
 		s["then" if s.has("then") else "talk"] = m.clue[1]
 		n.stops[m.clue[0]] = s
+		if m.has("besides"): # something else that was said there wouldn't be true any more
+			n.stops[m.besides[0]] = c.stops[m.besides[0]].duplicate()
+			n.stops[m.besides[0]]["talk"] = m.besides[1]
 		n.erase("doubt")
 		n.erase("encore")
 	else: # the same as it was, but not in the same order

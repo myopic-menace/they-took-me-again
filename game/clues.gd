@@ -170,6 +170,7 @@ static func line(id: String, n: int) -> String:
 	if c.stops[n].has("got"): return c.stops[n].got
 	n = int(c.stops[n].get("slot", n)) # he may have done two of them the other way round
 	if Plus.changed(id) and AGAIN.has(id) and int(Plus.MIXED[id].clue[0]) == n: return AGAIN[id]
+	if Plus.changed(id) and Plus.MIXED[id].has("besides") and int(Plus.MIXED[id].besides[0]) == n: return Plus.MIXED[id].besides[2]
 	return GOT[id][n + 1] if GOT.has(id) and n + 1 < GOT[id].size() else ""
 
 

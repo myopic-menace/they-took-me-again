@@ -835,7 +835,7 @@ class Duel extends Mini:
 
 	func slot(k: int) -> Rect2:
 		var w := minf(290.0, (size.x - 60.0) / 4.0 - 10.0)
-		return Rect2(size.x / 2 + (k - 2) * (w + 10.0) + 5.0, size.y - 88 - up(), w, 66)
+		return Rect2(size.x / 2 + (k - 2) * (w + 10.0) + 5.0, size.y - 97 - up(), w, 62)
 
 	## Room underneath for the way out, when that's bigger.
 	func up() -> float: return 26.0 if Settings.large else 0.0
