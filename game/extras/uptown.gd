@@ -261,20 +261,13 @@ static func _van(p: Place) -> void:
 static func _machine(p: Place) -> void:
 	if num("machine") == 0: return
 	if p.things.has("up_machine"): p.remove("up_machine")
-	var n := p.put("up_machine", HOME.x, HOME.z, 270, {}, {"id": "up_machine", "name": "Answering machine", "reach": 1.3})
-	var lit := Kit.prop("up_blink", {}) # calls.gd turns it on and off
-	lit.name = "blink"
-	lit.visible = waiting() > 0
-	n.add_child(lit)
+	p.put("up_machine", HOME.x, HOME.z, 270, {"on": 1 if waiting() > 0 else 0}, {"id": "up_machine", "name": "Answering machine", "reach": 1.3})
 
 
 ## How many messages he hasn't heard. One every seven minutes or so, and no more than three.
 static func waiting() -> int:
 	if num("machine") == 0: return 0
-	return maxi(chat_waiting(), PhoneIn.waiting())
-
-
-static func chat_waiting() -> int: return clampi(int((G.seconds - float(box().get("since", 0.0))) / 400.0), 0, 3)
+	return clampi(int((G.seconds - float(box().get("since", 0.0))) / 400.0), 0, 3)
 
 
 static func verb(id: String) -> String:
@@ -616,25 +609,15 @@ static func _play(g: Game) -> void:
 		g.bark(["\"You have. NO. New messages.\" It enjoys that. It leans on the no.", "I left myself one. I sounded busy. I didn't want to bother me.", "\"Hello, this is Norbert Plunkett. I'm not here. I'm RIGHT here. But I'm not.\" It took nine tries."][num("heard") % 3])
 		return
 	var l: Array = []
-	var many := waiting()
-	var calls := PhoneIn.take() if PhoneIn.waiting() > 0 else {"say": [], "job": {}}
-	for i in many:
-		var said: Array = []
-		if i >= many - calls.say.size(): said = calls.say[i - many + calls.say.size()] # the ones that matter come last
-		else:
-			for j in MESSAGES.size(): # past anybody he hasn't met
-				var q: Array = MESSAGES[num("heard") % MESSAGES.size()]
-				put("heard", num("heard") + 1)
-				if not g.robot and not PhoneIn.true_(q): continue
-				said = [q]
-				break
-		l.append(["Norb", "*BEEP*"] if i else ["Norb", "I've got messages. Plural. Like a dentist."] if many > 1 else ["Norb", "There's a light. Somebody called."])
-		l.append_array(said)
+	for i in waiting():
+		var q: Array = MESSAGES[num("heard") % MESSAGES.size()]
+		put("heard", num("heard") + 1)
+		l.append(["Norb", "*BEEP*"] if i else ["Norb", "I've got messages. Plural. Like a dentist."] if waiting() > 1 else ["Norb", "There's a light. Somebody called."])
+		l.append(q)
 	put("since", G.seconds)
 	Sound.play("beep")
 	await g.talk(l)
 	_machine(g.place)
-	if not calls.job.is_empty(): PhoneIn.heard(g, calls.job)
 
 
 # ---------------------------------------------------------------- the test
