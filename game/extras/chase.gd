@@ -18,7 +18,8 @@ const FOOT := [0.6, 0.78, 0.86, 0.92] # how fast they are beside him, by level
 const AFTER := [0.5, 0.7, 0.8, 0.88] # and when they're after him
 const WHEELS := [0.55, 0.72, 0.82, 0.9]
 const TIRED := 0.9 # and after each time he's lost them
-const FEW := [0, 1, 2, 3] # how often they've got a sprint left, when he's nearly there
+const START := [1.6, 3.0, 3.6, 4.2] # seconds of a sprint to begin with, on anybody
+const FEW := [1, 2, 3, 4] # how often they've got a sprint left, when he's nearly there
 const REACH := 1.45
 
 static var now := {}
@@ -26,6 +27,8 @@ static var _mark: Mark
 
 
 static func on() -> bool: return not now.is_empty()
+## Whether there's nothing else going on that he'd have to leave.
+static func clear(g: Game) -> bool: return g.guards.is_empty() and Trouble.ev.is_empty() and not g.story.now.has("tick") and G.hero == "Norb" and G.special == ""
 static func bike() -> bool: return on() and now.how in ["tail", "truck"]
 static func with(id: String) -> bool: return on() and now.id == id
 static func by(l: Array) -> float: return l[clampi(Settings.level, 0, 3)]
@@ -35,7 +38,7 @@ static func bonus(id: String) -> int: return maxi(0, 4 - 2 * lost(id))
 
 
 static func run(g: Game, o: Dictionary) -> void:
-	now = {"g": g, "p": g.place, "way": PackedVector3Array(), "sprint": int(by(FEW)), "burst": 0.0, "slow": 0.0, "shout": 0.0, "far": 0.0, "rest": 0.0, "legs": 7, "at": 0, "t": 0.0, "side": 0.0, "from": -1, "grace": 0.0}.merged(o, true)
+	now = {"g": g, "p": g.place, "way": PackedVector3Array(), "sprint": int(by(FEW)) + (2 if o.how == "truck" else 0), "burst": by(START) if o.how != "shake" else 0.0, "slow": 0.0, "shout": 0.0, "far": 0.0, "rest": 0.0, "legs": 7, "at": 0, "t": 0.0, "side": 0.0, "from": -1, "grace": 0.0}.merged(o, true)
 	if o.has("go") and o.n is Person: g.bark(Fresh.of(o.go), o.n)
 	elif o.has("go"): g.bark(Fresh.of(o.go))
 	Sound.play("alert", -8.0)
@@ -202,16 +205,16 @@ static func _sprint(g: Game, o: Dictionary, secs: float) -> void:
 
 
 static func _catch(g: Game, o: Dictionary, n: Person, gap: float, dt: float) -> void:
-	if gap < REACH and o.t > 0.5: return _end("caught")
+	if gap < REACH and o.t > 1.2: return _end("caught")
 	if _far(o, gap, 38.0, dt): return
 	if o.way.is_empty() and o.legs <= 0: # that's all there was in him
 		n.speed = 0.0
 		n.puffed = true
 		n.face_to(g.norb.position)
 		return
-	if gap < 3.4: _sprint(g, o, 1.4)
+	if gap < 3.4: _sprint(g, o, 1.7)
 	var v: float = Traits.pace(true, false) * by(FOOT) * _ease(o)
-	if o.burst > 0.0: v = Traits.pace(true, false) * 1.1
+	if o.burst > 0.0: v = Traits.pace(true, false) * 1.22
 	elif gap > 20.0: v = minf(v, 2.1)
 	elif gap > 13.0: v *= 0.8
 	if o.slow > 0.0: v *= 0.3
@@ -299,9 +302,9 @@ static func _tail(g: Game, o: Dictionary, n: Node3D, gap: float, dt: float) -> v
 static func _truck(g: Game, o: Dictionary, gap: float, dt: float) -> void:
 	if _far(o, gap, 44.0, dt): return
 	var c: Dictionary = o.car
-	if gap < 7.0: _sprint(g, o, 2.5)
+	if gap < 7.0: _sprint(g, o, 3.0)
 	var v: float = Bike.TOP * by(WHEELS) * _ease(o)
-	if o.burst > 0.0: v = Bike.FAST * 0.98
+	if o.burst > 0.0: v = Bike.FAST * 1.12
 	elif not Bike.on: v = minf(v, 3.0)
 	elif gap > 24.0: v *= 0.5
 	elif gap > 14.0: v *= 0.75
@@ -309,7 +312,7 @@ static func _truck(g: Game, o: Dictionary, gap: float, dt: float) -> void:
 	c.top = v
 	var cab: Vector3 = o.n.position + o.n.basis.z * 1.4
 	var beside := ((cab - g.norb.position) * Vector3(1, 0, 1)).length() < 3.7
-	o.near_ = float(o.get("near_", 0.0)) + dt if beside else maxf(0.0, float(o.get("near_", 0.0)) - dt * 0.5)
+	o.near_ = float(o.get("near_", 0.0)) + dt if beside and o.burst <= 0.0 else maxf(0.0, float(o.get("near_", 0.0)) - dt * 0.5)
 	if o.near_ > 0.9: _end("caught")
 
 
@@ -322,7 +325,7 @@ static func shout(g: Game, words := true) -> bool:
 	if not on(): return false
 	if now.shout > 0.0 or ((now.n.position - g.norb.position) as Vector3).length() > 18.0: return true
 	now.shout = 5.0
-	now.slow = 1.2
+	if now.burst <= 0.0: now.slow = 1.2 # not when they've only just been frightened
 	if words: g.bark(Fresh.of(now.get("shouts", SHOUTS)))
 	if now.n is Person: now.n.face_to(g.norb.position)
 	return true
