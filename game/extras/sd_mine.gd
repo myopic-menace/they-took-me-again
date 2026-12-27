@@ -350,7 +350,7 @@ static func _noises(s: Story) -> void:
 		await g.talk([["Norb", "It takes forty men. I've got to get my breath."]])
 		g.loose()
 		return
-	await g.talk([["Norb", "And that's the last line. The one in different writing."], ["Norb", "\"11:50. WHISTLE. SO SHE KNOWS WHEN.\""], ["Norb", "..."], ["Norb", "I'm M. Grady's handwriting's biggest fan."]])
+	await g.talk([["Norb", "And that's the last line. The one in different writing."], ["Norb", "\"11:50. WHISTLE. SO SHE KNOWS WHEN.\""], ["Norb", "..."], ["Norb", "All the rest of it was for the town. That one was for the kitchen."]])
 	await g.ui.fade(1.0, 0.8)
 	await g.go("pudding", g.get_place("pudding").nearest_free(Vector3(AT[0], 0, AT[1] + 2.2)), 60.0, true)
 	g.set_hour(12.2, true)
