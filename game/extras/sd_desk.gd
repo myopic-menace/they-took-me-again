@@ -19,6 +19,7 @@ const FACTS := ["Every photograph's of the past. By the time you've looked at it
 const IDLE := 0
 const SHOOT := 1
 const GOT := 2
+const NEAR := 45.0 # how close to the box he is when she comes out to it
 const REST := 420.0 # seconds between one and the next
 const PRESS := 75.0 # and till it's in the paper
 const GATE := [0, 0, 3, 5, 8, 12, 16, 21, 27, 34] # how many cases he's closed by then
@@ -135,11 +136,14 @@ static func holds(who: String) -> bool: return out() and job().get("who", {}).ha
 static func people(p: Place) -> void:
 	if not _there(p) or not p.things.has("newsbox"): return
 	var b: Vector3 = p.things.newsbox.at
-	if Sides.at(SIDE.id) == Sides.WAITING or Sides.on(SIDE.id) and num() >= JOBS.size():
-		if Services.open("nw") and (not p.folk.has(HER) or p.folk[HER].position.distance_to(b) > 5.0):
-			if p.folk.has(HER): p.drop(HER)
-			p.person(HER, b.x + 1.15, b.z + 0.5, 0)
-	elif p.folk.has(HER) and p.folk[HER].position.distance_to(b) < 5.0 and (Game.me == null or Game.me.norb == null or not p.seen(p.folk[HER].position)): p.drop(HER)
+	var me: Vector3 = Game.me.norb.position if Game.me != null and Game.me.norb != null else b
+	if Game.me != null and Game.me.robot: me = b
+	var hers := Sides.at(SIDE.id) == Sides.WAITING or Sides.on(SIDE.id) and num() >= JOBS.size()
+	var out_: bool = p.folk.has(HER) and p.folk[HER].position.distance_to(b) < 5.0
+	if hers and not out_ and me.distance_to(b) < NEAR and Services.open("nw"): # the rest of the time she's at the paper, where anybody else would look for her
+		if p.folk.has(HER): p.drop(HER)
+		p.person(HER, b.x + 1.15, b.z + 0.5, 0)
+	elif out_ and (not hers or me.distance_to(b) > NEAR + 12.0) and (Game.me == null or Game.me.norb == null or not p.seen(p.folk[HER].position)): p.drop(HER)
 	if card_up() and not p.things.has("dk_card"): p.put("dk_card", b.x, b.z + 0.24, 0, {}, {"y": 0.0})
 
 
@@ -352,7 +356,7 @@ static func _clear(p: Place) -> void:
 	if not _n.is_empty():
 		if _n.get("in") == p and p != null:
 			if p.things.has("dk_shot"): p.remove("dk_shot")
-		for k: String in _n: if _n[k] is Node3D and k != "in" and k != "shot" and is_instance_valid(_n[k]): _n[k].queue_free()
+		for k: String in _n: if k not in ["of", "in", "shot"] and is_instance_valid(_n[k]) and _n[k] is Node3D: _n[k].queue_free() # they may have gone with the town already
 		_n = {}
 	if p == null or not _there(p): return
 	for who: String in p.folk.keys(): # they go back to what they were doing, once he isn't looking
@@ -685,8 +689,8 @@ static func _mom(g: Game, on: bool) -> void:
 		return
 	if m != null and is_instance_valid(m): return
 	m = Person.make("Mom", Otherwise.look("Mom", Cast.look("Mom")))
-	var side := -1.0 if g.norb.position.x > job().at[0] else 1.0
-	m.position = at_(job()) + Vector3(side * 0.75, 0, 0.1)
+	var x := g.norb.position.x + (0.95 if g.norb.position.x < job().at[0] + 1.0 else -0.95) # not behind the number on the mailbox, if there's room
+	m.position = Vector3(x, 0, job().at[1] + 0.1)
 	g.place.add_child(m)
 	m.turn(atan2(Finder.up.cam.global_position.x - m.position.x, Finder.up.cam.global_position.z - m.position.z), true)
 	m.pose = "cheer"

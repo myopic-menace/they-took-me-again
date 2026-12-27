@@ -19,7 +19,7 @@ extends Mini
 
 const EYES := 1.65
 const FOV := 42.0
-const SHOT := Vector2i(600, 480)
+const TAKES := 0.84 # how much of the height is inside the corners. The rest's only for looking about
 const WALK := 1.7
 const TIMER := 5.0
 const LENS := "res://extras/lens.gd"
@@ -77,7 +77,7 @@ func begin() -> void:
 	g.norb.visible = false
 	g.stage.rest()
 	view = SubViewport.new()
-	view.size = SHOT
+	view.size = _big()
 	view.world_3d = g.stage.view.find_world_3d()
 	view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	view.positional_shadow_atlas_size = 1024
@@ -128,11 +128,14 @@ func _down() -> void:
 func at_() -> Vector3: return (o.at as Callable).call() if o.at is Callable else o.at as Vector3
 
 
+func half() -> float: return tan(deg_to_rad(FOV) / 2) / close
+
+
 ## Where that is in the picture: 0, 0 is the middle, 1 the top or the bottom edge, and 1.25 the sides. Nowhere near it if it's behind him.
 func spot(at: Vector3) -> Vector2:
 	var q := cam.global_transform.affine_inverse() * at
 	if q.z > -0.2: return Vector2(99, 99)
-	var k := 1.0 / tan(deg_to_rad(cam.fov) / 2)
+	var k := 1.0 / half()
 	return Vector2(q.x, -q.y) * k / -q.z
 
 
@@ -142,7 +145,7 @@ func middle_(at: Vector3, off := 0.3) -> bool: return spot(at).length() < off
 ## How much of the picture's height something as tall as that takes up, standing there.
 func fills(at: Vector3, high: float) -> float:
 	var far := (at - cam.global_position).length()
-	return high / (2.0 * far * tan(deg_to_rad(cam.fov) / 2))
+	return high / (2.0 * far * half())
 
 
 ## All of it's in the picture, from the ground up, with a bit to spare.
@@ -217,7 +220,7 @@ func _step(dt: float) -> void:
 
 
 func _look() -> void:
-	cam.fov = rad_to_deg(2.0 * atan(tan(deg_to_rad(FOV) / 2) / close))
+	cam.fov = rad_to_deg(2.0 * atan(half() / TAKES))
 	if left < 0.0: cam.global_position = g.norb.position + Vector3(0, EYES + sin(_bob) * 0.025, 0)
 	cam.basis = Basis.from_euler(Vector3(pitch, yaw, 0))
 	RenderingServer.global_shader_parameter_set("see_round", 0.0)
@@ -259,6 +262,8 @@ func _take() -> void:
 		im = view.get_texture().get_image()
 		if im != null and not im.is_empty():
 			im.convert(Image.FORMAT_RGB8)
+			var tall := im.get_height() * TAKES
+			im = im.get_region(Rect2i(Vector2i((im.get_width() - tall * 1.25) / 2.0, (im.get_height() - tall) / 2.0), Vector2i(tall * 1.25, tall)))
 			im.resize(450, 360, Image.INTERPOLATE_LANCZOS)
 			if o.has("finish"): (o.finish as Callable).call(im, got)
 			still = ImageTexture.create_from_image(im)
@@ -395,7 +400,10 @@ func _paint_sky(low: Color) -> void:
 const PAPER := Color("efe6cf")
 const INK := Color("2c2620")
 
-func _window() -> Rect2: return Rect2(area.position + Vector2(20, 56), Vector2(550, 440))
+## As much of the town as there's screen for.
+func _big() -> Vector2i:
+	var all := get_viewport_rect().size
+	return Vector2i(all * minf(1.0, 900.0 / all.y))
 
 
 func _hint() -> String:
@@ -409,19 +417,38 @@ func _hint() -> String:
 
 
 func _draw() -> void:
-	frame(o.get("title", "THROUGH THE CAMERA"), _hint())
-	var w := _window()
-	draw_rect(w.grow(6), Color("08090a"))
+	top_line = o.get("title", "THROUGH THE CAMERA")
+	grow()
+	var all := get_global_transform().affine_inverse() * get_viewport_rect()
 	for q: Control in [pic, over_]:
-		q.position = w.position
-		q.size = w.size
-	pic.texture = still if still != null and still.get_width() > 0 else view.get_texture()
+		q.position = all.position
+		q.size = all.size
+		q.show_behind_parent = true
+	if view.size != _big(): view.size = _big()
 	over_.queue_redraw()
-	_note(Rect2(w.end.x + 22, w.position.y - 4, area.end.x - w.end.x - 42, w.size.y + 6))
+	if still == null:
+		draw_set_transform(Vector2(all.end.x - 252, all.position.y + 18), 0.018, Vector2.ONE * 0.86)
+		_note(Rect2(0, 0, 270, tall(o, 270)))
+		draw_set_transform(Vector2.ZERO)
+	var line := Controls.tidy(_hint())
+	var wide := Kit.ui.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x
+	if line != "":
+		draw_rect(Rect2(all.get_center().x - wide / 2 - 14, all.end.y - 42, wide + 28, 32), Color(0.05, 0.05, 0.06, 0.85))
+		middle(Vector2(all.get_center().x, all.end.y - 19), line, 21, UI.TEXT)
 
 
 ## What they're after, on a bit of the paper's own paper.
 func _note(r: Rect2) -> void: note(self, r, o, lit)
+
+
+## How long a card has to be.
+static func tall(q: Dictionary, wide: float) -> float:
+	var w := wide - 30
+	var y := 76.0 + Kit.post_bold.get_multiline_string_size(q.get("say", ""), HORIZONTAL_ALIGNMENT_LEFT, w, 22, 4).y
+	if q.get("where", "") != "": y += 14 + Kit.post_italic.get_multiline_string_size(q.where, HORIZONTAL_ALIGNMENT_LEFT, w, 19, 2).y
+	y = maxf(y + 6, 150.0) + 66
+	for i in 3: y += 12 + Kit.ui.get_multiline_string_size(q.marks[i][0], HORIZONTAL_ALIGNMENT_LEFT, w - 31, 20, 2).y
+	return y + 14
 
 
 ## The same card, for wherever else it's shown.
@@ -461,9 +488,15 @@ static func _over(on: CanvasItem, x: float, y: float, w: float, s: String, pay: 
 func _glass() -> void:
 	var s := over_.size
 	var mid := s / 2
-	if still == null:
+	var in_ := Vector2(1.25, 1.0) * s.y * TAKES / 2 # what's in the picture
+	if still != null:
+		over_.draw_rect(Rect2(Vector2.ZERO, s), Color(0.03, 0.03, 0.05, 0.72))
+		var at := Rect2(mid - in_ * 0.86 - Vector2(0, 12), in_ * 1.72)
+		over_.draw_rect(at.grow(12).grow_side(SIDE_BOTTOM, 34), Color("f6f2e6"))
+		if still.get_width() > 0: over_.draw_texture_rect(still, at, false)
+	else:
 		for q: Vector2 in [Vector2(1, 1), Vector2(-1, 1), Vector2(1, -1), Vector2(-1, -1)]:
-			var c := mid - q * (mid - Vector2(18, 18))
+			var c := mid - q * in_
 			for by: Vector2 in [Vector2(34 * q.x, 0), Vector2(0, 34 * q.y)]:
 				over_.draw_line(c, c + by, Color(0, 0, 0, 0.55), 5)
 				over_.draw_line(c, c + by, Color.WHITE, 2.5)
@@ -478,6 +511,6 @@ func _glass() -> void:
 	if still != null: line = "That's a good one." if got == 2 else "They can use it. A good one's got all three."
 	if line != "":
 		var wide := Kit.ui.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x
-		over_.draw_rect(Rect2(mid.x - wide / 2 - 14, s.y - 46, wide + 28, 32), Color(0.05, 0.05, 0.06, 0.88))
-		over_.draw_string(Kit.ui, Vector2(mid.x - wide / 2, s.y - 23), line, HORIZONTAL_ALIGNMENT_LEFT, -1, 21, UI.AMBER if got == 2 and still != null else UI.TEXT)
+		over_.draw_rect(Rect2(mid.x - wide / 2 - 14, s.y - 84, wide + 28, 32), Color(0.05, 0.05, 0.06, 0.88))
+		over_.draw_string(Kit.ui, Vector2(mid.x - wide / 2, s.y - 61), line, HORIZONTAL_ALIGNMENT_LEFT, -1, 21, UI.AMBER if got == 2 and still != null else UI.TEXT)
 	if flash > 0.0: over_.draw_rect(Rect2(Vector2.ZERO, s), Color(1, 1, 1, flash if Settings.jolts else flash * 0.4))
