@@ -778,6 +778,7 @@ func say(who: String, text: String, alias := "") -> void:
 	text = Hours.fit(text)
 	ui.say(who, text, alias)
 	Dossier.heard(who)
+	MomBook.heard(self, who, text)
 	ui.face.material = stage.faces if stage.ink > 0.0 else null
 	ui.painted.material = ui.face.material
 	if who == "Goose": Flock.call_out(text)
