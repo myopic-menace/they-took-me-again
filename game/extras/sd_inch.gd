@@ -203,7 +203,7 @@ static func use(s: Story, id: String) -> bool:
 			else: g.bark("It's a gate. It's leaning on the hole it's supposed to go in." + (" There's nobody here at night." if on("gate") and not light() else ""))
 		"sd_in_master":
 			if on("store"): await _store(g)
-			else: g.bark("That's the first one. Everybody's came off THAT one." if has("horse") else "It's a yardstick. It's got a NAIL of its own. That's respect.")
+			else: g.bark("That's the first one. Everybody else's stick was copied off THAT one." if has("horse") else "It's a yardstick. It's got a NAIL of its own. That's respect.")
 		"sd_in_bench":
 			if on("store"): await _store(g)
 			elif not over(): g.bark("It's a workbench. It's got a coat on it, and a box of tools. It's a bit LOW, for a workbench." if not has("horse") else "He's looking at me. ...He's got a VISE for a nose.")
@@ -414,7 +414,7 @@ static func _court(g: Game) -> void:
 static func _store(g: Game) -> void:
 	var p := g.place
 	g.lock()
-	await g.talk([["Birdie", "Watch the rake. You've brought your own stick. Is something the matter with it?"], ["Norb", "NO. It's perfect. It's exactly as long as it is."], ["Birdie", "Hm."], ["Norb", "Is that the first one? On the wall?"], ["Birdie", "That's Dad's. Everybody's came off that one."]])
+	await g.talk([["Birdie", "Watch the rake. You've brought your own stick. Is something the matter with it?"], ["Norb", "NO. It's perfect. It's exactly as long as it is."], ["Birdie", "Hm."], ["Norb", "Is that the first one? On the wall?"], ["Birdie", "That's Dad's. Every stick in town was copied off that one."]])
 	g.cam(Vector3(MASTER[0], 1.6, MASTER[1] + 0.4), 5.0)
 	await g.wait(0.8)
 	await g.talk([["Norb", "(One end's painted. The other end's been SAWN. And all thirty six lines are squeezed in after.)"], ["Norb", "(So there's two inches missing. And a man like that never threw away a piece of wood in his life.)"], ["Norb", "...That's a nice workbench."]])

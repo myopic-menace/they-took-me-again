@@ -157,7 +157,7 @@ func _steps() -> Array:
 			g.loose(),
 		"on": {"@Plorb": _towel, "@Guard": func() -> void: await talk([[PRIS, "Is it warm enough for you, dear? In just the belt?"], ["Guard", "YOU ARE SUPPOSED TO BE IN A CELL."], [PRIS, "I asked for a window."], ["Guard", "...I WILL ASK."]]), "tt_book": _book, "tt_ring": _quoits}},
 
-	{"id": "tt_ron", "hero": RON, "aside": true, "no_cases": true, "place": "ship", "spot": "transit", "turn": 180.0, "hour": 2.0, "title": ["WHAT BIG RON REMEMBERS", "Eleven Tons Of Pickles"], "goal": "Ask what's going on", "sub": "I was on Route 9. Then I was on nothing.", "goals": [["tt_r_ask", "Ask what's going on", "There's a fella with four arms and a clipboard.", "@Guard"], ["tt_r_out", "Back her out", "There's one way out. It's behind me. It's always behind me.", "tt_truck"]], "need": ["tt_r_ask", "tt_r_out"], "at": func() -> String: return "tt_truck" if G.did("tt_r_ask") else "@Guard",
+	{"id": "tt_ron", "hero": RON, "aside": true, "no_cases": true, "place": "ship", "spot": "transit", "turn": 180.0, "hour": 2.0, "title": ["WHAT BIG RON REMEMBERS", "Six Tons Of Pickles"], "goal": "Ask what's going on", "sub": "I was on Route 9. Then I was on nothing.", "goals": [["tt_r_ask", "Ask what's going on", "There's a fella with four arms and a clipboard.", "@Guard"], ["tt_r_out", "Back her out", "There's one way out. It's behind me. It's always behind me.", "tt_truck"]], "need": ["tt_r_ask", "tt_r_out"], "at": func() -> String: return "tt_truck" if G.did("tt_r_ask") else "@Guard",
 		"cast": _bay, "verbs": {"tt_truck": "Back her out"},
 		"run": func() -> void:
 			g.lock()

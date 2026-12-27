@@ -188,6 +188,7 @@ func studio() -> void:
 
 func title(shown := true) -> void:
 	if G.due and playing: G.save(true) # that was the end of it
+	if HmSits.on and HmSits.on.g == self: HmSits.on.away() # or its note's still up in the next one
 	playing = false
 	busy = 0
 	_sitting += 1

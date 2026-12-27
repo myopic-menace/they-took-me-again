@@ -246,7 +246,7 @@ const NEIGHBORS := {
 	"Gus": [
 		["Howdy.", ">What's new?", "Fence.", ">What about it?", "It's new."],
 		["Cow sneezed on me this morning.", ">Which cow?", "She'd rather I didn't say."],
-		["Nice day.", ">It's SUSPICIOUSLY nice.", "Yep. They do come like that."],
+		["#fair", "Nice day.", ">It's SUSPICIOUSLY nice.", "Yep. They do come like that."],
 		["#night", "Can't sleep?", ">I don't sleep. Can YOU?", "I'm asleep now. Been doing this forty years."],
 		["#rain", "Rain.", ">Yes.", "Yep."],
 		["I leaned on this post when I was a boy.", ">The same post?", "It was taller. Or I was shorter. We don't discuss it."],

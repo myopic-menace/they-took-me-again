@@ -155,7 +155,12 @@ static func carried() -> Array:
 	for k: String in Gear.ORDER: if Gear.has(k): l.append("gear:" + k)
 	for k: String in Stock.RARE: if Stock.has(k): l.append("rare:" + k)
 	for k: String in Chill.KIT: if Chill.has(k): l.append("chill:" + k)
+	for p: Array in Quarters.PRIZES: if p[0] in WON and p[0] in Quarters.box().get("prizes", []): l.append("prize:" + p[0])
 	return l
+
+
+## What he won with his tickets at the arcade, and carries round. The crown goes with the hats.
+const WON := {"ring": "I won it. It keeps watch, from my finger.", "comb": "I won it. It's a collectible, so it stays in the wrapper.", "specs": "I won them. They're for looking at people who say they've got nothing to hide.", "hand": "I won it. It's for things that are just out of reach."}
 
 
 ## One of those, or one of the story's: its name, its words, what it's for, and where: [place, thing, "what's there"].
@@ -172,6 +177,9 @@ static func thing(id: String) -> Dictionary:
 		"gear": return {"name": Gear.ALL[k][0], "words": Gear.ALL[k][7], "say": Gear.ALL[k][5] + ("" if Gear.worn(k) else " It's staying home for now."), "to": []}
 		"rare": return {"name": Stock.RARE[k][0], "words": Stock.RARE[k][7], "say": Stock.DOES[Stock.RARE[k][2]] + ". There's only the one.", "to": []}
 		"chill": return {"name": Chill.KIT[k][0], "words": Chill.KIT[k][5], "say": Chill.KIT[k][3], "to": []}
+		"prize":
+			var p: Array = Quarters.PRIZES.filter(func(q: Array) -> bool: return q[0] == k)[0]
+			return {"name": p[2], "words": p[3], "say": WON[k], "to": []}
 		"mail":
 			return {"name": "Somebody's letter", "words": "It's addressed to %s. It isn't mine. I haven't held it up to the light. Much." % TownDays.letter().to, "say": "Take it to %s. Street signs are on the corners, and the numbers go up toward the east." % TownDays.letter().to, "to": []}
 		"hum":
@@ -189,6 +197,8 @@ static func robot(g: Game) -> void:
 	var bad := func(t: String) -> void: push_error("ROBOT FAILED uses: " + t)
 	for id: String in G.ITEMS:
 		if not STORY.has(id): bad.call("%s has no line in Uses.STORY to say what it's for" % id)
+	for id: String in WON:
+		if not PocketPics.has("prize:" + id) or thing("prize:" + id).words == "": bad.call("prize:%s has no picture, or no words" % id)
 	for id: String in Loot.FINDS:
 		var parts: bool = not _pages(id, Workshop.ORDER).is_empty() or WsOrders.ORDERS.any(func(q: Dictionary) -> bool: return _fits(id, q))
 		if Loot.FINDS[id][2] != "food" and not parts and not FIDDLE.has(id): bad.call("%s isn't for anything, and has no line in Uses.FIDDLE" % id)

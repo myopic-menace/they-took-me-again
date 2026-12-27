@@ -393,13 +393,15 @@ class Door extends Mini:
 		todo = todo.filter(func(i: int) -> bool: return not heard.has(i))
 		n = 0
 		if todo.is_empty() or pass_ >= 3: # by then he's heard enough to guess the rest
+			var all := range(o.lines.size()).filter(func(i: int) -> bool: return matters_(i))
+			var share := all.filter(func(i: int) -> bool: return heard.get(i, false)).size() / maxf(1.0, all.size())
 			for i in o.lines.size(): heard[i] = true if matters_(i) else heard.get(i, false)
 			todo = [0]
 			clock = -99.0
 			ear = false
 			say("Got it. All of it. Doors are just SLOW walls." if pass_ < 3 else "I've got the gist. The gist's the best bit.")
 			Sound.play("win")
-			end(clampf(1.0 - caught * 0.12 - (pass_ - 1) * 0.07, 0.3, 1.0), 2.6)
+			end(clampf(share - caught * 0.12 - (pass_ - 1) * 0.07, 0.3, 1.0), 2.6)
 			return
 		pass_ += 1
 		say("One of them's a bit deaf. They're saying that again.")

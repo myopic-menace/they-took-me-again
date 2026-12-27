@@ -15,7 +15,7 @@ const MEDALS := {"sc_all": ["Soul Of Discretion", "I know everything about every
 
 ## What it leaves behind: [the word for it, what's in the drawer, what the neighbors say]
 const TRACES := {
-	"wet": ["WET", ["There's a towel in here. It's damp. It hasn't rained since Tuesday.", "Everything in here's a bit wet. I've held it up to the light. It's not tears."], ["%s went by, dripping. It hadn't rained.", "Every time I see %s, there's a puddle left where they were."]],
+	"wet": ["WET", ["There's a towel in here. It's damp. It hasn't been out in anything. It's a drawer.", "Everything in here's a bit wet. I've held it up to the light. It's not tears."], ["%s went by, dripping. INDOORS.", "Every time I see %s, there's a puddle left where they were."]],
 	"feathers": ["FEATHERS", ["A feather. And under it, another feather. That's not a feather, that's a pattern.", "Feathers. No bird. That's either very good news for a bird or very BAD news."], ["%s had a feather in their hair. They said it was a coupon.", "I saw %s buying birdseed. They don't have a bird."]],
 	"sparkles": ["SPARKLES", ["Glitter. In the seams. You can wash a crime. You can't wash glitter.", "It's a sequin. Somebody's shed a sequin."], ["The sun caught %s this morning. It caught them in about forty places.", "%s left a sparkle on my doorknob. I don't have a sparkly life."]],
 	"paint": ["PAINT", ["There's paint on the handle. It's still a bit tacky. So am I. We've both been left out too long.", "A brush. It's been cleaned. Who cleans a brush, if they're PROUD of it?"], ["%s had paint on one elbow. Just the one. It was a very good color.", "%s asked me what dries fastest. I said toast."]],

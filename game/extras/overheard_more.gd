@@ -30,8 +30,8 @@ const PAIRS := {
 			"ask": ["Be the BEE", "Give them both a dollar"], "then": [
 				[["Norb", "Bzzz."], ["Man With A Stopwatch", "..."], ["Living Statue", "Oh, that's good. He thinks it's a real one."], ["Man With A Stopwatch", "There's TWO bees."]],
 				[["Living Statue", "That's his first dollar."], ["Man With A Stopwatch", "I can't pick it up."], ["Living Statue", "No. That's the other part of the job."]]]},
-		{"hear": [[1, "What time do you finish?"], [0, "Five."], [1, "It's ten to seven."], [0, "I know."]],
-			"say": [["Norb", "Then why don't you go home?"], ["Living Statue", "He's come every day. He brings a sandwich. I couldn't walk off in the middle of it."], ["Man With A Stopwatch", "I only stayed because I thought he'd be lonely."], ["Living Statue", "..."], ["Man With A Stopwatch", "...You moved."], ["Living Statue", "I shrugged. It's after five."]],
+		{"hear": [[1, "How long's your shift?"], [0, "An hour."], [1, "You've been here for four."], [0, "I know."]],
+			"say": [["Norb", "Then why don't you go home?"], ["Living Statue", "He's come every day. He brings a sandwich. I couldn't walk off in the middle of it."], ["Man With A Stopwatch", "I only stayed because I thought he'd be lonely."], ["Living Statue", "..."], ["Man With A Stopwatch", "...You moved."], ["Living Statue", "I shrugged. I'm off the clock."]],
 			"ask": ["What was his time?", "SHAKE on it"], "then": [
 				[["Man With A Stopwatch", "I never pressed it. I got here the first day, and I forgot. I've been making it up."], ["Living Statue", "I know. It's been twelve minutes to four since Monday."]],
 				[["Living Statue", "You'll get bronze on you."], ["Man With A Stopwatch", "I don't mind."], ["Norb", "It's all over his hand. He's just standing there, looking at it."], ["Living Statue", "He's a natural."]]]}]},

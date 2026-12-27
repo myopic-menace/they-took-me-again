@@ -46,9 +46,9 @@ const ORDERS := [
 	{"id": "soup", "who": "Gary", "ask": "MY SOUP GOES COLD BETWEEN ROUNDS. I'VE TRIED WALKING FASTER. I'M NOT ALLOWED TO RUN. IT'S MY OWN RULE.",
 		"a": ["soft", "SOMETHING TO WRAP IT UP IN"], "b": ["light", "SOMETHING WITH A BIT OF FIRE IN IT"], "name": "The Soup Coat",
 		"out": [[["Gary", "THERE WAS A SECOND SOUP IN IT."], ["Norb", "That's the sauce. It leaks."], ["Gary", "DON'T FIX IT."]], [["Gary", "I CAN SEE IT FROM THE OTHER END OF THE MALL. IT'S LIKE COMING HOME."]], [["Gary", "It was hot. At four. I sat down. I had it with a spoon, like a man in a house."], ["Norb", "You're not shouting."], ["Gary", "I'm full."]]]},
-	{"id": "ate", "who": "Mom", "ask": "Sweetie, you left your clipboard open, so I'll put mine on here too. I'd like something that tells me you've eaten. When I'm at work. That's all.",
+	{"id": "ate", "who": "Mom", "ask": "Sweetie, you left your clipboard open, so I'll put mine on here too. I'd like something that tells me you've eaten. When I'm at the lanes. That's all.",
 		"a": ["time", "It should know when it's suppertime"], "b": ["stick", "It can go on the fridge"], "name": "The Supper Clock",
-		"out": [[["Mom", "It rang at six, and there was a snack IN it."], ["Norb", "That's so it never goes off with nobody having eaten."], ["Mom", "You've made a clock that eats FOR you. ...It's still very sweet."]], [["Mom", "I looked at it from work. I mean, I thought about it. I could see it shining."], ["Norb", "I ate, Mom. It was beans."], ["Mom", "I know, honey. It TOLD me."]], [["Mom", "It rang, and I thought, he's sitting down now. And I sat down, too. On a box, at the back."], ["Mom", "So we had supper."]]]}]
+		"out": [[["Mom", "It rang at six, and there was a snack IN it."], ["Norb", "That's so it never goes off with nobody having eaten."], ["Mom", "You've made a clock that eats FOR you. ...It's still very sweet."]], [["Mom", "I looked at it from the lanes. I mean, I thought about it. I could see it shining."], ["Norb", "I ate, Mom. It was beans."], ["Mom", "I know, honey. It TOLD me."]], [["Mom", "It rang, and I thought, he's sitting down now. And I sat down, too. In the seventh frame."], ["Mom", "So we had supper."]]]}]
 const MANNER := ["", "food", "shiny", ""]
 
 

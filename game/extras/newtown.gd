@@ -75,8 +75,8 @@ static var _sure := {} # place: {drawer: [things]}, for the town it was worked o
 
 ## What's got to be in this drawer, so that every last thing's in this town somewhere.
 static func sure(p: Place, id: String) -> Array:
-	if _sure.get("town") != number() or not is_same(_sure.get("save"), G.extra):
-		_sure = {"town": number(), "save": G.extra}
+	if _sure.get("town") != number() or not is_same(_sure.get("save"), G.extra) or _sure.over != Loot.over():
+		_sure = {"town": number(), "save": G.extra, "over": Loot.over()}
 		_plan = {} if number() == 0 else _deal()
 	if not _sure.has(p.key):
 		var out := {}
@@ -88,16 +88,19 @@ static func sure(p: Place, id: String) -> Array:
 					dealt[k] = 1
 					l.append(k)
 			var at: Array = (SURE if number() != 0 else SURE_FIRST)[sort]
-			if p.key not in at and number() == 0: continue
+			if p.key not in at and number() == 0 and not (_sure.over and at.any(func(q: String) -> bool: return Loot.GONE.get(q, "") == p.key)): continue
 			l.sort_custom(func(a: String, b: String) -> bool: return _turn("sure" + a) < _turn("sure" + b))
-			var all: Array = p.things.keys().filter(func(x: String) -> bool: return x.begins_with("x_") and Loot.KINDS.has(p.things[x].get("kind", "")))
+			var all: Array = p.things.keys().filter(func(x: String) -> bool: return x.begins_with("x_") and Loot.KINDS.has(p.things[x].get("kind", "")) and not Loot.shut(p, x))
 			all.sort()
 			for j in l.size():
-				if (_town_for(l[j], sort, at, j) if number() == 0 else _plan[l[j]]) != p.key or G.finds.has(l[j]): continue # he has had one: it needn't be anywhere now
+				var there: String = _town_for(l[j], sort, at, j) if number() == 0 else _plan[l[j]]
+				var moved: bool = _sure.over and Loot.GONE.has(there)
+				if (Loot.GONE[there] if moved else there) != p.key or G.finds.has(l[j]): continue # he has had one: it needn't be anywhere now
 				var room := func(x: String) -> bool: return out.get(x, []).size() < 4 and l[j] in Loot.pool(p, x) # somewhere it would really be
 				var mine: Array = all.filter(func(x: String) -> bool: return Loot.sort(p, x) == sort and room.call(x))
 				if good(l[j]) and p.key == "pudding" and number() != 0 and not mine.any(func(x: String) -> bool: return afar(p, x)): mine += all.filter(func(x: String) -> bool: return afar(p, x) and room.call(x))
 				if good(l[j]): mine = placed(p, mine, true) # everyday things can be anywhere: there are many more drawers out there than here
+				if moved and p.key == "pudding": mine = all.filter(func(x: String) -> bool: return p.things[x].kind in ["filing", "desk"] and out.get(x, []).size() < 4 and Loot.full(p, x)) # it's been filed
 				if mine.is_empty(): mine = all.filter(room)
 				if mine.is_empty(): mine = all.filter(func(x: String) -> bool: return l[j] in Loot.pool(p, x))
 				if mine.is_empty(): mine = all.duplicate()
@@ -283,6 +286,13 @@ static func _all_there(g: Game) -> void:
 	G.flags["first_finds"] = true
 	for n in 60:
 		begin(2000 + n)
+		Loot.still = n % 2 == 0 # while there's still a story, and once it's over
+		var owned := G.owned
+		G.owned = []
+		for h: Array in Loot.HATS: # each in one place, that he can get into
+			var in_ := ps.filter(func(p: Place) -> bool: return Loot.where(p, h) != "") if ":" in h[3] else [null]
+			if in_.size() != 1 or in_[0] != null and (Loot.shut(in_[0], Loot.where(in_[0], h)) or not Loot.still and Loot.GONE.has(in_[0].key)): push_error("ROBOT FAILED %s can't be found" % h[0])
+		G.owned = owned
 		var got := {}
 		for p: Place in ps:
 			var some := 0
@@ -292,16 +302,17 @@ static func _all_there(g: Game) -> void:
 					var l := Loot.inside(p, id)
 					some += int(not l.is_empty())
 					of += 1
-					if l.any(func(k: String) -> bool: return Loot.FINDS.has(k) and k not in Loot.pool(p, id)): odd[id] = l
+					if l.any(func(k: String) -> bool: return Loot.FINDS.has(k) and k not in Loot.pool(p, id) and not (not Loot.still and p.key == "pudding" and k in Loot.WHERE.bureau + Loot.WHERE.alien)): odd[id] = l
 					many += l.size()
 					none += int(l.is_empty())
 					boxes += 1
 					if l.size() > 5: push_error("ROBOT FAILED %d things in one drawer: %s %s" % [l.size(), p.key, id])
-					for k: String in l: got[k] = 1
+					if not Loot.shut(p, id) and (Loot.still or not Loot.GONE.has(p.key)): for k: String in l: got[k] = 1
 			var had: Array = bare.get_or_add(p.key, [of, some, some])
 			bare[p.key] = [of, mini(had[1], some), maxi(had[2], some)]
 		for k: String in Loot.FINDS:
 			if not got.has(k): short[k] = int(short.get(k, 0)) + 1
+	Loot.still = false
 	if not short.is_empty(): push_error("ROBOT FAILED not in every town: %s" % [short])
 	for k: String in bare:
 		if bare[k][0] >= 6 and bare[k][1] < bare[k][0] * 0.2: push_error("ROBOT FAILED %s is nearly bare: %d of %d" % [k, bare[k][1], bare[k][0]])

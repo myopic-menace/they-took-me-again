@@ -56,7 +56,7 @@ class Ride extends Turns.Desk:
 			if windy() and not lost:
 				lost = true
 				slips += 1
-				Sound.play("airnight", -4.0, 1.5)
+				Sound.play("whoosh", -5.0, 0.6)
 			if yell >= (o.lines[on][0] as String).length() + 8:
 				yell = -1.0
 				fine = not lost
