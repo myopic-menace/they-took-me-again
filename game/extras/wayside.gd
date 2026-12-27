@@ -381,7 +381,7 @@ static func _play(last: int, db := 0.0) -> void:
 ## Comes down the street from whatever there is to find, till he's found it. After that only now and then, and only if he's near.
 class Trail extends Node3D:
 	var next := 3.0
-	var sent := 0 # since he got here: after a few, he's either seen it or he isn't interested
+	var sent := {} # how many of each since he got here: after a few, he's either seen it or he isn't interested
 	var going: Array = [] # [what, which way, how old, its kind, which one it's from]
 
 	func _process(dt: float) -> void:
@@ -416,8 +416,8 @@ class Trail extends Node3D:
 			var way := Vector3(me.x - at.x, 0, me.z - at.z)
 			if absf(way.x) > 62.0 or absf(way.z) > (10.0 if id != "wy_lids" else 16.0) or way.length() < 5.0: continue
 			send(id, at, me)
-			sent += 1
-			next = 40.0 if Wayside.n(id) > 0 or sent > 8 else 11.0 if id == "wy_chimes" else randf_range(5.0, 7.5)
+			sent[id] = int(sent.get(id, 0)) + 1
+			next = 40.0 if Wayside.n(id) > 0 or sent[id] > 8 else 11.0 if id == "wy_chimes" else randf_range(5.0, 7.5)
 			if id == "wy_chimes": Wayside._play(Wayside.pick(id, 0) if Wayside.n(id) else -1, -9.0 - way.length() * 0.28)
 			if Wayside.n(id) == 0 and not Wayside.sub("saw").has(id) and g.busy == 0 and g.guards.is_empty() and g.norb.talking <= 0.0 and not g.robot:
 				Wayside.sub("saw")[id] = 1
