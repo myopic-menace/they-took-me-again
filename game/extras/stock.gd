@@ -58,6 +58,10 @@ const RARE := {
 const DOES := {"people": "People tire him out less", "drawers": "He finds something in more drawers", "pace": "He walks and runs faster", "noticed": "Guards have to be closer to notice him", "bores": "People he explains to drop off sooner",
 	"sun": "The sun takes longer to get to him", "thirst": "Fizz lasts longer", "fee": "Every case he closes pays $1 more"}
 
+## The same, when it's Norb who's saying it.
+const MINE := {"people": "People would tire me out less", "drawers": "I'd find something in more drawers", "pace": "I'd walk faster. I'd RUN faster", "noticed": "Guards would have to be closer to notice me", "bores": "I'd explain, and they'd drop off sooner",
+	"sun": "The sun would take longer to get to me", "thirst": "My Fizz would last longer", "fee": "Every case I closed would pay $1 more"}
+
 
 static func box() -> Dictionary: return Extras.box("stock")
 static func sub(k: String) -> Dictionary:
@@ -171,7 +175,7 @@ static func use(s: Story, id: String) -> bool:
 	var cost := price(now)
 	var one := RARE.has(now)
 	if one: await g.talk([[Shops.info(store).who, q[9]]])
-	var words := "%s. %s, %s." % [q[0], DOES[q[2]], "for good" if one else "for a quarter of an hour"]
+	var words := "%s. %s, %s." % [q[0], MINE[q[2]], "for good" if one else "for a quarter of an hour"]
 	if not one and using() != "": words += " (Instead of: %s.)" % GOODS[using()][0].to_lower()
 	if await Shops.pick(g, ["Norb", words], ["Buy it: $%d%s" % [cost, Purse.short(cost)]], "(Leave it there)") < 0: return true
 	if out(store) != now: return true # it's gone midnight

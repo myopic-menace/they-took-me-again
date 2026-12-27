@@ -15,14 +15,17 @@ const ALL := {
 	"felt": ["Felt overshoes", 32, "ar", [8.7, 6.4], 15, "He sneaks faster, and guards have to be closer to notice him.", "Walk to the door and back. ...Have you gone yet?", "I can't hear my own feet. I keep checking they came with me."],
 	"flask": ["A half gallon thermos", 48, "pw", [1.2, 6.6], 60, "Fizz lasts a lot longer.", "Belonged to a crossing guard. He never once had to go home for lunch, my friend.", "It holds SIX cans. It's not a drink any more. It's a supply line."],
 	"point": ["A telescoping pointer", 60, "an", [1.2, 6.7], 60, "People he explains to drop off a lot sooner.", "I know what that's for. It's the only thing in here I know what it's for.", "It goes out to four feet. I've never had an argument with four feet of REACH before."],
-	"loupe": ["A jeweler's eyeglass", 50, "ck", [8.6, 6.4], 15, "Every case he closes pays $2 more, and it's worth 3 more credibility.", "Ten times larger. Please do not look at me with it. I know what is there.", "I looked at my thumb. There's a whole THUMB in there."]}
+	"loupe": ["A jeweler's eyeglass", 40, "ck", [8.6, 6.4], 15, "Every case he closes pays $2 more, and it's worth 3 more credibility.", "Ten times larger. Please do not look at me with it. I know what is there.", "I looked at my thumb. There's a whole THUMB in there."]}
 ## Things a mission can need that aren't his to wear: no effect, nobody takes them off him, and whoever put them here sells them.
 ## [name, dollars, where, as it's said]. has(), give(), price(), need() and where() know them.
+## The same as what it does, when it's Norb who's saying it.
+const MINE := {"zinc": "The sun would take twice as long to get to me.", "cards": "People would tire me out a lot less.", "lamp": "I'd find something in more drawers. And I could work in the dark.", "felt": "I'd sneak faster. Guards would have to be closer to notice me.",
+	"flask": "My Fizz would last a lot longer.", "loupe": "Every case would pay $2 more, and I'd be more credible. By three.", "point": "I'd explain, and they'd drop off a lot sooner."}
 const MORE := {"lens": ["A zoom lens", 30, "Circuit Barn"]}
 const POCKETS := 3
-const ORDER := ["zinc", "cards", "lamp", "felt", "flask", "loupe", "point"] # by price
+const ORDER := ["zinc", "cards", "lamp", "felt", "loupe", "flask", "point"] # by price
 const KEEPS := ["gear"]
-const NEWS := {"gear": {"when": ["card", 4], "in": "pudding", "say": ["Proper equipment", "I looked in at the army surplus. There's a pair of overshoes in there that would CHANGE me. I'll bet every store's got one."], "c": "e8c040"}}
+const NEWS := {"gear": {"when": ["card", 4], "in": "pudding", "moot": "ge_felt", "say": ["Proper equipment", "I looked in at the army surplus. There's a pair of overshoes in there that would CHANGE me. I'll bet every store's got one."], "c": "e8c040"}}
 const MEDALS := {"ge_all": ["The Right Tool", "Seven stores. Seven things. I rattle a bit, and then I put the overshoes on, and I don't.", "Buy all seven pieces of proper equipment in the stores around town."]}
 const FACTS := ["The first flashlights only worked for a second or two. That's why it's a FLASH light. Then somebody held still.", "The thermos was invented to keep things cold. Nobody asked it about soup.",
 	["@Edith", "She can tell what you did in the war by how you tie a knot. She looked at mine. She said, \"Which side?\""]]
@@ -109,8 +112,8 @@ const COAT := "tr_hem"
 const ASKS := { # why he needs it
 	"felt": [["Gus", "One thing, Norb. Walk over to the barn and back."], ["Norb", "...How was that?"], ["Gus", "They'll hear you comin'."], ["Norb", "I weigh less than a cow, Gus."], ["Gus", "Yep. And I've never heard a cow from inside the house."], ["Norb", "It's the sandals. What do I do about the sandals?"],
 		["Gus", "Edith's got felt overshoes. At the army surplus. I buy 'em for the goat."], ["Norb", "What does the goat need them for?"], ["Gus", "He don't say."]],
-	"loupe": [["Norb", "Hold on. The Bureau's card. Under the address they've crossed out, there's small print."], ["Norb", "And under the small print, there's SMALLER print. I thought it was a line."], ["Norb", "I'm not walking into a government building without reading what I've agreed to. I need one of those eyeglasses that jewelers have."]],
-	"hem": [["Norb", "Tonight's league night. She leaves at seven, and I'll be right behind her."], ["Norb", "(He practices. Four steps, and stop. Four steps, and stop.)"], ["Norb", "It's the coat. It SWISHES. It's like being followed by a tent."], ["Norb", "There's only one person who can take up this coat. And she's the one I'm following."]]}
+	"loupe": [["Norb", "Hold on. The Bureau's card. Under the address they've crossed out, there's small print."], ["Norb", "And under the small print, there's SMALLER print. I thought it was a line."], ["Norb", "The bus can wait. I'm not walking into a government building without reading what I've agreed to. I need one of those eyeglasses that jewelers have."]],
+	"hem": [["Norb", "Tonight's league night. She leaves at seven, and I'll be right behind her."], ["Norb", "It's the coat. It SWISHES. It's like being followed by a tent."], ["Norb", "There's only one person who can take up this coat. And she's the one I'm following."]]}
 const HAS := { # and if he's got it already
 	"felt": [["Gus", "One thing, Norb. Walk over to the barn and back."], ["Norb", "...How was that?"], ["Gus", "You go yet?"], ["Norb", "It's felt. From the army surplus."], ["Gus", "Huh. Goat's got those."]],
 	"loupe": [["Norb", "Hold on. The Bureau's card. Under the address they've crossed out, there's small print. And I've got just the EYE for it."]],
@@ -159,9 +162,43 @@ static func _begin(s: Story, k: String) -> void:
 		return
 	if not G.looked.has("ge_" + k):
 		G.looked["ge_" + k] = true
-		await s.g.talk(ASKS[k])
+		var said: Array = ASKS[k]
+		if k == "hem": # he tries it out first, up and down the sidewalk
+			await s.g.talk(said.slice(0, 1))
+			await _tries(s.g)
+			said = said.slice(1)
+		await s.g.talk(said)
 	if k != "hem" and Purse.cash() < price(k): Purse.want(ALL[k][0], price(k))
 	_tell(s)
+
+
+## Four steps, and stop. And back. It can be heard.
+static func _tries(g: Game) -> void:
+	var p := g.place
+	var from := p.nearest_free(p.spots.porch + Vector3(0.5, 0, 3.0)) if p.spots.has("porch") else g.norb.position # out on the sidewalk, where there's room
+	var to := from
+	for way: Vector3 in [Vector3(3.2, 0, 0), Vector3(-3.2, 0, 0), Vector3(0, 0, 3.2), Vector3(0, 0, -3.2)]:
+		var by := p.nearest_free(from + way)
+		if to == from and p.clear(from, by) and by.distance_to(from) > 2.4: to = by
+	if to == from or g.norb.position.distance_to(from) > 12.0: return
+	g.lock()
+	await g.walk(g.norb, from)
+	for at: Vector3 in [to, from]:
+		var way := at - g.norb.position
+		for i in 4:
+			Sound.play("rustle", -4.0, 0.8 + 0.1 * (i % 2))
+			await g.walk(g.norb, g.norb.position + way / 4.0, 1.6)
+			if g.place != p:
+				g.loose()
+				return
+		await g.wait(0.7)
+	g.loose()
+
+
+## What whoever runs the store says to him the first time, if the story's just sent him in. Nothing, if it hasn't.
+static func sent(store: String) -> Array:
+	if store != "ar" or not wanted(store): return []
+	return [["Edith", "Shoulders."], ["Norb", "...What about them?"], ["Edith", "Better. The goat's man sent you."], ["Norb", "How do you know that?"], ["Edith", "He called ahead. He said, \"Listen for the sandals.\""], ["Norb", "And did you?"], ["Edith", "From the post office."]]
 
 
 static func _got(s: Story, k: String) -> void:
@@ -201,6 +238,8 @@ static func tick(g: Game, dt: float) -> void:
 	if id != "ge_film" and _owns(id.trim_prefix("ge_")):
 		await _got(s, id.trim_prefix("ge_"))
 		return
+	var k := _of(id)
+	if k != "" and not Purse.saving().is_empty() and Purse.saving()[0] == ALL[k][0] and int(Purse.saving()[1]) != price(k): Purse.want(ALL[k][0], price(k)) # it's been marked down
 	var words := _sub(id)
 	if s.now.get("sub", "") == words: return
 	s.now["sub"] = words
@@ -279,7 +318,7 @@ static func use(s: Story, id: String) -> bool:
 	var cost := price(k)
 	if g.robot and s.now.get("id", "") == "ge_" + k: Purse.at_least(cost)
 	await Shops.meet(s, q[2])
-	if await Shops.pick(g, ["Norb", "%s. %s" % [q[0], q[5]]], ["Buy it: $%d%s" % [cost, Purse.short(cost)]], "(Leave it there)") < 0: return true
+	if await Shops.pick(g, ["Norb", "%s. %s" % [q[0], MINE[k]]], ["Buy it: $%d%s" % [cost, Purse.short(cost)]], "(Leave it there)") < 0: return true
 	if await Shops.short(s, q[2], cost, q[0]): return true
 	give(k)
 	Sound.play("win")
@@ -384,6 +423,15 @@ static func robot(g: Game) -> void:
 	now.append(Traits.bores())
 	for i in now.size(): need_.call(absf(now[i] / plain[i] - 1.0) > 0.15, "he can't feel number %d" % i)
 	need_.call(medal("ge_all") and g.busy == 0, "all seven, and no medal")
+	for id: String in ORDER: need_.call(MINE.has(id), "he can't say what %s does" % id)
+	need_.call(ORDER.all(func(id: String) -> bool: return ORDER.find(id) == 0 or ALL[id][1] >= ALL[ORDER[ORDER.find(id) - 1]][1]), "they aren't by price")
+	need_.call(sent("ar").is_empty(), "Edith's expecting him")
+	if s.at_least("ge_felt"): need_.call(not Pace.news().has("gear"), "he hears about the store he's been sent to")
+	g.lock()
+	await g.go("pudding", "porch")
+	await _tries(g)
+	g.loose()
+	need_.call(g.norb.position.distance_to(g.place.spots.porch + Vector3(0.5, 0, 3.0)) < 0.8, "he's not where he began his four steps: %s" % g.norb.position)
 	Extras.box("purse").clear()
 	for id: String in ["ge_film", "ge_felt", "ge_loupe", "ge_hem"]:
 		need_.call(s.steps.any(func(q: Dictionary) -> bool: return q.id == id), "the story hasn't got %s" % id)
