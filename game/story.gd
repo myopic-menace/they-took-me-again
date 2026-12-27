@@ -3228,6 +3228,7 @@ func _five() -> Array:
 			z.pose = "stand"
 			g.norb.pose = "stand"
 			await say("Norb", "...You're the first person who's ever gotten that right.")
+			await Blocking.over(g, z)
 			await say("Zib", "Your voice. Eats loudly. \"%s\" You're the voice on the radio! You're TruthHound_88!" % ["HUMAN HAS A TRILBY.", "IDENTIFY YOURSELF, OR I'LL KEEP LISTENING.", "IS THIS THE PIZZA PLACE."][int(G.choices.get("radio", 0))])
 			await say("Norb", "And you're... BelieverInSurface?!")
 			if G.choices.has("gnome"): await say("Zib", ["You WROTE to me! \"A small man who guards a lawn.\" I've put one by the stairs. It's a sock.", "You WROTE to me! You said you were looking into it! ...What did you find?", "You asked who was asking. ...It's ME, TruthHound. I was asking.", "You WROTE to me! \"The finger that went its OWN way.\" I read that out to my mother."][int(G.choices.gnome)])

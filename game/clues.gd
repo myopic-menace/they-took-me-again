@@ -17,7 +17,7 @@ const GOT := {
 	"ducks": [1, "The pond's blue, and it bubbles. It tastes delicious.", "The cooler's full of Blue. Same fizz. Same regret.", "All forty ducks are up the water tower. They moved."],
 	"bingo": [1, "Glitter under the door, and a size twelve BOOT PRINT.", "A THREE and a four. The Sheriff took them. He typed it."],
 	"falls": [2, "The waterfall gets turned off at nine.", "There's a FAUCET on it.", "A hose, all the way to town. \"PLEASE STOP ASKING.\" And the drip's blue."],
-	"hole9": [1, "Nobody's ever won. The clown keeps the balls.", "I sent a note down. The answer came back typed. And stamped, in BEIGE.", "The prize is wrapped, and it's \"ALREADY CLAIMED\"."],
+	"hole9": [1, "Nobody's ever won. The clown keeps the balls.", "I sent a note down. The answer came back typed. And stamped, in beige.", "The prize is wrapped, and it's \"ALREADY CLAIMED\"."],
 	"drivein": [2, "It's ME up there. In the tub. I was nine.", "One bare patch in the weeds, the size of a car. One good cracker.", "Mom's car's full of ticket stubs. \"ADMIT ONE.\" Every night since March."],
 	"truthcon": [2, "Four other people signed in as me.", "I came in third. At being me.", "Forty names on a sheet. \"REASON FOR ENTERING: TUESDAY.\""],
 	"room6": [2, "In his car: blankets, batteries, \"So You've Seen A Light\".", "He's been in there a month, and he hides when you knock.", "Six hundred hours of film. It's all sky."],
