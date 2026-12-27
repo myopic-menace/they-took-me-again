@@ -7,7 +7,7 @@ const INFO := {"name": "The Hole Truth", "sign": "THE HOLE TRUTH", "wide": 6.0, 
 	"wall": "e8a0a8", "brick": 9, "trim": "8a3a5a", "floor": "e0d4c0", "floor_p": 5, "paint": "f0d8c0", "paint_p": 0, "glow": "ffd0d8", "roof": "6a3a4a",
 	"shut": "Shut. It's donuts, so it's only open for the part of the day I'm asleep. That's not an accident.", "poor": "You're $%d short. I'd give you the middle for free, but I've thought about it, and there isn't one.",
 	"quiet": "That's the rush over. It was four people. It's a small town.", "wants": "It's as tall as my MOTHER, and it's got sprinkles. It's not food. I asked. I asked twice.",
-	"verbs": {"sh_case": "Look at the donuts", "sh_box": "Fill some orders", "sh_ring": "Look up at the big one", "sh_chart": "Read the chart", "lr_ring": "Look through it"}}
+	"verbs": {"sh_case": "Buy a donut", "sh_box": "Fill some orders", "sh_ring": "Look up at the big one", "sh_chart": "Read the chart", "lr_ring": "Look through it"}}
 const NAMES := {"Dutch": "ffb0c0"}
 const LOOKS := {"Dutch": {"skin": "e8b898", "hair": "e8e0d0", "hair_style": "short", "beard": "tache", "top": "f4f0e8", "legs": "4a4a5a", "apron": "e88aa0", "belly": 0.7, "jowl": 1.0, "tall": 1.04}}
 const NEWS := {"sh_do": {"when": ["card", 4], "in": "pudding", "thing": "sh_do_door", "say": ["A donut shop", "The Hole Truth. It's only open in the mornings."], "c": "ffb0c0"}}
@@ -77,13 +77,13 @@ static func _eat(s: Story) -> void:
 	var g := s.g
 	var ate := Shops.sub("do_ate")
 	var l := today()
-	var i := await Shops.pick(g, ["Dutch", "Three kinds today. $2 each. The hole's included."], l.map(func(q: Array) -> String: return "%s%s" % [q[1], "" if ate.has(q[0]) else " (new)"]), "(Just breathe in)")
+	var i := await Shops.pick(g, ["Dutch", "Three kinds today. The hole's included." + Bites.have()], l.map(func(q: Array) -> String: return "%s%s" % [Bites.row(q[1], 2), "" if ate.has(q[0]) else " (new)"]), "(Just breathe in)")
 	if i < 0: return
 	if await Shops.short(s, "do", 2): return
 	var q: Array = l[i]
 	ate[q[0]] = int(ate.get(q[0], 0)) + 1
 	Sound.play("munch")
-	G.nerve = 1.0
+	Bites.give(g, 2)
 	g.bark(q[4])
 	if ate[q[0]] == 1: g.ui.toast(q[1], "%d of %d donuts." % [ate.size(), KINDS.size()], Color("ffb0c0"))
 	if ate.size() == KINDS.size() and not Shops.box().has("do_named"):
