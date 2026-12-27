@@ -23,7 +23,7 @@ static func span() -> float: return float(SPAN[clampi(Settings.level, 0, 3)]) * 
 
 
 ## Seconds till it's printed.
-static func left(id: String) -> float: return span() - (G.seconds - float(Sides.sub(id).get("cr_t", G.seconds)))
+static func to_go(id: String) -> float: return span() - (G.seconds - float(Sides.sub(id).get("cr_t", G.seconds)))
 
 
 ## They're both on it, from now.
@@ -35,7 +35,7 @@ static func note(id: String) -> String:
 	var c: Dictionary = Sides.file(id).CRANE
 	if out(id): return " (It's in the Post, by Merritt Crane. It's wrong. If I finish it, they'll have to print a correction.)"
 	if not is_finite(span()): return ""
-	var m := ceili(maxf(left(id), 1.0) / 60.0)
+	var m := ceili(maxf(to_go(id), 1.0) / 60.0)
 	return " (Merritt Crane %s. It goes in the paper in about %s.)" % [c.note, "a minute" if m <= 1 else "%d minutes" % m]
 
 
@@ -54,7 +54,7 @@ static func check(g: Game) -> void:
 	for f: GDScript in all():
 		var id: String = f.SIDE.id
 		if not Sides.on(id) or not Sides.sub(id).has("cr_t") or out(id) or not is_finite(span()): continue
-		var gone := 1.0 - left(id) / span()
+		var gone := 1.0 - to_go(id) / span()
 		var said := int(Sides.sub(id).get("cr_said", 0))
 		if gone >= 1.0:
 			_print(g, id)

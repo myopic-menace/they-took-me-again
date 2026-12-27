@@ -295,7 +295,7 @@ func _join(who: String, at: Vector3) -> void:
 
 ## Whether somebody's out at this hour, or he needs them to be.
 func _about(who: String) -> bool:
-	if SdDesk.holds(who): return false # they're having their picture taken
+	if SdDesk.posing(who): return false # they're having their picture taken
 	var q: Array = WHO[who].get("out", [])
 	return q.is_empty() or not Hours.whole() or WeeHours.between(q[0], q[1]) or WeeHours.needed(g, who)
 

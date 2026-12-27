@@ -128,7 +128,7 @@ static func got() -> Array:
 
 
 ## Nobody can be in two places. These are his for now, so they aren't out walking as well.
-static func holds(who: String) -> bool: return out() and job().get("who", {}).has(who)
+static func posing(who: String) -> bool: return out() and job().get("who", {}).has(who)
 
 
 # ================================================================ the box in the square
@@ -168,7 +168,7 @@ static func first(s: Story, id: String) -> bool:
 	if id == "@" + HER and num() >= JOBS.size():
 		await _last(s)
 		return true
-	if id.begins_with("@") and holds(id.substr(1)) and SAYS.has(job().id) and not sub().get("said", {}).has(id):
+	if id.begins_with("@") and posing(id.substr(1)) and SAYS.has(job().id) and not sub().get("said", {}).has(id):
 		sub().get_or_add("said", {})[id] = 1
 		await s.g.talk(SAYS[job().id].get(id.substr(1), [["Norb", "Hold still. It's for the paper."]]))
 		return true
@@ -361,7 +361,7 @@ static func _clear(p: Place) -> void:
 	if p == null or not _there(p): return
 	for who: String in p.folk.keys(): # they go back to what they were doing, once he isn't looking
 		var f: Person = p.folk[who]
-		if f.has_meta("dk") and not holds(who) and (Game.me.norb == null or f.position.distance_to(Game.me.norb.position) > 15.0 and not p.seen(f.position)): p.drop(who)
+		if f.has_meta("dk") and not posing(who) and (Game.me.norb == null or f.position.distance_to(Game.me.norb.position) > 15.0 and not p.seen(f.position)): p.drop(who)
 
 
 # ---------------------------------------------------------------- what moves
