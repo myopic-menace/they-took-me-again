@@ -206,7 +206,7 @@ static func _inside(p: Place, id: String, x: int, z: int) -> void:
 			p.put("waitbench", x + 13.6, z + 9.0, 270)
 			p.put("waitbench", x + 7.0, z + 11.3, 180)
 			p.put("coffee", x + 11.6, z + 8.6, 90, {}, u("cv_hosp_mag"))
-			p.put("vending", x + 5.6, z + 10.0, 90, {"c": "3a6a8a"})
+			p.put("vending", x + 5.6, z + 10.0, 90, {"c": "3a6a8a"}, {"id": "bt_hosp", "name": "Vending machine", "look": "Crackers, gum, and a get well card. The card's sold out."})
 			p.put("plant", x + 14.5, z + 11.4)
 		"bus":
 			p.put("cv_glass", x + 5.4, z + 3.9, 0, {"w": 4.4, "c": "8a3a34"})
@@ -216,7 +216,7 @@ static func _inside(p: Place, id: String, x: int, z: int) -> void:
 			for q: float in [5.0, 6.6]: p.put("pew", x + 12.2, z + q, 180)
 			p.put("pew", x + 5.0, z + 7.6, 180)
 			p.put("suitcase", x + 13.9, z + 6.6, 20)
-			p.put("vending", x + 3.6, z + 6.0, 90, {"c": "b04a3a"})
+			p.put("vending", x + 3.6, z + 6.0, 90, {"c": "b04a3a"}, {"id": "bt_bus", "name": "Vending machine", "look": "Somebody's scratched \"B7 LIES\" on the glass. There isn't a B7."})
 			p.put("drinker", x + 8.6, z + 2.4, 0)
 		"rec":
 			p.put("cork", x + 2.6, z + 3.06, 0, {}, u("cv_rec_board", {"free": true}))

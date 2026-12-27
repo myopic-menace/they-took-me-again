@@ -40,6 +40,8 @@ What has to be remembered goes in `Extras.box("yourname")`, a dictionary that's 
 
 A new find in `loot.gd` has to be good for something: food, a part in `Workshop.GADGETS`, or one of `WsOrders.SORTS`. If it's only to keep, give it a line in `Uses.FIDDLE`. A new thing in `G.ITEMS` needs one in `Uses.STORY`, saying what it's for in plain words. Something that's "in the coat" but kept in a box of your own goes in `Uses.carried()`, or he can't see it. The robot (`--extra=uses`) fails otherwise.
 
+Anything he can eat or drink goes through `bites.gd`: `Bites.row(name, dollars)` is its line on a menu, `Bites.have()` ends the question with what he's got, and `Bites.give(g, dollars)` is him eating it, so a dollar buys the same Fizz everywhere. A counter with only a joke in it can be a row in `Bites.SPOTS`.
+
 Nobody should only say "...". What people say once they've run out is in `smalltalk_town.gd`, and what people on a mission say when it's not about the mission is in `smalltalk_away.gd` (how to write it: `smalltalk.gd`). `tests/mute.tscn -- --part=0` (to 3) talks to everybody at every step and prints who's got nothing.
 
 How somebody in town feels about him is `Astir.likes("Wanda")`, from -3 to 3, and `Astir.nudge("Wanda", 1)` changes it. `Astir.note("...")` puts a line in what Mrs. Hendershot tells him he missed. `Astir.seed_()` is this town's own number, to shuffle with. Something new that can happen to him in the street goes in `trouble.gd`; `tests/trouble.tscn -- --play` has somebody ordinary try each of them twenty times.

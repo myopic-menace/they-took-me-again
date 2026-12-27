@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.76.3"
+const VERSION := "0.76.4"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -456,6 +456,7 @@ func pause(why := "") -> void:
 		rows.insert(1, ["Skip this bit", func() -> void:
 			skip(m_)
 			back.call(), 0, "The story goes on just the same."])
+		if not m_.teach().is_empty(): rows.insert(1, ["How to play", func() -> void: ui.over.add_child(_awake(Mini.How.new({"title": m_.o.get("title", ""), "lines": m_.teach(), "back": _shut})))])
 		if can_help(m_): rows.insert(1, [func() -> String: return "Extra help: " + ("on" if Settings.helping else "off"), func(_w: int) -> void: lend_hand(m_, not Settings.helping), 1, "Easier, for this one only."])
 	elif story.skippable():
 		rows.insert(1, ["Skip this bit", func() -> void:
@@ -779,6 +780,7 @@ func say(who: String, text: String, alias := "") -> void:
 	if robot:
 		ui.finish_line()
 		_robot.count(text)
+		_robot.said(who, p, text)
 		await _robot.seen("say")
 	else:
 		var then := _sitting
@@ -878,8 +880,22 @@ func play(m: Mini) -> float:
 	return best
 
 
+## The first time ever, he's told how it's played before it starts.
+func _show_how(m: Mini) -> void:
+	var l := m.teach()
+	if l.is_empty() or G.flags.has(Mini.How.key(l)): return
+	G.flags[Mini.How.key(l)] = true
+	var h := Mini.How.new({"title": m.o.get("title", ""), "lines": l})
+	h.hold_on(0.35)
+	ui.over.add_child(h)
+	if ui.black.color.a > 0.0: ui.fade(0.0, 0.4)
+	await h.over
+	h.queue_free()
+
+
 ## One go at it.
 func _go(m: Mini) -> float:
+	if not robot and not is_page(m): await _show_how(m)
 	game_on = m
 	m.robot = robot
 	if not robot and not is_page(m): m.hold_on(0.7)

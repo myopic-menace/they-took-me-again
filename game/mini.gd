@@ -61,6 +61,12 @@ func begin() -> void:
 	pass
 
 
+## How it's played, if the title and the line at the bottom can't say it all: what he's after, what to pick, and what counts as right, in
+## up to three short lines. He's shown it before his first go, and it's in the pause menu. "%s" isn't filled in: there are no buttons in it.
+func teach() -> Array:
+	return []
+
+
 ## How well he does is a number from 0 to 1, and it matters: 1 says there's a fuss when it goes well, 2 that he can have another go when it doesn't.
 func matters() -> int:
 	return 0
@@ -350,6 +356,32 @@ func bar(at: Vector2, w: float, k: float, c: Color) -> void:
 
 static func pressed(e: InputEvent) -> bool:
 	return e.is_action_pressed("g_use") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT)
+
+
+# ================================================================ how it's played
+class How extends Mini:
+	## A small game's teach(), on a card of its own. title: the game's. lines: up to three.
+	static func key(l: Array) -> String: return "how_%d" % "".join(l).hash()
+
+	func auto() -> void: end()
+
+	func _input(e: InputEvent) -> void:
+		if ended or not (Mini.pressed(e) or o.has("back") and (e.is_action_pressed("g_back") or e.is_action_pressed("g_pause"))): return
+		get_viewport().set_input_as_handled()
+		Sound.play("pick", -10.0)
+		if o.has("back"): o.back.call()
+		else: end()
+
+	func _draw() -> void:
+		grow()
+		draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, 0.72))
+		var l: Array = o.lines
+		var r := Rect2(area.get_center() - Vector2(380, 92 + l.size() * 25), Vector2(760, 184 + l.size() * 50))
+		draw_rect(r, Color("121416"))
+		draw_rect(r, UI.LINE, false, 2.0)
+		middle(r.position + Vector2(380, 56), o.title, fit(Kit.bold, o.title, 30, 700), UI.GREEN, Kit.bold)
+		for i in l.size(): middle(r.position + Vector2(380, 114 + i * 50), l[i], fit(Kit.ui, l[i], 27, 716), UI.TEXT)
+		middle(Vector2(r.position.x + 380, r.end.y - 24), "%s: %s" % [Controls.key("use"), "back to it" if o.has("back") else "start"], 22, UI.DIM)
 
 
 # ================================================================ the radio
