@@ -265,6 +265,11 @@ Somebody's penciled crosses on the quiet boards by the piano, and there's a page
 down the sound of her coming in at the door, for her. Norb's in the closet while he finishes it. The fork goes in next to the page, neither of them finds
 out before the other, and Norb tells her two things: open it together, and tonight, walk normal.
 
+## Nine Rungs (sd_rungs.gd)
+The man with the ladder has never been up one: he's scared of heights, and so was his dad. But his dad bolted yellow ladders to four buildings (the library,
+the grocery store, the hospital, Consolidated Lid) and left a note: "It's written down. You'll have to go up." Norb goes. There's one word painted on each
+roof, and an old paint bucket. In the right order it's SON, IT ISN'T THAT HIGH. Then the man asks Norb to hold the bottom, and goes up all nine.
+
 ## Mom's Shelf (momshelf.gd)
 In the front room, after the first finished side mission. Whatever he brings home goes through the wash in his coat, so Mom's put it out, with a card for each. She
 knows more than he thinks (she'd signed the slip before he finished asking), and she never says so. A new mission needs a line in `THINGS` and a shape in `_thing`.

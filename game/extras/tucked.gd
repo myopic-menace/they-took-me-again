@@ -30,7 +30,7 @@ static func put(p: Place, kind: String, id: String, x: float, z: float, turn := 
 ## The rest of the town makes way for them (Streets.settle). KEEP_OFF is where something else needs the room: [row, from x, to x].
 const EVERY := 52
 const KEEP_OFF := [["w", -57, -8], ["n", -62, -8], ["y", 233, 302], ["u", 233, 302], ["k", 83, 137]]
-const OLD := [["bush", 75.5, 33.4], ["bush", 101.5, 33.2], ["bush", 23.5, 60.8], ["bin", 83.5, 61.2], ["bush", 59.5, 72.6]] # and by his own house
+const OLD := [["bush", 75.2, 26.4], ["bush", 101.5, 33.2], ["bush", 23.5, 60.8], ["bin", 83.5, 61.2], ["bush", 59.5, 72.6]] # and by his own house
 
 static func street(p: Place) -> void:
 	for i in OLD.size(): _plant(p, OLD[i][0], "hide_tw_%d" % i, OLD[i][1], OLD[i][2])

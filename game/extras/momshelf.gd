@@ -17,6 +17,7 @@ const THINGS := {
 	"sd_ticket": ["A Parking Ticket", "\"Vehicle: large.\" He isn't large. It's the coat.", "Thank you, Mother."],
 	"sd_ladles": ["A Stub Of Chalk", "He told me twice that he didn't see anybody. So they must've been nice.", "I didn't see anybody."],
 	"sd_spare": ["A Grape", "This is the old one. He asked me to keep it, so he can compare.", "It's the CONTROL grape."],
+	"sd_rungs": ["A Rung", "It came off a ladder that wasn't using it. He's been up on the library, and he didn't think I'd mind.", "I had a hand on it the whole TIME, Mom."],
 	"sd_fork": ["A Gray Wool Thread", "He's wearing socks over his sandals now. He says it's professional.", "It IS professional. You didn't hear me come in."],
 	"sd_paper": ["A Wet Paint Sign", "That coat's been through the wash three times. You can still read it.", "Tew Tniap. He got AWAY with it."],
 	"sd_lodge": ["An Onion", "He asked me not to cook this one. He asked me very seriously.", "It goes in first. That's all I can say."],
@@ -243,6 +244,7 @@ static func _thing(m: Kit.Mesher, id: String) -> void:
 		"sd_stood": m.cyl(Vector3(0, 0.17, 0), 0.1, 0.0, 0.08, Color("f0d03a"), 0, 0, 8).bar(Vector3(0, 0, 0), Vector3(0, 0.2, 0), 0.008, Color("5a4030"))
 		"sd_sample": m.box(Vector3(0, 0.1, 0), Vector3(0.13, 0.2, 0.01), paper).box(Vector3(0, 0.03, 0.02), Vector3(0.15, 0.1, 0.01), Color("a8c0d8"))
 		"sd_inch": m.box(Vector3(0, 0.2, 0), Vector3(0.045, 0.4, 0.015), Color("e0b868")).box(Vector3(0.008, 0.1, 0.009), Vector3(0.028, 0.006, 0.004), Color("4a3018")).box(Vector3(0.008, 0.2, 0.009), Vector3(0.028, 0.006, 0.004), Color("4a3018")).box(Vector3(0.008, 0.3, 0.009), Vector3(0.028, 0.006, 0.004), Color("4a3018"))
+		"sd_rungs": m.bar(Vector3(-0.13, 0.03, 0), Vector3(0.13, 0.03, 0), 0.026, Color("f0b428")).box(Vector3(-0.14, 0.035, 0), Vector3(0.02, 0.07, 0.07), Color("4a4a50")).box(Vector3(0.14, 0.035, 0), Vector3(0.02, 0.07, 0.07), Color("4a4a50"))
 		"sd_fork": for k in 14: m.bar(Vector3(sin(k * 1.1) * 0.05, 0.02 + k * 0.011, cos(k * 1.1) * 0.05), Vector3(sin(k * 1.1 + 1.1) * 0.05, 0.031 + k * 0.011, cos(k * 1.1 + 1.1) * 0.05), 0.012, Color("9a9ca4"))
 		"sd_him": m.box(Vector3(0, 0.07, 0.02), Vector3(0.16, 0.13, 0.01), paper).box(Vector3(0, 0.07, -0.02), Vector3(0.16, 0.13, 0.01), paper.darkened(0.12))
 

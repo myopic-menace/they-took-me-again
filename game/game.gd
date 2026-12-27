@@ -390,7 +390,8 @@ func _from_title() -> void:
 ## Where he is, if he's free to go anywhere: what a save comes back to.
 func standing() -> Array:
 	if not playing or tied() or norb == null or place == null or place.key != G.place or story._busy_enter: return []
-	return [G.place, G.step_id, norb.position.x, norb.position.z, rad_to_deg(norb.rotation.y)]
+	var at := Rooftops.foot() if Rooftops.on() else norb.position # a save comes back to the bottom of the ladder
+	return [G.place, G.step_id, at.x, at.z, rad_to_deg(norb.rotation.y)]
 
 
 func begin() -> void:
@@ -1164,6 +1165,9 @@ func _closeness() -> float:
 
 
 func _look_from(k: float) -> void:
+	if Rooftops.on(): # it's only for up there
+		stage.want_zoom = clampf(stage.want_zoom * k, 8.0, Rooftops.WIDE)
+		return
 	stage.want_zoom = clampf(stage.want_zoom * k, 6.0, 22.0)
 	Settings.near = clampf(stage.want_zoom / _usual(), 0.6, 1.6)
 
@@ -1387,7 +1391,7 @@ func _guards(dt: float) -> void:
 			var a := absf(angle_difference(p.rotation.y, atan2(to_me.x, to_me.z)))
 			# in beige, only somebody interesting gets noticed: running, sneaking or explaining
 			var dull: bool = G.looks.get("coat", "") == "beige" and not norb.sneaking and norb.speed < 3.2 and norb.pose != "lecture"
-			sees = not dull and (a < 0.62 or to_me.length() < 0.9) and place.clear(p.position, norb.position)
+			sees = not dull and not Rooftops.on() and (a < 0.62 or to_me.length() < 0.9) and place.clear(p.position, norb.position)
 		if sees:
 			q.saw += dt * (1.75 - to_me.length() / reach * 1.1) * Settings.by(0.65, 1.0) * story.easier() # a second and a half from the far edge, to step back in
 			if q.saw > 0.25 and not q.has("yelled"):
@@ -1572,6 +1576,7 @@ func _process(dt: float) -> void:
 			_medal = 0.0
 			Medals.give(self)
 		elif Medals.some(self): _medal = 0.0
+	Rooftops.mind(self)
 	place.tick(dt, norb.position)
 	_lecture(dt)
 	_guards(dt)
@@ -1638,7 +1643,7 @@ func _move(dt: float) -> void:
 	if _led and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT): _led = false
 	if _led and Time.get_ticks_msec() > _led_at:
 		_led_at = Time.get_ticks_msec() + 160
-		route = place.path(norb.position, stage.to_ground(get_viewport().get_mouse_position()))
+		route = place.path(norb.position, stage.to_ground(get_viewport().get_mouse_position(), norb.position.y))
 		_still_t = 0.0
 	if Settings.run_on and Input.is_action_just_pressed("g_run"): _running = not _running
 	if s.length() < 0.1 and route.is_empty(): _running = false
@@ -1736,7 +1741,9 @@ const SECOND := ["sp_catalog"] # it's right up against something he'd rather hav
 
 func _in_reach(id: String) -> float:
 	var q: Dictionary = place.things[id]
+	if q.has("aloft") != place.up_there(norb.position): return 99.0 # one of them is on a roof, and the other isn't
 	var d: Vector3 = (q.at - norb.position) * Vector3(1, 0, 1)
+	if q.has("aloft"): return d.length() if d.length() <= q.reach else 99.0
 	if d.length() > q.reach + 0.35:
 		return 99.0
 	if q.has("door") and q.door.lock == "":
@@ -2000,7 +2007,7 @@ func _click(at: Vector2) -> void:
 		if d < far:
 			far = d
 			best = id
-	var to: Vector3 = place.things[best].at if best != "" else stage.to_ground(at)
+	var to: Vector3 = place.things[best].at if best != "" else stage.to_ground(at, norb.position.y)
 	route_use = best
 	_led = best == ""
 	_led_at = Time.get_ticks_msec() + 200

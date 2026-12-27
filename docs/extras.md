@@ -118,3 +118,10 @@ lines from `Clues.line`, only for stops he's finished, so a line must be true to
 - `Nabbed.sharp()` is how hard they're looking (0 to 2, always 0 on Gentle), and `Nabbed.held(id)` whether they've got a thing of his.
 - `static func takeable() -> Array`, `hold(id, on)` and `name_of(id)` in an extras file are things that could be held on to. He always gets
   them back when that part's over. Never offer anything that part needs.
+
+**Sneaking.** What gives him away, and what gets him out of it. Each has a class of its own, and any place can use them:
+
+- `Racket` (racket.gd): `Racket.board(p, x, z, turn)` is a board that creaks, and ground laid with `p.ground(x, z, w, d, Racket.STONE, Racket.GRAVEL)` crunches. A guard within earshot comes to see. Creeping halves how far it carries, and the wool socks nearly stop a board. Whoever has `"deaf": true` in his guard options doesn't hear. Leave a way around that's quiet, and one that can be seen.
+- `Tucked` (tucked.gd): `Tucked.put(p, "closet" | "bush" | "bin", "hide_xx", x, z, turn)` is somewhere to hide, and it needs nothing else. It's no use if somebody watched him get in. Put it down after `size_up`, in the same function, or it's wiped.
+- `MomRide` (mom_ride.gd): `await MomRide.fetch(s, "what the Sheriff tells her")` has Mom pick him up and take the long way home. It ends in his front hall, an hour later. Only if `MomRide.third(place)` says so, or `MomRide.ready()` and you've counted yourself. It never takes anything from him.
+- `Rooftops` (rooftops.gd): a row in `ROOFS` is a flat roof with a yellow ladder on its east side. Up there, `Place.aloft` is where he can walk, and only things with `"aloft": true` can be used. `Rooftops.on()` says whether he is. Whatever scene gets hold of him, he's put back on the ground first.

@@ -732,6 +732,7 @@ var _doors_in := -1
 
 ## Moves something round along `step`, sliding on what it meets.
 func slide(p: Vector3, step: Vector3, r := 0.24) -> Vector3:
+	if up_there(p): return _over_roof(p, step)
 	if hits(p, r): # already stuck in something: let it walk out
 		mark_new() # it may have been put down on top of whoever this is
 		var free := nearest_free(p)
@@ -762,6 +763,7 @@ func _way_out(p: Vector3, r: float) -> Vector3:
 ## the side, he's helped along that way. Straight at a wall, or at something wide, he still stops.
 const ELBOW := 0.36
 func round_off(p: Vector3, step: Vector3, r := 0.24) -> Vector3:
+	if up_there(p): return _over_roof(p, step)
 	var to := slide(p, step, r)
 	var far := step.length()
 	if far < 0.0001 or (to - p).dot(step) > 0.3 * far * far or hits(p, r): return to
@@ -894,6 +896,7 @@ func nearest_free(p: Vector3) -> Vector3:
 
 ## The way from one to the other, or to as near as there's a way to.
 func path(a: Vector3, b: Vector3) -> PackedVector3Array:
+	if up_there(a): return PackedVector3Array([Vector3(clampf(b.x, aloft.position.x, aloft.end.x), a.y, clampf(b.z, aloft.position.y, aloft.end.y))])
 	var out := PackedVector3Array()
 	mark_new()
 	var from := cell(nearest_free(a))
@@ -971,13 +974,85 @@ func _pocket(c: Vector2i) -> Dictionary:
 
 ## The pattern of the floor there.
 func underfoot(p: Vector3) -> int:
+	if up_there(p): return 13
 	return _ground_p[tile(clampi(floori(p.x), x0, x0 + w - 1), clampi(floori(p.z), z0, z0 + d - 1))]
 
 
 func room_of(p: Vector3) -> int:
+	if up_there(p): return -1
 	var x := floori(p.x)
 	var z := floori(p.z)
 	return room_at[tile(x, z)] if within(x, z) else -1
+
+
+# ---------------------------------------------------------------- on a roof (extras/rooftops.gd)
+
+## The part of a roof that he can walk on, while he's up there. Everybody else is still on the ground.
+var aloft := Rect2()
+var aloft_y := 0.0
+var aloft_solid: Array[Rect2] = [] # and what's in the way on it
+const ALOFT_SEES := 58.0
+
+
+func up_there(p: Vector3) -> bool: return p.y > 1.0 and aloft.has_area()
+
+
+## Up onto it, or down again with nothing.
+func go_up(r := Rect2(), y := 0.0, solid: Array[Rect2] = []) -> void:
+	aloft = r
+	aloft_y = y
+	aloft_solid = solid
+	_strip = -1
+	_ray = 0
+	_seen_now.fill(0)
+	_round_from = []
+	_from_roof = false
+	if r.has_area(): return
+	for id: String in _round: _ask(id, looks_from)
+
+
+func _over_roof(p: Vector3, step: Vector3) -> Vector3:
+	var ok := func(q: Vector3) -> bool: return aloft.grow(0.001).has_point(Vector2(q.x, q.z)) and not aloft_solid.any(func(r: Rect2) -> bool: return r.has_point(Vector2(q.x, q.z)))
+	for by: Vector3 in [step, Vector3(step.x, 0, 0), Vector3(0, 0, step.z)]:
+		var q := p + by
+		q.y = p.y
+		if ok.call(q): return q
+	return p
+
+
+var _from_roof := false # it's been worked out, and it's the same from anywhere on the roof
+
+## There are no walls in the way up there: he sees all that's out of doors, a long way around.
+func _look_down(dt: float) -> void:
+	_mix = minf(1.0, _mix + dt * 9.0)
+	RenderingServer.global_shader_parameter_set("vision_mix", _mix if _flip == 0 else 1.0 - _mix)
+	if _strip >= 0: return _paint(ceili(dt * 1300.0))
+	if _from_roof or _mix < 1.0: return
+	_from_roof = true
+	var c := aloft.get_center()
+	for z in range(maxi(z0, floori(c.y - ALOFT_SEES)), mini(z0 + d, ceili(c.y + ALOFT_SEES))):
+		var wide := sqrt(maxf(0.0, ALOFT_SEES * ALOFT_SEES - (z - c.y) * (z - c.y)))
+		for x in range(maxi(x0, floori(c.x - wide)), mini(x0 + w, ceili(c.x + wide))):
+			if room_at[tile(x, z)] >= 0: continue
+			var at := (z - z0) * 2 * w * 2 + (x - x0) * 2
+			for k: int in [at, at + 1, at + w * 2, at + w * 2 + 1]: _seen_now[k] = 1
+	_by = Vector3(c.x, 0, c.y)
+	_far = ALOFT_SEES
+	_in_house = ""
+	_strip = 0
+
+
+## And nothing has to go down for him, because he's looking over it.
+func _all_up(dt: float) -> void:
+	_clock += dt
+	var moved := false
+	for id: String in _round:
+		_down[id] = false
+		if _going.get(id, 0.0) == 0.0: continue
+		_going[id] = move_toward(_going[id], 0.0, dt * 3.6)
+		_lower(id)
+		moved = true
+	if moved: _clear_dark()
 
 
 ## Can something at `a` see `b`? Walls and shut doors are in the way, windows are not.
@@ -1057,7 +1132,7 @@ func tick(dt: float, at: Vector3) -> void:
 	for n: String in folk:
 		var p: Person = folk[n]
 		things["@" + n]["at"] = p.position
-		p.visible = (seen(p.position) or p.has_meta("always")) and not p.has_meta("aside") and not _tucked(p.position) and (_round.is_empty() or p.has_meta("always") or not dark(p.position))
+		p.visible = up_there(p.position) or (seen(p.position) or p.has_meta("always")) and not p.has_meta("aside") and not _tucked(p.position) and (_round.is_empty() or p.has_meta("always") or not dark(p.position))
 
 
 ## What stands right in front of the one he's in comes down as well, or it'd hide a corner of the room.
@@ -1191,6 +1266,7 @@ func seen(p: Vector3) -> bool:
 
 ## Works out what can be seen, a quarter of the circle each frame, and paints it on the vision map.
 func _look(dt: float, at: Vector3, at_once := false) -> void:
+	if up_there(at): return _look_down(dt)
 	_mix = minf(1.0, _mix + dt * 9.0)
 	RenderingServer.global_shader_parameter_set("vision_mix", _mix if _flip == 0 else 1.0 - _mix)
 	if _strip >= 0 and not at_once:
@@ -1359,7 +1435,7 @@ func _tucked(p: Vector3) -> bool:
 
 ## Whether there's a building that's down between him and this spot, so that it's black there. edges.gdshader draws that, the same way.
 func dark(p: Vector3, most := 1.7, own := "") -> bool:
-	if inside_house != "": return false
+	if inside_house != "" or aloft.has_area(): return false
 	var from := Vector2(looks_from.x, looks_from.z)
 	var way := Vector2(p.x, p.z) - from
 	if absf(way.x) < 0.001: way.x = 0.001
@@ -1420,6 +1496,7 @@ func _see_round(at: Vector3, dt := 0.0) -> void:
 	if is_instance_valid(film) and film.is_inside_tree() and Vector2(film.global_position.x - at.x, film.global_position.z - at.z).length() > 4.0: # a scene's looking at something over there
 		at = Vector3(film.global_position.x, 0.0, film.global_position.z)
 	looks_from = at
+	if aloft.has_area(): return _all_up(dt)
 	_part(at, dt)
 	var now := [inside_house, floori(at.x * 2.0), floori(at.z * 2.0)]
 	if now == _round_from: return

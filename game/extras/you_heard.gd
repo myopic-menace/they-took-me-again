@@ -65,6 +65,9 @@ const HEARD := {
 	"sd_sample": {
 		"Regular Steve": [["Regular Steve", "I HAVE JOINED THE LIBRARY."], ["Norb", "As YOU?"], ["Regular Steve", "THEY HAVE GIVEN ME MY OWN ROOM."]],
 		"Mom": [["Mom", "Did your friend find the bus all right, hon?"], ["Norb", "What friend?"], ["Mom", "Never mind, sweetie. Is that the blue one? Good."]]},
+	"sd_rungs": {
+		"Ms. Quill": [["Ms. Quill", "There's a gentleman on my roof, Mr. Plunkett. He's been very quiet."], ["Norb", "Do you want him down?"], ["Ms. Quill", "He's the best behaved person in the building."]],
+		"Mom": [["Mom", "Were you up on the library, hon?"], ["Norb", "Who TOLD you?"], ["Mom", "I was hanging out the wash, sweetie. You waved."]]},
 	"sd_fork": {
 		"Gus": [["Gus", "Fella on Last Street says my truck's an F."], ["Norb", "What's a good truck?"], ["Gus", "He said F's good."]],
 		"Mom": [["Mom", "I didn't hear you come in, hon."], ["Norb", "Nobody does. It's the socks."], ["Mom", "I heard the refrigerator open, sweetie."]]},
