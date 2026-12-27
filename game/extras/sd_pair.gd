@@ -7,7 +7,7 @@ extends RefCounted
 ## Sides.sub("sd_pair"): who (who he's tied to), raced (they've come second), k (what they've said since).
 
 const SIDE := {"id": "sd_pair", "n": 3.4, "title": "Tied At The Ankle", "sticker": "shoe",
-	"lead": "The same two people always win the Ankle Derby. They've got bags on their heads, and they're always in STEP. Nobody's in step. It's pairs only, so I need somebody to be tied to.",
+	"lead": "The same two people always win the Ankle Derby. They've got bags on their heads, and they're always in step. Nobody's in step. It's pairs only, so I need somebody to be tied to.",
 	"truth": "It was the Jogging Man, and a coat on a broom. Nobody else could keep up. So I made him go at MY speed. We came last."}
 const JOG := "Jogging Man, in a bag"
 const COAT := "Somebody else, in a bag"
@@ -19,22 +19,22 @@ const ENOUGH := 6 # cases closed
 const SIGN := Vector3(99.4, 0, 36.2) # by the town square
 
 const PALS := {
-	"Regular Steve": {"ask": [["Norb", "I need somebody to be tied to."], ["Regular Steve", "I HAVE TWO LEGS. I CAN SPARE ONE."], ["Norb", "We've got to keep in STEP."], ["Regular Steve", "I ONLY HAVE ONE STEP. IT IS VERY GOOD."]],
+	"Regular Steve": {"ask": [["Norb", "I need somebody to be tied to."], ["Regular Steve", "I HAVE TWO LEGS. I CAN SPARE ONE."], ["Norb", "We've got to keep in step."], ["Regular Steve", "I ONLY HAVE ONE STEP. IT IS VERY GOOD."]],
 		"barks": ["(He's counting. Out loud. He's got to four, and he's started again.)", "(He's waved at three mailboxes.)"],
 		"calls": ["LEG.", "LEG.", "OTHER LEG.", "LEG."], "beat": [0.85], "how": "He goes like a clock. It's always the same.",
-		"saw": [["Regular Steve", "WE ARE SECOND. THERE WERE TWO PAIRS."], ["Norb", "They never even breathed HARD."], ["Regular Steve", "THE ONE ON THE RIGHT DID NOT BREATHE AT ALL. I ALWAYS CHECK. MOST PEOPLE DO IT CONSTANTLY."]], "found": "Steve says the one on the right never BREATHED. He always checks.",
+		"saw": [["Regular Steve", "WE ARE SECOND. THERE WERE TWO PAIRS."], ["Norb", "They never even breathed hard."], ["Regular Steve", "THE ONE ON THE RIGHT DID NOT BREATHE AT ALL. I ALWAYS CHECK. MOST PEOPLE DO IT CONSTANTLY."]], "found": "Steve says the one on the right never breathed. He always checks.",
 		"offers": [["Regular Steve", "NORBERT HAS A PULSE. I HAVE CHECKED."]], "coat": [["Regular Steve", "I WILL RUN WITH THE COAT. WE HAVE A LOT IN COMMON."]],
 		"won": [["Regular Steve", "GLENN AND I HAVE WON. HE WOULD LIKE TO SAY A FEW WORDS."], ["Norb", "..."], ["Regular Steve", "HE IS SHY."]]},
-	"Mrs. Hendershot": {"ask": [["Norb", "It's a race, Mrs. Hendershot. I need somebody to be tied to."], ["Mrs. Hendershot", "I was the second fastest walker in the county, dear. In 1971."], ["Norb", "Who was the fastest?"], ["Mrs. Hendershot", "I've got her ADDRESS."]],
-		"barks": ["(She's doing stretches. While she's walking. While she's writing.)", "(She's told me I lean. I don't LEAN.)"],
+	"Mrs. Hendershot": {"ask": [["Norb", "It's a race, Mrs. Hendershot. I need somebody to be tied to."], ["Mrs. Hendershot", "I was the second fastest walker in the county, dear. In 1971."], ["Norb", "Who was the fastest?"], ["Mrs. Hendershot", "I've got her address."]],
+		"barks": ["(She's doing stretches. While she's walking. While she's writing.)", "(She's told me I lean. I don't lean.)"],
 		"calls": ["And step.", "And step.", "And step, dear.", "...I'm just writing that down."], "beat": [1.0, 0.7, 0.7, 1.7], "how": "Three steps, and then she stops to write something down.",
 		"saw": [["Mrs. Hendershot", "The one on the right, dear. He passed me twice, and he never swung his arms."], ["Norb", "Maybe he's got a cold."], ["Mrs. Hendershot", "He's got a PRICE TAG. Four dollars. It's under the elbow."]], "found": "Mrs. Hendershot says the one on the right's got a PRICE TAG on. Four dollars.",
 		"offers": [["Mrs. Hendershot", "Norbert's free, dear. He's free all week."]], "coat": [["Mrs. Hendershot", "I'll take the coat. He looks like a good listener."]],
-		"won": [["Mrs. Hendershot", "We came first, dear. He let me do the talking."], ["Norb", "He's a COAT."], ["Mrs. Hendershot", "I've had worse."]]},
-	"Brad": {"ask": [["Norb", "I need somebody to be tied to. It's a RACE."], ["Brad", "Bro. I've been training for this my whole LIFE."], ["Norb", "For a three legged race?"], ["Brad", "I skip leg day, bro. I've only GOT the one."]],
-		"barks": ["(He's high fiving street signs. He's missed two.)", "(He says we need a NAME. He says it's \"Brad\".)"],
+		"won": [["Mrs. Hendershot", "We came first, dear. He let me do the talking."], ["Norb", "He's a coat."], ["Mrs. Hendershot", "I've had worse."]]},
+	"Brad": {"ask": [["Norb", "I need somebody to be tied to. It's a race."], ["Brad", "Bro. I've been training for this my whole life."], ["Norb", "For a three legged race?"], ["Brad", "I skip leg day, bro. I've only GOT the one."]],
+		"barks": ["(He's high fiving street signs. He's missed two.)", "(He says we need a name. He says it's \"Brad\".)"],
 		"calls": ["GO!", "GO GO!", "GO, BRO!", "GOGOGO!"], "beat": [1.1, 0.95, 0.82, 0.7, 0.62, 0.56], "how": "He starts slow, and he gets FASTER, and then he's got to have a breather.",
-		"saw": [["Brad", "Bro. I went to high five that guy, and his hand came OFF."], ["Norb", "WHAT?"], ["Brad", "It's a glove, bro. There's nothing IN it. And he didn't even get mad. What a SPORT."]], "found": "Brad high fived the one on the right, and his hand came off. There's nothing IN the glove.",
+		"saw": [["Brad", "Bro. I went to high five that guy, and his hand came off."], ["Norb", "WHAT?"], ["Brad", "It's a glove, bro. There's nothing IN it. And he didn't even get mad. What a sport."]], "found": "Brad high fived the one on the right, and his hand came off. There's nothing IN the glove.",
 		"offers": [["Brad", "Take my guy! He's a MACHINE!"]], "coat": [["Brad", "Me and the coat, bro! DREAM TEAM!"]],
 		"won": [["Brad", "WE WON, BRO! Me and GLENN!"], ["Norb", "He's a COAT, Brad."], ["Brad", "He's a CHAMPION, bro."]]}}
 
@@ -55,14 +55,14 @@ static func note() -> Dictionary:
 	if raced(): return {"hint": "They went off behind the bleachers, at the scoreboard end. And I don't think there's TWO of them.", "at": "@" + JOG}
 	if pal() != "": return {"hint": "The Ankle Derby's at the high school field, on the far side of the school. %s is coming with me." % pal(), "at": "sd_pr_line"}
 	var l := PALS.keys().filter(func(k: String) -> bool: return Game.me.place.key == "pudding" and Game.me.place.folk.has(k))
-	return {"hint": "It's pairs only. I need somebody to be tied to: Regular Steve, Mrs. Hendershot or Brad. They're all on Maple Street, most days. I only need ONE.", "at": "@" + (l[0] if not l.is_empty() else "Mrs. Hendershot")}
+	return {"hint": "It's pairs only. I need somebody to be tied to: Regular Steve, Mrs. Hendershot or Brad. They're all on Maple Street, most days. I only need one.", "at": "@" + (l[0] if not l.is_empty() else "Mrs. Hendershot")}
 
 
 static func got() -> Array:
 	var l: Array = ["\"N. PLUNKETT AND ______.\" It's Mom's handwriting. \"You need the air, hon.\" She's paid the dollar and everything."]
 	if pal() != "": l.append("%s said yes. I didn't have a plan for that." % pal())
 	if raced(): l.append(PALS[pal()].found)
-	if over(): l.append("Everybody he asked could only keep up as far as the mailbox. The coat never once asked him to stop. Glenn. He's called GLENN.")
+	if over(): l.append("Everybody he asked could only keep up as far as the mailbox. The coat never once asked him to stop. Glenn. He's called Glenn.")
 	return l
 
 
@@ -117,7 +117,7 @@ static func use(s: Story, id: String) -> bool:
 		"sd_pr_sign":
 			if Sides.at(SIDE.id) == Sides.WAITING: await _sign(g)
 			elif over(): g.bark("\"LAST PLACE: N. PLUNKETT AND THE JOGGING MAN.\" They had to add a second sheet.")
-			else: g.bark("\"UNDEFEATED: NAMES WITHHELD.\" That isn't a name. That's a CONFESSION.")
+			else: g.bark("\"UNDEFEATED: NAMES WITHHELD.\" That isn't a name. That's a confession.")
 		"sd_pr_line":
 			if pal() == "": g.bark("\"PAIRS ONLY.\" I've counted myself twice. It's still one.")
 			elif raced(): g.bark("There's a lot of footprints. There's a pair that's only got ONE FOOT in it.")
@@ -146,7 +146,7 @@ static func first(s: Story, id: String) -> bool:
 		sub()["who"] = who
 		_said = 0
 		_t = 0.0
-		await g.talk([["Norb", "It's at the high school field. We're walking. I'm saving my LEGS."]])
+		await g.talk([["Norb", "It's at the high school field. We're walking. I'm saving my legs."]])
 	g.loose()
 	if i == 0: Sides.found(g, SIDE.id, "%s is coming. So that's three legs." % who)
 	return true
@@ -156,7 +156,7 @@ static func first(s: Story, id: String) -> bool:
 
 static func _sign(g: Game) -> void:
 	g.lock()
-	await g.talk([["Norb", "\"THE ANKLE DERBY. HIGH SCHOOL FIELD. PAIRS ONLY.\""], ["Norb", "\"N. PLUNKETT AND ______.\""], ["Norb", "..."], ["Norb", "That's ME. Somebody's put me DOWN for this."],
+	await g.talk([["Norb", "\"THE ANKLE DERBY. HIGH SCHOOL FIELD. PAIRS ONLY.\""], ["Norb", "\"N. PLUNKETT AND ______.\""], ["Norb", "..."], ["Norb", "That's me. Somebody's put me DOWN for this."],
 		["Norb", "That's Mom's handwriting. \"You need the air, hon.\""], ["Norb", "\"UNDEFEATED CHAMPIONS: NAMES WITHHELD.\" There's a photo. They've got BAGS on their heads."], ["Norb", "And they're in step. They're EXACTLY in step. I'm not even in step with myself."], ["Norb", "All right. I'm going in. I need somebody to be tied to."]])
 	g.loose()
 	Sides.begin(g, SIDE.id)
@@ -186,7 +186,7 @@ static func _race(g: Game) -> void:
 	g.cam(a + Vector3(0.8, 0.3, -0.6), 8.0)
 	g.ui.fade(0.0, 0.5)
 	await g.wait(0.8)
-	await g.talk([[DEL, "Two of you? Good. Tie your inside legs together."], ["Norb", "Which one's the inside?"], [DEL, "You're about to find out."], ["Norb", "Who are THEY?"], [DEL, "Names withheld. They've won every one since the spring. They never stop to shake hands."], ["Norb", "They're not even talking to each OTHER."], [DEL, "On your marks!"]])
+	await g.talk([[DEL, "Two of you? Good. Tie your inside legs together."], ["Norb", "Which one's the inside?"], [DEL, "You're about to find out."], ["Norb", "Who are THEY?"], [DEL, "Names withheld. They've won every one since the spring. They never stop to shake hands."], ["Norb", "They're not even talking to each other."], [DEL, "On your marks!"]])
 	if await g.play(Ankle.new({"who": pal()})) <= 0.0:
 		for q: String in [JOG, COAT]: p.drop(q)
 		Pals.home(p, DEL)
@@ -227,8 +227,8 @@ static func _caught(g: Game) -> void:
 		if w.position.distance_to(j.position) > 5.0: w.position = p.nearest_free(j.position + Vector3(1.6, 0, 2.2))
 		g.face(w, j)
 	g.cam(j.position + Vector3(0.3, 0.4, 0.8), 6.5)
-	await g.talk([["Norb", "It's OVER. Take off the bag."], ["Jogging Man", "It IS off!"], ["Norb", "..."], ["Norb", "It's YOU."], ["Jogging Man", "Can't stop! Cooling down!"], ["Norb", "And who's HE?"], ["Jogging Man", "That's Glenn!"], ["Norb", "Glenn's a COAT."], ["Jogging Man", "He's on a broom! He's very consistent!"],
-		["Norb", "It says PAIRS only."], ["Jogging Man", "I KNOW it does! I've asked everybody! They get as far as the mailbox, and they lie DOWN! Glenn's never once asked me to stop!"]])
+	await g.talk([["Norb", "It's over. Take off the bag."], ["Jogging Man", "It IS off!"], ["Norb", "..."], ["Norb", "It's you."], ["Jogging Man", "Can't stop! Cooling down!"], ["Norb", "And who's HE?"], ["Jogging Man", "That's Glenn!"], ["Norb", "Glenn's a coat."], ["Jogging Man", "He's on a broom! He's very consistent!"],
+		["Norb", "It says PAIRS only."], ["Jogging Man", "I know it does! I've asked everybody! They get as far as the mailbox, and they lie DOWN! Glenn's never once asked me to stop!"]])
 	var d := _delmar(p, j.position + Vector3(-5.0, 0, 3.0))
 	await g.walk(d, p.nearest_free(j.position + Vector3(-1.8, 0, 1.0)), 3.0)
 	g.face(d, j)
@@ -256,13 +256,13 @@ static func _caught(g: Game) -> void:
 	Sound.play("thud")
 	g.norb.pose = "ground"
 	await g.wait(0.9)
-	await g.talk([["Norb", "Ow."], ["Jogging Man", "You've STOPPED!"], ["Norb", "I'm going to get up. And then we're going to WALK. It's what your legs are for when nobody's after you."]])
+	await g.talk([["Norb", "Ow."], ["Jogging Man", "You've STOPPED!"], ["Norb", "I'm going to get up. And then we're going to walk. It's what your legs are for when nobody's after you."]])
 	g.norb.pose = "stand"
 	g.norb.turn(PI / 2.0, true)
 	_side(g, j, -4.0)
-	await g.talk([["Jogging Man", "It's so SLOW! How do you ever get anywhere?"], ["Norb", "You don't. You look at things."], ["Jogging Man", "..."], ["Jogging Man", "Is that GRASS?"]])
+	await g.talk([["Jogging Man", "It's so SLOW! How do you ever get anywhere?"], ["Norb", "You don't. You look at things."], ["Jogging Man", "..."], ["Jogging Man", "Is that grass?"]])
 	_side(g, j, 5.0)
-	await g.talk([["Jogging Man", "There's little FLOWERS in it! I've run past here every day for three YEARS!"], ["Norb", "That cloud's been following us."], ["Jogging Man", "Is that BAD?"], ["Norb", "No. That one's all right."]])
+	await g.talk([["Jogging Man", "There's little flowers in it! I've run past here every day for three YEARS!"], ["Norb", "That cloud's been following us."], ["Jogging Man", "Is that bad?"], ["Norb", "No. That one's all right."]])
 	_side(g, j, 13.0)
 	await g.talk([["Jogging Man", "There's nobody breathing on my NECK!"]])
 	await g.ui.fade(1.0, 0.4)
@@ -277,7 +277,7 @@ static func _caught(g: Game) -> void:
 	g.cam(b + Vector3(1.4, 0.3, 0.2), 7.0)
 	g.ui.fade(0.0, 0.5)
 	await g.wait(0.7)
-	await g.talk(PALS[pal()].won + [["Jogging Man", "We're LAST!"], ["Norb", "By how much?"], [DEL, "Twenty minutes."], ["Jogging Man", "That's my best time EVER! Same again tomorrow?"], ["Norb", "We lost to a COAT."]])
+	await g.talk(PALS[pal()].won + [["Jogging Man", "We're LAST!"], ["Norb", "By how much?"], [DEL, "Twenty minutes."], ["Jogging Man", "That's my best time EVER! Same again tomorrow?"], ["Norb", "We lost to a coat."]])
 	await g.ui.fade(1.0, 0.4)
 	for q: String in [JOG, COAT]: p.drop(q)
 	p.remove("sd_pr_line")
@@ -352,7 +352,7 @@ class Ankle extends Turns.Desk:
 		slips += 1
 		trip = 0.7
 		call_ = ""
-		said = ["That was MY foot.", "We've each gone a different way. We're a STAR.", "Other one! The OTHER one! ...That one.", "I think that was all three."][slips % 4]
+		said = ["That was MY foot.", "We've each gone a different way. We're a star.", "Other one! The OTHER one! ...That one.", "I think that was all three."][slips % 4]
 		good = false
 		Sound.play("bonk", -6.0)
 

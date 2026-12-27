@@ -33,7 +33,7 @@ static func begin(id: String) -> void: Sides.sub(id)["cr_t"] = G.seconds
 ## What goes on the end of the hint: how long he's got, or that it doesn't matter anymore.
 static func note(id: String) -> String:
 	var c: Dictionary = Sides.file(id).CRANE
-	if out(id): return " (It's in the Post, by Merritt Crane. It's WRONG. If I finish it, they'll have to print a correction.)"
+	if out(id): return " (It's in the Post, by Merritt Crane. It's wrong. If I finish it, they'll have to print a correction.)"
 	if not is_finite(span()): return ""
 	var m := ceili(maxf(left(id), 1.0) / 60.0)
 	return " (Merritt Crane %s. It goes in the paper in about %s.)" % [c.note, "a minute" if m <= 1 else "%d minutes" % m]

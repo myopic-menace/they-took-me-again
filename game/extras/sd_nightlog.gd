@@ -7,7 +7,7 @@ extends RefCounted
 ## Sides.sub("sd_nightlog"): dot, wanda, kiran (they've been asked), read (he knows who wrote which), k (what she's said since).
 
 const SIDE := {"id": "sd_nightlog", "n": 5.7, "title": "2:15, Nothing", "sticker": "note", "long": true,
-	"lead": "There are lines in Mrs. Hendershot's log that she didn't write. They're from when she's ASLEEP. She's coming with me. She knows where everybody is.",
+	"lead": "There are lines in Mrs. Hendershot's log that she didn't write. They're from when she's asleep. She's coming with me. She knows where everybody is.",
 	"truth": "It was all of them, an hour each, so there'd be no gap. She says it's the worst log she's ever read. I've got half past two."}
 const IDA := "Mrs. Hendershot"
 const NIGHT := ", on nights"
@@ -15,18 +15,18 @@ const FACTS := ["Between two and four in the morning, nothing happens. That's fr
 const ENOUGH := 13 # cases closed
 
 const THREE := {
-	"dot": {"who": "Dot", "where": "\"Dot. The Gulp 'n' Go, on Gravy Boulevard. She's restacking the gum, dear.\"", "found": "Dot was asleep, and she saw nothing. She said it exactly the way it's WRITTEN.",
-		"talk": [["Norb", "Where were you last night, at two fifteen?"], ["Dot", "Asleep."], [IDA, "You look tired, dear."], ["Dot", "Nope."], ["Norb", "Did you see anything?"], ["Dot", "Nothing."], ["Norb", "..."], ["Norb", "How do you know? You were ASLEEP."], ["Dot", "Gum?"]]},
+	"dot": {"who": "Dot", "where": "\"Dot. The Gulp 'n' Go, on Gravy Boulevard. She's restacking the gum, dear.\"", "found": "Dot was asleep, and she saw nothing. She said it exactly the way it's written.",
+		"talk": [["Norb", "Where were you last night, at two fifteen?"], ["Dot", "Asleep."], [IDA, "You look tired, dear."], ["Dot", "Nope."], ["Norb", "Did you see anything?"], ["Dot", "Nothing."], ["Norb", "..."], ["Norb", "How do you know? You were asleep."], ["Dot", "Gum?"]]},
 	"wanda": {"who": "Wanda", "where": "\"Wanda. The Comet, on Gravy Boulevard. She'll be wiping the end of the counter that's already clean.\"", "found": "Somebody left a pie on the step, at four in the morning. Wanda's got VERY strong feelings about the salt.",
-		"talk": [["Norb", "Somebody left a pie on her step last night."], ["Wanda", "Did they, sugar? What kind?"], [IDA, "Peach."], ["Wanda", "And how was it?"], [IDA, "It wanted salt."], ["Wanda", "It did NOT."], ["Norb", "..."], ["Wanda", "I'd imagine. Whoever made it."]]},
+		"talk": [["Norb", "Somebody left a pie on her step last night."], ["Wanda", "Did they, sugar? What kind?"], [IDA, "Peach."], ["Wanda", "And how was it?"], [IDA, "It wanted salt."], ["Wanda", "It did not."], ["Norb", "..."], ["Wanda", "I'd imagine. Whoever made it."]]},
 	"kiran": {"who": "Kiran", "where": "\"Kiran. Circuit Barn, just east of the square. He's got his head on the counter, dear, but he's in.\"", "found": "Kiran's \"on nights\". The shop's shut at night. He yawned four times, and she's got all four written down.",
-		"talk": [["Norb", "You look terrible."], ["Kiran", "I'm on nights, man."], ["Norb", "The shop's SHUT at night."], ["Kiran", "...Right. Yeah. So I'm on, like, regular nights. In a bed."], [IDA, "That's four yawns."], ["Kiran", "Are you writing down my YAWNS?"], [IDA, "Five."]]}}
+		"talk": [["Norb", "You look terrible."], ["Kiran", "I'm on nights, man."], ["Norb", "The shop's SHUT at night."], ["Kiran", "...Right. Yeah. So I'm on, like, regular nights. In a bed."], [IDA, "That's four yawns."], ["Kiran", "Are you writing down my yawns?"], [IDA, "Five."]]}}
 
 ## What she's got to say on the way. She's been watching this street since before he was born.
 const ALONG := [[[IDA, "That curtain's new."], ["Norb", "It's a blind."], [IDA, "That's what they'd LIKE you to think, dear."], ["Norb", "...I've never felt so understood."]],
-	[["Norb", "How do you know where everybody IS?"], [IDA, "I look, dear. And then I write it down."], ["Norb", "That's my whole METHOD."], [IDA, "You skip the second part."]],
+	[["Norb", "How do you know where everybody IS?"], [IDA, "I look, dear. And then I write it down."], ["Norb", "That's my whole method."], [IDA, "You skip the second part."]],
 	[[IDA, "You walk on the left."], ["Norb", "It's where the shade is."], [IDA, "Since 1996. I never knew why. That's bothered me."]]]
-const BARKS := ["(She's writing down that we're walking.)", "(She just said good afternoon to a gutter. By NAME.)", "(She's got two pencils. One's for me.)"]
+const BARKS := ["(She's writing down that we're walking.)", "(She just said good afternoon to a gutter. By name.)", "(She's got two pencils. One's for me.)"]
 
 
 static func sub() -> Dictionary: return Sides.sub(SIDE.id)
@@ -54,7 +54,7 @@ static func note() -> Dictionary:
 
 
 static func got() -> Array:
-	var l: Array = ["Five lines, from the middle of the night. She goes to bed at midnight. It isn't the watching that bothers her, it's the SPELLING."]
+	var l: Array = ["Five lines, from the middle of the night. She goes to bed at midnight. It isn't the watching that bothers her, it's the spelling."]
 	for k: String in THREE: if has(k): l.append(THREE[k].found)
 	if has("read"): l.append("Kiran, Regular Steve, Dot, Gus and Wanda. An hour each. It's not a secret society. It's a ROTA.")
 	if over(): l.append("In the spring she fell asleep at her desk, and there was a hole in the log from midnight till six. So they filled it in. Badly.")
@@ -117,7 +117,7 @@ static func first(s: Story, id: String) -> bool:
 		await g.talk(THREE[k].talk)
 		sub()[k] = true
 		if many() == 3: await g.talk([[IDA, "They've ALL been up. I don't know what's gotten into this town, dear. They're none of them getting any sleep."], ["Norb", "(She's got every bit of it written down. And she can't SEE it.)"], ["Norb", "I'd like another look at that clipboard."]])
-		else: await g.talk([[IDA, "He's a very poor liar." if k == "kiran" else "She's hiding something, dear. She blinked twice."], ["Norb", "What's she hiding?" if k != "kiran" else "What's he lying ABOUT?"], [IDA, "I only write it down. The meaning's YOUR end."]])
+		else: await g.talk([[IDA, "He's a very poor liar." if k == "kiran" else "She's hiding something, dear. She blinked twice."], ["Norb", "What's she hiding?" if k != "kiran" else "What's he lying about?"], [IDA, "I only write it down. The meaning's YOUR end."]])
 		g.loose()
 		Sides.found(g, SIDE.id, THREE[k].found)
 		return true
@@ -129,25 +129,25 @@ static func first(s: Story, id: String) -> bool:
 static func _start(g: Game) -> void:
 	var p := g.place
 	g.lock()
-	await g.talk([["Norb", "\"3:05 AM. Norbert out by the trash. One sock. Yep.\""], ["Norb", "..."], ["Norb", "That was PRIVATE."]])
+	await g.talk([["Norb", "\"3:05 AM. Norbert out by the trash. One sock. Yep.\""], ["Norb", "..."], ["Norb", "That was private."]])
 	var h: Person = Pals.call_(p, IDA, step(p) + Vector3(0, 0, 0.6))
 	Sound.play("door")
 	await g.walk(h, p.nearest_free(g.norb.position + Vector3(-1.2, 0, 0.5)), 2.2)
 	g.face(h, g.norb)
 	g.face(g.norb, h)
 	await g.talk([["Norb", "You're watching my TRASH now?"], [IDA, "I didn't write that, dear."], ["Norb", "It's your log."], [IDA, "I'm in bed by midnight, and I'm up at six. And there's a line in it for every hour in between."],
-		["Norb", "Somebody's in your YARD. At NIGHT. With a PENCIL."], [IDA, "I don't mind the yard. It's the spelling."], ["Norb", "Why don't you stay up, and catch them?"], [IDA, "I'd miss the morning."],
+		["Norb", "Somebody's in your yard. At night. With a pencil."], [IDA, "I don't mind the yard. It's the spelling."], ["Norb", "Why don't you stay up, and catch them?"], [IDA, "I'd miss the morning."],
 		[IDA, "So you'll ask the questions, and I'll come along. I know where everybody is."], ["Norb", "Everybody? Right NOW?"], [IDA, "Most of them have been there since breakfast."]])
 	g.loose()
 	Sides.begin(g, SIDE.id)
 
 
-const LINES := {"kind": "pairs", "title": "WHO WROTE WHAT?", "ask": "Five lines, and she didn't write any of them. I know how these people TALK. Who's who?",
+const LINES := {"kind": "pairs", "title": "WHO WROTE WHAT?", "ask": "Five lines, and she didn't write any of them. I know how these people talk. Who's who?",
 	"left": ["\"12:10. Like, so much nothing, man.\"", "\"1:00. CAR PASSED. IT HAD FOUR WHEELS.\"", "\"2:15. Nothing.\"", "\"3:05. Norbert out by the trash. One sock. Yep.\"", "\"4:00. All quiet, sugar. There's a pie.\""],
 	"right": ["Kiran", "Regular Steve", "Dot", "Gus", "Wanda"],
-	"yes": ["He's never written \"man\" down before. He's put two N's.", "FOUR wheels. He checked. He'd be the only one who'd check.", "That's not a report. That's her whole PERSONALITY.", "He saw me. He saw the sock. And he never SAID anything.", "She signed it with a pie."],
-	"no": ["That's not how they'd say it. Read it out loud. In your HEAD.", "They'd never use that many words. Or that few.", "No. I can hear the voice, and it's the wrong HAT."],
-	"last": "It's all five of them. It isn't one person. It's SHIFTS."}
+	"yes": ["He's never written \"man\" down before. He's put two N's.", "FOUR wheels. He checked. He'd be the only one who'd check.", "That's not a report. That's her whole personality.", "He saw me. He saw the sock. And he never SAID anything.", "She signed it with a pie."],
+	"no": ["That's not how they'd say it. Read it out loud. In your head.", "They'd never use that many words. Or that few.", "No. I can hear the voice, and it's the wrong hat."],
+	"last": "It's all five of them. It isn't one person. It's shifts."}
 
 
 static func _match(g: Game) -> void:
@@ -158,7 +158,7 @@ static func _match(g: Game) -> void:
 	sub()["read"] = true
 	await g.talk([["Norb", "It's Kiran, and then Steve. Then Dot, then Gus, and Wanda does four o'clock."], [IDA, "Well, I never. That's Dot's nothing. I'd know it anywhere."] , ["Norb", "They're running your log BEHIND your back."], [IDA, "And they're running it very badly. We'll wait up for them, dear."], ["Norb", "Where do we hide?"], [IDA, "You've got the hat for it. Stand with the gnomes."]])
 	g.loose()
-	Sides.found(g, SIDE.id, "It's all five of them. They've got SHIFTS. We're going to catch them at it.")
+	Sides.found(g, SIDE.id, "It's all five of them. They've got shifts. We're going to catch them at it.")
 
 
 # ================================================================ two fifteen
@@ -185,10 +185,10 @@ static func _night(g: Game) -> void:
 	g.cam((y + clip) / 2.0 + Vector3(0, 0.3, 0.8), 9.0)
 	g.ui.fade(0.0, 1.0)
 	await g.wait(1.2)
-	await g.talk([[IDA, "Hold still, dear. You're a gnome."], ["Norb", "I've been a gnome for two HOURS."], [IDA, "And you're the best one I've got. Look."]])
+	await g.talk([[IDA, "Hold still, dear. You're a gnome."], ["Norb", "I've been a gnome for two hours."], [IDA, "And you're the best one I've got. Look."]])
 	g.cam(clip + Vector3(0, 0.4, 1.8), 7.0)
 	crew.Dot.act = "read"
-	await g.talk([["Dot", "\"Nothing.\""], ["Regular Steve", "I WAS TOLD I WOULD BE RELIEVED. I DO NOT FEEL RELIEVED."], ["Gus", "Shh."], ["Regular Steve", "I AM WHISPERING."], ["Gus", "Seen anythin'?"], ["Dot", "Nothing."], ["Gus", "Yep."]])
+	await g.talk([["Dot", "\"Nothing.\""], ["Regular Steve", "I WAS TOLD I WOULD BE RELIEVED. I DO NOT FEEL RELIEVED."], ["Gus", "Shh."], ["Regular Steve", "THIS IS ME WHISPERING."], ["Gus", "Seen anythin'?"], ["Dot", "Nothing."], ["Gus", "Yep."]])
 	crew.Dot.act = ""
 	await g.walk(h, p.nearest_free(clip + Vector3(3.0, 0, 1.6)), 2.2)
 	for w: String in crew: g.face(crew[w], h)
@@ -201,12 +201,12 @@ static func _night(g: Game) -> void:
 	await g.walk(crew.Kiran, p.nearest_free(clip + Vector3(-0.6, 0, 3.0)), 3.6)
 	for w: String in crew: g.face(crew[w], h)
 	g.walk(g.norb, p.nearest_free(clip + Vector3(3.6, 0, 2.8)), 2.4)
-	await g.talk([["Kiran", "Dude, I heard SHOUTING. Is it... oh. Hey, Mrs. H."], [IDA, "Who'd like to explain this to me?"], ["Wanda", "You fell asleep at your desk, hon. In the spring. There wasn't a word in it, midnight to six, and you were beside yourself."], [IDA, "I'd missed a CAT."],
+	await g.talk([["Kiran", "Dude, I heard shouting. Is it... oh. Hey, Mrs. H."], [IDA, "Who'd like to explain this to me?"], ["Wanda", "You fell asleep at your desk, hon. In the spring. There wasn't a word in it, midnight to six, and you were beside yourself."], [IDA, "I'd missed a cat."],
 		["Wanda", "So we split it up. It's only an hour each."], ["Regular Steve", "I CHOSE ONE O'CLOCK. IT HAS ONLY ONE IN IT."]])
 	h.act = "read"
-	await g.talk([[IDA, "\"Car passed.\" Which way?"], ["Regular Steve", "FORWARD."], [IDA, "\"So much nothing.\" How much, Kiran?"], ["Kiran", "Like... a lot?"], [IDA, "\"There's a pie.\" That's not a sighting, Wanda. You BROUGHT it."], ["Gus", "How's mine?"], [IDA, "\"One sock.\" Yes. That's very good, Gus. You can see it."], ["Norb", "Can we take that one OUT?"]])
+	await g.talk([[IDA, "\"Car passed.\" Which way?"], ["Regular Steve", "FORWARD."], [IDA, "\"So much nothing.\" How much, Kiran?"], ["Kiran", "Like... a lot?"], [IDA, "\"There's a pie.\" That's not a sighting, Wanda. You BROUGHT it."], ["Gus", "How's mine?"], [IDA, "\"One sock.\" Yes. That's very good, Gus. You can see it."], ["Norb", "Can we take that one out?"]])
 	h.act = ""
-	await g.talk([[IDA, "You'll do it again tomorrow night, all of you, and you'll do it PROPERLY. There's a pencil each. And Dot can't have two hours, she's got a shop to open."], ["Dot", "Thanks."], [IDA, "So there's a hole at half past two."], ["Norb", "..."], ["Norb", "Why's everybody looking at ME?"]])
+	await g.talk([[IDA, "You'll do it again tomorrow night, all of you, and you'll do it properly. There's a pencil each. And Dot can't have two hours, she's got a shop to open."], ["Dot", "Thanks."], [IDA, "So there's a hole at half past two."], ["Norb", "..."], ["Norb", "Why's everybody looking at ME?"]])
 	await g.ui.fade(1.0, 0.5)
 	for w: String in crew: p.drop(w + NIGHT)
 	p.drop(IDA + NIGHT)

@@ -9,13 +9,13 @@ const SIDE := {"id": "sd_bells", "n": 6.3, "title": "Nobody There", "sticker": "
 	"lead": "Five doorbells on Waffle Street, and they all go off together. You open the door, and there's nobody there. FIVE nobodies.",
 	"truth": "It was us. I was ringing to ask who was ringing. So was she. So were all of them."}
 const CRANE := {
-	"on": ["(That bell went again. I was looking right AT it. There was nobody there.)", "(Crane's licked her finger, and she's holding it up. She thinks it's WIND.)"],
+	"on": ["(That bell went again. I was looking right AT it. There was nobody there.)", "(Crane's licked her finger, and she's holding it up. She thinks it's wind.)"],
 	"note": "thinks it's the wind", "out": "\"WIND RINGS BELLS.\"",
 	"win": ["BELLS ON WAFFLE STREET STOP", "Nobody knows why, says detective", "Five doorbells that rang by themselves for a week have gone quiet. Two people were seen leaving through a hedge. Residents have been asked to knock. This writer would like everybody to move on."],
 	"scoop": ["WIND RINGS BELLS", "CASE CLOSED, by Merritt Crane", "The doorbells on Waffle Street are being rung by a light breeze from the west. It rings at the door, waits a moment, and leaves. It has also been asking people questions. That part is still being looked into."],
 	"fix": ["IT WASN'T THE WIND", "Correction", "This paper blamed the wind for five doorbells. It was this paper. Merritt Crane rang all five of them, to ask who was ringing. So did N. Plunkett. The wind has been very good about it."]}
 const HERE := "Merritt, up the street"
-const FACTS := ["A doorbell's the only thing in your house that belongs to whoever's OUTSIDE.", "In the old days you'd leave a card. It meant, \"I was here, and you weren't.\" I've got a drawer full of those. I was here."]
+const FACTS := ["A doorbell's the only thing in your house that belongs to whoever's outside.", "In the old days you'd leave a card. It meant, \"I was here, and you weren't.\" I've got a drawer full of those. I was here."]
 const ENOUGH := 22 # cases closed
 const LOTS := ["W2", "W3", "W5", "W6", "W7"]
 const V := HsLots.VOICE
@@ -23,11 +23,11 @@ const V := HsLots.VOICE
 ## What's said at each door. In the middle of it, the bell goes, and he hasn't touched it.
 const ASKED := {
 	"W2": {"found": "It goes every ten minutes. They get up, and there's nobody there.", "talk": [["Norb", "I'm here about the bell. How often does it go?"], [V, "Every ten minutes! I put my tea down, I get all the way up, and there's nobody there!"], ["Norb", "What KIND of nobody?"], [V, "The usual kind!"], ["Norb", "Ah... ah... AH-CHOO!"], [null, "ding"], [V, "There it goes!"], ["Norb", "I'm standing right here! I'm not TOUCHING it!"]]},
-	"W3": {"found": "This one's stopped getting up. She shouts \"NO, THANK YOU\" from the chair.", "talk": [["Norb", "When it rings, who's there?"], [V, "I don't get up anymore. I shout \"no, thank you\" from the chair."], ["Norb", "And does it STOP?"], [V, "For a bit. It's got manners, I'll give it that."], ["Norb", "AHA!"], [null, "ding"], [V, "NO, THANK YOU!"], ["Norb", "That wasn't me!"], [V, "You said \"aha\"!"]]},
+	"W3": {"found": "This one's stopped getting up. She shouts \"NO, THANK YOU\" from the chair.", "talk": [["Norb", "When it rings, who's there?"], [V, "I don't get up anymore. I shout \"no, thank you\" from the chair."], ["Norb", "And does it stop?"], [V, "For a bit. It's got manners, I'll give it that."], ["Norb", "AHA!"], [null, "ding"], [V, "NO, THANK YOU!"], ["Norb", "That wasn't me!"], [V, "You said \"aha\"!"]]},
 	"W5": {"found": "The dog's quit. He used to bark at the bell. Now he just looks at her.", "talk": [["Norb", "Has anybody SEEN who does it?"], [V, "My dog used to bark at it. He's quit. He just looks at me now, like I'M doing it."], ["Norb", "\"WELCOME. WIPE YOUR FEET.\""], [V, "I beg your pardon?"], ["Norb", "I'm reading the mat. Out loud. It helps."], [null, "ding"], [V, "Is THAT you?"], ["Norb", "I'm using both hands! I'm holding the MAT!"]]},
 	"W6": {"found": "Nine dollars, in the big sale. The Ding-Dong Deluxe. Everybody on the street went.", "talk": [["Norb", "That's a very loud bell."], [V, "It's the Ding-Dong Deluxe! Nine dollars! Everybody on the street went down for the sale!"], ["Norb", "...Everybody?"], [V, "You couldn't MOVE in there!"], [null, "thud"], ["Norb", "That's my notebook. I dropped it. It's fine."], [null, "ding"], [V, "Was that your notebook?"], ["Norb", "It hasn't got a bell in it."]]},
 	"W7": {"found": "When it rings, he runs next door to ask if it was them. They're never in. They've gone next door too.", "talk": [["Norb", "What do you do, when it goes?"], [V, "I run next door, and I ask if it was them!"], ["Norb", "How do you ask?"], [V, "I ring the bell!"], ["Norb", "And was it?"], [V, "They're never in! They've gone next door, to ask somebody else!"], [null, "ding"], [V, "That'll be them now!"], ["Norb", "..."], ["Norb", "There's nobody here."]]}}
-const RUNG := [[["Norb", "(It's not just this one. I can hear it going all the way up the STREET.)"]], [[V, "Are you ringing the others as well?"], ["Norb", "Only you."], [V, "Then who's THAT?"]], [["Norb", "(One push, and that's five dogs.)"]]]
+const RUNG := [[["Norb", "(It's not just this one. I can hear it going all the way up the street.)"]], [[V, "Are you ringing the others as well?"], ["Norb", "Only you."], [V, "Then who's THAT?"]], [["Norb", "(One push, and that's five dogs.)"]]]
 const KNOCKED := [[[V, "Somebody KNOCKED! Oh, that's lovely. Do it again."]], [[V, "Is that a knock? A real one?"], ["Norb", "I did it by hand."]], [[V, "I'd forgotten what that sounds like."]]]
 
 
@@ -191,19 +191,19 @@ static func _flyer(g: Game) -> void:
 		return
 	var p := g.place
 	g.lock()
-	await Crane.scene(g, [["Norb", "\"RINGING. ALL HOURS. NOBODY THERE. IF IT'S YOU, STOP. IF IT ISN'T, HELP.\""], [null, "ding"], ["Norb", "..."], ["Norb", "That was five bells. At ONCE."]])
+	await Crane.scene(g, [["Norb", "\"RINGING. ALL HOURS. NOBODY THERE. IF IT'S YOU, STOP. IF IT ISN'T, HELP.\""], [null, "ding"], ["Norb", "..."], ["Norb", "That was five bells. At once."]])
 	var c := Crane.stand(p, p.things.sd_be_flyer.at + Vector3(-6.0, 0, 1.6), 90, HERE)
 	await g.walk(c, p.nearest_free(g.norb.position + Vector3(-1.3, 0, 0.5)), 2.8)
 	g.face(c, g.norb)
 	g.face(g.norb, c)
-	await g.talk([[Crane.WHO, "Good. You heard it too."], ["Norb", "I heard it FIRST."], [Crane.WHO, "I'll start at that end, and you start at this one. If it rings, write it down."], ["Norb", "I always write it down."], [Crane.WHO, "I'm thinking wind."], ["Norb", "You'd have to be a very POLITE wind."]])
+	await g.talk([[Crane.WHO, "Good. You heard it too."], ["Norb", "I heard it first."], [Crane.WHO, "I'll start at that end, and you start at this one. If it rings, write it down."], ["Norb", "I always write it down."], [Crane.WHO, "I'm thinking wind."], ["Norb", "You'd have to be a very POLITE wind."]])
 	g.loose()
 	Sides.begin(g, SIDE.id)
 	Crane.begin(SIDE.id)
 
 
 const BOOKS := {"kind": "pairs", "title": "TWO NOTEBOOKS", "bits": true, "ask": "Every time it rang, and nobody was there. She's got a list, too. Where was she, when mine went off?",
-	"left": ["It went in the middle of my SNEEZE.", "It went right after I said \"AHA\".", "It went while I was reading the MAT.", "It went when I dropped my NOTEBOOK."],
+	"left": ["It went in the middle of my sneeze.", "It went right after I said \"AHA\".", "It went while I was reading the mat.", "It went when I dropped my notebook."],
 	"right": ["Rang. Heard a sneeze, far off. Male. Large.", "Rang. A voice said \"aha\". Very sure of itself.", "Rang. Somebody shouted \"WELCOME\".", "Rang. A thud, and somebody said \"it's fine\"."],
 	"yes": ["She rang. And I sneezed. That's a coincidence.", "She rang again. And I'd just said... Hm.", "I was holding the mat. And she was at the other end. RINGING.", "Oh, no."],
 	"no": ["No. I'd remember that. I was there.", "That's a different noise. I make a lot of noises.", "Not that one. Read hers again."],
@@ -219,7 +219,7 @@ static func _hedge(g: Game) -> void:
 	g.norb.sneaking = true
 	g.norb.turn(PI)
 	g.cam(h + Vector3(0, 0.4, -0.6), 5.4)
-	await g.talk([["Norb", "Nobody can see me in here. I'm a HEDGE."], [Crane.WHO, "This one's taken."]])
+	await g.talk([["Norb", "Nobody can see me in here. I'm a hedge."], [Crane.WHO, "This one's taken."]])
 	var c := Crane.stand(p, h + Vector3(-0.8, 0, -0.9), 90, HERE)
 	c.sneaking = true
 	g.face(g.norb, c)
@@ -233,17 +233,17 @@ static func _hedge(g: Game) -> void:
 		return
 	g.norb.sneaking = true
 	g.face(g.norb, c)
-	await g.talk([["Norb", "..."], [Crane.WHO, "..."], [Crane.WHO, "It's the same bell. All five of them."], ["Norb", "They got it in the same SALE. You push one, and they all go."], [Crane.WHO, "So when I rang to ask who was ringing..."], ["Norb", "...I was at the other end. Asking who was ringing. By RINGING."] if int(sub().get("rang", 0)) > 0 else ["Norb", "...I was at the other end. Telling them it wasn't ME."],
-		["Norb", "But who rang it FIRST? Before us?"], [Crane.WHO, "The mailman. On Monday. He had a parcel for number three."], ["Norb", "And then everybody came out."], [Crane.WHO, "And went next door, to ask who rang."], ["Norb", "For a WEEK."]])
+	await g.talk([["Norb", "..."], [Crane.WHO, "..."], [Crane.WHO, "It's the same bell. All five of them."], ["Norb", "They got it in the same sale. You push one, and they all go."], [Crane.WHO, "So when I rang to ask who was ringing..."], ["Norb", "...I was at the other end. Asking who was ringing. By ringing."] if int(sub().get("rang", 0)) > 0 else ["Norb", "...I was at the other end. Telling them it wasn't me."],
+		["Norb", "But who rang it first? Before us?"], [Crane.WHO, "The mailman. On Monday. He had a parcel for number three."], ["Norb", "And then everybody came out."], [Crane.WHO, "And went next door, to ask who rang."], ["Norb", "For a week."]])
 	await g.wait(0.6)
 	await g.talk([[Crane.WHO, "I've never had one where it was the detectives."], ["Norb", "Your name goes on it. It's your column."], [Crane.WHO, "It's your street. I couldn't take the credit."], ["Norb", "I'd hate to take it from you."]])
 	var i := await g.ask(["Say it was swamp GAS", "Say it was US", "Say NOTHING"])
 	g.hush()
-	await g.talk([[["Norb", "Say it was swamp gas. The Sheriff won't mind. He'll be FLATTERED."], [Crane.WHO, "I'll say it stopped. People love it when things stop."]], [["Norb", "We'll say it was us. Like MEN."], [Crane.WHO, "Page nine. Small. Under the tides."], ["Norb", "We haven't got any tides."], [Crane.WHO, "Exactly."]],
+	await g.talk([[["Norb", "Say it was swamp gas. The Sheriff won't mind. He'll be flattered."], [Crane.WHO, "I'll say it stopped. People love it when things stop."]], [["Norb", "We'll say it was us. Like grown-ups."], [Crane.WHO, "Page nine. Small. Under the tides."], ["Norb", "We haven't got any tides."], [Crane.WHO, "Exactly."]],
 		[["Norb", "We say nothing. We walk out of this hedge, and we've never met."], [Crane.WHO, "There's a leaf on your hat."], ["Norb", "That's how I'll know you."]]][i])
 	g.norb.sneaking = false
 	c.sneaking = false
-	await g.talk([["Norb", "Somebody's got to tell them to KNOCK."], [Crane.WHO, "You go. I'll be right behind you."]])
+	await g.talk([["Norb", "Somebody's got to tell them to knock."], [Crane.WHO, "You go. I'll be right behind you."]])
 	var d := at(p, "W5")
 	g.cam(d + Vector3(1.6, 0.6, 1.4), 7.0)
 	g.walk(c, p.nearest_free(d + Vector3(1.4, 0, 1.4)), 2.6)

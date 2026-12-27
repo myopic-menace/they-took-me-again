@@ -10,7 +10,7 @@ const SIDE := {"id": "sd_last", "n": 5.2, "title": "The Last One", "sticker": "q
 	"truth": "Nobody in this town would ever take the last one. So he had to. And I still can't."}
 const CRANE := {
 	"on": ["(Somebody's behind me. When I stop, they read a menu.)", "(Crane's drawing her suspect. It's got a hat on. It's got MY hat on.)"],
-	"note": "says she's got a suspect. She won't tell me who", "out": "\"ONE MAN SEEN AT EVERY EMPTY SHELF.\" There's a drawing. It's ME.",
+	"note": "says she's got a suspect. She won't tell me who", "out": "\"ONE MAN SEEN AT EVERY EMPTY SHELF.\" There's a drawing. It's me.",
 	"win": ["TOWN TOO POLITE FOR LAST ONE", "Shops will order before it comes to that", "Nobody in Pudding Falls has taken the last of anything since 2011, a salesman has revealed. He'd been buying them himself. Shops now order when there are two. Solved by N. Plunkett, who hasn't had lunch."],
 	"scoop": ["ONE MAN SEEN AT EVERY EMPTY SHELF", "CASE CLOSED, by Merritt Crane", "He's large, and he wears a black coat. He asks about the last one, he writes something down, and he leaves. This writer followed him for an hour. He spoke to a mailbox. The mailbox has been cleared."],
 	"fix": ["MAN WAS ONLY ASKING", "Correction", "The Post said that one man took the last of everything downtown. He didn't. He asked about it, in a way that looked very bad. The drawing was of N. Plunkett. We're told it was a good likeness, and that it's on a refrigerator."]}
@@ -18,19 +18,19 @@ const WADE := "Wade Bixby"
 const BY := "Merritt, a few steps behind"
 const NAMES := {WADE: "d8c8a8"}
 const LOOKS := {WADE: {"skin": "e4c0a0", "hair": "b8a07a", "hair_style": "short", "coat": "cbb68e", "top": "e0d2b2", "tie": "b09a70", "legs": "b8a47c", "shoes": "a08a62", "tall": 1.0}}
-const FACTS := ["Stores put the milk at the back and the gum at the front. Nobody's ever told me who decides about the MIDDLE.", "The last cookie on a plate has a name in Swedish. They've got a whole WORD for not taking it.", ["@" + WADE, "I've met him four times. I had to look it up."]]
+const FACTS := ["Stores put the milk at the back and the gum at the front. Nobody's ever told me who decides about the middle.", "The last cookie on a plate has a name in Swedish. They've got a whole WORD for not taking it.", ["@" + WADE, "I've met him four times. I had to look it up."]]
 const ENOUGH := 12 # cases closed
 
 ## The shop, its keeper, and the words. Whichever order he goes in.
 const SHOPS := {
 	"bu": {"who": "Bruno", "where": "Bruno, at Prime Suspects, on Gravy Boulevard, downtown", "found": "Bruno doesn't order more until the last one's gone. The man in beige ASKED him that.",
 		"talk": [["Norb", "Who bought my sandwich?"], ["Bruno", "Beige fella. Never seen him before. He looks at the one sandwich, and he gets a face on him like it's his wedding."], ["Norb", "Did he SAY anything?"], ["Bruno", "He says, \"When do you get more in?\" I says, \"When it's gone, chief. When it's gone, I make a call.\""], ["Norb", "And what did HE say?"], ["Bruno", "\"Well, then.\""]]},
-	"ph": {"who": "Mr. Fenn", "where": "Mr. Fenn, at Pill Hill Drugs, a few doors west of him", "found": "There was one box of cough drops left since MARCH. Everybody picked it up, and everybody put it back.",
+	"ph": {"who": "Mr. Fenn", "where": "Mr. Fenn, at Pill Hill Drugs, a few doors west of him", "found": "There was one box of cough drops left since March. Everybody picked it up, and everybody put it back.",
 		"talk": [["Norb", "Did somebody take the last of something?"], ["Mr. Fenn", "THE LAST OF THE COUGH DROPS! And about time! It's been up there since March!"], ["Norb", "Nobody WANTED it?"], ["Mr. Fenn", "They all wanted it! They'd pick it up. Then they'd see it was the last one, and they'd put it back!"], ["Norb", "Why?"], ["Mr. Fenn", "In case somebody needed it!"], ["Norb", "...They needed it."], ["Mr. Fenn", "YES! They were COUGHING!"]]},
 	"hw": {"who": "Birdie", "where": "Birdie, at Grommet & Daughter, on Maple Street", "found": "He bought Birdie's last bucket. On the way out, he smiled at the empty hook.",
 		"talk": [["Norb", "Have you sold the last of anything?"], ["Birdie", "The bucket. That was a fixture, that bucket. I'd stopped dusting it. I was dusting AROUND it."], ["Norb", "What did he look like?"], ["Birdie", "I haven't got my glasses, hon. He was about the color of that door."], ["Norb", "That door's beige."], ["Birdie", "Is it?"], ["Birdie", "He had a lovely smile, though. It wasn't for me. It was for the hook."]]},
-	"fl": {"who": "Gunnar", "where": "Gunnar, at Petal To The Metal, on Maple Street, the east end", "found": "He took the last daisy. Five minutes later there were two hundred more. The truck was around the corner, with the engine ON.",
-		"talk": [["Norb", "Was it a daisy?"], ["Gunnar", "Yes. One daisy, nine days. Nobody will take it. It is hard, to take the last daisy. You feel it look."], ["Norb", "Until today."], ["Gunnar", "He takes it very gently. I call Greta. She calls the daisy people. In five minutes, there is a truck."], ["Norb", "Five MINUTES?"], ["Gunnar", "It was around the corner. The engine was on."], ["Norb", "How did it KNOW?"], ["Gunnar", "This is what I say to Greta. She says, \"Water them.\""]]}}
+	"fl": {"who": "Gunnar", "where": "Gunnar, at Petal To The Metal, on Maple Street, the east end", "found": "He took the last daisy. Five minutes later there were two hundred more. The truck was around the corner, with the engine on.",
+		"talk": [["Norb", "Was it a daisy?"], ["Gunnar", "Yes. One daisy, nine days. Nobody will take it. It is hard, to take the last daisy. You feel it look."], ["Norb", "Until today."], ["Gunnar", "He takes it very gently. I call Greta. She calls the daisy people. In five minutes, there is a truck."], ["Norb", "Five minutes?"], ["Gunnar", "It was around the corner. The engine was on."], ["Norb", "How did it know?"], ["Gunnar", "This is what I say to Greta. She says, \"Water them.\""]]}}
 const BAIT := "sd_lo_bait"
 
 
@@ -49,7 +49,7 @@ static func can(p: Place) -> bool:
 static func note() -> Dictionary:
 	var late := " (They're open from eight till six.)"
 	if many() == 4:
-		if not has("told"): return {"hint": "That's four shops, and nobody can tell me a thing about him. This man's a PROFESSIONAL. ...Who's that behind me?" + Crane.note(SIDE.id), "at": "@" + BY if Game.me.place.folk.has(BY) else ""}
+		if not has("told"): return {"hint": "That's four shops, and nobody can tell me a thing about him. This man's a professional. ...Who's that behind me?" + Crane.note(SIDE.id), "at": "@" + BY if Game.me.place.folk.has(BY) else ""}
 		return {"hint": "I need something that's the LAST one, and a piece of string. Bruno's putting out a crate for me, in front of Prime Suspects. That's Gravy Boulevard, downtown." + late + Crane.note(SIDE.id), "at": BAIT}
 	var p: Place = Game.me.place
 	var l: Array = SHOPS.keys().filter(func(k: String) -> bool: return not has(k))
@@ -60,10 +60,10 @@ static func note() -> Dictionary:
 
 
 static func got() -> Array:
-	var l: Array = ["\"ONE SANDWICH LEFT.\" And then a man came out with it. It wasn't his fault. He was in BEIGE. Nobody who's up to something wears beige."]
+	var l: Array = ["\"ONE SANDWICH LEFT.\" And then a man came out with it. It wasn't his fault. He was in beige. Nobody who's up to something wears beige."]
 	for k: String in SHOPS: if has(k): l.append(SHOPS[k].found)
 	if has("told"): l.append("Merritt Crane says one man was seen at every one of them. He's large, he's in a black coat, and it's me.")
-	if over(): l.append("Wade Bixby, Tri-County Wholesale. The shops only call when it's all gone. And it's never all gone, because we've all got MANNERS.")
+	if over(): l.append("Wade Bixby, Tri-County Wholesale. The shops only call when it's all gone. And it's never all gone, because we've all got manners.")
 	return l
 
 
@@ -169,7 +169,7 @@ static func first(s: Story, id: String) -> bool:
 
 static func _board(g: Game) -> void:
 	if over():
-		g.bark(Fresh.of(["\"TWO LEFT. HELP YOURSELF.\" Everybody's helping themselves. It's like a different TOWN.", "\"TWO LEFT.\" There's a man looking at it. He's worked out what happens next."]))
+		g.bark(Fresh.of(["\"TWO LEFT. HELP YOURSELF.\" Everybody's helping themselves. It's like a different town.", "\"TWO LEFT.\" There's a man looking at it. He's worked out what happens next."]))
 		return
 	if Sides.on(SIDE.id):
 		g.bark("Somebody's crossed out the \"ONE\".")
@@ -177,7 +177,7 @@ static func _board(g: Game) -> void:
 	var p := g.place
 	var at := front(p, "bu")
 	g.lock()
-	await g.talk([["Norb", "\"ONE MEATBALL SANDWICH LEFT.\""], ["Norb", "One. That's not a number. That's my NAME."]])
+	await g.talk([["Norb", "\"ONE MEATBALL SANDWICH LEFT.\""], ["Norb", "ONE. That's got my name on it."]])
 	var w := p.person(WADE, at.x, at.z - 0.4, 0)
 	Sound.play("door")
 	g.face(w, g.norb)
@@ -189,8 +189,8 @@ static func _board(g: Game) -> void:
 	await g.walk(c, p.nearest_free(g.norb.position + Vector3(1.3, 0, 0.7)), 2.8)
 	g.face(c, g.norb)
 	g.face(g.norb, c)
-	await g.talk([[Crane.WHO, "That's four. The last bucket, the last daisy, the last box of cough drops, and now lunch."], ["Norb", "Somebody's taking the last of EVERYTHING?"], [Crane.WHO, "Only the last. There were two sandwiches at eleven o'clock, and nobody touched them."],
-		["Norb", "It wasn't that man."], [Crane.WHO, "Which man?"], ["Norb", "The one who just left. He's in BEIGE. Nobody who's up to something wears beige. It's too obvious."], [Crane.WHO, "I didn't see a man."], ["Norb", "Exactly."], [Crane.WHO, "I'll have a name by supper, Mr. Plunkett. You go ahead. Ask around. I'd like to see how you do it."]])
+	await g.talk([[Crane.WHO, "That's four. The last bucket, the last daisy, the last box of cough drops, and now lunch."], ["Norb", "Somebody's taking the last of everything?"], [Crane.WHO, "Only the last. There were two sandwiches at eleven o'clock, and nobody touched them."],
+		["Norb", "It wasn't that man."], [Crane.WHO, "Which man?"], ["Norb", "The one who just left. He's in beige. Nobody who's up to something wears beige. It's too obvious."], [Crane.WHO, "I didn't see a man."], ["Norb", "Exactly."], [Crane.WHO, "I'll have a name by supper, Mr. Plunkett. You go ahead. Ask around. I'd like to see how you do it."]])
 	p.drop(BY)
 	g.loose()
 	Sides.begin(g, SIDE.id)
@@ -206,12 +206,12 @@ static func _accuse(g: Game) -> void:
 	await g.walk(c, p.nearest_free(g.norb.position + (c.position - g.norb.position).limit_length(1.4)), 3.0)
 	g.face(c, g.norb)
 	g.face(g.norb, c)
-	await g.talk([[Crane.WHO, "Mr. Plunkett. The butcher, the druggist, the hardware store, the florist. One man's been seen at every one of them."], ["Norb", "WHO?"], [Crane.WHO, "He's large. He's in a black coat. He asks about the last one, he writes something down, and he goes."], ["Norb", "He sounds AWFUL."], [Crane.WHO, "It's you."], ["Norb", "..."], ["Norb", "I was INVESTIGATING!"], [Crane.WHO, "It does say that. In your notebook. Which you read aloud."],
-		["Norb", "How long have you been behind me?"], [Crane.WHO, "Since the first shop. You talked to a mailbox."], ["Norb", "It's been MOVED. I was asking if it was all right."], [Crane.WHO, "That's in there too."]])
+	await g.talk([[Crane.WHO, "Mr. Plunkett. The butcher, the druggist, the hardware store, the florist. One man's been seen at every one of them."], ["Norb", "WHO?"], [Crane.WHO, "He's large. He's in a black coat. He asks about the last one, he writes something down, and he goes."], ["Norb", "He sounds awful."], [Crane.WHO, "It's you."], ["Norb", "..."], ["Norb", "I was INVESTIGATING!"], [Crane.WHO, "It does say that. In your notebook. Which you read aloud."],
+		["Norb", "How long have you been behind me?"], [Crane.WHO, "Since the first shop. You talked to a mailbox."], ["Norb", "It's been moved. I was asking if it was all right."], [Crane.WHO, "That's in there too."]])
 	await g.talk([["Norb", "There's a real one, and I'm going to catch him. I need something that's the last one. And I need some string."], [Crane.WHO, "And then what happens?"], ["Norb", "And then I PULL it."], [Crane.WHO, "I'll hold the page."]])
 	sub()["told"] = true
 	g.loose()
-	Sides.found(g, SIDE.id, "Merritt Crane thinks it's ME. I'll set a trap. One sandwich, on a string, in front of Bruno's.")
+	Sides.found(g, SIDE.id, "Merritt Crane thinks it's me. I'll set a trap. One sandwich, on a string, in front of Bruno's.")
 	p.drop(BY)
 	people(p)
 
@@ -235,13 +235,13 @@ static func _bait(g: Game) -> void:
 	g.face(c, w)
 	g.cam(at + Vector3(0.3, 0.5, 1.2), 6.4)
 	await g.talk([["Norb", "YOU!"], [WADE, "Hello again. You held the door for me."], ["Norb", "You're in BEIGE!"], [WADE, "I find it restful."], [Crane.WHO, "I'm sorry. Has he been here the whole time?"],
-		[WADE, "Wade Bixby. Tri-County Wholesale. I supply the shops."], ["Norb", "You EMPTY the shops!"], [WADE, "I finish them. They only call me when it's all gone. And in this town, it's never all gone."], ["Norb", "Because...?"], [WADE, "Because you're all so NICE. There's always one left, and nobody'll touch it. That bucket had been the last bucket since 2011. I've got forty buckets on a truck."],
+		[WADE, "Wade Bixby. Tri-County Wholesale. I supply the shops."], ["Norb", "You EMPTY the shops!"], [WADE, "I finish them. They only call me when it's all gone. And in this town, it's never all gone."], ["Norb", "Because...?"], [WADE, "Because you're all so nice. There's always one left, and nobody'll touch it. That bucket had been the last bucket since 2011. I've got forty buckets on a truck."],
 		[Crane.WHO, "So you buy it yourself."], [WADE, "Full price. I've got a garage full of last ones. It's one of everything. It's like the ark, but nobody's got a date."]])
 	g.face(g.norb, c)
 	await g.talk([["Norb", "Did you ever ASK them to order sooner?"], [WADE, "..."], [WADE, "I didn't like to bring it up."], ["Norb", "You're as bad as WE are."]])
 	var b: Person = p.person("Bruno", at.x, at.z - 0.3, 0, "stand", "Bruno, on the step") if not p.folk.has("Bruno, on the step") else p.folk["Bruno, on the step"]
 	g.face(b, w)
-	await g.talk([["Bruno", "Hold it. So I just gotta call when there's TWO?"], [WADE, "Would you mind?"], ["Bruno", "Chief, I thought you guys were busy."], ["Bruno", "That's settled. There's still a sandwich on that crate. Who wants it?"]])
+	await g.talk([["Bruno", "Hold it. So I just gotta call when there's two?"], [WADE, "Would you mind?"], ["Bruno", "Chief, I thought you guys were busy."], ["Bruno", "That's settled. There's still a sandwich on that crate. Who wants it?"]])
 	for q: Person in [g.norb, c, w, b]: q.face_to(p.things[BAIT].node.global_position)
 	await g.wait(1.0)
 	await g.talk([["Norb", "..."], [WADE, "..."], ["Norb", "After you."], [WADE, "Oh, no. I had the last one."], ["Bruno", "It's a sandwich! It ain't a kidney! Somebody EAT it!"], ["Norb", "I want it more than anything in the world."], ["Norb", "I can't."]])
@@ -277,7 +277,7 @@ class Bait extends Turns.Desk:
 	var again := 0 # how many times he's got away with it
 	var o_t := 0.0
 
-	func begin() -> void: said = "Wait for it. It isn't stealing till it's in the AIR."
+	func begin() -> void: said = "Wait for it. It isn't stealing till it's in the air."
 	func matters() -> int: return 2
 	func teach() -> Array: return ["Everybody who goes by wants that sandwich.", "They'll look at it, touch it and put it straight. Leave them be.", "When somebody lifts it off the crate, pull the string."]
 	func rolls() -> Array: return []
@@ -298,7 +298,7 @@ class Bait extends Turns.Desk:
 			return
 		oops = 1.6
 		slips += 1
-		said = ["Too soon! It never left the CRATE.", "They only touched it. Touching isn't taking.", "That's an innocent PERSON. More or less."][slips % 3] if at > LOOK else "There's nobody even THERE yet."
+		said = ["Too soon! It never left the crate.", "They only touched it. Touching isn't taking.", "That's an innocent person. More or less."][slips % 3] if at > LOOK else "There's nobody even THERE yet."
 		good = false
 		Sound.play("bonk", -4.0)
 
@@ -323,7 +323,7 @@ class Bait extends Turns.Desk:
 		if WHO[on][2] == "lift" and at > HAND + 0.8 + up_for(): # he puts it down again, because he's seen the string. He'll be back
 			at = -0.6
 			again += 1
-			say("He saw the string. He's gone around the block. He'll be BACK.", false)
+			say("He saw the string. He's gone around the block. He'll be back.", false)
 			slips -= 1
 		elif at > 5.4:
 			on = mini(on + 1, WHO.size() - 1)

@@ -6,10 +6,10 @@ extends RefCounted
 ## Sides.sub("sd_manager"): gen, pen, box (what he's found out), k (talks with Kenny), g_ (with Geneva), and what crane.gd keeps.
 
 const SIDE := {"id": "sd_manager", "n": 1.7, "title": "Whose Mustache Is That?", "sticker": "eye",
-	"lead": "Somebody's drawn a mustache on the manager of Spoon & Save. On the picture out front. It's still WET.",
+	"lead": "Somebody's drawn a mustache on the manager of Spoon & Save. On the picture out front. It's still wet.",
 	"truth": "It was his own mustache. He was only keeping the picture up to date. We'd all been too nice to say anything."}
 const CRANE := {
-	"on": ["(Crane's telling people it was Geneva. They're NODDING.)", "(That was Crane, on the phone to the Post. Spelling \"Geneva\".)"],
+	"on": ["(Crane's telling people it was Geneva. They're nodding.)", "(That was Crane, on the phone to the Post. Spelling \"Geneva\".)"],
 	"note": "says it was Geneva", "out": "\"CASHIER DEFACES MANAGER.\"",
 	"win": ["MUSTACHE IS REAL, SAYS OWNER", "\"It's coming in,\" he confirms", "The mustache on the sign at Spoon & Save belongs to the manager. He's been adding to it by hand, so that the picture keeps up with the face. He would like people to say something. Solved by N. Plunkett, a reader."],
 	"scoop": ["CASHIER DEFACES MANAGER", "CASE CLOSED, by Merritt Crane", "The mustache on the sign at Spoon & Save was drawn by a jealous cashier. She was passed over, and she owns a pen. This writer had it solved by lunch, and had lunch."],
@@ -19,7 +19,7 @@ const BY := "Merritt, by the sign"
 const IN := "Merritt, by the samples"
 const NAMES := {KENNY: "a8d8b0"}
 const LOOKS := {KENNY: {"skin": "e8c0a0", "hair": "3a261a", "hair_style": "messy", "beard": "wisp", "top": "f4f4ee", "tie": "3a7a4a", "apron": "3a7a4a", "legs": "3a3e4a", "badge": true, "tall": 1.03}}
-const FACTS := ["Every picture of a manager is hung at the same height. They're looking at your WALLET.", ["@" + KENNY, "He's had the door open for every person in this town. He's never once been asked who he is."]]
+const FACTS := ["Every picture of a manager is hung at the same height. They're looking at your wallet.", ["@" + KENNY, "He's had the door open for every person in this town. He's never once been asked who he is."]]
 
 const PAPERS := ["Geneva's letter. \"You offered me manager. No thank you. It's not that kind of face.\"", "The sheet for the good pen. \"6:50 AM. Back by 6:55. Signed, MANAGEMENT.\"", "Five weeks of pictures. One more whisker a day, and never a day missed."]
 const CASE := {"title": "CASE CLOSED, BY MERRITT CRANE", "who": Crane.WHO, "stamp": ["RIGHT", "WRONG"], "true": "Crane's RIGHT about that one. It hurts.", "wants": "Which of mine says it isn't so? Or is it so?",
@@ -43,7 +43,7 @@ static func open() -> bool: return not Hours.whole() or G.hour >= ShGrocery.INFO
 
 static func note() -> Dictionary:
 	var late := "" if open() else " (They open at seven.)"
-	if all_three(): return {"hint": "Crane's in Spoon & Save, by the free samples, telling people how it was done. And I've got three things that say it WASN'T." + late + Crane.note(SIDE.id), "at": "@" + IN if Game.me.place.folk.has(IN) else "sh_gr_door"}
+	if all_three(): return {"hint": "Crane's in Spoon & Save, by the free samples, telling people how it was done. And I've got three things that say it wasn't." + late + Crane.note(SIDE.id), "at": "@" + IN if Game.me.place.folk.has(IN) else "sh_gr_door"}
 	var l: Array = []
 	if not has("gen"): l.append("ask Geneva, at the register, if she did it")
 	if not has("pen"): l.append("find out who's had the good pen")
@@ -54,7 +54,7 @@ static func note() -> Dictionary:
 static func got() -> Array:
 	var l: Array = ["\"YOUR MANAGER TODAY: KENNY.\" There's a mustache on him, in pen. It was wet at five past the hour.", "There's another detective. A flat cap, a scarf, and a bag full of notes. Merritt Crane, of the Pudding Post."]
 	if has("gen"): l.append("Geneva didn't want to be manager. She's got it in writing. She said, \"The one on the picture?\" As if there's another one.")
-	if has("pen"): l.append("The good pen. Out at ten to seven, back at five to. Signed, MANAGEMENT. They've stolen his face AND his job.")
+	if has("pen"): l.append("The good pen. Out at ten to seven, back at five to. Signed, management. They've stolen his face AND his job.")
 	if has("box"): l.append("The machine prints a clean one every night. By morning there's a mustache. It's one whisker bigger every day.")
 	if over(): l.append("It's Kenny's. He grew it. It takes about five weeks, and one person to say so.")
 	return l
@@ -127,7 +127,7 @@ static func first(s: Story, id: String) -> bool:
 		["Norb", "Has Kenny said anything? About the mustache?"], ["Geneva", "..."], ["Geneva", "The one on the picture?"], ["Norb", "What other one IS there?"], ["Geneva", "Have a grape, hon."]])
 	sub()["gen"] = true
 	g.loose()
-	Sides.found(g, SIDE.id, "It wasn't Geneva. She never wanted the job. She's got it in WRITING.")
+	Sides.found(g, SIDE.id, "It wasn't Geneva. She never wanted the job. She's got it in writing.")
 	return true
 
 
@@ -138,12 +138,12 @@ static func _sign(g: Game) -> void:
 		g.bark(Fresh.of(["He's drawn a hat on it. It's on order.", "\"YOUR MANAGER TODAY.\" It's a very good likeness. It's getting better."]))
 		return
 	if Sides.on(SIDE.id):
-		g.bark("The ink's dry now. It's a good, even line. They took their TIME.")
+		g.bark("The ink's dry now. It's a good, even line. They took their time.")
 		return
 	var p := g.place
 	g.lock()
 	var at: Vector3 = p.things.sd_ma_sign.at
-	await g.talk([["Norb", "\"YOUR MANAGER TODAY: KENNY.\""], ["Norb", "Somebody's drawn a mustache on him."], ["Norb", "..."], ["Norb", "It's still WET."]])
+	await g.talk([["Norb", "\"YOUR MANAGER TODAY: KENNY.\""], ["Norb", "Somebody's drawn a mustache on him."], ["Norb", "..."], ["Norb", "It's still wet."]])
 	var w := Crane.stand(p, at + Vector3(5.5, 0, 2.6), 270, BY)
 	await g.walk(w, p.nearest_free(at + Vector3(1.2, 0, 1.5)))
 	g.face(w, p.things.sd_ma_sign.node)
@@ -151,10 +151,10 @@ static func _sign(g: Game) -> void:
 	g.face(g.norb, w)
 	g.face(w, g.norb)
 	await g.talk([["Norb", "Who are YOU?"], [Crane.WHO, "Merritt Crane, of The Pudding Post. I'm the new detective. The column's called \"Case Closed\"."], ["Norb", "The Post hasn't GOT a detective. I've written to them about it. Ninety times."], [Crane.WHO, "Yes. That's how they knew they wanted one."],
-		["Norb", "..."], [Crane.WHO, "This one's simple enough. The cashier was passed over for manager, and she owns a pen. I'll write it up after the samples."], ["Norb", "You haven't even gone IN."], [Crane.WHO, "I read the sign. It's nearly always on the sign."]])
+		["Norb", "..."], [Crane.WHO, "This one's simple enough. The cashier was passed over for manager, and she owns a pen. I'll write it up after the samples."], ["Norb", "You haven't even gone in."], [Crane.WHO, "I read the sign. It's nearly always on the sign."]])
 	await g.walk(w, p.nearest_free(p.spots.sh_gr))
 	p.drop(BY)
-	await g.talk([["Norb", "That's MY case. I was looking at it first."], ["Norb", "And that's a CAP. Where's the BRIM on it?"]])
+	await g.talk([["Norb", "That's MY case. I was looking at it first."], ["Norb", "And that's a cap. Where's the BRIM on it?"]])
 	g.loose()
 	Sides.begin(g, SIDE.id)
 	Crane.begin(SIDE.id)
@@ -168,10 +168,10 @@ static func _pen(g: Game) -> void:
 		g.bark("\"PLEASE SIGN FOR THE GOOD PEN.\" It's on a string. It's got a better life than most pens.")
 		return
 	g.lock()
-	await g.talk([["Norb", "\"PLEASE SIGN FOR THE GOOD PEN.\" There's a sheet."], ["Norb", "\"6:50 AM. Back by 6:55.\" They don't OPEN till seven. Somebody was in here in the dark."], ["Norb", "And they've signed it. \"MANAGEMENT.\""], ["Norb", "First they take his face. Now they've got his JOB."]])
+	await g.talk([["Norb", "\"PLEASE SIGN FOR THE GOOD PEN.\" There's a sheet."], ["Norb", "\"6:50 AM. Back by 6:55.\" They don't OPEN till seven. Somebody was in here in the dark."], ["Norb", "And they've signed it. \"MANAGEMENT.\""], ["Norb", "First they take his face. Now they've got his job."]])
 	sub()["pen"] = true
 	g.loose()
-	Sides.found(g, SIDE.id, "Whoever it was had the good pen at ten to seven, before the store opened. They signed as the MANAGER.")
+	Sides.found(g, SIDE.id, "Whoever it was had the good pen at ten to seven, before the store opened. They signed as the manager.")
 
 
 static func _box(g: Game) -> void:
@@ -179,11 +179,11 @@ static func _box(g: Game) -> void:
 		g.bark("Five weeks of Kenny. He starts out clean, and he ends up like a sea captain. A young one.")
 		return
 	g.lock()
-	await g.talk([["Norb", "\"OLD MANAGERS. RECYCLE.\" They're all Kenny."], ["Norb", "The machine prints a clean one every night. And by the time they open, he's got a mustache."], ["Norb", "They've been dropped. If I put them back in order, I'll see how this person WORKS."]])
+	await g.talk([["Norb", "\"OLD MANAGERS. RECYCLE.\" They're all Kenny."], ["Norb", "The machine prints a clean one every night. And by the time they open, he's got a mustache."], ["Norb", "They've been dropped. If I put them back in order, I'll see how this person works."]])
 	if await g.play(Whiskers.new()) <= 0.0:
 		g.loose()
 		return
-	await g.talk([["Norb", "It grows. It's one whisker a day, and they never miss a day."], ["Norb", "That isn't a prank. A prank's got a punch line. This has got PATIENCE."]])
+	await g.talk([["Norb", "It grows. It's one whisker a day, and they never miss a day."], ["Norb", "That isn't a prank. A prank's got a punch line. This has got patience."]])
 	sub()["box"] = true
 	g.loose()
 	Sides.found(g, SIDE.id, "There's a new picture every day, and the mustache is always one whisker bigger than the last.")
@@ -196,22 +196,22 @@ static func _kenny(g: Game) -> void:
 		await g.talk([
 			[[KENNY, "A lady said, \"Nice mustache.\" Out loud. In dairy."], ["Norb", "What did you do?"], [KENNY, "I opened the door for her. She was leaving anyway, but I opened it for her."]],
 			[["Norb", "You're the manager. Do you still have to hold the door?"], [KENNY, "I don't have to. I manage it."]],
-			[[KENNY, "I didn't shave the neck, sir."], ["Norb", "How is it?"], [KENNY, "Warm."], ["Norb", "That's how it STARTS."]]][k % 3])
+			[[KENNY, "I didn't shave the neck, sir."], ["Norb", "How is it?"], [KENNY, "Warm."], ["Norb", "That's how it starts."]]][k % 3])
 		return
 	if not Sides.on(SIDE.id):
 		await g.talk([[KENNY, "Welcome to Spoon & Save, sir. I've got the door."], ["Norb", "...So YOU'RE Kenny."], [KENNY, "Is there anything you'd like to say about the store? Or the staff? Or anybody's face?"], ["Norb", "No?"], [KENNY, "Okay."]])
 		return
 	await g.talk([
-		[["Norb", "I'm here about the mustache."], [KENNY, "You NOTICED?"], ["Norb", "It's the first thing I saw."], [KENNY, "What did you think?"], ["Norb", "I think it's an outrage."], [KENNY, "..."], [KENNY, "Is it the sides?"], ["Norb", "It's ALL of it, Kenny."], [KENNY, "I'll work on it, sir."], ["Norb", "No. You leave it to me."]],
-		[["Norb", "When did you first see it?"], [KENNY, "About five weeks ago. In the bathroom mirror."], ["Norb", "They got into the BATHROOM?"], [KENNY, "Who did?"], ["Norb", "That's what I'm going to find out."]],
-		[["Norb", "Has anybody said anything to you about it?"], [KENNY, "No, sir. They look at it, and then they buy something."], ["Norb", "They're SCARED."], [KENNY, "Of my face?"], ["Norb", "Of what's been DONE to it."]]][k % 3])
+		[["Norb", "I'm here about the mustache."], [KENNY, "You noticed?"], ["Norb", "It's the first thing I saw."], [KENNY, "What did you think?"], ["Norb", "I think it's an outrage."], [KENNY, "..."], [KENNY, "Is it the sides?"], ["Norb", "It's ALL of it, Kenny."], [KENNY, "I'll work on it, sir."], ["Norb", "No. You leave it to me."]],
+		[["Norb", "When did you first see it?"], [KENNY, "About five weeks ago. In the bathroom mirror."], ["Norb", "They got into the bathroom?"], [KENNY, "Who did?"], ["Norb", "That's what I'm going to find out."]],
+		[["Norb", "Has anybody said anything to you about it?"], [KENNY, "No, sir. They look at it, and then they buy something."], ["Norb", "They're scared."], [KENNY, "Of my face?"], ["Norb", "Of what's been DONE to it."]]][k % 3])
 
 
 static func _samples(g: Game) -> void:
 	await g.talk(Fresh.of([
-		[[Crane.WHO, "You're still at it? I admire that. I finished before the cheese."], ["Norb", "You haven't talked to ANYBODY."], [Crane.WHO, "I talked to the lady with the tray. She has no motive at all."]],
+		[[Crane.WHO, "You're still at it? I admire that. I finished before the cheese."], ["Norb", "You haven't talked to anybody."], [Crane.WHO, "I talked to the lady with the tray. She has no motive at all."]],
 		[["Norb", "Who's your source?"], [Crane.WHO, "The sign."], ["Norb", "And who's your OTHER source?"], [Crane.WHO, "It's a two sided sign."]],
-		[[Crane.WHO, "I read your letters, you know. All ninety. The one about the pigeon was very moving."], ["Norb", "That was a WARNING."], [Crane.WHO, "I was warned."]]]))
+		[[Crane.WHO, "I read your letters, you know. All ninety. The one about the pigeon was very moving."], ["Norb", "That was a warning."], [Crane.WHO, "I was warned."]]]))
 
 
 # ================================================================ everybody's in the one room
@@ -231,30 +231,30 @@ static func _show(g: Game) -> void:
 		g.cam_back()
 		g.loose()
 		return
-	await g.talk([[Crane.WHO, "Then it wasn't the cashier."], [Crane.WHO, "I'll be honest with you. That's never happened to me before."], ["Norb", "It happens to me every DAY. You keep going."], ["Norb", "So. Somebody who's in here at ten to seven. Somebody who signs as the manager. Somebody who's got one more whisker than they had yesterday."]])
+	await g.talk([[Crane.WHO, "Then it wasn't the cashier."], [Crane.WHO, "I'll be honest with you. That's never happened to me before."], ["Norb", "It happens to me every day. You keep going."], ["Norb", "So. Somebody who's in here at ten to seven. Somebody who signs as the manager. Somebody who's got one more whisker than they had yesterday."]])
 	while true:
 		var i := await g.ask(["Kenny, turn to the LIGHT", "It drew ITSELF", "It was the horse out front"])
 		g.hush()
 		if i == 0: break
-		await g.talk([[], [["Norb", "It drew itself."], [Crane.WHO, "I've printed worse."], ["Norb", "...No. It had to sign for the pen."]], [["Norb", "The horse. He's been outside that door every night for YEARS."], ["Geneva", "He's bolted down, hon."], ["Norb", "...That's what I'd say, if I was covering for a horse."]]][i])
+		await g.talk([[], [["Norb", "It drew itself."], [Crane.WHO, "I've printed worse."], ["Norb", "...No. It had to sign for the pen."]], [["Norb", "The horse. He's been outside that door every night for years."], ["Geneva", "He's bolted down, hon."], ["Norb", "...That's what I'd say, if I was covering for a horse."]]][i])
 	var k: Person = p.folk[KENNY]
 	await g.walk(k, p.nearest_free(Vector3(c.x + 15.3, 0, c.y + 11.2)))
 	g.face(k, g.norb)
 	g.face(g.norb, k)
 	g.face(w, k)
-	await g.talk([["Norb", "Kenny. Turn to the LIGHT."]])
+	await g.talk([["Norb", "Kenny. Turn to the light."]])
 	k.turn(deg_to_rad(45))
 	g.cam(k.position + Vector3(0, 0.9, 0), 3.0)
 	await g.wait(1.0)
 	await g.talk([["Norb", "..."], ["Norb", "That isn't a shadow."], [KENNY, "It's coming in, right?"], ["Norb", "YOU did it. You've been drawing on YOURSELF."], [KENNY, "It says on the back. \"PICTURE MUST RESEMBLE MANAGER.\" The machine only knows the old me. So I fix it, every morning."],
-		["Geneva", "I thought it was chocolate milk, hon."], [KENNY, "For five WEEKS?"], ["Geneva", "I thought, that boy loves his milk."]])
+		["Geneva", "I thought it was chocolate milk, hon."], [KENNY, "For five weeks?"], ["Geneva", "I thought, that boy loves his milk."]])
 	g.cam(Vector3(c.x + 15.4, 0.6, c.y + 12.2), 6.0)
 	await g.talk([[KENNY, "So everybody saw it. And nobody said anything."], ["Norb", "We were being NICE, Kenny."], [KENNY, "Oh."], [KENNY, "It feels a lot like the other thing."], ["Norb", "..."], [Crane.WHO, "It's a fine mustache. I should have led with that."], [KENNY, "Yours goes all the way around, sir. How did you DO it?"], ["Norb", "Get your pen, Kenny."]])
 	await g.wait(0.7)
 	await g.talk([["Norb", "Never shave the neck."], [KENNY, "\"Never... shave... the neck.\""], ["Geneva", "Oh, hon. No."]])
 	g.cam_back()
 	g.loose()
-	Crane.finish(g, SIDE.id, 14, "From the Post, by way of Merritt Crane. \"For the assist.\" The ASSIST?")
+	Crane.finish(g, SIDE.id, 14, "From the Post, by way of Merritt Crane. \"For the assist.\" The assist?")
 	people(p)
 
 
@@ -268,7 +268,7 @@ class Whiskers extends Turns.Desk:
 	var held := false
 	var done := 0.0
 
-	func begin() -> void: said = "Which one's first? Look at the LIP."
+	func begin() -> void: said = "Which one's first? Look at the lip."
 	func matters() -> int: return 0
 	func rolls() -> Array: return []
 

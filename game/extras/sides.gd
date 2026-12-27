@@ -31,11 +31,11 @@ const FACTS := ["A good deed's the only crime with no motive. So I look into ALL
 ## What people say in passing once it's over, each of them once. Only for who's in Life.PASSING.
 const ECHO := {
 	"sd_pair": {"One Peterson": "We nearly entered. We couldn't agree on a leg.", "Lady With A Leash": "I've been tied to somebody for nine years, dear. He's a terrier.", "Paperboy": "COAT WINS DERBY! Read all about it!"},
-	"sd_nightlog": {"One Peterson": "She's asked if we can do Fridays.", "Paperboy": "She's given me a PENCIL. She says I'm up early anyway.", "Man With A Ladder": "I'm in it. \"Up.\" And then, \"Still up.\""},
+	"sd_nightlog": {"One Peterson": "She's asked if we can do Fridays.", "Paperboy": "She's given me a pencil. She says I'm up early anyway.", "Man With A Ladder": "I'm in it. \"Up.\" And then, \"Still up.\""},
 	"sd_tomorrow": {"One Peterson": "I read that I'd be out walking. So I went out walking.", "Paperboy": "I've got two weeks of papers, and they're all WRONG now!", "Man With A Ladder": "It said I'd be up this by noon. I thought, \"Well, I'd better.\""},
 	"sd_bells": {"One Peterson": "Somebody knocked at ours. I thought, \"Who died?\"", "Paperboy": "I KNOCK now! My hand hurts!", "Man With A Ladder": "I've got one of those bells. Nobody's ever rung it. I found out it was off."},
 	"sd_last": {"Jogging Man": "Had the last BANANA! Didn't even slow DOWN!", "Paperboy": "Man takes last cookie! Nobody HURT!", "Lady With A Leash": "I took the last biscuit, dear. Duchess won't look at me."},
-	"sd_manager": {"Man With A Ladder": "I told Kenny I liked it. He held the door for me for ten minutes. I was already IN.", "Lady With A Leash": "I thought it was gravy, dear. Duchess knew."},
+	"sd_manager": {"Man With A Ladder": "I told Kenny I liked it. He held the door for me for ten minutes. I was already in.", "Lady With A Leash": "I thought it was gravy, dear. Duchess knew."},
 	"sd_dish": {"Man With A Ladder": "The dish came to us Monday. I put a meatloaf in it. My first.", "Lady With A Leash": "We had the dish last week, dear. Duchess had the corner piece.", "Jogging Man": "Had seconds! Out of the dish! Running it OFF!"},
 	"sd_ducks": {"Some Kid": "I asked my teacher about the ducks. She had to sit down.", "Paperboy": "Six ducks! Page four! Count 'em YOURSELF!"},
 	"sd_echo": {"Some Kid": "I shouted a bad word on Butter Street. It said, \"LANGUAGE!\"", "One Peterson": "I shouted at that echo, and HE answered. It was him. He'd been standing behind the sign."},

@@ -20,19 +20,19 @@ const ENOUGH := 28 # cases closed
 const FOUR := {
 	"cop": {"who": "Sheriff Buckley", "hint": "\"SHERIFF SPILLS COFFEE.\" His office is on Maple Street, by the town square.", "line": "SHERIFF SPILLS COFFEE",
 		"found": "\"SHERIFF SPILLS COFFEE.\" He did. It was because I told him not to. Some lady had already asked him about his shirts.",
-		"talk": [["Norb", "PUT THE COFFEE DOWN!"], [null, "thud"], ["Sheriff Buckley", "GAH! Norbert!"], ["Norb", "..."], ["Norb", "It said you'd spill it."], ["Sheriff Buckley", "Well, I have NOW."], ["Norb", "I was trying to STOP it!"], ["Sheriff Buckley", "I spill it every morning, son. I keep a second shirt in the drawer."],
+		"talk": [["Norb", "PUT THE COFFEE DOWN!"], [null, "thud"], ["Sheriff Buckley", "GAH! Norbert!"], ["Norb", "..."], ["Norb", "It said you'd spill it."], ["Sheriff Buckley", "Well, I have now."], ["Norb", "I was trying to STOP it!"], ["Sheriff Buckley", "I spill it every morning, son. I keep a second shirt in the drawer."],
 			["Sheriff Buckley", "You're the second one to take an interest. There was a lady in here who wanted to know which drawer."]]},
 	"ida": {"who": "Mrs. Hendershot", "hint": "\"SUSPICIOUS MAN LOGGED AGAIN.\" That's Mrs. Hendershot's log. She's right next door to us, on Maple Street.", "line": "SUSPICIOUS MAN LOGGED AGAIN",
 		"found": "\"SUSPICIOUS MAN LOGGED AGAIN.\" I stood there NORMALLY, and it took up a page. She'd lent two weeks of her log to a young woman, who fixed the commas.",
 		"talk": [["Norb", "Hello, Mrs. Hendershot. I'm just standing here. Normally."], ["Mrs. Hendershot", "\"Says he's standing normally.\""], ["Norb", "DON'T write that down!"], ["Mrs. Hendershot", "\"Doesn't want it written down.\""], ["Norb", "I'm LEAVING!"], ["Mrs. Hendershot", "\"Leaves.\" That's a full page, dear. You're very good value."],
 			["Norb", "It KNEW you'd do that."], ["Mrs. Hendershot", "I do it every day, dear. I lent two weeks of it to a nice young woman. She brought it back with the commas fixed."]]},
 	"dot": {"who": "Dot", "hint": "\"MAN SWEARS OFF TENDERS. LASTS NINE MINUTES.\" We'll SEE about that. The Gulp 'n' Go, on Gravy Boulevard.", "line": "MAN SWEARS OFF TENDERS. LASTS NINE MINUTES.",
-		"found": "\"MAN SWEARS OFF TENDERS. LASTS NINE MINUTES.\" It was nine SECONDS. Dot says the lady must've rounded up.",
-		"talk": [["Norb", "I'm off tenders."], ["Dot", "Okay."], ["Norb", "For GOOD."], ["Dot", "Okay."], ["Norb", "..."], ["Norb", "What's that smell?"], ["Dot", "Fresh ones."], [null, "munch"], ["Norb", "Mmf. How long wash that?"], ["Dot", "Nine seconds."], ["Norb", "It said nine MINUTES!"], ["Dot", "She rounded up."], ["Norb", "WHO did?"], ["Dot", "Some lady. Asked what you get."]]},
-	"kiran": {"who": "Kiran", "hint": "\"CIRCUIT BARN OPENS LATE.\" If I can get Kiran there on time, the whole thing falls APART. It's Kiran's shop, east of the town square.", "line": "CIRCUIT BARN OPENS LATE",
-		"found": "\"CIRCUIT BARN OPENS LATE.\" It didn't. Kiran bought an alarm clock. So it can be WRONG. And if it can be wrong, somebody wrote it.",
-		"talk": [["Norb", "Kiran! You've got to open on TIME!"], ["Kiran", "I did, man."], ["Norb", "..."], ["Norb", "You're LATE. It's in the PAPER."], ["Kiran", "Yeah, this lady asked me when I open. I said, \"Late.\" And she just wrote it down, dude. She didn't even look up."], ["Norb", "And?"], ["Kiran", "And it kind of hurt. So I bought an alarm clock."],
-			["Norb", "You CHANGED it. It was PRINTED, and you changed it."], ["Kiran", "It's really loud, man. I hate it."]]}}
+		"found": "\"MAN SWEARS OFF TENDERS. LASTS NINE MINUTES.\" It was nine seconds. Dot says the lady must've rounded up.",
+		"talk": [["Norb", "I'm off tenders."], ["Dot", "Okay."], ["Norb", "For good."], ["Dot", "Okay."], ["Norb", "..."], ["Norb", "What's that smell?"], ["Dot", "Fresh ones."], [null, "munch"], ["Norb", "Mmf. How long wash that?"], ["Dot", "Nine seconds."], ["Norb", "It said nine MINUTES!"], ["Dot", "She rounded up."], ["Norb", "WHO did?"], ["Dot", "Some lady. Asked what you get."]]},
+	"kiran": {"who": "Kiran", "hint": "\"CIRCUIT BARN OPENS LATE.\" If I can get Kiran there on time, the whole thing falls apart. It's Kiran's shop, east of the town square.", "line": "CIRCUIT BARN OPENS LATE",
+		"found": "\"CIRCUIT BARN OPENS LATE.\" It didn't. Kiran bought an alarm clock. So it can be wrong. And if it can be wrong, somebody wrote it.",
+		"talk": [["Norb", "Kiran! You've got to open on TIME!"], ["Kiran", "I did, man."], ["Norb", "..."], ["Norb", "You're late. It's in the paper."], ["Kiran", "Yeah, this lady asked me when I open. I said, \"Late.\" And she just wrote it down, dude. She didn't even look up."], ["Norb", "And?"], ["Kiran", "And it kind of hurt. So I bought an alarm clock."],
+			["Norb", "You CHANGED it. It was printed, and you changed it."], ["Kiran", "It's really loud, man. I hate it."]]}}
 
 
 static func sub() -> Dictionary: return Sides.sub(SIDE.id)
@@ -48,7 +48,7 @@ static func can(p: Place) -> bool:
 
 
 static func note() -> Dictionary:
-	if has("made"): return {"hint": "She's at the bus station, on Custard Street, next to Golden Hours. I've got to get there before her bus does. I've got it in WRITING.", "at": "@" + HERE}
+	if has("made"): return {"hint": "She's at the bus station, on Custard Street, next to Golden Hours. I've got to get there before her bus does. I've got it in writing.", "at": "@" + HERE}
 	if many() == 4: return {"hint": "A lady who asks questions, and fixes commas. And nobody's been following me all day. I need to read the REST of that bundle. It's by the newspaper box, on Maple Street.", "at": "sd_to_bundle"}
 	var l := FOUR.keys().filter(func(k: String) -> bool: return not has(k))
 	var more: String = "" if l.size() == 1 else " And there's %d more after that." % (l.size() - 1)
@@ -60,7 +60,7 @@ static func got() -> Array:
 	for k: String in FOUR: if has(k): l.append(FOUR[k].found)
 	if has("read"): l.append("There's fourteen of them. They all say \"Solved by N. Plunkett.\" And the last one says she's going to Toledo.")
 	if has("made"): l.append("One front page, by N. Plunkett. It hasn't happened yet.")
-	if over(): l.append("She missed the bus. It was in the PAPER.")
+	if over(): l.append("She missed the bus. It was in the paper.")
 	return l
 
 
@@ -94,14 +94,14 @@ static func use(s: Story, id: String) -> bool:
 		"sd_to_bundle":
 			if Sides.at(SIDE.id) == Sides.WAITING: await _bundle(g)
 			elif many() == 4 and not has("made"): await _rest(g)
-			elif has("made"): g.bark("I've read them all. I liked MINE.")
+			elif has("made"): g.bark("I've read them all. I liked mine.")
 			else: g.bark("\"MAN READS IT AGAIN. NOTHING'S CHANGED.\" ...I'm not reading that.")
 		"@" + HERE: await _station(g)
 		"@" + AFTER:
 			var k := int(sub().get("k", 0))
 			sub()["k"] = k + 1
 			await g.talk([[["Norb", "What's tomorrow?"], [Crane.WHO, "I don't know. I thought I'd wait and see. It's horrible."]],
-				[[Crane.WHO, "Your page is up on the wall at the Post, Mr. Plunkett."], ["Norb", "In a FRAME?"], [Crane.WHO, "In the corrections."]],
+				[[Crane.WHO, "Your page is up on the wall at the Post, Mr. Plunkett."], ["Norb", "In a frame?"], [Crane.WHO, "In the corrections."]],
 				[["Norb", "How's your two weeks off?"], [Crane.WHO, "A man on Butter Street has lost a rake. I give it an hour."], ["Norb", "It's behind the shed."], [Crane.WHO, "Don't TELL me."]]][k % 3])
 		_: return false
 	return true
@@ -115,7 +115,7 @@ static func first(s: Story, id: String) -> bool:
 		g.lock()
 		await Crane.scene(g, FOUR[k].talk)
 		sub()[k] = true
-		if k == "kiran": await g.talk([["Norb", "Then it can be WRONG. And if it can be wrong, somebody WROTE it."]])
+		if k == "kiran": await g.talk([["Norb", "Then it can be wrong. And if it can be wrong, somebody WROTE it."]])
 		if many() == 4: await g.talk([["Norb", "Some lady. She asks what everybody ALWAYS does. She can't leave a comma alone."], ["Norb", "And I've been walking around all day, and there's been nobody behind me."], ["Norb", "That's not the future. That's MERRITT CRANE."]])
 		g.loose()
 		Sides.found(g, SIDE.id, FOUR[k].found)
@@ -131,17 +131,17 @@ static func _bundle(g: Game) -> void:
 	await g.talk([["Norb", "\"DO NOT OPEN TILL TOMORROW.\" So it's got something to hide."]])
 	Sound.play("paper")
 	g.norb.act = "read"
-	await g.talk([["Norb", "\"MAN OPENS BUNDLE. Was told not to.\""], ["Norb", "..."], ["Norb", "That's ME. That's NOW."]])
+	await g.talk([["Norb", "\"MAN OPENS BUNDLE. Was told not to.\""], ["Norb", "..."], ["Norb", "That's me. That's now."]])
 	g.norb.turn(g.norb.rotation.y + 1.9)
 	await g.wait(0.6)
 	await g.talk([["Norb", "\"He looks over his shoulder.\""]])
 	g.norb.turn(g.norb.rotation.y - 3.4)
 	await g.wait(0.6)
-	await g.talk([["Norb", "HA! I looked over the OTHER one!"], ["Norb", "\"Both of them.\""]])
+	await g.talk([["Norb", "HA! I looked over the other one!"], ["Norb", "\"Both of them.\""]])
 	g.norb.turn(0.0)
 	await g.talk([["Norb", "It's TOMORROW'S paper. So it's got today in it. And today hasn't happened yet."],
 		["Norb", "\"SHERIFF SPILLS COFFEE.\" \"SUSPICIOUS MAN LOGGED AGAIN.\" \"MAN SWEARS OFF TENDERS. LASTS NINE MINUTES.\" \"CIRCUIT BARN OPENS LATE.\""],
-		["Norb", "And somebody's gone over it with a pencil, and fixed a comma. The future's got a very good EDITOR."], ["Norb", "If I can stop just ONE of these, it can't be true. I'll tell them all. I'll RUN."]])
+		["Norb", "And somebody's gone over it with a pencil, and fixed a comma. The future's got a very good editor."], ["Norb", "If I can stop just ONE of these, it can't be true. I'll tell them all. I'll run."]])
 	g.norb.act = ""
 	g.cam_back()
 	g.loose()
@@ -158,7 +158,7 @@ static func _rest(g: Game) -> void:
 		await g.talk([["Norb", "There's one for every day. There's FOURTEEN of them."], ["Norb", "\"RAKE FOUND BEHIND SHED. Solved by N. Plunkett.\" I haven't even heard about a rake."],
 			["Norb", "\"BOWLING SHOES RETURNED. Man forgot he had them on. Solved by N. Plunkett.\""], ["Norb", "..."], ["Norb", "They ARE comfortable."],
 			["Norb", "They all say it was me. All of them. She's put MY name on every one."], ["Norb", "And this is the last one. \"The writer of this column has a new desk, in Toledo. They say it's very nice there. The town will hardly notice.\""],
-			["Norb", "..."], ["Norb", "She can't GO. Who's going to get it WRONG?"], ["Norb", "She thinks she's the only one who knows what's going to happen. I need a pencil."]])
+			["Norb", "..."], ["Norb", "She can't go. Who's going to get it wrong?"], ["Norb", "She thinks she's the only one who knows what's going to happen. I need a pencil."]])
 		g.norb.act = ""
 		g.cam_back()
 		sub()["read"] = true
@@ -166,7 +166,7 @@ static func _rest(g: Game) -> void:
 		g.loose()
 		return
 	sub()["made"] = true
-	await g.talk([["Norb", "That's tomorrow done. Now it's only got to HAPPEN."]])
+	await g.talk([["Norb", "That's tomorrow done. Now it's only got to happen."]])
 	g.loose()
 	people(g.place)
 	G.save()
@@ -180,15 +180,15 @@ static func _station(g: Game) -> void:
 	g.face(g.norb, c)
 	g.face(c, g.norb)
 	g.cam((g.norb.position + c.position) / 2.0 + Vector3(0, 0.6, 0), 6.0)
-	await g.talk([[Crane.WHO, "Mr. Plunkett. You opened the bundle."], ["Norb", "It SAID I would."], [Crane.WHO, "I've written the next two weeks. Nobody'll know I've gone."], ["Norb", "There was nobody behind me. I noticed right AWAY."], [Crane.WHO, "..."],
-		["Norb", "They all say it was me who solved it."], [Crane.WHO, "It will be. I only ever get there FIRST."], ["Norb", "I've brought you tomorrow's paper."]])
+	await g.talk([[Crane.WHO, "Mr. Plunkett. You opened the bundle."], ["Norb", "It SAID I would."], [Crane.WHO, "I've written the next two weeks. Nobody'll know I've gone."], ["Norb", "There was nobody behind me. I noticed right away."], [Crane.WHO, "..."],
+		["Norb", "They all say it was me who solved it."], [Crane.WHO, "It will be. I only ever get there first."], ["Norb", "I've brought you tomorrow's paper."]])
 	Sound.play("paper")
 	c.act = "read"
-	await g.talk([[Crane.WHO, "\"COLUMMNIST MISSES BUS.\" There's two M's in it."], ["Norb", "Read ON."], [Crane.WHO, "\"She found a mistake on the board.\" I haven't looked at the board."]])
+	await g.talk([[Crane.WHO, "\"COLUMMNIST MISSES BUS.\" There's two M's in it."], ["Norb", "Read on."], [Crane.WHO, "\"She found a mistake on the board.\" I haven't looked at the board."]])
 	c.act = ""
 	c.turn(PI)
 	await g.wait(0.9)
-	await g.talk([[Crane.WHO, "\"ROUTE 9. LEAVES FROM: NOT HERE.\" Not HERE? Who wrote that? Not here, WHERE?"], ["Norb", "Gravy Boulevard. Everybody knows that who LIVES here."]])
+	await g.talk([[Crane.WHO, "\"ROUTE 9. LEAVES FROM: NOT HERE.\" Not HERE? Who wrote that? Not here, where?"], ["Norb", "Gravy Boulevard. Everybody knows that who LIVES here."]])
 	Sound.play("honk", -14.0, 0.6)
 	await g.wait(1.3)
 	g.face(c, g.norb)
@@ -198,7 +198,7 @@ static func _station(g: Game) -> void:
 	await g.talk([[Crane.WHO, "There's another bus tomorrow."], ["Norb", "It isn't in there."], [Crane.WHO, "It says here that I say, \"Toledo will keep.\""], ["Norb", "And do you?"], [Crane.WHO, "I'd never put it like that."], ["Norb", "How WOULD you put it?"]])
 	c.act = ""
 	await g.wait(1.2)
-	await g.talk([[Crane.WHO, "..."], [Crane.WHO, "Toledo will keep."], ["Norb", "Line FOUR."]])
+	await g.talk([[Crane.WHO, "..."], [Crane.WHO, "Toledo will keep."], ["Norb", "Line four."]])
 	await g.wait(0.6)
 	for id: String in ["sd_to_case", "sd_to_board"]: p.remove(id)
 	p.drop(HERE)
@@ -213,16 +213,16 @@ static func _station(g: Game) -> void:
 class Tomorrow extends Turns.Desk:
 	## A front page with four holes in it, and what he knows about her down the side. Up and down goes from one to the next, left and right tries another word.
 	const HOLES := [
-		["COLUMMNIST %s BUS", ["CATCHES", "MISSES", "MARRIES"], 1, "She's at the station. The Number 9 doesn't GO from the station. It goes from the stop on Gravy Boulevard.", ["Then I've gone to all this trouble for NOTHING.", "She's only just met it."]],
-		["At the station, she found %s, and she couldn't leave it alone.", ["a suspect", "a sandwich", "a mistake on the board"], 2, "She fixed a comma in her own bundle. She fixed Mrs. Hendershot's LOG. She can't help it.", ["At a bus station? They're all suspects. She'd never get done.", "She'd leave it. There'd be only one."]],
-		["A man gave her a newspaper. She %s.", ["argued with it", "thanked him", "swallowed it"], 0, "I've been right in front of her three times now. She's never ONCE said so.", ["That's not HER. That's somebody else.", "It'd have to be a pretty small paper."]],
-		["Asked if she was going, she said, \"%s\"", ["Yes.", "Who are you?", "Toledo will keep."], 2, "\"They say it's very nice there.\" THEY say. SHE never said it.", ["No. That's what I'm trying to STOP.", "She knows who I am. I'm in all fourteen."]]]
+		["COLUMMNIST %s BUS", ["CATCHES", "MISSES", "MARRIES"], 1, "She's at the station. The Number 9 doesn't GO from the station. It goes from the stop on Gravy Boulevard.", ["Then I've gone to all this trouble for nothing.", "She's only just met it."]],
+		["At the station, she found %s, and she couldn't leave it alone.", ["a suspect", "a sandwich", "a mistake on the board"], 2, "She fixed a comma in her own bundle. She fixed Mrs. Hendershot's log. She can't help it.", ["At a bus station? They're all suspects. She'd never get done.", "She'd leave it. There'd be only one."]],
+		["A man gave her a newspaper. She %s.", ["argued with it", "thanked him", "swallowed it"], 0, "I've been RIGHT, in front of her, three times now. She's never once said so.", ["That's not her. That's somebody else.", "It'd have to be a pretty small paper."]],
+		["Asked if she was going, she said, \"%s\"", ["Yes.", "Who are you?", "Toledo will keep."], 2, "\"They say it's very nice there.\" THEY say. She never said it.", ["No. That's what I'm trying to stop.", "She knows who I am. I'm in all fourteen."]]]
 	var at_ := 0
 	var pick := [0, 0, 0, 0]
 	var set_ := [false, false, false, false]
 	var done := -1.0
 
-	func begin() -> void: said = "It hasn't happened yet. So I've got to get it RIGHT."
+	func begin() -> void: said = "It hasn't happened yet. So I've got to get it right."
 	func matters() -> int: return 1
 	func teach() -> Array: return ["There are four words missing from tomorrow's paper.", "The note on the right says what he knows about her. Pick the word that fits.", "Left and right tries another one. Press to print it."]
 
@@ -239,7 +239,7 @@ class Tomorrow extends Turns.Desk:
 			say(h[4][pick[at_] if pick[at_] < h[2] else pick[at_] - 1], false)
 			return
 		set_[at_] = true
-		say(["It's not magic. It's BUSES.", "She'll have her pencil out before she's put her case down.", "She'll say she isn't. That's how you'll know.", "I can hear her saying it."][at_])
+		say(["It's not magic. It's buses.", "She'll have her pencil out before she's put her case down.", "She'll say she isn't. That's how you'll know.", "I can hear her saying it."][at_])
 		Sound.play("stamp")
 		if false in set_: at_ = _next(1)
 		else:
