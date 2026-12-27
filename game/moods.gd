@@ -56,6 +56,7 @@ static func small(id: String, between := " ") -> String:
 		var left := maxi(1, ceili((float(Snacks.box().get("until", 0.0)) - G.seconds) / 60.0))
 		var q := Snacks.find(str(Snacks.box().get("on", "")))
 		return "%s. Side effect: %s. %d min left." % [Snacks.POWERS[q[6]], Snacks.SIDES[q[7]], left]
+	if id.begins_with("his_"): return Standing.WHERE[id.substr(4)] if id != "his_cred" or Standing.next() == "" else "Raises his rank. " + Standing.next()
 	return between.join(PackedStringArray(WHAT[id])).strip_edges()
 
 
@@ -105,6 +106,8 @@ class Page extends Mini:
 		var have := l.map(func(m: Array) -> String: return "fizz" if m[0] == "dry" else m[0])
 		for q: Array in Moods.DAILY:
 			if q[0] not in have: l.append(q + [true])
+		for k: String in Standing.WHERE: # and what he's collecting
+			if Standing.has(k) > 0: l.append(["his_" + k, Standing.called(k), {"points": "e0a820", "cred": "ffd05a", "cash": "9ad07a"}[k], {"points": "*", "cred": "C", "cash": "$"}[k]])
 
 	func auto() -> void:
 		pass

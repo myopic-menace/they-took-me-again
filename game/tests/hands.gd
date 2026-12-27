@@ -458,9 +458,11 @@ func standing() -> void:
 		Kit.grow_text(large)
 		for c: Dictionary in Cases.LIST:
 			if not c.has("q"): continue
-			var m := Standing.Card.new({"c": c, "first": true, "points": 4, "cred": 17, "level": 10, "keep": true, "paper": true, "rank": 5, "loose": "LOOSE END. THAT'S 12, UP ON THE BOARD", "cash": 42, "from": Purse.FROM[1]})
+			var m := Standing.Card.new({"c": c, "first": true, "points": 4, "cred": 17, "level": 10, "keep": true, "paper": true, "rank": 5, "loose": "LOOSE END. THAT'S 12, UP ON THE BOARD", "cash": 42, "from": Purse.FROM[1], "why": true})
 			g.ui.over.add_child(m)
-			if m.tall > 800.0: check(false, "%s fits on its card (%d)" % [c.id, m.tall])
+			var k: float = m._fits_at(m.page) # it's always all on the screen, so what matters is that the writing's big enough to read
+			if k * m.px * Kit.large < 15.0 or k * 22.0 * Kit.large < 13.0: check(false, "%s can be read on its card (%.2f, %d)" % [c.id, k, m.px])
+			if maxf(m._left(not m.across), 100.0 + m.rows.size() * m.row + 102.0 + (m._note() + 40.0 if m.across else 0.0)) > m.page + 1.0: check(false, "%s fits in its folder" % c.id)
 			m.free()
 	Settings.large = false
 	Kit.grow_text(false)
@@ -489,6 +491,31 @@ func standing() -> void:
 	G.cred = was
 	G.owned = owned
 	G.extra.erase("standing")
+
+
+## Somebody who's had points and all the rest for hours is told what each one's for, once.
+func explained() -> void:
+	var had := [G.points, G.cred, G.extra.get("standing", {}).duplicate(true), G.extra.get("purse", {}).duplicate(true)]
+	G.points = 5
+	G.cred = 9
+	Extras.box("purse")["cash"] = 12
+	G.extra["standing"] = {"rank": 0, "told": {}}
+	Pace._card = -INF # the chapter's card is long gone
+	for i in 1200:
+		if not g.tied(): break
+		await frames(1)
+	for n in [1, 2, 3, 3]:
+		Standing._calm = 10.0
+		G.extra.standing["next"] = 0.0
+		for c: Node in g.ui.toasts.get_children(): c.free()
+		Standing._explain(g, 0.1)
+		if Standing.told().size() != n: check(false, "told about %d of 3 (%s): %s" % [Standing.told().size(), n, [g.tied(), Pace.hush(g.story), G.special, g.ui.toasts.get_child_count()]])
+	check(Standing.told().size() == 3, "points, credibility and money each say what they're for")
+	for c: Node in g.ui.toasts.get_children(): c.free()
+	G.points = had[0]
+	G.cred = had[1]
+	G.extra["standing"] = had[2]
+	G.extra["purse"] = had[3]
 
 
 ## Every case is worth something, and an old save's paid for the ones it closed before they were, once.
@@ -944,6 +971,7 @@ func moods() -> void:
 	await frames(40)
 	check(not small.visible, "and then it's only the name")
 	stick(Vector2.ZERO)
+	await explained()
 	G.sun = 0.0
 	G.looks["pants"] = "" # he has somebody else's on, that morning
 	var plain := [Moods.running(), Traits.bores(), Traits.people(), Traits.noticed(), Traits.pace(true, false)]
@@ -1340,6 +1368,7 @@ func helped(run: Callable) -> void:
 	page().end(1.0)
 	await frames(100)
 	for late: Mini in [Mini2.Mow.new({}), ConGames.Tote.new({}), ConGames.Aisle.new({}), CandleGames.Hide.new({}), Trouble.Fuses.new({})]: # the ones worked out when they begin
+		if not late.teach().is_empty(): G.flags[Mini.How.key(late.teach())] = true # he's read how it's played
 		run.call(late)
 		await frames(60)
 		var had: Variant = late.get("left")
@@ -1700,10 +1729,11 @@ func holding() -> void:
 ## What counts is what he was told to try: any of the gnomes, and the pond from any side of it.
 func photos() -> void:
 	await jump("photos")
-	var there := func(at: Vector3) -> void:
+	var there := func(at: Vector3, with := "") -> void:
 		g.norb.position = g.place.nearest_free(at)
 		await frames(4)
-		g.photo()
+		if with == "": g.photo()
+		else: g.use(with)
 		await frames(6)
 		await read_on()
 		for i in 600: # and he takes it again, properly
@@ -1716,6 +1746,12 @@ func photos() -> void:
 	await there.call(Vector3(39.0, 0, 51.5))
 	check("duckpond" in G.photos, "the pond counts from the far side")
 	check("mailbox" in g.story.still_odd() and "pond" not in g.story.still_odd(), "a wrong one says what's left to try")
+	check(Aim.wanted(g.story).map(func(q: Array) -> String: return q[0]) == ["stevebox"], "only what's left has a camera over it")
+	g.norb.position = g.place.nearest_free(g.place.things.stevebox.at)
+	await frames(10)
+	check(g.aim == "stevebox" and Controls.key("photo") in g.ui.prompt_label.text, "the camera button's on it, close up: %s" % g.ui.prompt_label.text)
+	await there.call(g.place.things.stevebox.at, "stevebox")
+	check("stevebox" in G.photos, "and the other button takes it, too: %s" % [G.photos])
 
 
 ## The bars are bars. A game that was saved in there, from before they were, comes back outside them.

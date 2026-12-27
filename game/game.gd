@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs the game: moves Norb, finds what he can use, keeps the guards honest, and gives the story its verbs.
 
-const VERSION := "0.76.4"
+const VERSION := "0.76.5"
 const ZOOM := {"court": 11.5, "ohioland": 12.5, "museum": 12.5, "quest": 13.0, "airport": 13.0, "sim": 12.5, "noir": 10.5, "lint": 12.0, "plant": 12.5, "basement": 10.0, "noelbase": 10.0, "pudding": 13.0, "farm": 14.0, "home": 14.5, "moon": 13.5, "mall": 13.0, "hill": 14.0, "con": 13.0, "lake": 14.0, "fair": 14.0, "lanes89": 13.0, "dream": 11.5, "school": 12.5, "noel": 12.5, "noelroof": 13.0, "under": 12.0, "ship": 12.0, "audit": 14.0}
 static var me: Game
 
@@ -23,6 +23,7 @@ var hold := false # something is watching: the robot should stand still
 var _aims: Array = [] # what the arrows point at: when two things are close together, it's this one
 var game_on: Mini # the small game he's playing, if there is one
 var near := "" # the thing in reach
+var aim := "" # what a mission wants a photograph of, if he could take it from here
 var route := PackedVector3Array()
 var route_use := ""
 var guards: Array[Dictionary] = []
@@ -451,7 +452,7 @@ func pause(why := "") -> void:
 		_shut()
 		back.call()
 		lead(way)}))), 0, "Three things to do."])
-	if G.hero == "Norb": rows.insert(rows.size() - 1, ["How he's doing", func() -> void: ui.over.add_child(_awake(Moods.Page.new({"back": _shut}))), 0, "What the squares in the corner mean."])
+	if G.hero == "Norb": rows.insert(rows.size() - 1, ["How he's doing", func() -> void: ui.over.add_child(_awake(Moods.Page.new({"back": _shut}))), 0, "The squares in the corner, and what points and credibility do."])
 	if Recall.open(self): rows.insert(2, ["Where was I?", func() -> void: ui.over.add_child(_awake(Recall.Page.new({"back": _shut}))), 0, "The story so far."])
 	if game_on and not game_on.ended and not is_page(game_on):
 		var m_ := game_on
@@ -474,7 +475,7 @@ func pause(why := "") -> void:
 	rows.append(["Quit", func() -> void:
 		if held or G.save(true): leave()
 		else: _not_kept(leave), 0, "" if not held else "It picks up from just before this."])
-	var m := Mini.Menu.new({"head": "TAKING A BREATHER", "sub": why if why else ("$%d, and %d Good Boy Point%s." % [Purse.cash(), G.points, "" if G.points == 1 else "s"] if G.did("files") else "The game saves by itself.") if not held else "", "back": back, "rows": rows})
+	var m := Mini.Menu.new({"head": "TAKING A BREATHER", "sub": why if why else ("$%d, and %d Good Boy Point%s." % [Purse.cash(), G.points, "" if G.points == 1 else "s"] if G.did("files") or G.points > 0 else "The game saves by itself.") if not held else "", "back": back, "rows": rows})
 	m.process_mode = Node.PROCESS_MODE_ALWAYS
 	ui.over.add_child(m)
 
@@ -1402,8 +1403,7 @@ func _guards(dt: float) -> void:
 		worst = maxf(worst, q.saw)
 		_draw_cone(q, reach)
 	alarm = worst
-	ui.caught.visible = worst > 0.02
-	ui.caught.value = worst
+	ui.show_caught(worst)
 	if worst >= 1.0 and not tied() and not robot:
 		for q in guards:
 			q.saw = 0.0
@@ -1830,6 +1830,7 @@ func _reach(dt := 0.0) -> void:
 			use(near)
 			return
 	else: _pressed = 0.0
+	aim = Aim.near(self) if locker == "" and not tied() and not Bike.on else ""
 	var n: Node3D = place.things[near].node if near != "" else null
 	if n != _glow_on:
 		if _glow_on and is_instance_valid(_glow_on):
@@ -1848,10 +1849,19 @@ func _reach(dt := 0.0) -> void:
 			_verb_of = near
 			_verb_for = 12
 			_verb = story.verb(near)
-		ui.prompt_label.text = "%s  %s" % [Controls.key("use"), _verb]
+		if aim == "": ui.prompt_label.text = "%s  %s" % [Controls.key("use"), _verb]
+		else: ui.prompt_label.text = Aim.words() if _aimed_at(near) else "%s  %s     %s" % [Controls.key("use"), _verb, Aim.words()]
 		_prompt_at(place.things[near].at + Vector3(0, 2.05 if near.begins_with("@") else _top_of(place.things[near]), 0))
+	elif aim != "":
+		ui.prompt.visible = ui.over.get_child_count() == 0
+		ui.prompt_label.text = Aim.words()
+		_prompt_at(place.things[aim].at + Vector3(0, _top_of(place.things[aim]), 0))
 	else:
 		ui.prompt.visible = false
+
+
+## Any of the gnomes is the gnomes.
+func _aimed_at(id: String) -> bool: return aim != "" and (id == aim or aim == "gnome0" and id.begins_with("gnome"))
 
 
 ## How high to hang the prompt over a thing, so that it doesn't cover what it's about.
@@ -1917,7 +1927,7 @@ func _moods(dt: float) -> void:
 	var out := place.sky and not place.snow and place.key == "pudding" and place.inside < 0 and hour > 8 and hour < 18.5 and weather.amount < 0.3
 	if weather.soaked(): _damp = minf(1.0, _damp + dt / 25.0)
 	else: _damp = maxf(0.0, _damp - dt / 40.0)
-	G.sun = clampf(G.sun + (dt / (75.0 if Traits.has("pale") else 150.0) if out else -dt / 60.0), 0.0, 1.0)
+	G.sun = clampf(G.sun + (dt / (75.0 if Traits.has("pale") else 150.0) / Gear.sun() if out else -dt / 60.0), 0.0, 1.0)
 	G.nerve = clampf(G.nerve + (dt / 200.0 if place.key in ["basement", "zib"] else -dt / 2600.0 * Traits.people()), 0.0, 1.0)
 	if _mood_t > 0.0:
 		return
@@ -2006,6 +2016,10 @@ func _click(at: Vector2) -> void:
 
 
 func photo() -> void:
+	if story.now.get("id", "") == "ge_film":
+		Sound.play("camera")
+		bark(Fresh.of(["It made the noise. That's all it does, till there's film in it.", "Click. That one was for practice."]))
+		return
 	if story.no_camera():
 		bark(Fresh.of(["The camera's under the cow. I can't get to it without getting to all of me.", "I'm a cow. Cows don't take pictures. They only look like they're about to."] if story.now.id in ["cow47", "lanyard", "records"] else ["The camera's at reception. In a little tray, with my keys.", "They took my camera. They gave me a ticket for it. It's got nine digits."]))
 		return
@@ -2015,16 +2029,20 @@ func photo() -> void:
 	Sound.play("camera")
 	snap_flash()
 	var hit := ""
-	var far := 5.5
+	var far := Aim.NEAR
 	var at := Vector3.ZERO
-	for id: String in Story.ODDITIES:
+	var want := Aim.near(self) # what a mission's asked for comes before anything he only happens to be nearer to
+	if want != "":
+		hit = want
+		at = Aim.spot(self, want)
+	for id: String in Story.ODDITIES if want == "" else {}:
 		for q: Vector3 in story.sights(id):
-			if q.distance_to(norb.position) < far and place.clear(norb.position, q + (norb.position - q).limit_length(0.8)):
+			if q.distance_to(norb.position) < far and Aim.sees(self, q):
 				far = q.distance_to(norb.position)
 				hit = id
 				at = q
 	var them: Person = null
-	if hit == "" or hit in G.photos and Photos.tex(hit) != null: # he's got that one, so whoever's nearest will do
+	if want == "" and (hit == "" or hit in G.photos and Photos.tex(hit) != null): # he's got that one, so whoever's nearest will do
 		far = 3.6
 		for q: Person in place.folk.values():
 			if q != norb and q.visible and q.position.distance_to(norb.position) < far:
@@ -2042,6 +2060,7 @@ func photo() -> void:
 	await wait(0.3)
 	norb.pose = "stand"
 	loose()
+	if want != "" and await Aim.got(story, want): return
 	if them:
 		G.looked["shot_" + them.who] = true
 		bark(Fresh.of(["Got you. For the file.", "Don't move. Too late. You moved.", "Say \"disclosure\".", "That's going on the line.", "Hold still. Holding still is ALSO suspicious.", "You blinked. That's fine. That's EVIDENCE of blinking.", "One for me, and one for the drawer.", "That's your good side. I've got files on the other one.", "Lovely. I mean, noted.", "Look natural. ...No. More natural than that."]))
@@ -2066,4 +2085,4 @@ func photo() -> void:
 			G.looked["own_photos"] = true
 			ui.toast("Your own photos", "They're in the coat (%s)." % Controls.key("bag"))
 		if not three or hit not in Story.ERRANDS: bark(Fresh.of(["Got it. In focus and everything.", "Got it. You can hardly see my thumb.", "That's a good one. That's evidence.", "Got it. It was holding still. That's suspicious on its own.", "Click. That's going on the string.", "Got it. Both eyes open, and one of them was mine."]))
-		story.photographed(hit)
+		await story.photographed(hit)

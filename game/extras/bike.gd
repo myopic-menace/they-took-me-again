@@ -600,7 +600,7 @@ static func _shop(s: Story) -> void:
 	while true:
 		var rows: Array = []
 		for q: Array in BITS:
-			rows.append(["%s   %s" % [q[1], "on it" if own().has(q[0]) else "$%d" % q[2]], func() -> void: pass, 0, q[3]])
+			rows.append(["%s   %s" % [q[1], "on it" if own().has(q[0]) else "$%d%s" % [q[2], Purse.short(q[2])]], func() -> void: pass, 0, q[3]])
 		for q: Array in PAINT:
 			rows.append(["%s   %s" % [q[1], "that's the one" if box().get("c", "red") == q[0] else "$5"], func() -> void: pass, 0, "Paint. For all of it. It'll dry on the way home."])
 		var m := Shelf.new({"head": "FOR THE FACT FINDER", "sub": "I've got $%d." % Purse.cash(), "rows": rows, "at": at, "wide": 520})

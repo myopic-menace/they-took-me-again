@@ -11,7 +11,7 @@ const WHERE := ["pudding", "basement", "farm", "east", "mall", "under", "school"
 ## Steps of the story with a time of day in them.
 const HOLD := ["cf_show", "post", "cows_look", "circle", "beds", "busride", "board", "bp_home", "bp_ask", "bp_glass", "tail", "bowl", "lane13", "signs"]
 ## Steps where the day goes all the way round. In the rest of them it waits in the evening, for what happens next.
-const ROUND := ["pie", "parts", "tune", "sheriff", "camera", "photos", "cow_plan", "suit", "after"]
+const ROUND := ["pie", "parts", "tune", "sheriff", "camera", "ge_film", "photos", "cow_plan", "ge_felt", "suit", "ge_loupe", "after"]
 ## Steps that want the dark, and between when. If it's dark already, it stays as late as it is.
 const LATE := {"post": [20.5, 5.0], "circle": [21.5, 4.5]}
 
