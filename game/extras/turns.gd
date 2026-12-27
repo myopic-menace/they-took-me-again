@@ -10,7 +10,7 @@ const SETS := {
 	"sample": {"kind": "squeak", "title": "ONE SMALL SAMPLE", "ask": "It's not breathing in if it's for science.",
 		"words": ["This", "is a", "SERIOUS", "inquiry.", "I'm a", "calm", "and", "ordinary", "man."], "name": "NORBERT PLUN...", "last": "\"...KETT!\" ...Who SAID that?"},
 	"elbow": {"kind": "sink", "title": "IS WANDA FIBBING?", "who": "Wanda", "ask": "I've got three papers. One of them's got her NAME on it, more or less.",
-		"papers": ["Every tender at the Gulp 'n' Go, sold. For quarters, and one pie.", "Forty bags, and the sauce still sealed. Nobody ATE any.", "She patted a tender. She told it \"not yet\"."],
+		"papers": ["Every tender at the Gulp 'n' Go, sold. For quarters, and one pie.", "Forty bags, and the sauce still sealed. Nobody ATE any.", "Wanda, by the dumpster, to a tender: \"Not yet.\""],
 		"says": [["I haven't bought a tender since June, hon. I lost my taste for them.", 0, "It's a very common pie, sugar. Lots of people have that pie."],
 			["All right. We had a rush on. Folks came in and ate everything.", 1, "...They like them dry, hon."],
 			["I'd never let you go without, Norbert. You know that.", -1, "There's a basket under the counter. It's had your name on it since Monday."],
@@ -56,8 +56,8 @@ const SETS := {
 		"them": [["Jogging Man", "Out by five. Comes back. Goes out again."], ["Mrs. Hendershot", "Hardly goes out. Wouldn't wear a hat. It'd flatten her."], ["Regular Steve", "Stays in. Owns a hat. Asked what a basement is."],
 			["Norb", "Me. Innocent. I'm only in this to be fair."], ["Brad", "Never home. He films himself not being home."], ["Paperboy", "Every street, every morning. Twice, if it's windy."]],
 		"facts": [["It's flown four times since March. He hardly ever goes out.", ["Jogging Man", "Brad", "Paperboy"], "Three down. All that fresh air. It's given them an alibi."],
-			["When he does go out, he wears a hat.", ["Mrs. Hendershot"], "A man of taste, then. I'm starting to like him."],
-			["It follows him home, to a house with a basement.", ["Regular Steve"], "He's got a hat, a basement, and nowhere to be. He sounds like my kind of person."]],
+			["It follows the hat. So he wears a hat.", ["Mrs. Hendershot"], "A man of taste, then. I'm starting to like him."],
+			["It stops at the basement. So his house has got one.", ["Regular Steve"], "He's got a hat, a basement, and nowhere to be. He sounds like my kind of person."]],
 		"no": {"Norb": "I can't cross out me. I haven't been anywhere. That's my whole alibi."},
 		"last": "That only leaves me. And I'm not a suspect. So it's somebody I haven't met."},
 	"mayor": {"kind": "tries", "title": "MAKE HIM TURN AROUND", "need": 3, "ask": "I only need to see the BACK of him. Three goes ought to do it.",
@@ -186,7 +186,7 @@ const SETS := {
 		"them": [["Sheriff Buckley", "Safety scissors. Here at three every day. Own cushion."], ["Gus", "Has a hoof knife. Everything he cuts looks startled."], ["Kiran", "Forty screwdrivers. Opens his mail with his teeth."],
 			["Wanda", "Good scissors. Can't leave the grill until five."], ["Mrs. Hendershot", "Good scissors. On her porch from two to four. Since 1961."], ["Regular Steve", "Good scissors. Returned his last book to the mailbox."]],
 		"facts": [["The cuts are dead straight. Somebody's got SCISSORS, and can use them.", ["Gus", "Kiran"], "I've seen Kiran open a birthday card. It wasn't him. There'd be marks."],
-			["It's done in the afternoon. The glue on the spines is still a bit soft by supper.", ["Wanda", "Mrs. Hendershot"], "Two more down. One's got a grill, and one's got a chair. You can't argue with a chair."],
+			["It's done in the afternoon. They get dusted at noon, and they're all present.", ["Wanda", "Mrs. Hendershot"], "Two more down. One's got a grill, and one's got a chair. You can't argue with a chair."],
 			["Every book's been put back on the right shelf. In order. Facing out.", ["Regular Steve"], "He did try. It got as far as Dayton."]],
 		"last": "He's got the scissors, he's got the time, and he's got a cushion. This one's premeditated."},
 	"pagesback": {"kind": "pairs", "title": "PUT THE ENDINGS BACK", "bits": true, "ask": "Five to go. She says I can do these, if I've washed my hands. I've washed them twice.",
@@ -359,6 +359,18 @@ const SETS := {
 		"rounds": [["THE SIGH", [-1, -1, -1, -1], "I've never sighed like that in my life. They're all standing up."], ["THE POINT", [1, 0, -1, 1], "What am I pointing at? Nobody's asked. That man in the front row's crying."], ["\"WELL, ACTUALLY\"", [-1, 1, 1, 1], "I went and did the finger. The whole room said it with me."]],
 		"slow": ["That's my REAL sigh! That's what it looks like!", "I point with my ELBOW in! I've always pointed with my elbow in!", "I say it quietly. I say it like a doctor."],
 		"marks": [[9, 9, 3], [9, 10, 2], [10, 10, 2]], "third": ["\"He breathes in first. I've read about it.\"", "\"Too friendly.\"", "\"I've met him. He's taller.\""], "won": "Two of them loved me. Who's the one on the end? What's he got against me BEING me?"},
+	"orange": {"kind": "bounce", "title": "ONE ORANGE, TWO STREETS", "ask": "Off the gutter, off the board, and onto the pillow. And not down the drain.",
+		"wide": ["It's gone straight past the board. There goes breakfast.", "A dog's got that one. He looks very pleased with it.", "That's somebody's hedge. It's an orange tree now."],
+		"past": ["Good bounce. Wrong house.", "It went by the crate. It didn't even wave.", "So close. That one's halfway to the lake."],
+		"drain": ["Right down the storm drain. Somebody down there's going to be so happy.", "That's the drain again. I'm feeding the drain."],
+		"good": ["In one. I'd like that in writing.", "Right on the pillow. It bounced once, and it lay down."], "last": "...I walked down there, and I put it on the pillow. That's how the pros do it."},
+	"mended": {"kind": "sink", "title": "IS PAM FIBBING?", "who": "Custard Street Pam", "ask": "She's got a wagon, and a very nice smile. I've got three papers.",
+		"papers": ["A mailbox on Biscuit Street. Oiled, straightened, and numbered 14.", "A bench with a new slat. There's paint on the road, all the way over to Custard Street.", "The list. \"He won't say it's broken. He'll just stop using it.\""],
+		"says": [["I haven't set foot over there in years, hon. It's the principle of the thing.", 1, "...The can said quick drying."],
+			["That mailbox just stopped squeaking by itself, I expect. They do.", 0, "I suppose they don't number themselves."],
+			["I like the look of that street, hon. Always have. Don't you repeat that.", -1, "I mean it. He'd have it put on a sign."],
+			["And it isn't for anybody in particular. I just enjoy a screwdriver.", 2, "...Give me that, hon. That one's private."]],
+		"no": ["That's a lovely piece of paper, hon. It's not about that.", "Try another one. I'm not going anywhere.", "I think you've got that one upside down, hon."]},
 	"putt": {"kind": "putt", "title": "HOLE NINE", "ask": "Around the rocks, and in between the teeth. He blinks with his mouth. Everybody knows that.",
 		"tooth": ["That was a tooth. He didn't even flinch.", "The left tooth's a trap. I SAID it was a trap. I hit it anyway.", "He's chewing. He's chewing at me.", "That one had a crown on it. It rang.", "I've flossed him. That's all I've done.", "He's smiling. He was painted like that. I don't care."],
 		"rest": ["I'm playing it from there. That's golf.", "It isn't level. NOTHING out here's level.", "I've been closer to the Moon. I've BEEN to the Moon."],
@@ -403,6 +415,7 @@ static func play(which: String) -> Mini:
 		"clips": return GiveItBack.Clips.new(o)
 		"harp": return GiveItBack.Harp.new(o)
 		"pose": return Doing.Pose.new(o)
+		"bounce": return Downhill.Bounce.new(o)
 		"putt": return Doing.Putt.new(o)
 		"growl": return Doing.Growl.new(o)
 		"duck": return Doing.Duck.new(o)

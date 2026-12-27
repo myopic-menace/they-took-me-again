@@ -160,7 +160,7 @@ static func _park(p: Place) -> void:
 	p.put("up_chess", 27.0, 36.0, 0, {}, u("up_chess", "Chess table", ["White's three moves from winning. Black's three moves from winning. They've both been three moves from winning since August.", "Somebody's left a puzzle book. You color in the squares, and it turns into a picture. It's very quiet. It's very nice.", "I finished one. It was my hat. How did they know?"]))
 	p.put("stool", 27.0, 35.0)
 	p.put("stool", 27.0, 37.0)
-	p.put("swing", 8.0, 34.0, 0, {}, u("up_swing", "Swings", "Two swings. One's moving. There's no wind. ...I'll take the other one."))
+	p.put("swing", 8.0, 34.0, 0, {"bare": 1}, u("up_swing", "Swings", "Two swings. One's moving. There's no wind. ...I'll take the other one."))
 	p.put("slide", 11.6, 33.0, 0)
 	p.put("birdbath", 29.6, 48.6, 0, {}, u("up_bath", "Bird bath", "It's a bath, for birds. Why would a DRONE need a bath? Unless that's the rinse cycle."))
 	for q: Array in [[13.4, 36.2, 0], [22.6, 36.2, 0], [13.4, 48.2, 180], [22.6, 48.2, 180], [31.6, 42.0, 270]]: p.put("bench", q[0], q[1], q[2])

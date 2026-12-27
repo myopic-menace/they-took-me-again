@@ -123,8 +123,9 @@ static func start(g: Game, ev: Dictionary) -> bool:
 			var at := g.life._near(8.0)
 			ev.p = p.person("The Tourist", at.x, at.z)
 			ev.p.speed = 0.0
+			ev.nodes.append(Trouble._mark(ev.p, 2.35))
 			Sound.play("camera")
-			g.ui.toast("A tourist", "He's lost. He's been lost since %s. Go and see what he wants." % ["lunch", "yesterday", "Tuesday", "the weekend", "the spring", "for ever"][int(v[0])], Color("ffb070"))
+			Trouble.announce("A tourist", "He's lost. He's been lost since %s. Go and see what he wants." % ["lunch", "yesterday", "Tuesday", "the weekend", "the spring", "for ever"][int(v[0])])
 			g.bark("He's got a camera. He's got TWO cameras. He's either a tourist or he's very bad at this.")
 		"parade":
 			var line: Array = Trouble.LINES[p.key][0]
@@ -141,8 +142,9 @@ static func start(g: Game, ev: Dictionary) -> bool:
 				who.position = Vector3(clampf(me.x - ev.way * (10.0 + i * 1.3), 3.0, ev.end), 0, line[0])
 				ev.walkers.append(who)
 				ev.nodes.append(who)
+			Trouble._mark(ev.walkers[-1], 2.35)
 			Sound.play("thump")
-			g.ui.toast("A parade" if n == 0 else "The parade's back", "It's one man. Get behind him, and stay in step." if n == 0 else "It's %d people now. That's your fault. Get in behind." % (1 + mini(n, 6)), Color("ffb070"))
+			Trouble.announce("A parade" if n == 0 else "The parade's back", "It's one man. Get behind him, and stay in step." if n == 0 else "It's %d people now. That's your fault. Get in behind." % (1 + mini(n, 6)))
 			g.bark("It's a parade. It's one man. That's the saddest parade I've ever seen. I'm going in." if n == 0 else "It's them. They've got longer.")
 		"balloon":
 			var n := Node3D.new()
@@ -158,7 +160,7 @@ static func start(g: Game, ev: Dictionary) -> bool:
 			ev.nodes.append(n)
 			Trouble._mark(n, 0.75)
 			Sound.play("pop", -8.0)
-			g.ui.toast("Somebody's lost a balloon" if num("balloon") == 0 else "The balloon's got out", "It's drifting, and every so often it dips. Be under it when it does.", Color("ffb070"))
+			Trouble.announce("Somebody's lost a balloon" if num("balloon") == 0 else "The balloon's got out", "It's drifting, and every so often it dips. Be under it when it does.")
 			g.bark(["There's a balloon. There's a small, sad VOICE, and there's a balloon.", "It's the same kid. It's the SAME BALLOON.", "He let go of it ON PURPOSE. I saw his face.", "He's not even pretending now. He waved."][mini(num("balloon"), 3)])
 	return true
 

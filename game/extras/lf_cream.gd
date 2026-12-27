@@ -153,7 +153,7 @@ static func _sing(dt: float, far: float) -> void:
 			_next = 16.0
 			_beat = -1
 			return
-	if TUNE[_beat] > -99 and far < 44.0 and Game.me and not Game.me.robot: Sound.play("cn_pin", -10.0 - far * 0.42, pow(2.0, TUNE[_beat] / 12.0))
+	if TUNE[_beat] > -99 and far < 44.0 and Game.me and not Game.me.robot: Sound.from(_t.n.position, "cn_pin", -10.0 - far * 0.42, pow(2.0, TUNE[_beat] / 12.0))
 
 
 static func verb(id: String) -> String: return "Look at the pictures" if id == "lf_cream" else ""

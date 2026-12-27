@@ -315,7 +315,9 @@ func _met() -> void:
 	var a: Person = g.place.folk[AUD]
 	_just_us(Vector3(12.0, 0, 35.4))
 	g.cam(Vector3(12.0, 0, 36.2), 7.0)
+	g.lock()
 	await g.walk(g.norb, g.place.nearest_free(Vector3(12.9, 0, 34.9)), 2.2, 270) # beside him, not in front
+	g.loose()
 	g.face(g.norb, a)
 	g.face(a, g.norb)
 	await talk([[AUD, "Good afternoon. I have been here since eleven. I do not have an appointment."], ["Norb", "It's you. It's the... WE'RE ADEQUATE! It says so! It's on the TRASH CAN!"], [AUD, "I know. I wrote it."], ["Norb", "You're closing the town."], [AUD, "No."], ["Norb", "You're closing the bench."], [AUD, "I would not touch the bench."], ["Norb", "Then what do you want?"], [AUD, "I am returning a lid."], [null, "clunk"], ["Norb", "..."]])
