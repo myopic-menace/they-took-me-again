@@ -67,8 +67,9 @@ static func place(key: String, p: Place) -> void:
 	p.ground(0, 16, 26, 5, Color("8a8880"), 14)
 	p.ground(0, 18, 26, 3, Color("4a4a4c"), 7)
 	p.put("sd_sw_line", TREE.x, TREE.z, 0, {}, {"free": true})
-	p.put("sd_sw_tree", TREE.x, TREE.z, 0, {})
-	p.set_meta("bees", p.put("sd_sw_bees", TREE.x + 0.5, TREE.z + 1.3, 0, {}, {"free": true}))
+	p.set_meta("full", p.put("sd_sw_tree", TREE.x, TREE.z, 0, {"bees": true}))
+	p.set_meta("bare", p.put("sd_sw_tree", TREE.x, TREE.z, 0, {}, {"free": true}))
+	p.get_meta("bare").hide()
 	p.put("sd_sw_under", TREE.x + 0.5, TREE.z + 1.3, 0, {}, Places.u("sd_sw_bees", "The bees", "", {"reach": 2.0, "free": true}))
 	p.put("sd_sw_truck", 5.0, 18.6, 0, {}, Places.u("sd_sw_out", "Her truck", "", {"reach": 2.6}))
 	for q: Array in [[2.4, 3.0], [23.4, 2.6], [23.0, 13.4], [1.8, 11.0]]: p.put("tree", q[0], q[1], 0, {"n": int(q[0]) % 3})
@@ -78,7 +79,7 @@ static func place(key: String, p: Place) -> void:
 	p.spots = {"in": Vector3(7.8, 0, 16.6)}
 
 
-static func prop(what: String, m: Kit.Mesher, _o: Dictionary) -> bool:
+static func prop(what: String, m: Kit.Mesher, o: Dictionary) -> bool:
 	var v := func(x: float, y: float, z: float) -> Vector3: return Vector3(x, y, z)
 	match what:
 		"sd_sw_line":
@@ -90,14 +91,15 @@ static func prop(what: String, m: Kit.Mesher, _o: Dictionary) -> bool:
 			m.cyl(v.call(0, 0, 0), 0.34, 0.24, 2.3, Color("6a4e36"), 0, 0, 10)
 			m.bar(v.call(0, 2.0, 0), v.call(0.6, 2.42, 1.5), 0.09, Color("6a4e36")).bar(v.call(0, 2.1, 0), v.call(-0.9, 2.9, -0.4), 0.12, Color("6a4e36")).bar(v.call(0, 2.2, 0), v.call(0.3, 3.2, -0.8), 0.12, Color("6a4e36"))
 			for q: Array in [[-0.9, 3.3, -0.5, 1.0], [0.3, 3.8, -0.7, 1.15], [1.1, 3.4, -0.6, 0.9], [-0.2, 3.2, 0.1, 0.8]]: m.ball(v.call(q[0], q[1], q[2]), v.call(q[3], q[3] * 0.72, q[3]), Color("5a8a4a").lightened(0.05 * (q[1] - 3.0)))
-		"sd_sw_bees":
-			m.ball(v.call(0, 1.84, 0), v.call(0.3, 0.46, 0.27), Color("8a5a1e"), 0, 0.05)
-			for i in 90:
-				var a := i * 2.4
-				var y := 1.0 - 2.0 * (i + 0.5) / 90.0
-				var r := sqrt(1.0 - y * y)
-				m.ball(v.call(cos(a) * r * 0.31, 1.84 + y * 0.47, sin(a) * r * 0.28), v.call(0.045, 0.03, 0.035), Color("f0b030") if i % 3 else Color("3a2a1a"))
-			for i in 14: m.ball(v.call(cos(i * 2.4) * (0.5 + 0.05 * i), 1.5 + 0.09 * (i % 9), sin(i * 2.4) * (0.45 + 0.05 * i)), v.call(0.035, 0.025, 0.028), Color("e0a020"))
+			if o.has("bees"): # all of them on the one branch
+				var at: Vector3 = v.call(0.6, 1.94, 1.5)
+				m.ball(at, v.call(0.3, 0.46, 0.27), Color("8a5a1e"))
+				for i in 90:
+					var a := i * 2.4
+					var y := 1.0 - 2.0 * (i + 0.5) / 90.0
+					var r := sqrt(1.0 - y * y)
+					m.ball(at + v.call(cos(a) * r * 0.31, y * 0.47, sin(a) * r * 0.28), v.call(0.045, 0.03, 0.035), Color("f0b030") if i % 3 else Color("3a2a1a"))
+				for i in 14: m.ball(at + v.call(cos(i * 2.4) * (0.5 + 0.05 * i), -0.34 + 0.09 * (i % 9), sin(i * 2.4) * (0.45 + 0.05 * i)), v.call(0.035, 0.025, 0.028), Color("e0a020"))
 		"sd_sw_under": m.box(v.call(0, 0.005, 0), v.call(0.1, 0.004, 0.1), Color("7a9a5a"))
 		"sd_sw_truck":
 			m.size = v.call(3.8, 1.8, 1.7)
@@ -166,8 +168,6 @@ static func first(s: Story, id: String) -> bool:
 static func tick(g: Game, dt: float) -> void:
 	if g.place == null or g.place.key != KEY or not Sides.on(SIDE.id) or g.tied() and not g.robot: return
 	_hush -= dt
-	var bees: Variant = g.place.get_meta("bees", null)
-	if is_instance_valid(bees): bees.position.y = sin(G.seconds * 1.3) * 0.02
 	var silly := g.norb.pose == "lecture"
 	var ran := g.norb.speed > 3.2
 	if (silly or ran) and _hush <= 0.0 and not g.robot: _seen_through(g, silly)
@@ -243,12 +243,8 @@ static func _box(s: Story) -> void:
 	await g.talk([[KEEPER, "Now I give the branch one good knock."], ["Norb", "And they all go in?"], [KEEPER, "SHE goes in."]])
 	Sound.play("thump", -2.0)
 	await g.wait(0.4)
-	var n: Node3D = g.place.get_meta("bees")
-	var t := g.create_tween()
-	t.tween_property(n, "position:y", -1.5, 0.35)
-	t.parallel().tween_property(n, "scale", Vector3(0.7, 0.7, 0.7), 0.35)
-	await t.finished
-	n.hide()
+	g.place.get_meta("full").hide()
+	g.place.get_meta("bare").show()
 	Sound.play("rustle", -4.0)
 	await g.talk([["Norb", "..."], ["Norb", "They're WALKING in."], [KEEPER, "She's in there. So that's home now."], ["Norb", "Forty thousand of them, and it's one lady who decides."], [KEEPER, "She doesn't decide a thing, hon. She just goes, and they'd sooner not be without her."],
 		["Norb", "..."], ["Norb", "I know a house like that."], [KEEPER, "Keep the suit. And take a jar. And that's what I'd have paid a man with a siren."]])
