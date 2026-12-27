@@ -14,7 +14,7 @@ const BEEM := "Mrs. Beem"
 const PELL := "Mr. Pell"
 const NAMES := {BEEM: "e0a8c8", PELL: "a8c0e0"}
 const LOOKS := {
-	BEEM: {"skin": "e8c4a8", "hair": "b8a8c8", "hair_style": "curl", "dress": "7a4a78", "glasses": "c8a050", "belly": 0.25, "tall": 0.84},
+	BEEM: {"skin": "e8c4a8", "hair": "b8a8c8", "hair_style": "ring", "dress": "7a4a78", "glasses": "c8a050", "belly": 0.25, "tall": 0.84},
 	PELL: {"skin": "c89a78", "hair": "e0dcd4", "hair_style": "ring", "top": "6a8a9a", "straps": "8a3a30", "legs": "5a5248", "beard": "tache", "tall": 0.95}}
 const SETTLE := ["Half and half. On BOTH of them", "They take turns. By the week", "I'll MEASURE them"]
 const SETTLED := [

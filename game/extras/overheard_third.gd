@@ -54,7 +54,7 @@ const PAIRS := {
 			"ask": ["Say it TOGETHER, on three", "Nobody say ANYTHING"], "then": [
 				[["Cornelius", "Checkmate."], ["Adele", "B9."], ["Cornelius", "...That's my last ship."], ["Adele", "That's my king."], ["Norb", "You've BOTH won. That's not possible."], ["Adele", "Best of three?"]],
 				[["Adele", "Pass."], ["Cornelius", "Pass."], ["Norb", "You can't pass, in..."], ["Norb", "..."], ["Norb", "Carry on."]]]}]},
-	"tail": {"who": ["Mr. Pruitt", "The Tail"], "again": [["The Tail", "You never saw me."], ["Mr. Pruitt", "He's right here. He's in the hat."]], "goes": [
+	"tail": {"who": ["Mr. Pruitt", "The Tail"], "again": [["The Tail", "You never saw me."], ["Mr. Pruitt", "He's right here. He's in the coat."]], "goes": [
 		{"hear": [[0, "You're following me."], [1, "I'm not following you. I'm behind you."], [0, "You've been behind me since breakfast."], [1, "You're a slow walker."]],
 			"say": [["Norb", "I knew somebody was being followed. I always thought it'd be me."], ["The Tail", "I'm a professional, sir. I'll ask you not to look at me."], ["Norb", "Who hired you?"], ["The Tail", "I can't discuss that."], ["Mr. Pruitt", "I wouldn't push him. He's had a long day. We've been to the bank."]],
 			"ask": ["Lose him in a HEDGE", "Teach me to TAIL"], "then": [
@@ -98,7 +98,7 @@ const LOOKS := {
 	"Cornelius": {"skin": "e8c0a4", "hair": "e0dcd8", "hair_style": "ring", "beard": "tache", "top": "f0ece0", "coat": "4a4a7a", "tie": "c8a840", "legs": "3a3a4a", "tall": 1.05},
 	"Adele": {"skin": "7a4e38", "hair": "b8b0a8", "hair_style": "updo", "dress": "c86a4a", "coat": "8a4a3a", "glasses": "c8a860", "jowl": 0.5, "tall": 0.92},
 	"Mr. Pruitt": {"skin": "f0ccb4", "hair": "d8d4d0", "hair_style": "ring", "top": "c8d8e0", "coat": "8a7a5a", "legs": "6a6a5a", "hat": "cap", "hat_c": "7a5638", "tall": 0.95},
-	"The Tail": {"skin": "c88a66", "hair": "2a2420", "hair_style": "short", "top": "e8e4d8", "tie": "3a3a44", "coat": "b8a078", "legs": "3a3a40", "glasses": "1a1a1a", "hat": "bucket", "hat_c": "b8a078", "tall": 1.08},
+	"The Tail": {"skin": "c88a66", "hair": "2a2420", "hair_style": "short", "top": "e8e4d8", "tie": "3a3a44", "coat": "b8a078", "legs": "3a3a40", "glasses": "1a1a1a", "tall": 1.08},
 	"Marvin": {"skin": "8a5c40", "hair": "4a4440", "hair_style": "short", "top": "6aa85a", "legs": "4a5a7a", "shoes": "f0f0f0", "belly": 0.4},
 	"Opaline": {"skin": "ecc4a8", "hair": "b84a3a", "hair_style": "long", "top": "d86a5a", "print": "f8e8c8", "legs": "4a3a44", "glasses": "2a2a2a", "tall": 0.96}}
 const MEDALS := {"onrecord": ["The Whole Town, On Record", "Fifteen arguments. I've settled ALL of them. They're all still going.", "The last five pairs turn up on the sidewalks. See every one of them through to the end."]}

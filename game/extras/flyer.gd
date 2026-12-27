@@ -218,14 +218,15 @@ class Card extends Mini:
 		var ink := Color("4a2a6a")
 		var r := Rect2(a + Vector2(70, 70), Vector2(740, 330))
 		draw_rect(Rect2(r.position + Vector2(7, 8), r.size), Color(0, 0, 0, 0.4)); draw_rect(r, Color("ffe9a8")); draw_rect(r.grow(-9), ink, false, 3)
-		text(r.position + Vector2(30, 50), "THIS WEEKEND: " + String(o.goal.at).to_upper(), 30, ink, Kit.title)
-		var big := 29
-		while big > 22 and Kit.hand.get_string_size(o.goal.say, HORIZONTAL_ALIGNMENT_LEFT, -1, big).x > 680: big -= 1 # a second line would run into the stamps
-		draw_multiline_string(Kit.hand, r.position + Vector2(30, 92), o.goal.say, HORIZONTAL_ALIGNMENT_LEFT, 680, big, 2, Color("2a2030"))
+		text(r.position + Vector2(30, 46), "THIS WEEKEND: " + String(o.goal.at).to_upper(), 30, ink, Kit.title)
+		var big := 29 # one line if it'll go on one, and two that stop short of the stamps if it won't
+		while big > 22 and Kit.hand.get_string_size(o.goal.say, HORIZONTAL_ALIGNMENT_LEFT, -1, big).x > 680: big -= 1
+		while big > 15 and Kit.hand.get_multiline_string_size(o.goal.say, HORIZONTAL_ALIGNMENT_LEFT, 680, big, 2).y > 72: big -= 1
+		draw_multiline_string(Kit.hand, r.position + Vector2(30, 62 + Kit.hand.get_ascent(big)), o.goal.say, HORIZONTAL_ALIGNMENT_LEFT, 680, big, 2, Color("2a2030"))
 		var n: int = o.stamps
 		var on := n % 10 if n % 10 > 0 or n == 0 else 10
 		for i in 10:
-			var c := r.position + Vector2(92 + (i % 5) * 139, 168 + (i / 5) * 76)
+			var c := r.position + Vector2(92 + (i % 5) * 139, 172 + (i / 5) * 76)
 			draw_arc(c, 34, 0, TAU, 32, Color(ink, 0.35), 2.5)
 			if i >= on:
 				middle(c + Vector2(0, 8), str(i + 1), 22, Color(ink, 0.35), Kit.bold)

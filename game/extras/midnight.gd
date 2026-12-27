@@ -19,7 +19,7 @@ const LOOKS := {
 	"Rufus": {"skin": "6a4632", "hair": "d8d4cc", "hair_style": "ring", "coat": "7a4a3a", "top": "e8e0d0", "legs": "4a3a34", "belly": 0.5, "tall": 0.95},
 	"Vince": {"skin": "d8a888", "hair": "2a2430", "hair_style": "spike", "top": "26242c", "print": "a0a0ff", "legs": "2a2a30", "tall": 1.0},
 	"Marcy": {"skin": "ecc4a4", "hair": "c8702a", "hair_style": "pony", "top": "e8b83a", "legs": "4a5a7a", "tall": 0.93},
-	"Stu": {"skin": "d89a78", "hair": "6a4a30", "hair_style": "short", "top": "4a9a6a", "legs": "8a7a5a", "hat": "bucket", "hat_c": "4a7a5a", "belly": 0.7, "tall": 0.99},
+	"Stu": {"skin": "d89a78", "hair": "6a4a30", "hair_style": "short", "top": "4a9a6a", "legs": "8a7a5a", "belly": 0.7, "tall": 0.99},
 	"Ingrid": {"skin": "f0d4c0", "hair": "c8c4c0", "hair_style": "bun", "coat": "6a5a9a", "top": "f0ece4", "legs": "3a3444", "glasses": "8a6ab0", "tall": 0.92},
 	"Nadine": {"skin": "a06a48", "hair": "7a2a2a", "hair_style": "curlers", "dress": "c85a5a", "belly": 0.4, "tall": 0.95},
 	"Toby": {"skin": "e8b898", "hair": "3a2a20", "hair_style": "layers", "top": "3ab0b0", "print": "ffffff", "legs": "3a4a6a", "tall": 1.01},
