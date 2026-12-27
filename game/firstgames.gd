@@ -1960,7 +1960,7 @@ class Numberplate extends Mini:
 		draw_rect(Rect2(p, Vector2(w, 54)), Color("5a5648"), false, 3)
 
 	func _draw() -> void:
-		frame("WHAT MRS. HENDERSHOT SAW", "%s picks a letter and changes it. %s says it out loud." % [Controls.key("move"), Controls.key("use")])
+		frame("WHAT MRS. HENDERSHOT SAW", "Read the plate off the pictures. %s picks and changes a letter. %s says it." % [Controls.key("move"), Controls.key("use")])
 		var a := area.position + Vector2(20, 60)
 		var ink := Color("2a2a30")
 		Solid.table(self, Rect2(a, Vector2(840, 256)), Color("8a6248"))
@@ -2270,7 +2270,7 @@ class Aloud extends Mini:
 		room.m.box(room.floor_at(420, 352) + Vector3(0, 0.03, 0), Vector3(1.5, 0.06, 0.8), Color("8a5a3a"), 1)
 
 	func _draw() -> void:
-		frame("OUT LOUD", "%s on a word to SAY it. Two to a line." % Controls.key("use"))
+		frame("OUT LOUD", "%s on a word to SAY it. Two to a line. Pick the spooky ones." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(20, 60), Vector2(840, 366))
 		var a := r.position
 		if room == null: _room()
@@ -2551,7 +2551,7 @@ class Likeness extends Mini:
 				draw_polyline([c + Vector2(-38, 28), c + Vector2(38, 28), c + Vector2(24, 52), c + Vector2(-24, 52), c + Vector2(-38, 28)], Color("5a2a24"), 3)
 
 	func _draw() -> void:
-		frame("HAVE YOU SEEN THIS FRIEND?", "%s tries one. %s keeps it." % [Controls.key("move"), Controls.key("use")])
+		frame("HAVE YOU SEEN THIS FRIEND?", "Draw what Mom said. %s tries one. %s keeps it." % [Controls.key("move"), Controls.key("use")])
 		var a := area.position
 		Solid.table(self, Rect2(a + Vector2(20, 60), Vector2(840, 366)), Color("7a5a40"))
 		Solid.sheet(self, Rect2(a + Vector2(44, 72), Vector2(296, 342)), Color("f6f0de")); draw_rect(Rect2(a + Vector2(44, 72), Vector2(296, 342)), Color("a89c80"), false, 3)

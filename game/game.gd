@@ -456,6 +456,7 @@ func pause(why := "") -> void:
 		rows.insert(1, ["Skip this bit", func() -> void:
 			skip(m_)
 			back.call(), 0, "The story goes on just the same."])
+		if not m_.teach().is_empty(): rows.insert(1, ["How to play", func() -> void: ui.over.add_child(_awake(Mini.How.new({"title": m_.o.get("title", ""), "lines": m_.teach(), "back": _shut})))])
 		if can_help(m_): rows.insert(1, [func() -> String: return "Extra help: " + ("on" if Settings.helping else "off"), func(_w: int) -> void: lend_hand(m_, not Settings.helping), 1, "Easier, for this one only."])
 	elif story.skippable():
 		rows.insert(1, ["Skip this bit", func() -> void:
@@ -878,8 +879,22 @@ func play(m: Mini) -> float:
 	return best
 
 
+## The first time ever, he's told how it's played before it starts.
+func _show_how(m: Mini) -> void:
+	var l := m.teach()
+	if l.is_empty() or G.flags.has(Mini.How.key(l)): return
+	G.flags[Mini.How.key(l)] = true
+	var h := Mini.How.new({"title": m.o.get("title", ""), "lines": l})
+	h.hold_on(0.35)
+	ui.over.add_child(h)
+	if ui.black.color.a > 0.0: ui.fade(0.0, 0.4)
+	await h.over
+	h.queue_free()
+
+
 ## One go at it.
 func _go(m: Mini) -> float:
+	if not robot and not is_page(m): await _show_how(m)
 	game_on = m
 	m.robot = robot
 	if not robot and not is_page(m): m.hold_on(0.7)

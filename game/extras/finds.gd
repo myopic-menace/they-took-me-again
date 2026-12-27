@@ -202,7 +202,7 @@ class Photo extends Mini:
 		said_t = 3.6
 
 	func _draw() -> void:
-		frame(o.title, "%s: move the glass     %s: circle it" % [Controls.key("move"), Controls.key("use")])
+		frame(o.title, "%s: move the glass     %s: circle what's wrong" % [Controls.key("move"), Controls.key("use")])
 		var r := Rect2(area.position + Vector2(16, 60), PIC)
 		var tint := Color("f0dcb8")
 		draw_texture_rect(soft if soft != null else view.get_texture(), r, false, tint)
