@@ -2038,6 +2038,7 @@ func photo() -> void:
 	var want := Aim.near(self) # what a mission's asked for comes before anything he only happens to be nearer to
 	var up := Aim.high(self, want)
 	if up != Vector3.ZERO and Lens.missing(self, Cases.next(G.follow)): return
+	if await SdDesk.photo(self): return # one for the paper: he looks through it
 	lock()
 	norb.pose = "hold"
 	await wait(0.25)

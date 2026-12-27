@@ -25,6 +25,10 @@ const HEARD := {
 	"sd_manager": {
 		"Wanda": [["Wanda", "Kenny came in for coffee, sugar. I said, \"Is that a mustache?\" He left me nine dollars."], ["Norb", "On a one dollar coffee?"], ["Wanda", "I've been saying it to everybody since."]],
 		"Gus": [["Gus", "Saw the Kenny boy."], ["Norb", "Did you say anything?"], ["Gus", "\"Yep.\""], ["Norb", "What did HE say?"], ["Gus", "Cried."]]},
+	"sd_desk": {
+		"Mom": [["Mom", "I've got all ten of them up on the fridge, sweetie."], ["Norb", "They spelled my name wrong on nine."], ["Mom", "I've fixed those, hon. In pen."]],
+		"Mrs. Hendershot": [["Mrs. Hendershot", "I've cut out your sunset, Norbert. I've written the time on it."], ["Norb", "What for?"], ["Mrs. Hendershot", "So it knows."]],
+		"Brad": [["Brad", "Bro, that kite photo's fake."], ["Norb", "It's a KITE, Brad."], ["Brad", "Exactly. Who just HAS a kite?"]]},
 	"sd_dish": {
 		"Wanda": [["Wanda", "The dish was on my step this morning, sugar. Twenty years I've fed this town. Nobody ever left ME supper."], ["Norb", "What was in it?"], ["Wanda", "I don't know yet, hon. I'm still looking at the lid."]],
 		"Gus": [["Gus", "Dish came."], ["Norb", "Did you fill it?"], ["Gus", "Eggs."], ["Norb", "How many eggs?"], ["Gus", "It's a big dish."]]},

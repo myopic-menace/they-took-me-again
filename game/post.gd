@@ -113,16 +113,18 @@ static func night() -> String:
 static func issues() -> Array:
 	var had: Array = G.looked.get("post", [])
 	var known := had.map(func(q: Array) -> String: return q[0])
-	for id: String in [night()] + G.cases.keys().filter(func(k: String) -> bool: return LIST.has(k) and int(G.cases[k]) == -1) + Crane.box().get("post", []):
+	for id: String in [night()] + G.cases.keys().filter(func(k: String) -> bool: return LIST.has(k) and int(G.cases[k]) == -1) + Crane.box().get("post", []) + SdDesk.papers():
 		if id not in known:
 			var l := (G.photos + Photos.own().slice(0, 3)).filter(func(k: String) -> bool: return Photos.tex(k) != null)
-			had.append([id, l[had.size() % l.size()] if not l.is_empty() else ""])
+			had.append([id, id if id.begins_with("dk_") else l[had.size() % l.size()] if not l.is_empty() else ""]) # one he took for them goes with its own
 	G.looked["post"] = had
 	return had
 
 
-## What's on one: from a case, or from the ones he and Merritt Crane both went after (crane.gd).
-static func words(id: String) -> Array: return LIST[id] if LIST.has(id) else Crane.paper(id)
+## What's on one: from a case, with a picture he took for them (sd_desk.gd, those have a caption and a name of their own), or from the ones he and Merritt Crane both went after (crane.gd).
+static func words(id: String) -> Array:
+	if LIST.has(id): return LIST[id]
+	return SdDesk.paper(id) if id.begins_with("dk_") else Crane.paper(id)
 
 
 ## How many he hasn't seen.
@@ -273,8 +275,8 @@ class Page extends Mini:
 		else:
 			crayon(ph, at_ % 3)
 		draw_rect(ph, ink, false, 2)
-		draw_string(Kit.post_italic, Vector2(ph.position.x, ph.end.y + 20), Post.CAPTIONS[at_ * 5 % Post.CAPTIONS.size()] if pic else ["An artist's impression. The artist is 34.", "He didn't have a photo. He had crayons.", "Not to scale. We hope."][at_ % 3], HORIZONTAL_ALIGNMENT_LEFT, 400, 19, ink)
-		if pic: draw_string(Kit.post, Vector2(ph.position.x, ph.end.y + 40), "Photo: a reader. Thumb: the same reader.", HORIZONTAL_ALIGNMENT_LEFT, 400, 16, Color(ink, 0.7))
+		draw_string(Kit.post_italic, Vector2(ph.position.x, ph.end.y + 20), it[3] if it.size() > 3 else Post.CAPTIONS[at_ * 5 % Post.CAPTIONS.size()] if pic else ["An artist's impression. The artist is 34.", "He didn't have a photo. He had crayons.", "Not to scale. We hope."][at_ % 3], HORIZONTAL_ALIGNMENT_LEFT, 400, 19, ink)
+		if pic: draw_string(Kit.post, Vector2(ph.position.x, ph.end.y + 40), it[4] if it.size() > 4 else "Photo: a reader. Thumb: the same reader.", HORIZONTAL_ALIGNMENT_LEFT, 400, 16, Color(ink, 0.7))
 		var x := p + Vector2(403, y)
 		var body := fit(Kit.post, it[2], 26, 421, 230)
 		draw_multiline_string(Kit.post, x + Vector2(0, 20), it[2], HORIZONTAL_ALIGNMENT_LEFT, 421, body, 9, ink)
