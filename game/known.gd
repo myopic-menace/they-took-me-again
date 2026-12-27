@@ -106,6 +106,7 @@ const TOWN := {
 	"ho_cone": "Maple Street",
 	"hs_ball_ball": "A house, Syrup Street",
 	"hs_ball_chart": "A house, Syrup Street",
+	"hs_k_W3": "A house, Waffle Street",
 	"hs_k_W5": "A house, Waffle Street",
 	"hs_k_m6": "A house, Maple Street",
 	"hs_y_b7": "Biscuit Street",
