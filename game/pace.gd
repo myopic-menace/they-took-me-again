@@ -8,13 +8,13 @@ class_name Pace
 ## The order cases turn up in. Big ones have small ones in between. Any that aren't here come after these, as they open.
 const ORDER := ["pie", "ch7", "ch8", "ch9", "bingo",
 	"tenders", "fedora", "loaf", "pump", "mayor", "el1", "shower", "crunch", "star", "klaus", "aisle9",
-	"golden", "birds", "line", "knock", "concon", "gator", "book", "mlady", "ducks", "ransom", "decaf", "stars", "ranch", "littletown", "fedorajob", "snooze", "lockedroom",
-	"numbers", "smallhat", "suggest", "quiznight", "truthcon", "tenth", "metro", "realm", "gasman", "falls", "dice", "derby", "chain", "murder", "hole9", "roast", "missed", "swapmeet", "airport",
+	"golden", "birds", "line", "knock", "concon", "gator", "book", "mlady", "ducks", "ls1", "ransom", "decaf", "stars", "ranch", "littletown", "fedorajob", "snooze", "lockedroom",
+	"numbers", "smallhat", "suggest", "quiznight", "truthcon", "tenth", "metro", "realm", "gasman", "falls", "dice", "derby", "ls2", "chain", "murder", "hole9", "roast", "missed", "swapmeet", "airport",
 	"room6", "midnight", "reserved", "sniper", "tuesday", "drivein", "rumble",
-	"solder", "el2", "tookme", "trilby", "deadair", "lasttender", "santa", "dessie", "highscore", "asleep", "people", "lakesays", "squeeze", "hatgnome", "hangup", "pages",
+	"solder", "el2", "tookme", "trilby", "deadair", "lasttender", "santa", "dessie", "highscore", "asleep", "people", "lakesays", "onestar", "squeeze", "hatgnome", "hangup", "pages",
 	"forecast", "notreal", "brim", "clocks", "knows", "holdthis", "hoa", "crow",
 	"butter", "guess", "wheel",
-	"el3", "geese", "human", "vote", "diploma", "spook", "lane89", "goose", "record", "ohio", "carton", "contest", "postcard", "shapes", "todd", "lost", "tenderwar", "smallstep", "rustle", "socks"]
+	"el3", "geese", "human", "vote", "diploma", "spook", "lane89", "goose", "record", "ohio", "carton", "contest", "ls3", "postcard", "shapes", "todd", "lost", "tenderwar", "smallstep", "rustle", "socks"]
 ## How many he hasn't touched yet can be waiting, by chapter. There's always room for the story's own.
 const ROOM := [3, 3, 5, 6, 7, 7, 7, 10]
 const FRESH := 3 # a new chapter brings at least this many of its own

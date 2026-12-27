@@ -368,7 +368,8 @@ func _carry(p: Person, what: String) -> void:
 func chat(who: String) -> void:
 	var p: Person = g.place.folk.get(who) # a mission may have put them there itself, with nobody else out
 	if p == null: return
-	var l: Array = TALKS[who]
+	var l: Array = OneStar.talks(who)
+	if l.is_empty(): l = TALKS[who]
 	var n := int(G.looked.get("w_" + who, 0))
 	G.looked["w_" + who] = n + 1
 	p.speed = 0.0
@@ -442,7 +443,7 @@ func _walk(c: Dictionary, dt: float, me: Vector3) -> void:
 		var just := Cases.closed() > _closed and HEARD.has(c.who)
 		if just: _closed = Cases.closed()
 		var side := "" if just or G.hero != "Norb" or place.key != "pudding" or randf() < 0.4 else Sides.echo(c.who) # something small he's seen through to the end, or hasn't found
-		g.bark(side if side != "" else Fresh.of((HEARD if just else PASSING)[c.who]), p)
+		g.bark(side if side != "" else Fresh.of(OneStar.passing(c.who) if not just and not OneStar.passing(c.who).is_empty() else (HEARD if just else PASSING)[c.who]), p)
 		if c.w.get("follows", false):
 			c.with = 18.0
 	if c.w.speed == 0.0:

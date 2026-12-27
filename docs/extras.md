@@ -64,6 +64,16 @@ A new case needs its clues written down, too: `"got": "A line"` on each stop, in
 
 Not every stop should be "walk up to it and press the button". A stop can also have: `"find": {...}`, a small game from `finds.gd` (following somebody, a photograph, listening at a door) before the talk; `"hours": [20.9, 23.9], "wait": 21.0, "early": "What he says at the wrong time"`, and he can wait there; `"amiss": {"thing": "What he says when it isn't that one"}`, other things in the same room it could be, with no arrow till he's been wrong twice; or `"either": {"talk": [...], "next": [...]}` on the first of two stops that can go in either order (what's said if he starts with the second one, and then at this one). What a case pays when it's closed is in `standing.gd`, and so is credibility: add to `G.cred` and it counts.
 
+**A case that goes on from another one** (`lessons.gd`, `one_star.gd`):
+
+- `"rest": ["other", 6]` on a case, beside `"needs"`: it stays away till six more have been closed since `other`, or an hour and a half of play. In an old save, `other` was closed long ago. It isn't there at all in a second playthrough where `other` came out differently (`Plus.changed`).
+- `"choose": "file:what"` on a stop, or on the case for after its encore, calls `static func choose(s: Story, what: String) -> int` in that extra. Ask him something there, and keep it in your box. What comes back is how many of the next stops to leave out.
+- `"box:lessons:how1=2"` is a condition (and `!=` the other way about), as the third thing in a line of talk, as `"mini_if"` on a stop, or as a key in `"hints": {"box:lessons:how1=2": "Another hint."}`.
+- `"door": "sh_po_door"` on a stop for somebody who's only there when their store's open and he's near: till then that's what he's sent to.
+- `[null, "show:file:key"]` in the talk opens that extra's `play(key)`: something to look at, as big as it goes.
+- `static func moved(s: Story, id: String) -> void` is called when a case has gone on a step, or closed. Put out what the next stop needs there.
+- Play one with `--robot --case=ls2 --from=after --box=lessons:how1=2`, and look at what it puts out with `res://tests/look.tscn -- --cases=ls1=-1,ls2=2 --shots=...`.
+
 A new case waits its turn too: put its id in `Pace.ORDER`, small ones between big ones. Or put `"turn": 7` on the case itself: that's its place in the order, it isn't shuffled, and anything under 5 comes as soon as it opens. The next one in is whichever of the first five in line is least like the last ones: another small game, another person at the end, another end of town. If it leads far from home to things that only turn up once it has begun, give it `"far": true`. In a new game only a handful he hasn't touched are there at a time, and the next few have a marker.
 
 A small game opened with `Game.play()` waits 0.7 seconds before it takes a press, so nobody starts it by accident. A page, something to read rather than to win, sets `page_only = true` in its `_init()`: then it opens at once and the pause menu doesn't offer to skip it.
