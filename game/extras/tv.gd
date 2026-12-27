@@ -117,6 +117,7 @@ static func place(key: String, p: Place) -> void:
 		p.put("tube", q[0], 8.8, 0, {"lc": q[1], "e": q[2], "r": 7.0}, {"free": true})
 	for i in 24: p.put("chainlink", 1.5 + i * 3.0, 3.4, 0, {"w": 3.0})
 	for x: float in [18.6, 52.0]: p.put("dumpster", x, 8.6, 90)
+	for q: Array in [["a", 35.0, 10.9], ["b", 40.4, 22.4], ["c", 57.0, 25.0]]: Tucked.put(p, "bin", "hide_lot_" + q[0], q[1], q[2])
 
 
 static func prop(kind: String, m: Kit.Mesher, _o: Dictionary) -> bool:

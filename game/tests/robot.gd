@@ -15,6 +15,7 @@ var life := false
 var life_on := false
 var where: PackedStringArray = [] # --life=farm,mall does only those
 var only: PackedStringArray = [] # --case=pie,santa plays just these, after the story
+var boxed: PackedStringArray = []
 var over := false # playing the missions over, one after the other
 var half := 0 # --half=1 to 4 plays every fourth case, and takes the others as solved, so that four can share the work
 var clumsy := false
@@ -59,6 +60,7 @@ func _ready() -> void:
 		if a.begins_with("--case="):
 			only = a.get_slice("=", 1).split(",")
 			cases = true
+		if a.begins_with("--box="): boxed = a.trim_prefix("--box=").split(",") # --box=lessons:how1=2 is something he chose in an earlier case, for one that goes on from it
 		if a.begins_with("--half="):
 			half = int(a.get_slice("=", 1))
 		if a == "--air": # every episode of the radio show
@@ -190,9 +192,12 @@ func _opening() -> void:
 	if not s._enough(): fail("%d loose ends aren't enough for The Board" % s.ends().size())
 	G.cases = was
 	var n := 0
+	G.cred = 500 # everybody's heard of him
+	Extras.box("office")["mine"] = 1
 	for party in 2: # and every case turns up, whatever he does first
-		while not _fresh().is_empty() and n < 500:
-			G.cases[_fresh().pick_random()] = -1
+		while not (_fresh().is_empty() and Clients.due().is_empty()) and n < 500:
+			if not Clients.due().is_empty(): Clients.sub("known")[Clients.due().id] = 1 # they've knocked
+			if not _fresh().is_empty(): G.cases[_fresh().pick_random()] = -1
 			Pace.look_round(s)
 			n += 1
 		if party == 0: # the last one's at The Board. Some of them only come after it
@@ -343,7 +348,7 @@ func _sweep(share: String) -> void:
 					var had: Variant = G.cases.get(q[0])
 					G.cases[q[0]] = q[1]
 					G.follow = q[0]
-					if q[1] > 0 and (q[0] in ["ch10", "knock", "solder", "hangup", "crunch", "todd", "spook", "room6", "steady"]): # somebody turns up
+					if q[1] > 0 and (q[0] in ["ch10", "knock", "solder", "hangup", "crunch", "todd", "spook", "room6", "steady", "over", "ls1", "ls2", "ls3", "onestar"]): # somebody turns up
 						g.story.people(at)
 						await get_tree().process_frame
 					if g.story.case_wait(q[0]) != "": continue # and it says so
@@ -356,8 +361,11 @@ func _sweep(share: String) -> void:
 						if g.story.case_at(id) != q[0]: bad["%s: answers to %s: %s" % [s.id, g.story.case_at(id), what]] = 1
 						WeeHours.settle(g) # whoever it is has come back in
 						Keys._look(g.story, g.place) # and he's on it, so whatever it's behind is open
+						var was := g.hour
+						_waits(id)
 						var way := g.place.path(from, g.place.things[id].at)
 						if way.is_empty() or (way[-1] - g.place.things[id].at).length() > g.place.things[id].reach + 0.8: bad["%s: can't walk to %s" % [s.id, what]] = 1
+						if g.hour != was: g.set_hour(was, true)
 					if had == null: G.cases.erase(q[0])
 					else: G.cases[q[0]] = had
 			print("SWEPT ", s.id, " ", by.keys(), " not from here: ", ways.keys())
@@ -369,6 +377,15 @@ func _sweep(share: String) -> void:
 		return
 	print("ROBOT DONE")
 	Game.leave()
+
+
+## It's shut for the night: he waits at the door till it opens.
+func _waits(to: String) -> bool:
+	var shut := AfterHours.opens(AfterHours.behind(g.place, to))
+	if shut < 0.0: return false
+	Hours.skip(g, shut)
+	AfterHours.settle(g)
+	return true
 
 
 ## Wherever a bus or a road can take him in the middle of something, there must be a way back to it.
@@ -1269,12 +1286,17 @@ func _process(dt: float) -> void:
 			return
 	if not only.is_empty() and (g.story.case_id() == "" or G.follow not in only):
 		G.flags["files"] = true
+		for q in boxed: if not Extras.box(q.get_slice(":", 0)).has(q.get_slice(":", 1).get_slice("=", 0)): Extras.box(q.get_slice(":", 0))[q.get_slice(":", 1).get_slice("=", 0)] = int(q.get_slice("=", 1))
 		var more := false
 		for k in only:
 			if G.did("case_" + k) or int(G.cases.get(k, 0)) < 0: continue
-			for q: String in Cases.find(k).get("needs", []): G.cases[q] = -1 # whatever it waits for is done
+			for q: String in Cases.find(k).get("needs", []): # whatever it waits for is done, and was long ago
+				G.cases[q] = -1
+				Pace.sub("shut_at").erase(q)
 			if not Cases.next(k).is_empty():
 				G.follow = k
+				print("CASE ", k)
+				Extras.moved_on(g.story, k)
 				more = true
 				break
 		if not more:
@@ -1289,6 +1311,7 @@ func _process(dt: float) -> void:
 			if not Cases.next(c.id).is_empty():
 				G.follow = c.id
 				print("CASE ", c.id)
+				Extras.moved_on(g.story, c.id) # what it puts out is out, before he sets off
 				break
 		if G.follow == "" and G.cases.get("last", -1) == 0: G.follow = "last"
 	if cases and g.story.case_id() != "":
@@ -1319,6 +1342,7 @@ func _process(dt: float) -> void:
 		elif not g.place.spots.has(to) and not g.story._busy_enter: # still on the way there
 			fail("no such thing: %s in %s" % [to, G.place])
 		return
+	if _waits(to): return
 	var q: Dictionary = g.place.things[to]
 	if g._in_reach(to) < 90.0:
 		if (id == "lecture" and to == g.story.goal_id() and to == "@Brad") or g.story.now.get("hold", "") == to:

@@ -525,7 +525,7 @@ func fees() -> void:
 	for c: Dictionary in Cases.LIST:
 		var n := Purse.fee(g, c, false)
 		if n < Purse.CASE or n > 40: check(false, "%s pays $%d" % [c.id, n])
-	check(Purse.fee(g, Cases.find("loaf"), true) == Purse.CASE + Purse.FIRST, "a quick one near home pays the least")
+	check(Purse.fee(g, Cases.find("loaf"), true) == Purse.CASE + Clean.QUICK, "a quick one near home pays the least")
 	Extras.box("purse").clear()
 	G.cases = {"pie": -1}
 	check(Purse.late() == 0 and Purse.late() == 0, "a new game isn't owed anything")
@@ -844,6 +844,7 @@ func addresses() -> void:
 			if a == null: continue
 			var who: Person = g.place.folk.get(id.substr(1)) if id.begins_with("@") else null
 			if who and who.has_meta("home"): a = who.get_meta("home")[0] # out for a walk, till somebody wants them
+			for t: Array in Clients.SPOTS: if t[0] == c.id and "@" + str(t[2]) == id: a = t[3] # always walking, but he waits there for this
 			var said := Atlas.address(g.place, a)
 			if said == "" or said == "A house": bad_.append("%s: %s" % [c.id, id])
 			for s: String in names if "across" not in str(q.get("hint", "")) else []: # and the hint doesn't say it's on another
@@ -1128,7 +1129,7 @@ func paintings() -> void:
 		check(Art.face(who, Cast.look(who)) != null, "the face of " + who)
 	for h: Array in Loot.HATS: # there was a fedora under all of them, once
 		var worn := Cast.NORB.merged({"hat": h[0]}, true)
-		check(Art.face("Norb", worn) == Art.pic("face-norb" if h[0] == Cast.NORB.hat else "face-norb-bare"), "one hat at a time: " + h[0])
+		check(Art.face("Norb", worn) == Art.pic("face-norb" if h[0] == Cast.NORB.hat else "face-" + Art._painted("hat", h[0]) if Art._painted("hat", h[0]) != "" else "face-norb-bare"), "one hat at a time: " + h[0])
 	_worn()
 	_thin()
 	for l: Array in Art.VIEWS.values() + [Art.SPOTS.values()]:

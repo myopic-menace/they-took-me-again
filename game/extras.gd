@@ -95,6 +95,11 @@ static func caught(s: Story) -> bool:
 	return false
 
 
+## A case has gone on to its next stop, or it's closed: what's only out there for some of it changes over at once.
+static func moved_on(s: Story, id: String) -> void:
+	for f: GDScript in having("moved"): f.call("moved", s, id)
+
+
 ## He's been through something that he hadn't been through before.
 static func searched(s: Story, id: String) -> void:
 	for f: GDScript in having("searched"): await f.call("searched", s, id)

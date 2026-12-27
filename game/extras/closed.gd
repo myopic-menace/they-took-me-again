@@ -103,6 +103,7 @@ static func _at(id: String) -> Dictionary:
 
 
 static func verb(id: String) -> String:
+	if id == Office.DOOR and Office.on(): return "" # it's been let
 	return _at(id).get("verb", "Look at the door") if Game.me and Game.me.place and Game.me.place.things.get(id, {}).has("closed") else ""
 
 
@@ -115,7 +116,7 @@ static func _says(id: String, o: Dictionary, n: int) -> String:
 static func use(s: Story, id: String) -> bool:
 	var g := s.g
 	var t: Dictionary = g.place.things.get(id, {})
-	if not t.has("closed") or G.hero != "Norb": return false
+	if not t.has("closed") or G.hero != "Norb" or id == Office.DOOR and Office.on(): return false
 	if await Sides.door(s, id): return true # somebody was expecting him
 	var o: Dictionary = t.closed
 	var n := int(t.get("tried", 0))

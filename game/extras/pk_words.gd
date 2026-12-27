@@ -59,7 +59,7 @@ const OUT := {
 	"Groundskeeper": {"in": "rest", "hours": [6, 18.5], "speed": 0.8, "with": "rake", "goes": [[13, 24.3], [26, 24.3], [19.5, 31.3], [11.2, 11], [27.5, 13.9]]},
 	"Woman With Daffodils": {"in": "rest", "hours": [9, 17], "at": [29.4, 22.8, 180], "with": "daffodils"},
 	"Man With Two Cups": {"in": "rest", "hours": [17.5, 23], "at": [8.9, 30, 0], "pose": "sit", "with": "cups"},
-	"Plot Seven": {"in": "plot", "hours": [7, 20], "at": [17.6, 14.0, 160], "with": "trowel"},
+	"Plot Seven": {"in": "plot", "hours": [7, 18.7], "at": [17.6, 14.0, 160], "with": "trowel"},
 	"Plot Eight": {"in": "plot", "hours": [7, 20], "at": [21.6, 14.0, 200], "with": "trowel"},
 	"Man With One Tomato": {"in": "plot", "hours": [9, 19], "at": [31.2, 6.8, 190], "with": "tomato"},
 	"Falls Painter": {"in": "falls", "hours": [8, 21], "at": [79.4, 25.5, 180]},

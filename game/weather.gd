@@ -153,6 +153,7 @@ static func in_the_air() -> Array[GeometryInstance3D]:
 func due() -> String:
 	if force != "": return force
 	if G.special != "" or G.hero != "Norb" or Dreams.on != "" or not G.did("files") or g.place == null or g.place.snow: return ""
+	if BigDay.kind() != "" and G.place == "pudding": return "snow" if BigDay.deep(g.place) > 0.0 else ""
 	if g.story.now.get("no_cases", false) or g.story.now.has("tick") or not g.guards.is_empty(): return ""
 	var k := drawn(int(G.seconds / SLOT))
 	if k != "" and not G.looked.has("wx_rain"): k = "rain" # it always starts with that
@@ -222,8 +223,8 @@ func _process(dt: float) -> void:
 	if _puddles > 0.0: _wet = maxf(_wet, 0.7)
 	var rs := RenderingServer
 	rs.global_shader_parameter_set("wet", _wet if out else 0.0)
-	rs.global_shader_parameter_set("mist", (amount if kind == "fog" else amount * 0.22 if kind == "storm" else 0.0) if out else 0.0)
-	if _wet > 0.0 or kind == "fog":
+	rs.global_shader_parameter_set("mist", (amount if kind == "fog" else amount * 0.22 if kind == "storm" else amount * 0.16 * BigDay.blizzard(g.place) if kind == "snow" else 0.0) if out else 0.0)
+	if _wet > 0.0 or kind == "fog" or kind == "snow" and BigDay.blizzard(g.place) > 0.0:
 		var day := clampf(g.stage.sun.light_energy / 1.2 / (1.0 - 0.86 * _cloud), 0.0, 1.0) if g.stage.sun.visible and Hours.light(g.hour) else 0.0
 		var f := Color("1a2234").lerp(Color("8f9cab"), day)
 		if kind == "storm": f = f.darkened(0.45 * amount)
@@ -233,13 +234,14 @@ func _process(dt: float) -> void:
 		_mat.set_shader_parameter("middle", g.stage.focus)
 		_mat.set_shader_parameter("amount", raining * (1.0 if kind == "storm" else 0.62))
 		_mat.set_shader_parameter("wind", Vector2(2.6, 0.9) if kind == "storm" else Vector2(0.7, 0.2))
-	var c := amount * {"rain": 0.75, "storm": 1.0, "fog": 0.6, "snow": 0.55}.get(kind, 0.0) as float
+	var c := amount * {"rain": 0.75, "storm": 1.0, "fog": 0.6, "snow": 0.55 + 0.3 * BigDay.blizzard(g.place)}.get(kind, 0.0) as float
 	if absf(c - _cloud) > 0.02 or (c != _cloud and c in [0.0, 1.0]):
 		_cloud = c
 		g.stage.cloud = c
 		if out: g.stage.relight()
 	if kind == "snow" and amount > 0.3 and out and not is_instance_valid(_flakes):
 		_flakes = Places11.Flakes.new()
+		if BigDay.blizzard(g.place) > 0.0: _flakes.amount *= 3
 		if amount < 0.6: _flakes.preprocess = 0.0 # it's only now begun, so there's nothing in the air yet, and working out where it'd all be stops the picture
 		g.place.add_child(_flakes)
 	elif is_instance_valid(_flakes) and (kind != "snow" or amount < 0.1): _flakes.queue_free()

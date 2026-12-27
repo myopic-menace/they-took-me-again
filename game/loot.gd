@@ -460,7 +460,7 @@ class Pockets extends Mini:
 				_known = G.finds.hash()
 				_sorted = Uses.sorted()
 			return _sorted
-		return Chores.REWARDS.filter(func(r: Array) -> bool: return r[4] == "hat" and r[0] in G.owned).map(func(r: Array) -> String: return r[0]) + Loot.HATS.map(func(h: Array) -> String: return h[0])
+		return Disguise.owned().map(func(k: String) -> String: return "df_" + k) + Chores.REWARDS.filter(func(r: Array) -> bool: return r[4] == "hat" and r[0] in G.owned).map(func(r: Array) -> String: return r[0]) + Loot.HATS.map(func(h: Array) -> String: return h[0])
 
 	func _input(e: InputEvent) -> void:
 		if ended or filling:
@@ -557,6 +557,8 @@ class Pockets extends Mini:
 			Sound.play("fizz")
 			said = Fresh.of(["Crunch.", "I regret nothing.", "It's got a second flavor. Under the first one.", "That's the best thing I've ever eaten standing up.", "It needed salt. I found some. It was already ON there.", "I'd planned to save half. I saved the wrapper.", "That was meant for later. It's later now.", "I chewed it forty times. A man on the radio said to. He sounded thin."])
 			at_ = clampi(at_, 0, maxi(0, list().size() - 1))
+		elif id.begins_with("df_"): said = Disguise.change(Game.me, id.substr(3))
+		elif Disguise.wearing() != "": said = "It'd spoil the outfit."
 		elif id in G.owned:
 			G.looks["pick"] = "" if G.looks.get("pick", "") == id else id
 			Sound.play("item")
@@ -579,7 +581,7 @@ class Pockets extends Mini:
 			1:
 				var u := Uses.of(id)
 				return "Eat" if u.kind == "EAT" else "Show me the way" if Game.me.leads(u.to) else "Have a look at it"
-			2: return "" if id not in G.owned else "Take off" if G.looks.get("pick", "") == id else "Wear"
+			2: return ("Take off" if Disguise.box().get("on", "") == id.substr(3) else "Wear") if id.begins_with("df_") else "" if id not in G.owned else "Take off" if G.looks.get("pick", "") == id else "Wear"
 			4: return "Fill in the form" if G.traits.is_empty() else ""
 			5: return "Read" if G.looked.has("pr_" + id) else ""
 			6: return "Look" if Photos.tex(id) != null else ""
@@ -676,8 +678,8 @@ class Pockets extends Mini:
 				text(r.position + Vector2(6, 19), kind, 15, Color(Uses.KINDS[kind][1]), Kit.bold)
 				if int(G.finds[id]) > 1: text(r.position + Vector2(92, 22), "x%d" % int(G.finds[id]), 17, UI.AMBER)
 			else:
-				var mine: bool = id in G.owned
-				if mine: pictured(r, 60.0, id, name_of(id), UI.GREEN if G.looks.get("pick", "") == id else UI.TEXT)
+				var mine: bool = id in G.owned or id.begins_with("df_")
+				if mine: pictured(r, 60.0, id, name_of(id), UI.GREEN if G.looks.get("pick", "") == id or "df_" + Disguise.wearing() == id else UI.TEXT)
 				else: label(r, "?", UI.DIM, 60.0)
 		var x := area.position + Vector2(562, 122)
 		if l.is_empty(): draw_multiline_string(Kit.ui, x, "Lint. High quality lint." if page == 0 else "Nothing yet. Try other people's drawers.", HORIZONTAL_ALIGNMENT_LEFT, 296, 22, 4, UI.TEXT)
@@ -699,7 +701,7 @@ class Pockets extends Mini:
 			elif page == 4 and id == "study": it = ["\"Humans: A First Draft\"", "\n".join(range(Study.LIST.size()).filter(Study.known).map(func(k: int) -> String: return Study.LIST[k][2]))]
 			elif page == 4 and at_ < Traits.SKILLS.size(): it = ["%s: %d" % [Traits.SKILLS[at_][1], Traits.level(id)], Traits.does(id)]
 			elif page == 4: it = [Traits.find(id)[1], Traits.find(id)[3] + "\n\n" + Traits.find(id)[4]]
-			elif id in G.owned: it = [name_of(id), words_of(id)]
+			elif id in G.owned or id.begins_with("df_"): it = [name_of(id), words_of(id)]
 			else: it = ["A hat I don't have", hint(id)]
 			draw_multiline_string(Kit.bold, x, it[0], HORIZONTAL_ALIGNMENT_LEFT, 296, 26, 2, UI.AMBER)
 			if said == "" and it[1] != "": draw_multiline_string(Kit.ui, x + Vector2(0, 66), it[1], HORIZONTAL_ALIGNMENT_LEFT, 296, 22, 8 if doing == "" else 5, UI.TEXT)
@@ -716,11 +718,13 @@ class Pockets extends Mini:
 		return at.y + minf(ff.get_multiline_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, 296, px).y, ff.get_height(px) * most)
 
 	func name_of(id: String) -> String:
+		if id.begins_with("df_"): return Disguise.WHAT[id.substr(3)][0]
 		for r: Array in Chores.REWARDS:
 			if r[0] == id: return r[1]
 		return Loot.words(id)[1]
 
 	func words_of(id: String) -> String:
+		if id.begins_with("df_"): return Disguise.WHAT[id.substr(3)][1]
 		for r: Array in Chores.REWARDS:
 			if r[0] == id: return r[3]
 		return Loot.words(id)[2]

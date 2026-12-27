@@ -5,7 +5,7 @@ extends RefCounted
 
 const NEAR := 62.0
 ## When there's anybody in. Stores and eating places have hours of their own, and everybody else is in from seven till about nine.
-const IN := {"norb": [16, 23.5], "ida": [16, 21.8], "steve": [16, 23], "library": [8, 20], "cops": [0, 24], "diner": [0, 24], "gulp": [0, 24], "circuit": [8, 22], "lanes": [10, 24], "bingo": [0, 0],
+const IN := {"norb": [16, 23.5], "ida": [16, 21.8], "steve": [16, 23], "library": [8, 20], "cops": [0, 24], "diner": [0, 24], "gulp": [0, 24], "circuit": [8.5, 21.4], "lanes": [10, 24], "bingo": [0, 0],
 	"cv_hosp": [0, 24], "cv_rec": [7, 22], "cv_old": [6, 21.5], "cv_bus": [5, 24], "cv_hall": [7, 18.5], "et_mt": [0, 24], "et_mt_rooms": [16, 23.5], "st_grocery": [6, 23], "st_church": [17, 20], "st_factory": [0, 24], "st_factory2": [0, 24], "st_old_works": [0, 0], "st_radio": [0, 24], "st_storage": [0, 24]}
 ## Where it's not every window: how many out of ten.
 const SOME := {"et_mt_rooms": 5, "st_factory": 3, "st_factory2": 3, "st_radio": 2, "st_storage": 1, "cv_hosp": 7}
@@ -20,6 +20,7 @@ static func open(id: String) -> bool:
 	if id.begins_with("et_") and Eats.all().has(key): return Eats.open(key)
 	var late := absi(hash(id)) % 10 / 10.0
 	var q: Array = IN.get(id, [7.0, 20.2 + late * 2.0])
+	if BigDay.kind() == "dark" and not IN.has(id): q = [7.0, 23.0 + late]
 	return G.hour >= q[0] and G.hour < q[1]
 
 
@@ -67,6 +68,7 @@ static func settle(p: Place, at: Vector3, all := false) -> void:
 		if on and q[3] == null:
 			q[3] = _panes(q[0], q[2])
 			p.add_child(q[3])
+			BigDay.pane(q[3])
 			if not all: return # one at a time
 		if q[3] != null: q[3].visible = on
 

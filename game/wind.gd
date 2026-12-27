@@ -37,7 +37,7 @@ static func back() -> float:
 static func scared(g: Game) -> bool:
 	if G.hero != "Norb" or G.special != "" or Dreams.on != "" or g.place == null: return true
 	var now: Dictionary = g.story.now
-	return g.alarm > 0.0 or now.has("tick") or now.has("horde") or g.place.key == "moon" or Nights.on != null or HmSits.on != null or not Trouble.ev.is_empty() or not LockedRoom.live.is_empty() \
+	return g.alarm > 0.0 or Chase.on() or now.has("tick") or now.has("horde") or g.place.key == "moon" or Nights.on != null or HmSits.on != null or not Trouble.ev.is_empty() or not LockedRoom.live.is_empty() \
 		or g.place.key == "hm_court" and g.place.inside_house != "" or Badges.sub("best").has(Badges.on()) # he's done this one before, and he's up against his own time
 
 

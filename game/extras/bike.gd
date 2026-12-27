@@ -114,6 +114,9 @@ static func paint() -> Color:
 static func _o() -> Dictionary:
 	var o := {"c": paint().to_html(false)}
 	for q: Array in BITS: if own().has(q[0]): o[q[0]] = true
+	for k: String in Gearbox.SLOTS: if Gearbox.has(k): o[k] = Gearbox.on(k)
+	if o.has("gb_lamp"): o.erase("bi_lamp") # they took the little one in part payment
+	if o.has("gb_basket") and Parcels.carried() != "": o["load"] = Parcels.carried()
 	return o
 
 
@@ -182,7 +185,8 @@ static func _show(p: Place) -> void:
 		if p.room_of(at) >= 0: at = _home(p)
 	b["x"] = at.x
 	b["z"] = at.z
-	p.put(THING, at.x, at.z, rad_to_deg(float(b.get("turn", 0.6))), _o(), u(THING, "My bicycle", "", {"free": true, "reach": 1.35}))
+	var n := p.put(THING, at.x, at.z, rad_to_deg(float(b.get("turn", 0.6))), _o(), u(THING, "My bicycle", "", {"free": true, "reach": 1.35}))
+	if Gearbox.on("gb_lamp") == "lantern": Gearbox.light(n, true)
 
 
 static func _put_at(p: Place, at: Vector3, turn: float) -> void:
@@ -203,7 +207,8 @@ static func why(g: Game) -> String:
 	if G.hero != "Norb" or G.special != "" or g.place == null or g.norb == null: return "Not now."
 	if g.place.key not in RIDES or g.place.room_of(g.norb.position) >= 0: return "Not indoors. It's got OPINIONS about carpet."
 	if not g.guards.is_empty(): return "It squeaks. This is a job for socks."
-	if Wind.scared(g) or ["slow", "no_cases", "aside", "grounded"].any(func(k: String) -> bool: return g.story.now.has(k)): return "Not now. Some things you do on foot."
+	if Chase.on() and not Chase.bike(): return "They went over a hedge. This one's for feet."
+	if Wind.scared(g) and not Chase.bike() or ["slow", "no_cases", "aside", "grounded"].any(func(k: String) -> bool: return g.story.now.has(k)): return "Not now. Some things you do on foot."
 	return ""
 
 
@@ -227,6 +232,7 @@ static func get_on(g: Game) -> void:
 	g.norb.turn(head, true)
 	g.norb.pose = "ride"
 	node = make(_o())
+	Gearbox.light(node)
 	g.norb.add_child(node)
 	box()["home"] = false
 	if Cats._at == p and Cats.here.has("chip") and is_instance_valid(Cats.here.chip.node) and (Cats.here.chip.node as Node3D).position.distance_to(at) < 3.2: _hop_in(g)
@@ -260,6 +266,7 @@ static func get_off(g: Game, back: Variant = null) -> void:
 	if n == null or p == null or not is_instance_valid(n): return
 	if n.pose == "ride": n.pose = "stand"
 	n.rotation.z = 0.0
+	n.position.y = 0.0
 	n.speed = 0.0
 	g._going = Vector3.ZERO
 	at.y = 0.0
@@ -285,6 +292,8 @@ static func get_off(g: Game, back: Variant = null) -> void:
 static func _forget() -> void:
 	on = false
 	speed = 0.0
+	_air = 0.0
+	_kick = 0.0
 	if is_instance_valid(node): node.queue_free()
 	node = null
 
@@ -300,6 +309,7 @@ static func leave(g: Game) -> void:
 ## Every frame, whatever else is going on.
 static func watch(g: Game, dt: float) -> void:
 	if not on:
+		Gearbox.shine(g, dt) # the lantern stays lit
 		if g.tied(): return
 		if _resume:
 			_resume = false
@@ -319,6 +329,7 @@ static func watch(g: Game, dt: float) -> void:
 		get_off(g)
 		return
 	if g.norb.pose != "ride": g.norb.pose = "ride"
+	Gearbox.shine(g, dt)
 	_saved -= dt
 	if _saved <= 0.0: # it could be saved at any moment, and he won't be on it when it's loaded
 		_saved = 0.5
@@ -331,6 +342,9 @@ static func watch(g: Game, dt: float) -> void:
 ## A button, while he's on it. True if that's all it was for.
 static func pressed(g: Game, e: InputEvent) -> bool:
 	if not on: return false
+	if e.is_action_pressed("g_use") and speed > 3.0 and Gearbox.jumps():
+		jump(g)
+		return true
 	if e.is_action_pressed("g_sneak") or e.is_action_pressed("g_use") and (g.near == "" or speed > 3.0):
 		get_off(g)
 		_hops += 1
@@ -341,6 +355,7 @@ static func pressed(g: Game, e: InputEvent) -> bool:
 
 
 static func ring(g: Game) -> void:
+	Chase.shout(g, false)
 	var horn := own().has("bi_horn")
 	Sound.play("horn" if horn else "bell", -6.0, 1.25 if horn else 1.5)
 	if _bump <= 0.0:
@@ -405,6 +420,47 @@ static func _around(g: Game) -> void:
 		for k: float in [-1.4, 0.0, 1.4]: _by.append([at + (m as Node3D).basis.z * k, 1.45])
 
 
+# ---------------------------------------------------------------- the jump, with the springs (gearbox.gd)
+
+const AIR := 0.6 # seconds
+const HIGH := 0.62 # metres, at the top of it
+const LOW := 0.72 # it'll go over anything that's no taller than this: a hydrant, a crate, a flower bed. Not a wall, a fence or a hedge
+static var _air := 0.0
+static var _over := false # there's something under him, and room to land
+static var _kick := 0.0 # the stick shift's
+static var _rest := 0.0
+
+static func jump(g: Game) -> void:
+	if _air > 0.0: return
+	_air = AIR
+	_over = _clears(g.place, g.norb.position, head, speed * AIR)
+	Sound.play("whoosh", -10.0, 1.3)
+
+
+## Whether what's in the way is all low, with somewhere on the other side that he could've walked to. It's a quicker way around things, and never a way in.
+static func _clears(p: Place, from: Vector3, h: float, far: float) -> bool:
+	var to := from + _fwd(h) * far
+	if not _room(p, to, h) or p.room_of(to) >= 0: return false
+	var n := ceili(far / 0.2)
+	for i in n: if not _low(p, from + _fwd(h) * far * (i + 1) / n): return false
+	return not p.path(from, to).is_empty()
+
+
+## Nothing there that's too tall to go over.
+static func _low(p: Place, at: Vector3) -> bool:
+	if not p.hits(at, 0.3): return true
+	var found := false
+	for j in range(floori(at.z - 0.3), floori(at.z + 0.3) + 1):
+		for i in range(floori(at.x - 0.3), floori(at.x + 0.3) + 1):
+			for b: Array in p.blocks.get(Vector2i(i, j), []):
+				var q: Rect2 = b[0]
+				if Vector2(clampf(at.x, q.position.x, q.end.x), clampf(at.z, q.position.y, q.end.y)).distance_to(Vector2(at.x, at.z)) >= 0.3: continue
+				var tall: float = (b[1] as Node).get_meta("size", Vector3.ZERO).y if is_instance_valid(b[1]) else 0.0
+				if tall <= 0.0 or tall > LOW: return false
+				found = true
+	return found
+
+
 static func ride(g: Game, dt: float, run: bool) -> void:
 	var n := g.norb
 	var p := g.place
@@ -433,7 +489,15 @@ static func ride(g: Game, dt: float, run: bool) -> void:
 	var wet := g.weather.soaked()
 	var floor_ := p.underfoot(n.position)
 	var soft := floor_ in [6, 12, 15, 11]
-	var top := (FAST if run else TOP) * Treats.tires() * Perks.k("bike") * (0.74 if soft else 1.0) * (0.9 if wet else 1.0) * Needs.legs(g, true)
+	var top := (FAST if run else TOP) * Gearbox.speed() * (Gearbox.soft() if soft else 1.0) * (Gearbox.wet() if wet else 1.0) * Needs.legs(g, true)
+	_rest = maxf(0.0, _rest - dt)
+	_kick = maxf(0.0, _kick - dt)
+	if run and _rest <= 0.0 and Gearbox.off() > 1.0 and speed > 3.0 and speed < top * 0.97:
+		_kick = 1.4
+		_rest = 6.0
+		Sound.play("clunk", -8.0, 0.7)
+	if _kick > 0.0: top = minf(top * 1.18, FAST * Gearbox.MOST)
+	if _air > 0.0: dir = _fwd(head) # there's no steering up there
 	var turned := 0.0
 	if dir != Vector3.ZERO:
 		var to_ := atan2(dir.x, dir.z)
@@ -453,12 +517,12 @@ static func ride(g: Game, dt: float, run: bool) -> void:
 					g.bark(Fresh.of(SKID))
 		turned = clampf(off, -rate * dt, rate * dt)
 		head = wrapf(head + turned, -PI, PI)
-		speed = move_toward(speed, 0.0 if sharp else top * amount * maxf(0.3, cos(clampf(off, -1.4, 1.4) * 0.75)), dt * ((6.0 if wet else 10.0) if sharp or speed > top else 6.5))
+		speed = move_toward(speed, 0.0 if sharp else top * amount * maxf(0.3, cos(clampf(off, -1.4, 1.4) * 0.75)), dt * ((6.0 if wet else 10.0) if sharp or speed > top else 6.5 * Gearbox.off() * (1.6 if _kick > 0.0 else 1.0)))
 		n.crank = fmod(n.crank + dt * (1.6 + speed * 1.05), TAU)
 	else:
 		speed = move_toward(speed, 0.0, dt * (5.5 if wet else 9.0))
 	_wet = maxf(0.0, _wet - dt)
-	n.stood = move_toward(n.stood, 1.0 if run and dir != Vector3.ZERO and speed > 3.0 else 0.0, dt * 4.0)
+	n.stood = move_toward(n.stood, 1.0 if _air > 0.0 or run and dir != Vector3.ZERO and speed > 3.0 else 0.0, dt * 4.0)
 	if speed < 0.02 and dir == Vector3.ZERO: speed = 0.0
 	_folk(g, dt)
 	var was := n.position
@@ -469,7 +533,7 @@ static func ride(g: Game, dt: float, run: bool) -> void:
 			var ok := false
 			for a: float in [0.0, 0.22, -0.22, 0.45, -0.45, 0.75, -0.75]: # along a wall, rather than into it
 				var to := n.position + _fwd(head + a) * far / steps
-				if _room(p, to, head + a):
+				if _room(p, to, head + a) or _air > 0.0 and _over and a == 0.0 and _low(p, to):
 					n.position = to
 					if a != 0.0:
 						head = wrapf(head + a * minf(1.0, dt * 9.0 + 0.1), -PI, PI)
@@ -483,6 +547,13 @@ static func ride(g: Game, dt: float, run: bool) -> void:
 			speed = minf(speed, 0.4)
 			_held += dt
 			break
+	if _air > 0.0:
+		_air -= dt
+		if _air <= 0.0 and _over and not _room(p, n.position, head) and speed > 0.5: _air = 0.02 # not till there's ground
+		n.position.y = sin(clampf(_air / AIR, 0.0, 1.0) * PI) * HIGH
+		if _air <= 0.0:
+			n.position.y = 0.0
+			Sound.play("clunk", -14.0, 1.2)
 	if _held > 0.25 and dir != Vector3.ZERO: # wheeled round by hand, till there's room again. He could always walk out of here, so it can too
 		n.position = p.slide(n.position, dir * 1.7 * dt)
 		if _room(p, n.position, head): _held = 0.0
@@ -512,6 +583,7 @@ static func _bonk(g: Game) -> void:
 	speed = 0.0
 	if _bump > 0.0: return
 	_bump = 7.0
+	if Parcels.bump(g): return
 	g.bark(Fresh.of(BONK))
 
 
@@ -597,33 +669,77 @@ static func _shop(s: Story) -> void:
 		g.bark("It's all for people with bicycles. I had one. It was stolen. It's an open case.")
 		return
 	var at := 0
-	while true:
-		var rows: Array = []
-		for q: Array in BITS:
-			rows.append(["%s   %s" % [q[1], "on it" if own().has(q[0]) else "$%d%s" % [q[2], Purse.short(q[2])]], func() -> void: pass, 0, q[3]])
-		for q: Array in PAINT:
-			rows.append(["%s   %s" % [q[1], "that's the one" if box().get("c", "red") == q[0] else "$5"], func() -> void: pass, 0, "Paint. For all of it. It'll dry on the way home."])
-		var m := Shelf.new({"head": "FOR THE FACT FINDER", "sub": "I've got $%d." % Purse.cash(), "rows": rows, "at": at, "wide": 520})
-		m.page_only = true
-		for i in rows.size(): m.o.rows[i][1] = m.end.bind(float(i))
-		m.o["back"] = m.end.bind(-1.0)
-		var i := int(await g.play(m))
+	while true: # a few short pages, and not one long one
+		var ways: Array = Gearbox.SLOTS.keys().filter(func(k: String) -> bool: return not Gearbox.of(k).is_empty()) + ["trim", "paint"]
+		var i := await _page(s, ways.map(func(k: String) -> Array: return [Gearbox.SLOTS.get(k, "Trimmings" if k == "trim" else "Paint"), WAYS[k]]), at)
 		if i < 0: return
 		at = i
-		if i < BITS.size():
-			var q: Array = BITS[i]
-			if own().has(q[0]): g.bark("I've got that one. It's ON it.")
-			elif not Purse.spend(q[2], q[1]): g.bark("I don't have $%d. I've got a very good button." % q[2])
-			else:
-				own()[q[0]] = true
-				Sound.play("item")
+		if ways[i] == "trim": await _trim(s)
+		elif ways[i] == "paint": await _paint(s)
+		else: await _parts(s, ways[i])
+
+
+const WAYS := {"gb_basket": "For taking things across town. For money.", "gb_lamp": "For the dark. It's been getting darker. I've noticed.", "gb_gears": "For going. And for some other things.",
+	"trim": "They don't DO anything. They're very important.", "paint": "It dries on the way home."}
+
+
+## Which row he picked, or -1. `rows` is [[what's written, a few words about it], ...]
+static func _page(s: Story, rows: Array, at: int) -> int:
+	var l: Array = rows.map(func(q: Array) -> Array: return [q[0], func() -> void: pass, 0, q[1]])
+	var m := Shelf.new({"head": "FOR THE FACT FINDER", "sub": "I've got $%d." % Purse.cash(), "rows": l, "at": at, "wide": 520})
+	m.page_only = true
+	for i in l.size(): m.o.rows[i][1] = m.end.bind(float(i))
+	m.o["back"] = m.end.bind(-1.0)
+	return int(await s.g.play(m))
+
+
+## Baskets, lamps or gears. He keeps what he's paid for, and one of them's on it.
+static func _parts(s: Story, slot: String) -> void:
+	var g := s.g
+	var at := 0
+	while true:
+		var l := Gearbox.of(slot)
+		at = await _page(s, l.map(func(q: Array) -> Array: return ["%s   %s" % [q[2], "on it" if Gearbox.on(slot) == q[0] else "put it on" if Gearbox.mine(q[0]) else "$%d%s" % [Gearbox.cost(q[0]), Purse.short(Gearbox.cost(q[0]))]], q[4]]), at)
+		if at < 0: return
+		var q: Array = l[at]
+		if Gearbox.on(slot) == q[0]: g.bark("I've got that one. It's ON it.")
+		elif Gearbox.mine(q[0]) or Purse.spend(Gearbox.cost(q[0]), q[2]):
+			Gearbox.fit(q[0])
+			Sound.play("item")
+		else: g.bark("I don't have $%d. I've got a very good button." % Gearbox.cost(q[0]))
+		_show(g.place)
+		G.save()
+
+
+static func _trim(s: Story) -> void:
+	var g := s.g
+	var at := 0
+	while true:
+		var l := BITS.filter(func(q: Array) -> bool: return q[0] != "bi_lamp" or not Gearbox.has("gb_lamp"))
+		at = await _page(s, l.map(func(q: Array) -> Array: return ["%s   %s" % [q[1], "on it" if own().has(q[0]) else "$%d%s" % [q[2], Purse.short(q[2])]], q[3]]), at)
+		if at < 0: return
+		var q: Array = l[at]
+		if own().has(q[0]): g.bark("I've got that one. It's ON it.")
+		elif not Purse.spend(q[2], q[1]): g.bark("I don't have $%d. I've got a very good button." % q[2])
 		else:
-			var q: Array = PAINT[i - BITS.size()]
-			if box().get("c", "red") == q[0]: g.bark("It's that color now. That's how good it is.")
-			elif not Purse.spend(5): g.bark("Five dollars. For a color. I've got colors at home.")
-			else:
-				box()["c"] = q[0]
-				Sound.play("shake")
+			own()[q[0]] = true
+			Sound.play("item")
+		_show(g.place)
+		G.save()
+
+
+static func _paint(s: Story) -> void:
+	var g := s.g
+	var at := 0
+	while true:
+		at = await _page(s, PAINT.map(func(q: Array) -> Array: return ["%s   %s" % [q[1], "that's the one" if box().get("c", "red") == q[0] else "$5"], "Paint. For all of it. It'll dry on the way home."]), at)
+		if at < 0: return
+		var q: Array = PAINT[at]
+		if box().get("c", "red") == q[0]: g.bark("It's that color now. That's how good it is.")
+		elif not Purse.spend(5): g.bark("Five dollars. For a color. I've got colors at home.")
+		else:
+			box()["c"] = q[0]
+			Sound.play("shake")
 		_show(g.place)
 		G.save()
 
@@ -679,6 +795,7 @@ static func _frame(m: Kit.Mesher, o: Dictionary) -> void:
 	m.bar(v.call(-0.078, 0.98, -0.5), v.call(0.078, 0.98, -0.5), 0.012, chrome)
 	m.soft(v.call(0, 0.665, -0.23), v.call(0.18, 0.08, 0.5), 0.04, Color("f0e8d8")).soft(v.call(0, 0.71, -0.45), v.call(0.18, 0.1, 0.1), 0.04, Color("f0e8d8")) # a banana, more or less
 	m.box(v.call(0.05, WHEEL, -0.2), v.call(0.02, 0.09, 0.4), c.darkened(0.25)) # over the chain
+	Gearbox.frame(m, o)
 	var blue := Color("3a78b8") # the evidence crate
 	m.box(v.call(0, 0.57, -0.68), v.call(0.36, 0.03, 0.32), blue.darkened(0.2))
 	for y: float in [0.63, 0.7, 0.77]:
@@ -703,7 +820,8 @@ static func _front(m: Kit.Mesher, o: Dictionary, no_wheel := false) -> void:
 		m.bar(v.call(x * 0.285, 0.38, -0.1), v.call(x * 0.31, 0.375, -0.24), 0.024, Color("2a2a30"), 0, 0, 8)
 		if o.has("bi_stream"):
 			for i in 5: m.bar(v.call(x * 0.31, 0.375, -0.24), v.call(x * (0.33 + i * 0.022), 0.23 - (i % 2) * 0.05, -0.34 - (i % 3) * 0.03), 0.006, Color(["ff5a8a", "f6f6f2", "5ab8ff", "ffd03a", "8ae05a"][i]), 0, 0.2, 4)
-	m.box(v.call(0, 0.24, 0.045), v.call(0.25, 0.11, 0.012), Color("f4ecd0")).say(v.call(0, 0.24, 0.054), v.call(0, 0, 0), "NORB", 0.085, Color("2a3a7a"))
+	if not o.has("gb_basket"): Gearbox.plate(m, v.call(0, 0.24, 0.045))
+	Gearbox.front(m, o)
 	if o.has("bi_horn"): m.ball(v.call(0.16, 0.24, -0.06), v.call(0.05, 0.05, 0.06), Color("2a2a30")).cyl(v.call(0.16, 0.27, 0.0), 0.02, 0.02, 0.02, chrome).bar(v.call(0.16, 0.25, -0.01), v.call(0.16, 0.25, 0.15), 0.014, Color("e0b84a"), 0, 0, 8, 0.055)
 	else: m.ball(v.call(0.17, 0.2, 0.0), v.call(0.032, 0.026, 0.032), Color("e0b84a"), 0, 0.2)
 	if o.has("bi_lamp"): m.bar(v.call(0, 0.08, 0.03), v.call(0, 0.08, 0.11), 0.045, chrome, 0, 0, 10, 0.06).ball(v.call(0, 0.08, 0.112), v.call(0.05, 0.05, 0.014), Color("fff2b8"), 0, 1.6)
@@ -995,6 +1113,47 @@ class Fix extends Mini:
 
 # ================================================================ the robot's turn
 
+## Straight at everything in town that's low enough to go over, from all four sides, and at a good many things that aren't.
+static func _robot_jump(g: Game, bad: Callable) -> void:
+	var p := g.place
+	var was := own().duplicate()
+	for q: Array in Gearbox.LIST: # each of them goes on, and does what it says
+		Gearbox.fit(q[0])
+		if Gearbox.on(q[1]) != q[0] or not Gearbox.mine(q[0]): bad.call("%s won't go on" % q[0])
+	if not Gearbox.jumps() or Gearbox.speed() > Gearbox.MOST or Gearbox.a_day() != 2: bad.call("the parts don't do what they should")
+	if on: get_off(g)
+	var over := 0
+	var tried := 0
+	for n: Node3D in p._still.get_children():
+		var size: Vector3 = n.get_meta("size", Vector3.ZERO)
+		if size.y <= 0.0 or size.y > 1.4 or tried > 900: continue
+		for i in 4:
+			var h := i * PI / 2.0
+			var from := n.position * Vector3(1, 0, 1) - _fwd(h) * (maxf(size.x, size.z) / 2.0 + 1.0)
+			if p.room_of(from) >= 0 or not _room(p, from, h): continue
+			tried += 1
+			_put_at(p, from, h)
+			_show(p)
+			g.norb.position = from
+			get_on(g)
+			head = h
+			speed = 9.0
+			jump(g)
+			var could := _over
+			for k in 40: ride(g, 1.0 / 30.0, false)
+			var at := g.norb.position
+			if not on: continue
+			if at.y != 0.0 or _air > 0.0: bad.call("he's still up there, after %s" % n.get_meta("kind", "?")); return
+			if p.hits(at, 0.24) or p.room_of(at) >= 0: bad.call("he landed in something at %s" % at); return
+			if could and size.y <= LOW and (at - n.position).dot(_fwd(h)) > 0.0: over += 1
+			get_off(g)
+	print("BIKE: %d jumps, and %d went over something" % [tried, over])
+	if tried > 100 and over < 10: bad.call("it hardly ever jumps over anything")
+	box()["own"] = was
+	box().erase("parts")
+	get_on(g)
+
+
 static func robot(g: Game) -> void:
 	var bad := func(what: String) -> void: push_error("ROBOT FAILED: bike: " + what)
 	var s := g.story
@@ -1082,6 +1241,7 @@ static func robot(g: Game) -> void:
 	pushed = Vector2.ZERO
 	us = (Time.get_ticks_usec() - us) / 300
 	if us > 1500: bad.call("too slow for a Steam Deck: %d us" % us)
+	_robot_jump(g, bad)
 	print("BIKE: stops in %.1f m, or %.1f in the rain, and takes %d us a frame" % (stops + [us]))
 	print("BIKE: %.0f m, top speed %.1f, longest held up %.1f s" % [far, top, worst])
 	if far < 900.0: bad.call("he hardly got anywhere: %.0f m" % far)

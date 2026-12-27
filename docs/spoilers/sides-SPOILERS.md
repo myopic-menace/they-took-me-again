@@ -256,6 +256,20 @@ Darlene shows him. They aren't running from anything. There's one bit of shade i
 four, and nobody wants to be rude, so they've all been sneaking up on it. Then they see the size of Norb's shadow. He's an acre, and he's a
 clock. From then on there's an old coat and hat of his on a beach umbrella out there, and it's just like him, only it doesn't say anything.
 
+## Quiet, Please (sd_fork.gd)
+The woman with the basket is on tiptoe on her own lawn on Last Street, in the evening. Her husband's the piano tuner. It's thirty years tomorrow, she's
+found the tuning fork he sold to buy her ring, and it's got to be in his piano before breakfast. She can't do it: he knows her step. Norb gets thick
+wool socks (they go on over the sandals by themselves when he creeps, for good) and goes in around the back, past gravel and boards that creak.
+
+Somebody's penciled crosses on the quiet boards by the piano, and there's a page in it already. It's the husband. He's sneaking about at night too, writing
+down the sound of her coming in at the door, for her. Norb's in the closet while he finishes it. The fork goes in next to the page, neither of them finds
+out before the other, and Norb tells her two things: open it together, and tonight, walk normal.
+
+## Nine Rungs (sd_rungs.gd)
+The man with the ladder has never been up one: he's scared of heights, and so was his dad. But his dad bolted yellow ladders to four buildings (the library,
+the grocery store, the hospital, Consolidated Lid) and left a note: "It's written down. You'll have to go up." Norb goes. There's one word painted on each
+roof, and an old paint bucket. In the right order it's SON, IT ISN'T THAT HIGH. Then the man asks Norb to hold the bottom, and goes up all nine.
+
 ## Until Noon (sd_noon.gd)
 Needs: zinc ($8). The wind's had the pointer off the sundial in the big park. Hester Mott has to know where noon is before the new one goes on, and
 noon's when a shadow's shortest, so somebody has to stand up on the dial in the sun, and not move, while she marks the end of his shadow with
@@ -307,6 +321,27 @@ touches the ground), City Hall with no line (stand by the door and one forms; fr
 the kite in front of the sun (stand in its shadow), Duchess looking at the camera (explain something, and she looks round; nobody can see her, so it's a
 leash and a collar), the motel sign (at night THE SECOND WIND flickers down to THE END), the water tower (all of it in), and himself (the timer: point,
 press, run). On the last, if he stands still, Mom comes out and gets in it too. That's the only one where they spell his name right. It's on her shelf, laminated.
+
+# The four chases (chase.gd)
+Two on foot, two on the bicycle. Nobody can fail one for good: whoever gets away stops for a rest near a corner, the hint says which, and the next try is
+a little easier (Chase.lost). They pay a dollar or two more for not losing them. No chase starts while something else is going on (Chase.clear).
+
+## Sixteen Years Overdue (sd_late.gd, on foot, "catch")
+The Substitute Teacher is reading on Maple Street. He sees the library card in Norb's hat, steps on his foot and runs. He's had "Death Takes The Stairs"
+for sixteen years. It stops at page 311, and he thinks he'd be blamed. Ms. Quill has had page 312 all that time, from the floor under the return slot,
+so she knows it was the piano tuner and not what he did. The envelope is the page. She closes early to read the rest.
+
+## Do Not (sd_curb.gd, by bike, "truck")
+Mom's put out his box about the streetlights. It said DO NOT THROW OUT, and the DO NOT fell off. The trash truck's driver has read every box she's put
+out, on his breaks, and has to know who the man on Biscuit Street is, who does everything Norb does. It's his reflection in a store window.
+
+## On A Scale Of One To Five (sd_steps.gd, on foot, "shake")
+Small steps behind him that stop one step late. It's the Girl With A Clipboard, with a science fair project on whether people feel followed. It was four
+percent until she started going after them for the last question. He gets away and comes up behind her, or she gets all three answers. The pencil isn't hers.
+
+## The Left One (sd_left.gd, by bike, "tail")
+A toy car drives off with his left sandal, and he follows it to three open houses. The Real Estate Agent's left shoe went down a storm drain, and she's
+borrowing left shoes with her nephew's car until one fits. His does. She sells the house in it.
 
 ## Mom's Shelf (momshelf.gd)
 In the front room, after the first finished side mission. Whatever he brings home goes through the wash in his coat, so Mom's put it out, with a card for each. She

@@ -36,6 +36,10 @@ const ECHO := {
 	"sd_bells": {"One Peterson": "Somebody knocked at ours. I thought, \"Who died?\"", "Paperboy": "I KNOCK now! My hand hurts!", "Man With A Ladder": "I've got one of those bells. Nobody's ever rung it. I found out it was off."},
 	"sd_last": {"Jogging Man": "Had the last BANANA! Didn't even slow DOWN!", "Paperboy": "Man takes last cookie! Nobody HURT!", "Lady With A Leash": "I took the last biscuit, dear. Duchess won't look at me."},
 	"sd_manager": {"Man With A Ladder": "I told Kenny I liked it. He held the door for me for ten minutes. I was already in.", "Lady With A Leash": "I thought it was gravy, dear. Duchess knew."},
+	"sd_late": {"Some Kid": "Our substitute gave everybody an A. He said he'd finished his book.", "Lady With A Leash": "The library closed early, dear. The lights were on. I heard somebody say, \"The PIANO TUNER?\""},
+	"sd_curb": {"Man With A Ladder": "The trash man was reading at the red light. It went green twice.", "Jogging Man": "Did he ever find the guy by the streetlight? ...Don't TELL me!"},
+	"sd_steps": {"Jogging Man": "She kept up with me! With a CLIPBOARD!", "Some Kid": "She got second place. The volcano didn't follow anybody.", "Paperboy": "Hundred percent of the town's being followed! Page two! There's a CHART!"},
+	"sd_left": {"One Peterson": "My left slipper drove itself home. It's been inspected.", "The Other Peterson": "Nobody took mine. I'm trying not to read into it."},
 	"sd_dish": {"Man With A Ladder": "The dish came to us Monday. I put a meatloaf in it. My first.", "Lady With A Leash": "We had the dish last week, dear. Duchess had the corner piece.", "Jogging Man": "Had seconds! Out of the dish! Running it OFF!"},
 	"sd_ducks": {"Some Kid": "I asked my teacher about the ducks. She had to sit down.", "Paperboy": "Six ducks! Page four! Count 'em YOURSELF!"},
 	"sd_echo": {"Some Kid": "I shouted a bad word on Butter Street. It said, \"LANGUAGE!\"", "One Peterson": "I shouted at that echo, and HE answered. It was him. He'd been standing behind the sign."},
@@ -44,6 +48,8 @@ const ECHO := {
 	"sd_ticket": {"Jogging Man": "Can't stop! They TICKET you!", "Man With A Ladder": "I got a ticket for my ladder. Under \"make\", it says \"tall\"."},
 	"sd_spare": {"Paperboy": "I've got you down for TWO papers. One of them goes to a storage unit."},
 	"sd_ladles": {"Paperboy": "There's a chalk spoon on my own PORCH! What did I do?", "One Peterson": "I went to the supper. I sat next to him. By accident."},
+	"sd_rungs": {"Paperboy": "The ladder man's on the LIBRARY! He's WAVING!", "Jogging Man": "Saw a man on a roof! He was just STANDING there!", "Lady With A Leash": "He waved to us from up there, dear. Duchess has never been looked down on before."},
+	"sd_fork": {"Paperboy": "I threw the paper on Last Street, and a man came out and said it was a C SHARP!", "Lady With A Leash": "Duchess goes on tiptoe past that house, dear. It's only polite."},
 	"sd_paper": {"The Other Peterson": "Have I got something on my back?", "Lady With A Leash": "Duchess has stripes, dear. It doesn't come out.", "Jogging Man": "Can't sit down! Don't TRUST it!"},
 	"sd_lodge": {"Man With A Ladder": "I've painted that lodge twice. They never let me do the back room. They passed the paint in."},
 	"sd_sender": {"Some Kid": "I mailed myself a frog.", "One Peterson": "I'm refusing all my mail now. It's very FREEING."},
@@ -62,12 +68,24 @@ const ECHO := {
 	"sd_career": {"Some Kid": "How do you know?", "Paperboy": "My little sister's got a NOTEBOOK now, mister. She's asking about the lunch lady."},
 	"sd_inch": {"Man With A Ladder": "I've got a twelve foot ladder. I've never asked it.", "Jogging Man": "Ran a mile! Don't ask me WHOSE!", "Some Kid": "I'm four foot. Don't check."},
 	"sd_sample": {"Man With A Ladder": "John Sample never paid me for his gutters. Turns out I'd never DONE them.", "Paperboy": "Extra! Man moves to town! Everybody already KNOWS him!", "Lady With A Leash": "Duchess likes the new man, dear. She says he smells of paper."},
+	"sd_tour": {"Man With A Ladder": "I had a whole tour look up at me. The fella told them I was part of the gutter.", "Paperboy": "I sold TWELVE papers to one tour! They wanted the old ones!"},
+	"sd_shovel": {"Some Kid": "I had a dollar offered to me. I said no. I still think about it.", "Man With A Ladder": "They did my walk for free. I've checked it twice for a catch."},
+	"sd_likeness": {"Lady With A Leash": "Duchess won't walk past the snow Sheriff, dear. She thinks she's done something.", "Paperboy": "Snowman takes statement! Sheriff says it's INADMISSIBLE!"},
+	"sd_nine14": {"One Peterson": "I was making a sandwich at 9:14. I had no idea HE was.", "The Other Peterson": "I'd only gotten up for a sandwich.", "Jogging Man": "I run during the commercials! That was ALL of us?"},
+	"sd_cord": {"Lady With A Leash": "We had Duchess's blanket on that cord, dear. She's never slept so well.", "Man With A Ladder": "One of those nineteen cords is mine. I'm not asking for it back."},
 	"sd_mine": {"Paperboy": "There's a mine in Pudding Falls, and there ISN'T! Page one!", "Man With A Ladder": "My dad was down that mine. Three years. He said the hours were good, and the rocks were always the same."},
 	"sd_draw": {"Man With A Ladder": "I finally got to look at the roof of Bea's car. It's a different color.", "Paperboy": "Raffle DRAWN! Forty seven years late! Man wins a canoe, gives it BACK!"},
 	"sd_eyes": {"Jogging Man": "They've got a camera on the lunch line now! I was in it TWICE!", "Paperboy": "Nobody breaks into water works! That's what it SAYS! Nobody did it!"},
 	"sd_noon": {"Some Kid": "We get nine minutes extra at lunch. Don't TELL anybody. ...Did we?", "Jogging Man": "Passed you in the park! You were made of TIN!", "Lady With A Leash": "There's a little tin man on the sundial, dear. Duchess waits for him to finish."},
 	"sd_desk": {"One Peterson": "We weren't together. It was the angle.", "Lady With A Leash": "Duchess has her picture up at home, dear. She doesn't think it's her.", "Paperboy": "Your name's in the paper! Down the SIDE! In tiny letters!"},
 	"sd_him": {"One Peterson": "I was at your party. By the dip. That was ME, not him.", "The Other Peterson": "If he says he was by the dip, that was me."},
+	"sd_apron": {"Lady With A Leash": "They've put the rice back where it goes, dear. Duchess noticed first.", "Jogging Man": "Bought one banana! The boy asked if I'd found everything! I SAID, \"I'M STILL LOOKING!\""},
+	"sd_sign": {"Paperboy": "City Hall ANSWERS letters now! Mine just says \"RECEIVED\"!", "Man With A Ladder": "I put in for a permit when I had hair. It came back stamped on Friday."},
+	"sd_swarm": {"Paperboy": "Man in white clears lawn! Reporter runs FIRST!", "Lady With A Leash": "Duchess ate a bee once, dear. She was very quiet about it.", "Some Kid": "Do you still have the hat? Can I wear the hat?"},
+	"sd_guard": {"Man With A Ladder": "I went by the box factory last night. I got saluted. Twice.", "Jogging Man": "I ran past the factory! A lady stopped traffic for me! There WASN'T any!"},
+	"sd_hole": {"Lady With A Leash": "They've filled in that hole, dear. Duchess had plans for it.", "Jogging Man": "I've gone around that hole for six years! Now my route's too SHORT!", "One Peterson": "I'm washing my own shirts again. HE still smells of the sink."},
+	"sd_guest": {"Paperboy": "Mystery man eats pie! Leaves! Page two!", "The Other Peterson": "I know that Mr. Pembroke. We go way back. He'd say the same."},
+	"sd_ward": {"Man With A Ladder": "I had a pudding at the hospital. I'm not sick. They didn't even ask.", "Some Kid": "My elbow hums too. Mom says it's not enough."},
 }
 
 ## And what they say about one that's out there, if he hasn't come across it for a while. Where it is, and not what.
@@ -78,6 +96,10 @@ const WORD := {
 	"sd_bells": "There's a flyer up on Waffle Street, the downtown end. They can't get any PEACE up there.",
 	"sd_last": "Bruno's down to ONE sandwich. Prime Suspects, on Gravy Boulevard, downtown. There's a sign.",
 	"sd_manager": "Somebody's been drawing on the manager. On the sign, outside Spoon & Save, downtown.",
+	"sd_late": "There's a man reading on Maple Street, by himself. Every time a door opens, he hides the book.",
+	"sd_curb": "Somebody's trash went out on Maple Street, right by your place. It's left a very clean square.",
+	"sd_steps": "There's a pencil rolling around on Biscuit Street, by Colander Lane. It's got tooth marks.",
+	"sd_left": "I went by your porch. There's one sandal on it. ONE.",
 	"sd_dish": "There's a casserole dish on Maple Street, right by your place. Nobody's claimed it.",
 	"sd_ducks": "Somebody's taped a letter over the duck sign. It's down past the west end of Biscuit Street.",
 	"sd_echo": "There's a sign on Butter Street, up by Ladle Lane. You're supposed to SHOUT at it.",
@@ -86,6 +108,8 @@ const WORD := {
 	"sd_ticket": "There's a ticket on that meter on Maple Street. There isn't a car.",
 	"sd_spare": "There's a light on at Stow & Go, on Last Street. Under the second door.",
 	"sd_ladles": "Somebody's been drawing on Gravy Boulevard. In chalk.",
+	"sd_rungs": "That fella with the ladder's been standing by the library all day. He's just LOOKING at it.",
+	"sd_fork": "There's a woman tiptoeing up and down her own lawn on Last Street. She's out there every evening.",
 	"sd_paper": "There's some paper on the green bench by the statue. I didn't like to look.",
 	"sd_lodge": "They're arguing at the lodge again. Something about 1904.",
 	"sd_sender": "The mailman's left you a slip. It's on a stick, outside your house.",
@@ -111,6 +135,18 @@ const WORD := {
 	"sd_eyes": "Old Morris is out by the water works gate, on Skillet Road. They're letting him go on Monday. It's cameras.",
 	"sd_desk": "There's a lady at the newspaper box, in the square. She keeps looking at people's hands.",
 	"sd_him": "There's a note in the little park. I'm not to say who it's about.",
+	"sd_tour": "Mrs. Hendershot's been looking for you. She's got the log out. She's underlined something.",
+	"sd_apron": "Geneva's looking for somebody. At Spoon & Save. She's got a clipboard, and it's all question marks.",
+	"sd_sign": "Odessa's got a parcel at the post office that won't stay delivered.",
+	"sd_swarm": "The honey lady's in a state. She's at the farmers' market. That's every other day, till three.",
+	"sd_guard": "The Sheriff's been asking about the box factory. He never asks about boxes.",
+	"sd_hole": "They're digging outside the laundromat again. Pickle Street. Poor Irma's got no water till nine.",
+	"sd_guest": "Wanda's been staring at a pie since breakfast. Somebody sent it back.",
+	"sd_ward": "They've run out of beds at the hospital. Nurse Ginny can't work out what anybody's got.",
+	"sd_shovel": "Three kids are shoveling Maple Street, and they won't take any money. It's not natural.",
+	"sd_likeness": "There's a snowman outside the Sheriff's. I told it about my neighbor. It was very patient.",
+	"sd_nine14": "There's a truck from the power company on Maple Street, by Spoon Lane. There's a man next to it. He looks lost.",
+	"sd_cord": "Somebody's got a LAMP on, over on Biscuit Street. The Sheriff's had forty calls.",
 }
 ## What he says when he's about to walk past one that's waiting: the thing it starts with, and only what can be seen from there.
 const PASSING := {
@@ -120,6 +156,10 @@ const PASSING := {
 	"sd_bells": ["sd_be_flyer", "There's a flyer on a stick. It's in a lot of different handwriting."],
 	"sd_last": ["sd_lo_board", "\"ONE MEATBALL SANDWICH LEFT.\" One."],
 	"sd_manager": ["sd_ma_sign", "Somebody's drawn on that man's face."],
+	"sd_late": ["@Substitute Teacher", "He's reading. He looks around after every line."],
+	"sd_curb": ["sd_cu_tape", "That's a very clean square. It's a very FAMILIAR size."],
+	"sd_steps": ["sd_st_pencil", "That pencil's still rolling. So who dropped it?"],
+	"sd_left": ["sd_le_mat", "I put TWO sandals there."],
 	"sd_dish": ["sd_dish", "That's a dish. With nobody holding it."],
 	"sd_echo": ["sd_ec_0", "What's that sign want? It says shout."],
 	"sd_ducks": ["sd_ducks_letter", "Somebody's taped a letter to the duck sign."],
@@ -128,6 +168,8 @@ const PASSING := {
 	"sd_ticket": ["sd_ticket", "That meter's got a ticket. And no car."],
 	"sd_spare": ["sd_sp_light", "There's a light on under that door. Who STORES a light?"],
 	"sd_ladles": ["sd_la0", "Is that chalk? On a grown-up's wall?"],
+	"sd_rungs": ["@Man With A Ladder", "He's brought a ladder to a ladder. He's on neither one."],
+	"sd_fork": ["@Woman With A Basket", "She's tiptoeing. On her own lawn."],
 	"sd_lodge": ["@Percy Ludlow", "I can hear arguing. They're trying to do it quietly."],
 	"sd_sender": ["sd_se_slip", "There's a slip on a stick. It's on MY side."],
 	"sd_slips": ["sd_sl_chair", "There's a chair on the sidewalk. FACING me."],
@@ -149,6 +191,17 @@ const PASSING := {
 	"sd_eyes": ["@Morris Teague", "That's a night watchman. He's watching me already."],
 	"sd_desk": ["@Josephine", "She's by the paper box, and she isn't buying a paper."],
 	"sd_him": ["sd_him_note", "Somebody's dropped a note. Or LEFT one."],
+	"sd_tour": ["@Mrs. Hendershot", "She's got the log open. She's holding her place in it."],
+	"sd_apron": ["@Geneva", "She's counting the shelves. She doesn't like what she's getting."],
+	"sd_sign": ["@Odessa", "That parcel's got nine stamps on it. It's been places."],
+	"sd_swarm": ["@Beekeeper", "She's only got half her bees. She keeps looking at the sky."],
+	"sd_guard": ["@Sheriff Buckley", "Dale's drawing boxes in his notebook. Just boxes."],
+	"sd_hole": ["sd_ho_hole", "Somebody's been digging here. It doesn't look like the first time."],
+	"sd_guest": ["@Wanda", "She's got a whole pie there, and she's GLARING at it."],
+	"sd_ward": ["@Nurse Ginny", "She's looking at three charts at once. She's turned one upside down."],
+	"sd_shovel": ["sd_sh_sled", "Those kids are shoveling. For whom?"],
+	"sd_likeness": ["sd_li_cop", "That's the Sheriff. No. That's snow."],
+	"sd_nine14": ["sd_ni_truck", "That's the power company. He's reading the manual."],
 }
 const SEES := 15.0 # meters
 const SAYS_AGAIN := 900.0 # seconds till he says the same one again
@@ -295,7 +348,7 @@ static func finish(g: Game, id: String) -> void:
 ## When he gets to town, there may be something new in it. One at a time, and never more than two he hasn't finished. One he hasn't found
 ## for a long while still waits, but it doesn't count.
 static func people(p: Place) -> void:
-	if p.key != "pudding" or G.hero != "Norb" or G.special != "" or not Pace.open("sides") or not Game.me.story.cases_open(): return
+	if p.key != "pudding" or G.hero != "Norb" or G.special != "" or not Pace.open("sides") or not Game.me.story.cases_open() or Chase.on(): return
 	if G.seconds < float(box().get("next", 0.0)): return
 	var l := _sorted().filter(func(f: GDScript) -> bool: return at(f.SIDE.id) != DONE and f.can(p))
 	for f: GDScript in l: # one that everything he's done so far leads to doesn't wait for the rest
@@ -330,7 +383,7 @@ static func _indoors(g: Game, dt: float) -> void:
 
 
 ## Where each of them begins, for when he's wandering a long way from home: [x, z]. One that isn't here only comes in its turn (the bed's only there at night).
-const START := {"sd_desk": [93, 37], "sd_pair": [99.4, 36.2], "sd_nightlog": [31.0, 34.5], "sd_tomorrow": [94.4, 36.0], "sd_bells": [168.9, 7.8], "sd_manager": [212.1, 145.9], "sd_last": [194.2, 61.9], "sd_ducks": [-25, 103], "sd_echo": [172, -42], "sd_hydrants": [-31, 37], "sd_ladles": [30, 71], "sd_knock": [88, 92], "sd_spare": [191, 201], "sd_lodge": [172, 199], "sd_boat": [76, 35], "sd_four": [-106, 151],
+const START := {"sd_late": [57, 37], "sd_curb": [18, 37], "sd_steps": [228, 93], "sd_desk": [93, 37], "sd_pair": [99.4, 36.2], "sd_nightlog": [31.0, 34.5], "sd_tomorrow": [94.4, 36.0], "sd_bells": [168.9, 7.8], "sd_manager": [212.1, 145.9], "sd_last": [194.2, 61.9], "sd_ducks": [-25, 103], "sd_echo": [172, -42], "sd_hydrants": [-31, 37], "sd_ladles": [30, 71], "sd_knock": [88, 92], "sd_spare": [191, 201], "sd_lodge": [172, 199], "sd_boat": [76, 35], "sd_four": [-106, 151],
 	"sd_misprint": [204, 149], "sd_key": [141, 91], "sd_hour": [339, 206], "sd_dog": [213, 37], "sd_stood": [-29, 108], "sd_career": [-100, 119],
 	"sd_slips": [322, 127], "sd_acre": [6, 229], "sd_noon": [224, 232], "sd_mine": [293, 226], "sd_eyes": [211, 271], "sd_draw": [252, 92]}
 const OUT := 95.0 # metres from his own front door that count as a long way
@@ -352,7 +405,7 @@ static func tick(g: Game, dt: float) -> void:
 	if _look > 0.0: return
 	_look = 1.0
 	var p := g.place
-	if g.robot or p == null or p.key != "pudding" or g.norb == null or g.tied() or p.inside >= 0 or not g.guards.is_empty(): return
+	if g.robot or p == null or p.key != "pudding" or g.norb == null or g.tied() or p.inside >= 0 or not g.guards.is_empty() or Chase.on(): return
 	if _answer > 0:
 		_answer -= 1
 		if _answer == 0: g.bark(Fresh.of(ALL_RIGHT))
@@ -388,7 +441,7 @@ static func call_over(g: Game, alone := false) -> String:
 	return id
 
 
-const START_FOLK := {"Josephine": 1, "Percy Ludlow": 1, "Delmar Fitch": 1, "Clement Abernathy": 1, "Ms. Whitlock": 1, "Hester Mott": 1, "Hazel Grady": 1, "Bea Lockhart": 1, "Morris Teague": 1} # they've each got their own to talk about
+const START_FOLK := {"Woman With A Basket": 1, "Josephine": 1, "Percy Ludlow": 1, "Delmar Fitch": 1, "Clement Abernathy": 1, "Ms. Whitlock": 1, "Hester Mott": 1, "Hazel Grady": 1, "Bea Lockhart": 1, "Morris Teague": 1} # they've each got their own to talk about
 
 
 ## The nearest one that's out there and that nobody's told him about. Or else the nearest that could be, if he hasn't got his hands full.

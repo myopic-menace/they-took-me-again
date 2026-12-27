@@ -139,22 +139,26 @@ static func build(p: Place, x: int, z: int, id: String, o := {}) -> void:
 		n.position = mid
 		return n})
 	p.room(id, q.room, x0 + side, z0, w - side, d, Color(q.f[0]), q.f[1], Color(q.w[0]), q.w[1])
-	p.door(floori(door.x), z0 + d, 0, {"c": plan.dc})
+	p.door(floori(door.x), z0 + d, 0, {"c": plan.dc, "id": "hs_f_" + home, "name": "The front door"})
+	var glass: Array = [] # where the windows really are, for the light in them: they're whole tiles here
 	for s: Array in plan.win.slice(0, -1) if side else plan.win:
 		var n := maxi(1, roundi(s[1]))
 		p.window(roundi(mid.x + s[0] - n / 2.0), z0 + d, 0, n)
+		glass.append([0, roundi(mid.x + s[0] - n / 2.0) + n / 2.0 - mid.x, 0.95, float(n), 1.05])
 	if side:
 		Closed.area(p, id, Rect2i(x0, z0, side, d), q.side.merged({"door": [x0 + side, z0 + q.side.z, 1], "id": "hs_%s_side" % home}))
 		p.window(x0 + 1, z0 + d, 0)
 		p.edges[Vector3i(x0 + 1, z0 + d, 0)]["blind"] = true
-	for j: int in ([1, 4] if d > 5 else [2]): p.window(x0 + w, z0 + j, 1)
+	for j: int in ([1, 4] if d > 5 else [2]):
+		p.window(x0 + w, z0 + j, 1)
+		glass.append([1, d / 2.0 - j - 0.5, 0.95, 1.0, 1.05])
 	var trim := Kit.prop("hs_trim", {"plan": plan}) # not put(), which would take it for something in the room
 	trim.position = mid
 	p.add_child(trim)
 	var lamp := p.put("hs_lamp", door.x + 0.78, z0 + d + 0.06, 0, {}, {"free": true})
 	for n: Node3D in [trim, lamp]: p._outdoors.append([n, id]) # or they'd hide the room, when he's in it
 	p.put("hs_mat", door.x, z0 + d + 0.5, 0, {"t": q.get("mat", ""), "c": "7a5236"}, {"free": true, "y": 0.0 if plan.porch == "none" else 0.09})
-	HsLots.lamps(p, id, mid, {"style": q.style, "more": _wider(q.style, side) if side else {}})
+	HsLots.lamps(p, id, mid, {"style": q.style, "more": (_wider(q.style, side) if side else {}).merged({"glass": glass})})
 	var all: Dictionary = p.get_meta("hs_homes", {})
 	all[home] = {"id": id, "at": Vector2i(x0 + side, z0), "plan": plan}
 	p.set_meta("hs_homes", all)

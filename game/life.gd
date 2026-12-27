@@ -5,14 +5,14 @@ extends Node
 ## who: where, how fast, from which chapter, and what they are like. "goes" are points to wander between, and the place's own list is used without it.
 ## "out": from when till when they're about, once the day goes round (Hours.whole()). Anybody without it never goes home.
 const WHO := {
-	"Jogging Man": {"in": "pudding", "out": [5, 22], "speed": 3.1},
-	"Lady With A Leash": {"in": "pudding", "out": [6.5, 22.5], "speed": 1.1, "with": "leash"},
-	"Paperboy": {"in": "pudding", "out": [5.5, 19], "speed": 1.6, "day": true},
-	"Some Kid": {"in": "pudding", "out": [7.5, 20.5], "speed": 2.0, "day": true, "follows": true},
-	"One Peterson": {"in": "pudding", "out": [7, 22], "speed": 1.4, "goes": [[62, 37.2], [84, 43.6], [98, 37.2]]},
-	"The Other Peterson": {"in": "pudding", "out": [7, 22], "speed": 1.4, "goes": [[6, 43.6], [30, 64.8], [44, 37.2]]},
+	"Jogging Man": {"in": "pudding", "out": [5, 20.5], "speed": 3.1},
+	"Lady With A Leash": {"in": "pudding", "out": [6.5, 21.5], "speed": 1.1, "with": "leash"},
+	"Paperboy": {"in": "pudding", "out": [5.5, 18], "speed": 1.6, "day": true},
+	"Some Kid": {"in": "pudding", "out": [7.5, 19.5], "speed": 2.0, "day": true, "follows": true},
+	"One Peterson": {"in": "pudding", "out": [7, 20], "speed": 1.4, "goes": [[62, 37.2], [84, 43.6], [98, 37.2]]},
+	"The Other Peterson": {"in": "pudding", "out": [7, 21], "speed": 1.4, "goes": [[6, 43.6], [30, 64.8], [44, 37.2]]},
 	"Man With A Ladder": {"in": "pudding", "out": [8, 19], "speed": 1.3, "day": true, "with": "ladder", "goes": [[70, 64.8], [104, 64.8]]},
-	"Town Mime": {"in": "pudding", "out": [9, 23], "speed": 0.9, "goes": [[92, 35.6], [101, 36.0], [96, 43.6]]},
+	"Town Mime": {"in": "pudding", "out": [9, 20.5], "speed": 0.9, "goes": [[92, 35.6], [101, 36.0], [96, 43.6]]},
 	"Big Lorraine": {"in": "east", "speed": 1.3},
 	"Hitchhiker": {"in": "east", "speed": 0.0, "at": [33.0, 28.9], "turn": 0, "pose": "point"},
 	"Bev": {"in": "mall", "speed": 2.4},
@@ -262,7 +262,9 @@ func fill() -> void:
 	var night: bool = Hours.dark(g._light_to)
 	for who: String in WHO:
 		var w: Dictionary = WHO[who]
-		if w.in != place.key or (night and w.get("day", false)) or not _about(who):
+		if w.in != place.key or place.folk.has(who) and place.folk[who].has_meta("stays"): # somebody else has put him where he's to be
+			continue
+		if not _waits(who) and (night and w.get("day", false) and not WeeHours.needed(g, who) or not _about(who)):
 			continue
 		var at := Vector3(w.at[0], 0, w.at[1]) if w.has("at") else _stop(who)
 		_join(who, were.get(who, place.nearest_free(at)))
@@ -293,6 +295,10 @@ func _join(who: String, at: Vector3) -> void:
 	crew.append({"p": p, "who": who, "w": w, "path": PackedVector3Array(), "wait": randf() * 6.0, "said": randf() * 10.0, "with": 0.0, "last": at})
 
 
+## Whether he's been told where to find them, and they're not to be anywhere else till he has.
+func _waits(who: String) -> bool: return place != null and place.key == "pudding" and Clients.spot(who) != Vector3.INF
+
+
 ## Whether somebody's out at this hour, or he needs them to be.
 func _about(who: String) -> bool:
 	if SdDesk.posing(who): return false # they're having their picture taken
@@ -309,10 +315,13 @@ func _up(kind: String, night: bool) -> bool:
 
 ## The street changes over as it gets late, or early. Nobody comes or goes where he can see it.
 func _change_over() -> void:
+	if place == null: return
+	for who: String in WHO:
+		if WHO[who].in == place.key and not place.folk.has(who) and _waits(who) and (g.robot or _stop(who).distance_to(g.norb.position) > 15.0 and not place.seen(_stop(who))): _join(who, place.nearest_free(_stop(who)))
 	if g.robot or not Hours.going(g) or not Hours.whole(): return
 	var me := g.norb.position
 	for c: Dictionary in crew.duplicate():
-		if _about(c.who) or not is_instance_valid(c.p) or c.p.position.distance_to(me) < 15.0 or place.seen(c.p.position): continue
+		if _about(c.who) or _waits(c.who) or not is_instance_valid(c.p) or c.p.position.distance_to(me) < 15.0 or place.seen(c.p.position): continue
 		crew.erase(c)
 		place.drop(c.who)
 	for who: String in WHO:
@@ -334,6 +343,7 @@ func _change_over() -> void:
 
 
 func _stop(who: String) -> Vector3:
+	if _waits(who): return Clients.spot(who)
 	var l: Array = WHO[who].get("goes", GOES.get(place.key, []))
 	if l.is_empty():
 		var v: Array = place.spots.values()
@@ -369,7 +379,8 @@ func _carry(p: Person, what: String) -> void:
 func chat(who: String) -> void:
 	var p: Person = g.place.folk.get(who) # a mission may have put them there itself, with nobody else out
 	if p == null: return
-	var l: Array = TALKS[who]
+	var l: Array = OneStar.talks(who)
+	if l.is_empty(): l = TALKS[who]
 	var n := int(G.looked.get("w_" + who, 0))
 	G.looked["w_" + who] = n + 1
 	p.speed = 0.0
@@ -443,7 +454,7 @@ func _walk(c: Dictionary, dt: float, me: Vector3) -> void:
 		var just := Cases.closed() > _closed and HEARD.has(c.who)
 		if just: _closed = Cases.closed()
 		var side := "" if just or G.hero != "Norb" or place.key != "pudding" or randf() < 0.4 else Sides.echo(c.who) # something small he's seen through to the end, or hasn't found
-		g.bark(side if side != "" else Fresh.of((HEARD if just else PASSING)[c.who]), p)
+		g.bark(side if side != "" else Fresh.of(OneStar.passing(c.who) if not just and not OneStar.passing(c.who).is_empty() else (HEARD if just else PASSING)[c.who]), p)
 		if c.w.get("follows", false):
 			c.with = 18.0
 	if c.w.speed == 0.0:

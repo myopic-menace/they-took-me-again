@@ -615,7 +615,7 @@ func _bus() -> void:
 	right = -1
 	g.hush()
 	g.loose()
-	if i < stops.size():
+	if i < stops.size() and await AfterHours.ride(g, stops[i][0]):
 		await _travel(stops[i][0], stops[i][2])
 
 
@@ -718,7 +718,8 @@ func _not_yet(k: String, id: String) -> bool:
 		await _case_talk([["Norb", s.amiss[id]]])
 		return true
 	if s.has("either") and id != s.at: G.looked["either_" + k] = 1
-	return await Waits.stop(self, s)
+	if await Waits.stop(self, s): return true
+	return s.has("door") and id == s.door # it's open now. He's still got to go in
 
 
 func _case(k: String) -> void:
@@ -749,11 +750,11 @@ func _case(k: String) -> void:
 		if n == 0 and await Plus.recall(self, c): return
 		if n == 0 and not c.has("chore") and not c.has("tip"):
 			Sound.play("clue")
-			g.ui.toast("Case opened: " + c.title, c.lead if G.follow == k else "%s: switch to it, in The Files." % Controls.key("board"), UI.AMBER)
+			if not Clients.told(k): g.ui.toast("Case opened: " + c.title, c.lead if G.follow == k else "%s: switch to it, in The Files." % Controls.key("board"), UI.AMBER)
 		await Blocking.at_home(self, s)
 		if s.has("find") and not (Plus.changed(k) and int(Plus.MIXED[k].clue[0]) == n): await g.play(Finds.make(s.find))
 		await _case_talk(s.talk, Cases.clues(k).y > 0 and not s.has("story"))
-		if s.has("play") or s.has("mini"):
+		if (s.has("play") or s.has("mini")) and OnTheDay.fits(s.get("mini_if", "")): # some small games go with only one way of doing it
 			await g.play(Mini.Timing.new(s.play) if s.has("play") else Chores.play(s.mini))
 			await _case_talk(s.then)
 		elif s.has("mail"):
@@ -770,7 +771,8 @@ func _case(k: String) -> void:
 			g.ui.toast("Chore done: " + c.title, "+%d Good Boy Point%s" % [c.chore, "" if c.chore == 1 else "s"], UI.AMBER)
 			G.save()
 			return
-		G.cases[k] = n + 1
+		G.cases[k] = n + 1 + (await _choose(s.choose) if s.has("choose") else 0)
+		Extras.moved_on(self, k)
 		if n == 0: Pace.look_round(self)
 		if Cases.clues(k).y > 0 and not s.has("story"): _got(k)
 		if s.has("cast"):
@@ -809,9 +811,11 @@ func _case(k: String) -> void:
 	if c.has("encore"): # and he's right, and it isn't over
 		await g.play(Chores.play(c.encore.mini))
 		await _case_talk(c.encore.then)
+	if c.has("choose"): await _choose(c.choose)
 	G.cases[k] = -1
 	Plus.shut(k, first)
 	Pace.shut(k)
+	Extras.moved_on(self, k)
 	if G.follow == k: G.follow = Pace.after(k)
 	G.listeners += int(c.get("listeners", 0))
 	G.flags["case_" + k] = true
@@ -822,6 +826,10 @@ func _case(k: String) -> void:
 	if Track.now() == "" and Track.choice(): g.ui.toast("Nothing's being tracked", "%s: pick the next one, in The Files." % Controls.key("board"), UI.GREEN)
 	if _enough(): await _to_the_board()
 	G.save()
+
+
+## How he goes about it is up to him: "file:what" is choose(story, what) in extras/file.gd, which says how many stops that leaves out.
+func _choose(q: String) -> int: return await load("res://extras/%s.gd" % q.get_slice(":", 0)).choose(self, q.get_slice(":", 1))
 
 
 ## He's found something out. What it was, how many that makes, and whether that's all there is.
@@ -842,6 +850,10 @@ func _case_talk(lines: Array, big := false) -> void:
 			continue
 		if Blocking.is_one(l):
 			await Blocking.run(self, l)
+			continue
+		if l[0] == null and (l[1] as String).begins_with("show:"): # something to look at, as big as it goes
+			g.hush()
+			await g.play(Chores.play(l[1].substr(5)))
 			continue
 		if l[0] == null:
 			g.hush()
@@ -1011,7 +1023,7 @@ func usable(id: String) -> bool:
 	if id.begins_with("@"):
 		return g.place.folk.has(id.substr(1)) and g.place.folk[id.substr(1)].pose != "asleep" and not id.begins_with("@Guard")
 	if id.begins_with("hide"):
-		return not g.guards.is_empty()
+		return not g.guards.is_empty() or Tucked.kind_of(g, id) != "" # he'll get in a bush whether anybody's after him or not
 	if Glances.scenery(id): return false
 	var q: Dictionary = g.place.things[id]
 	if q.has("door"):
@@ -1172,8 +1184,10 @@ func case_wait(k: String) -> String:
 ## What to do next about a case, in his words.
 func case_hint(k: String) -> String:
 	var why := case_wait(k)
+	if why != "": return why
 	var n := Cases.next(k)
-	return why if why != "" else str(n.get("hint", "")) + Aim.note(n) + Waits.note(g, n)
+	var late := Waits.note(g, n)
+	return " ".join([str(n.get("hint", "")) + Aim.note(n) + late, AfterHours.when_in(n.get("at", "")) if late == "" else ""]).strip_edges()
 
 
 ## The way to something in another place, if he knows it by now: [the place, the thing], or nothing if he'd have to find his own way.

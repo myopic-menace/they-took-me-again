@@ -85,6 +85,7 @@ static func lamps(p: Place, id: String, mid: Vector3, look: Dictionary) -> void:
 ## Whether anybody's up, and what they've got on: "", "lamp" or "tv".
 static func awake(q: Array, h: float) -> String:
 	if h < 5.5: h += 24.0
+	if BigDay.kind() == "dark": return "lamp" if h >= q[3] and h < maxf(q[5], 23.0) else "" # candles, and nobody goes to bed on a night like that
 	if h >= q[3] and h < q[4] or h >= q[6] and h < 7.4: return "lamp"
 	return "tv" if h >= q[4] and h < q[5] else ""
 

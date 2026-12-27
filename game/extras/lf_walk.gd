@@ -8,15 +8,23 @@ extends RefCounted
 const FAR := 46.0 # somebody this far off has gone home
 
 static var _in: Place
+static var taken := {} # whoever's busy with a mission, and isn't out for a walk
 static var _out: Array = [] # {"who", "p": the Person, "road", "along", "low": on the north or west side, "dir", "to": where they're off to, "path", "cross", "wait", "stop"}
 static var _next := 1.0
 static var _hush := 6.0
 
 
+## When there's hardly anybody out. One goes by now and then, and in between the street's empty.
+static func late(h: float) -> bool: return h < 5.5 or h >= 21.0
+
+
+static func _gap(h: float) -> float: return randf_range(50.0, 130.0) if h < 5.0 or h >= 23.0 else randf_range(18.0, 50.0) if late(h) else randf_range(0.6, 2.0)
+
+
 ## How many there should be. The old town has its own.
 static func want(p: Place, me: Vector3, h: float) -> int:
 	if Streets.STAGE < 1 or p.key != "pudding": return 0
-	var n := 1 if h < 5.5 or h >= 23.0 else 3 if h < 7.5 or h >= 20.5 else 6
+	var n := 1 if late(h) else 2 if h < 7.5 or h >= 19.5 else 6
 	if Rect2(-4, 20, 126, 56).has_point(Vector2(me.x, me.z)): return mini(n, 2)
 	n += 2 if n > 1 and Parked.busy(p, me) else 0
 	var others := Traffic.more_folk.size() # twelve people about him, counting everybody, and a parade
@@ -151,7 +159,7 @@ static func step(g: Game, dt: float) -> void:
 	if _in != p or not is_instance_valid(_in):
 		_in = p
 		_out.clear()
-		_next = 0.0
+		_next = _gap(g.hour) * 0.5 if late(g.hour) else 0.0
 	if Streets.STAGE < 1: return
 	var me := g.norb.position
 	for i in range(_out.size() - 1, -1, -1):
@@ -160,15 +168,16 @@ static func step(g: Game, dt: float) -> void:
 		elif w.p.position.distance_to(me) > FAR or (home(w.who, g.hour) or p.inside >= 0) and Traffic.out_of_sight(g, w.p.position, 60.0):
 			_away(p, w)
 			_out.remove_at(i)
+			if late(g.hour): _next = _gap(g.hour)
 		else: _walk(g, w, dt)
 	_next -= dt
 	if _next <= 0.0:
-		_next = randf_range(0.6, 2.0)
+		_next = randf_range(0.6, 2.0) # or he hasn't found a spot, and he tries again
 		if p.inside < 0 and _out.size() < want(p, me, g.hour): _come(g)
 
 
 static func _come(g: Game) -> void:
-	var l := PassersBy.WHO.keys().filter(func(who: String) -> bool: return not home(who, g.hour) and not g.place.folk.has(who))
+	var l := PassersBy.WHO.keys().filter(func(who: String) -> bool: return not home(who, g.hour) and not g.place.folk.has(who) and not taken.has(who))
 	if l.is_empty(): return
 	var who: String = "Mail Carrier" if "Mail Carrier" in l and randf() < 0.3 else Fresh.of(l)
 	var w := _somewhere(g, PassersBy.WHO[who].has("mail"))
@@ -212,6 +221,22 @@ static func _carry(who: Person, what: String) -> void:
 	if not m.v.is_empty(): who.add_child(Kit.show(m.done()))
 
 
+## A mission wants them, there. Whoever was out for a walk has gone.
+static func take(p: Place, who: String, at: Vector3, turn := 0.0) -> Person:
+	taken[who] = 1
+	for i in range(_out.size() - 1, -1, -1):
+		if _out[i].who == who: _out.remove_at(i)
+	var q := p.person(who, at.x, at.z, turn)
+	_carry(q, PassersBy.WHO[who].get("with", ""))
+	return q
+
+
+static func let_go(p: Place, who: String) -> void:
+	if not taken.has(who): return
+	taken.erase(who)
+	p.drop(who)
+
+
 ## He's talking to them.
 static func stop(g: Game, who: String) -> void:
 	for w: Dictionary in _out:
@@ -240,7 +265,8 @@ static func _walk(g: Game, w: Dictionary, dt: float) -> void:
 	if near < 3.2 and _hush <= 0.0 and w.said <= 0.0 and g.busy == 0 and not g.robot and g.guards.is_empty() and g.norb.talking <= 0.0 and g.place.inside < 0:
 		_hush = randf_range(16.0, 34.0)
 		w.said = 70.0
-		var hat := YouWore.passing()
+		var hat := Disguise.hail()
+		if hat == "": hat = YouWore.passing()
 		if hat == "" and randf() < 0.5: hat = Pointed.word(g) # something odd, a street or two over
 		g.bark(hat if hat != "" else Fresh.of(PassersBy.PASSING[w.who]), q)
 	if near < 1.9 and w.met <= 0.0 and not w.cross: # a moment, in case he wants something
