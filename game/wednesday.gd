@@ -30,8 +30,7 @@ func shooed() -> void:
 	G.looked["shooed"] = n + 1
 	await say("Agent Khaki", SHOOED[n % SHOOED.size()])
 	g.hush()
-	await g.go("bunker", "landing" if not G.did("coat") else "cloak", 90.0)
-	g.ui.fade(0.0, 0.4)
+	await Nabbed.back(s, "landing" if not G.did("coat") else "cloak", 90.0)
 
 
 func steps() -> Array:
