@@ -37,15 +37,29 @@ func mouse(down: bool, at := Vector2(900, 600)) -> void:
 	Input.parse_input_event(e)
 
 
+func arrow(b: JoyButton, down: bool) -> void:
+	var e := InputEventJoypadButton.new()
+	e.button_index = b
+	e.pressed = down
+	Input.parse_input_event(e)
+
+
+## In a corner of the basement till nobody can be there, and then out on the floor. How far he goes from there by himself.
+func corner() -> float:
+	await on(30.0, Callable(), false)
+	g.norb.position = g.place.spots["room"]
+	return await on(1.5, Callable(), false)
+
+
 ## Goes on for so many seconds, back in the middle of the street whenever he's got anywhere. How far he walked in the last of them.
-func on(secs: float, each := Callable()) -> float:
+func on(secs: float, each := Callable(), back := true) -> float:
 	var far := 0.0
 	for i in int(secs * 60.0):
 		if each.is_valid(): each.call(i)
 		var was := g.norb.position
 		await get_tree().process_frame
 		if i >= int(secs * 60.0) - 60: far += was.distance_to(g.norb.position)
-		if g.norb.position.distance_to(MID) > 5.0: g.norb.position = MID
+		if back and g.norb.position.distance_to(MID) > 5.0: g.norb.position = MID
 	return far
 
 const MID := Vector3(30, 0, 40)
@@ -53,6 +67,7 @@ const MID := Vector3(30, 0, 40)
 
 func fresh() -> void:
 	for p in 2: stick(Vector2.ZERO, p)
+	arrow(JOY_BUTTON_DPAD_DOWN, false)
 	for k: Key in [KEY_S, KEY_D]: key(k, false)
 	mouse(false)
 	await on(0.6)
@@ -82,22 +97,15 @@ func _ready() -> void:
 	check(await on(2.0) < 0.05, "and stops when it's let go")
 
 	stick(Vector2(0.02, 0.36))
-	check(await on(8.0) < 0.05, "a stick that leans doesn't walk him")
+	check(await on(11.0) < 0.05, "a stick that leans doesn't walk him")
 	stick(Vector2(0, 0.95))
 	check(await on(2.0) > 1.0, "and it's listened to again when it's really pushed")
 	stick(Vector2(0.02, 0.36))
-	await on(7.0)
+	await on(10.0)
 	key(KEY_D, true)
 	check(await on(2.0) > 1.0, "the keys still work while it leans")
 	await fresh()
 
-	stick(Vector2(0, 1.0))
-	check(await on(30.0) < 0.05, "a controller that's died with the stick over: he stops")
-	stick(Vector2.ZERO)
-	await on(0.2)
-	stick(Vector2(0, 1.0))
-	check(await on(2.0) > 1.0, "and off he goes when it's pushed again")
-	await fresh()
 	stick(Vector2(0, 1.0))
 	await on(7.0)
 	key(KEY_D, true)
@@ -115,10 +123,7 @@ func _ready() -> void:
 	await fresh()
 
 	key(KEY_S, true)
-	check(await on(50.0) < 0.05, "a key nobody heard let go")
-	key(KEY_S, false)
-	key(KEY_S, true)
-	check(await on(2.0) > 1.0, "and it works when it's pressed again")
+	await on(1.0)
 	g.pause()
 	get_tree().paused = false
 	await _shut()
@@ -139,18 +144,41 @@ func _ready() -> void:
 	g.loose()
 	check(await on(3.0) < 0.05, "nor after a scene, or a store's counter")
 	await fresh()
-	mouse(true)
-	await on(50.0)
-	check(not g._led, "nor for ever, if nobody touches it")
-	await fresh()
-
-	# and nobody who's really pushing gets stopped
-	check(await on(70.0, func(i: int) -> void: if i % 9 == 0: stick(Vector2(sin(i * 0.7) * 0.02, 0.97 + sin(i * 0.3) * 0.02))) > 1.0, "a thumb can hold the stick for over a minute")
-	await fresh()
-	check(await on(30.0, func(i: int) -> void: if i % 9 == 0: stick(Vector2(sin(i * 0.7) * 0.04, 0.45 + sin(i * 0.3) * 0.05))) > 0.2, "or half way, for half a minute")
+	# up against something, with nobody there
+	await g.go("basement", "room", 45.0, true)
+	stick(Vector2(0, 1.0))
+	check(await corner() < 0.05, "a controller that's died with the stick over: he stops at the first wall he can't get past")
+	stick(Vector2.ZERO)
+	await on(0.2, Callable(), false)
+	stick(Vector2(0, 1.0))
+	check(await on(1.0, Callable(), false) > 0.5, "and off he goes when it's pushed again")
 	await fresh()
 	key(KEY_S, true)
-	check(await on(70.0, func(i: int) -> void: if i % 3 == 0: key(KEY_S, true, true)) > 1.0, "or a key")
+	check(await corner() < 0.05, "and so for a key nobody heard let go")
+	await g.go("pudding", MID, 45.0, true)
+	await fresh()
+
+	# and nobody who's really pushing gets stopped, though there may not be a word from what he's pushing
+	const TOWN := 200.0 # longer than it takes to cross it
+	stick(Vector2(0, 1.0))
+	check(await on(TOWN) > 1.0, "he can hold the stick right over, all across town")
+	await fresh()
+	stick(Vector2(0.4, 0.3))
+	check(await on(60.0) > 0.2, "or half way")
+	await fresh()
+	check(await on(60.0, func(i: int) -> void: if i % 9 == 0: stick(Vector2(sin(i * 0.7) * 0.02, 0.4 + sin(i * 0.3) * 0.02))) > 0.1, "or hardly at all")
+	await fresh()
+	arrow(JOY_BUTTON_DPAD_DOWN, true)
+	check(await on(TOWN) > 1.0, "or the arrows on a controller")
+	await fresh()
+	key(KEY_S, true)
+	check(await on(TOWN) > 1.0, "or a key, that doesn't say it over and over")
+	await fresh()
+	mouse(true)
+	await on(60.0)
+	check(g._led, "or the mouse")
+	await fresh()
+	await _ride(TOWN)
 	await fresh()
 	print("ADRIFT PASSED" if bad == 0 else "ADRIFT FAILED: %d" % bad)
 	Game.leave(mini(bad, 1))
@@ -160,3 +188,20 @@ func _shut() -> void:
 	g._shut_now()
 	g.ui.over.z_index = 0
 	await get_tree().process_frame
+
+
+## The same, by bicycle.
+func _ride(secs: float) -> void:
+	g.story.now.erase("no_cases")
+	G.cases[Bike.CASE] = -1
+	Bike._lay(g.place)
+	Bike.tick(g, 0.0)
+	Bike._put_at(g.place, MID, 0.0)
+	Bike._show(g.place)
+	Bike.get_on(g)
+	Extras.box("nodoff")["next"] = G.seconds + 3000.0
+	check(Bike.on, "he's on the bicycle")
+	g.norb.position = MID
+	stick(Vector2(0, 1.0))
+	check(await on(secs) > 1.0 and Bike.on, "and that goes on for as long as the stick's held")
+	Bike.get_off(g)

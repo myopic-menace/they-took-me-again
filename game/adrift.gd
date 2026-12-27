@@ -2,21 +2,24 @@ class_name Adrift
 extends RefCounted
 ## Norb never walks by himself. Three things can make the game think he's still being pushed: a stick that doesn't come to rest in
 ## the middle, a controller that went to sleep or lost its signal with the stick over, and a key or mouse button whose letting go
-## was never heard about. steady.gd tells this about every button, and Controls.stick() asks it before it says which way.
+## was never heard about. But a key, the arrows on a controller or a stick right at its edge can be held for minutes without a word,
+## and it's a big town: so how long it's been is never a reason to stop him. There has to be a sign that nobody's
+## there. steady.gd tells this about every button, and Controls.stick() asks it before it says which way.
 
-const REST := 5.0 # a stick that's only a bit over, and this still for this long, is a stick nobody's touching
-const STILL := 0.03
-const DEAD := 25.0 # no thumb holds a stick so still that there's not a word from it for this long
-const LONG := 45.0 # a key says it's held over and over, but the pad of arrows on a controller doesn't, so that gets longer
+const REST := 8.0 # a stick that's only a bit over, and this still for this long, is a stick nobody's touching
+const STILL := 0.01
+const LEANS := 0.45 # farther over than that, somebody may mean it. This much is hardly a crawl
+const WALL := 10.0 # up against something for this long, and not a word from any button: nobody's looking
 const AWAY := 0.2 # how far it has to move before it's listened to again
-const ASLEEP := 4.0 # the clock's jumped by this much: the computer's been asleep
+const ASLEEP := 15.0 # the clock's jumped by this much: the computer's been asleep
 const WAYS := ["left", "right", "up", "down"]
 
 static var stick_id := -1 # whichever controller's stick moved last
 static var _ignored := Vector2.INF # where the stick is, while nobody listens to it
 static var _where := Vector2.ZERO # where it was when it was last seen to move
 static var _still := 0.0 # for how long it's been there
-static var _quiet := 0.0 # since any button, stick or key said anything
+static var _quiet := 0.0 # since he got anywhere, or any button, stick or key said anything
+static var _from := Vector3.ZERO # where he was then
 static var _clock := 0.0
 
 
@@ -53,7 +56,7 @@ static func heard(e: InputEvent) -> void:
 			if e.device != stick_id and (stick_id < 0 or absf(e.axis_value) > 0.25):
 				stick_id = e.device
 				_ignored = Vector2.INF
-	elif not e.is_echo() and e.is_pressed() and _still > REST and raw().length() > 0.25 and WAYS.any(func(w: String) -> bool: return e.is_action("g_" + w)):
+	elif not e.is_echo() and e.is_pressed() and _still > 3.0 and raw().length() > 0.25 and WAYS.any(func(w: String) -> bool: return e.is_action("g_" + w)):
 		_ignored = raw() # he's gone over to the keys, and the stick's been left where it was
 
 
@@ -70,13 +73,12 @@ static func tick(g: Game, dt: float) -> void:
 	else: _still += dt
 	_quiet += dt
 	var far := at.length()
-	if not ignored() and far > 0.2 and far < 0.55 and _still > REST: _ignored = at # it only leans
-	if Controls.stick() == Vector2.ZERO and not g._led:
+	if not ignored() and far > 0.2 and far < LEANS and _still > REST: _ignored = at # it only leans
+	if Controls.stick() == Vector2.ZERO and not g._led or not is_instance_valid(g.norb) or g.tied() or g.norb.speed > 1.0 or g.norb.position.distance_to(_from) > 0.5:
 		_quiet = 0.0
+		if is_instance_valid(g.norb): _from = g.norb.position
 		return
-	if _quiet > (DEAD if keys() == Vector2.ZERO and not g._led else LONG):
-		let_go(g)
-		if g.playing and not g.tied(): g.ui.toast("He's stopped", "Something was still held down. Let go, and push again.", UI.AMBER)
+	if _quiet > WALL: let_go(g)
 
 
 ## Nothing's held, whatever anybody says. It has to be pushed again.
