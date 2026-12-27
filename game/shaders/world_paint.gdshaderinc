@@ -59,10 +59,11 @@ void fragment() {
 	float grey = dot(c, vec3(0.3, 0.5, 0.2));
 	ALBEDO = mix(vec3(grey), c, 0.35 + 0.65 * seen) * seen;
 	float lit = UV2.y;
-	if (mains < 1.0 && world_at.y < 500.0) lit *= mix(candle > 1.5 ? 1.0 : candle * (0.86 + 0.14 * sin(TIME * (5.0 + own * 4.0) + own * 40.0)), 1.0, mains);
-	if (mains < 1.0 && world_at.y < 500.0 && UV2.y > 0.3) { // a bulb that's off is only glass, and a candle's redder than a lamp
-		ALBEDO *= mix(candle > 1.5 ? 1.0 : 0.22, 1.0, mains);
-		if (candle < 1.5) c = mix(c, c * vec3(1.15, 0.62, 0.28), candle * (1.0 - mains));
+	float power = world_at.x > dead_block.x && world_at.z > dead_block.y && world_at.x < dead_block.z && world_at.z < dead_block.w ? 0.0 : mains;
+	if (power < 1.0 && world_at.y < 500.0) lit *= mix(candle > 1.5 ? 1.0 : candle * (0.86 + 0.14 * sin(TIME * (5.0 + own * 4.0) + own * 40.0)), 1.0, power);
+	if (power < 1.0 && world_at.y < 500.0 && UV2.y > 0.3) { // a bulb that's off is only glass, and a candle's redder than a lamp
+		ALBEDO *= mix(candle > 1.5 ? 1.0 : 0.22, 1.0, power);
+		if (candle < 1.5) c = mix(c, c * vec3(1.15, 0.62, 0.28), candle * (1.0 - power));
 	}
 	EMISSION = c * lit * seen + flash.rgb * flash.a * 0.35;
 	if (mist > 0.01 && world_at.y < 500.0) {

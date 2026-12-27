@@ -40,6 +40,7 @@ const THINGS := {
 	"sd_likeness": ["A Carrot", "I went to put it in the stew, and he said it was somebody's nose.", "It's EVIDENCE of a nose."],
 	"sd_nine14": ["A Fuse", "He told the power company it was my popcorn. I've had a very nice letter.", "I told them it WASN'T your popcorn."],
 	"sd_cord": ["A Night Light Bulb", "This is the spare one. Snails go through them.", "It was an emergency."],
+	"sd_lent": ["A Leaf", "They each gave him one, to give to the other. They're the same leaf.", "I kept them SEPARATE."],
 }
 const MINE := ["MOTHER. Found upstairs. Do not move her. She's dusting.", "MOTHER. Genuine. There's only one.", "THE CURATOR. She knew what all of it was. She never said."]
 const ASK := ["\"Found upstairs\"", "\"There's only ONE\"", "\"The Curator\""]
@@ -250,6 +251,7 @@ static func _thing(m: Kit.Mesher, id: String) -> void:
 		"sd_likeness": m.at(Vector3(-0.09, 0.03, 0), Vector3(0, 0, -86)).cyl(Vector3.ZERO, 0.035, 0.004, 0.2, Color("f08a2a"), 0, 0, 10).at().bar(Vector3(-0.09, 0.03, 0), Vector3(-0.14, 0.07, 0), 0.008, Color("5a9a4a"))
 		"sd_nine14": m.cyl(Vector3(0, 0, 0), 0.03, 0.03, 0.05, Color("b8bcc0"), 0, 0, 10).cyl(Vector3(0, 0.05, 0), 0.028, 0.028, 0.07, Color("d8f0f0"), 0, 0.15, 10).cyl(Vector3(0, 0.12, 0), 0.03, 0.03, 0.05, Color("b8bcc0"), 0, 0, 10)
 		"sd_cord": m.cyl(Vector3.ZERO, 0.02, 0.02, 0.05, Color("b8bcc0"), 0, 0, 8).ball(Vector3(0, 0.1, 0), Vector3(0.045, 0.06, 0.045), Color("ffe9a8"), 0, 0.7, 6, 10)
+		"sd_lent": m.at(Vector3(0, 0.07, 0), Vector3(70, 0, 12)).ball(Vector3.ZERO, Vector3(0.05, 0.075, 0.006), Color("6a8a42"), 0, 0, 5, 9).bar(Vector3(0, -0.06, 0.006), Vector3(0, -0.11, 0.0), 0.004, Color("5a4030")).at()
 		"sd_him": m.box(Vector3(0, 0.07, 0.02), Vector3(0.16, 0.13, 0.01), paper).box(Vector3(0, 0.07, -0.02), Vector3(0.16, 0.13, 0.01), paper.darkened(0.12))
 
 

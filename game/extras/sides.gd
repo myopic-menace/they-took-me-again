@@ -60,6 +60,7 @@ const ECHO := {
 	"sd_likeness": {"Lady With A Leash": "Duchess won't walk past the snow Sheriff, dear. She thinks she's done something.", "Paperboy": "Snowman takes statement! Sheriff says it's INADMISSIBLE!"},
 	"sd_nine14": {"One Peterson": "I was making a sandwich at 9:14. I had no idea HE was.", "The Other Peterson": "I'd only gotten up for a sandwich.", "Jogging Man": "I run during the commercials! That was ALL of us?"},
 	"sd_cord": {"Lady With A Leash": "We had Duchess's blanket on that cord, dear. She's never slept so well.", "Man With A Ladder": "One of those nineteen cords is mine. I'm not asking for it back."},
+	"sd_lent": {"Lady With A Leash": "They were both out there sawing, dear. The tree had been GONE for an hour.", "Some Kid": "They let me hold the leaf."},
 	"sd_him": {"One Peterson": "I was at your party. By the dip. That was ME, not him.", "The Other Peterson": "If he says he was by the dip, that was me."},
 }
 
@@ -97,6 +98,7 @@ const WORD := {
 	"sd_likeness": "There's a snowman outside the Sheriff's. I told it about my neighbor. It was very patient.",
 	"sd_nine14": "There's a truck from the power company on Maple Street, by Spoon Lane. There's a man next to it. He looks lost.",
 	"sd_cord": "Somebody's got a LAMP on, over on Biscuit Street. The Sheriff's had forty calls.",
+	"sd_lent": "There's a tree down on Custard Street, and a Peterson on each side of it. Neither of them's gone home.",
 }
 ## What he says when he's about to walk past one that's waiting: the thing it starts with, and only what can be seen from there.
 const PASSING := {
@@ -127,6 +129,7 @@ const PASSING := {
 	"sd_shovel": ["sd_sh_sled", "Those kids are shoveling. For whom?"],
 	"sd_likeness": ["sd_li_cop", "That's the Sheriff. No. That's SNOW."],
 	"sd_nine14": ["sd_ni_truck", "That's the power company. He's reading the manual."],
+	"sd_lent": ["st_tree_custard", "That tree was standing up yesterday."],
 }
 const SEES := 15.0 # meters
 const SAYS_AGAIN := 900.0 # seconds till he says the same one again
