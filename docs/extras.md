@@ -143,6 +143,17 @@ showing the clue that proves it. A case brings its own with `"false": {"stop": 1
 - Whoever says it has a reason: they're hiding something, they were fooled, or they were half asleep.
 - Not in the main story, and keep it to a few cases, or he'll stop believing anybody.
 
+## Against the clock
+
+A few cases end at half past nine tonight (`game/extras/tonight.gd`). A row in `Tonight.WORDS` puts a case on the clock: what he says when he's
+missed it, why it's still on tomorrow, halfway there, and near the end.
+
+- It's the town's own clock. `Tonight.note(id)` ends the line in the corner with when it goes and what time it is, so he always knows.
+- It starts at his first clue. With less than an hour and a half left it's tomorrow night instead. While he's on it the hours go by more slowly,
+  so there are always at least the minutes in `LASTS`, by how hard he likes it. Once he's near whoever he's come for at the end, it stops.
+- Missing it only moves it to the next night, and he keeps his clues. There has to be a reason, and it's never his fault.
+- Only one at a time: give each a `"rest"` after the one before. Everybody in one has to be out at any hour (`WeeHours`, or `Walks.take`).
+
 ## Getting caught
 
 `game/extras/nabbed.gd`. Being seen in a step with a `"caught"` goes through `Nabbed.by` first.

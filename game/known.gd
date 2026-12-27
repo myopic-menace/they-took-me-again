@@ -11,6 +11,7 @@ const TOWN := {
 	"@Custard Street Pam": "Custard Street",
 	"@Delmar Fitch": "High school",
 	"@Dot": "Gulp 'n' Go, Gravy Boulevard",
+	"@Dr. Iris": "Eyes, Noodle Street",
 	"@Enid": "A house, Pickle Street",
 	"@Goldie": "Noodle Street",
 	"@Gus": "Maple Street",
@@ -260,6 +261,7 @@ const TOWN := {
 	"swing": "Gravy Boulevard",
 	"table": "HOME BASE, Maple Street",
 	"tapes": "Circuit Barn, Maple Street",
+	"tn_case": "Gravy Boulevard",
 	"toilet": "HOME BASE, Maple Street",
 	"tq_bag": "Waffle Street",
 	"tq_board": "Syrup Street",
@@ -284,6 +286,7 @@ const TOWN := {
 	"wanted": "Sheriff, Maple Street",
 	"watertower": "Gravy Boulevard",
 	"x_bin_67_334": "Maple Street",
+	"yy_can": "Maple Street",
 }
 
 ## Meters from his front door to everything a case sends him to. Pace goes by it, so that the first few each go a little farther.
@@ -294,6 +297,7 @@ const AWAY := {
 	"@Craig From School": 105,
 	"@Custard Street Pam": 103,
 	"@Dot": 35,
+	"@Dr. Iris": 172,
 	"@Enid": 132,
 	"@Goldie": 219,
 	"@Kiran": 100,
@@ -312,7 +316,7 @@ const AWAY := {
 	"@Sheriff Buckley": 68,
 	"@Some Kid": 11,
 	"@Some Kid, busy": 77,
-	"@The Other Peterson": 35,
+	"@The Other Peterson": 33,
 	"@The Paper Kid": 97,
 	"@Tyler, in line": 83,
 	"@Wanda": 22,
@@ -383,6 +387,7 @@ const AWAY := {
 	"sv_nw_hours": 164,
 	"swampfile": 67,
 	"tapes": 96,
+	"tn_case": 60,
 	"toilet": 12,
 	"tq_bag": 62,
 	"tq_board": 241,
@@ -402,4 +407,5 @@ const AWAY := {
 	"tq_times": 224,
 	"tupper": 11,
 	"watertower": 83,
+	"yy_can": 3,
 }

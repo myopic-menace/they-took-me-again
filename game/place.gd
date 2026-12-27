@@ -1410,8 +1410,8 @@ func _hide_unseen(me: Vector2i, near: int) -> void:
 const TREES := ["tree", "pine", "pk_oak", "nb_maple"]
 ## Things he walks up to because of how tall they are. They stay whole, or four cows come down to one as soon as he's next to them.
 const SIGHTS := ["wy_garage", "cowstack", "bsc_spoon", "dinosaur", "watertower", "es_light", "sv_mast", "radiotower", "ferrisbase", "pk_rocket", "hollowtree", "silo",
-	"cv_fountain", "pk_tomb", "dessie", "bk_treecar", "ew_big", "nk_noodle"]
-const AIRY := ["fairstall", "ticketbooth", "bandstand", "gradstage", "pk_bandroof", "bus", "cv_ambulance", "et_truck", "ld_truck", "cx_truck", "rangertruck", "fj_tow", "satvan", "oh_corn"] # what he sees past, even so, or it's only a truck
+	"cv_fountain", "pk_tomb", "dessie", "bk_treecar", "ew_big", "nk_noodle", "tn_bus"]
+const AIRY := ["fairstall", "ticketbooth", "bandstand", "gradstage", "pk_bandroof", "bus", "cv_ambulance", "et_truck", "ld_truck", "cx_truck", "rangertruck", "fj_tow", "satvan", "oh_corn", "tn_truck"] # what he sees past, even so, or it's only a truck
 const ROUND := 24.0 # how close a building has to be to be in the way of anything
 
 var _parts := {} # a house -> all that's drawn of it out of doors: [meshes, words, where it stands, how high it goes, what else stands around it, once that's been asked, how far out it hides the ground, and the wings it's made of]

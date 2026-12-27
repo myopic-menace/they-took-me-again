@@ -357,6 +357,8 @@ static func _known(id: String) -> String:
 	it = it.get_slice(":", it.count(":"))
 	var p: Place = Game.me.places.get("pudding")
 	if p != null and p.things.has(it): return address(p, p.things[it].at)
+	var wait := Clients.spot(it.trim_prefix("@")) # always out walking, but not till he's been
+	if wait != Vector3.INF: return Streets.on(wait.x, wait.z)
 	if Known.TOWN.has(it): return Known.TOWN[it]
 	var who: Dictionary = Dossier.folk().get(it.trim_prefix("@"), {})
 	if who.has("at") and who.at[0] == "pudding" and it.trim_prefix("@") in Dossier.met(): return str(who.at[1]).trim_prefix("The ")

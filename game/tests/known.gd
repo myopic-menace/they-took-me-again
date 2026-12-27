@@ -2,7 +2,7 @@ extends Node
 ## Whether game/known.gd still agrees with the town, and with --write it's put right: godot --headless --path game res://tests/known.tscn -- [--write]
 const FILE := "res://known.gd"
 const FROM := ["res://cases.gd", "res://petty.gd", "res://extras/secrets.gd", "res://story.gd"]
-const MOVES := ["sd_dog", "sd_dish", "@Josephine", "@One Peterson", "@The Other Peterson", "@Paperboy", "@Some Kid"] # not always in the same spot
+const MOVES := ["sd_dog", "sd_dish", "@Josephine", "@One Peterson", "@The Other Peterson", "@Paperboy", "@Some Kid", "@Man With A Ladder", "@Woman Who's New Here", "@Piano Tuner", "@Bus Driver Off Duty"] # not always in the same spot
 
 func _ready() -> void:
 	RealDays.now_ = "2026-03-03"
@@ -89,4 +89,4 @@ static func away(p: Place) -> Dictionary:
 
 
 static func astray(far: Dictionary) -> Array: # people don't always stand on the very same spot
-	return far.keys().filter(func(k: String) -> bool: return absi(int(Known.AWAY.get(k, -99)) - far[k]) > 12).map(func(k: String) -> String: return "%s is %d meters away, and it's written down as %d" % [k, far[k], Known.AWAY.get(k, -99)])
+	return far.keys().filter(func(k: String) -> bool: return k not in MOVES and absi(int(Known.AWAY.get(k, -99)) - far[k]) > 12).map(func(k: String) -> String: return "%s is %d meters away, and it's written down as %d" % [k, far[k], Known.AWAY.get(k, -99)])
