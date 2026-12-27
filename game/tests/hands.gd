@@ -90,6 +90,26 @@ func _ready() -> void:
 	rows.queue_free()
 	await frames(3)
 	check(page() is Game.TitlePage and page().rows.size() == 4 + Extras.rows(g).size(), "title is showing, with nothing to continue")
+	g.ui.ask(["One", "Two"], 1)
+	await frames(3)
+	var answer := g.ui.choices.get_child(0)
+	answer.mouse_entered.emit()
+	check(g.ui._choice == 1, "an answer appearing under the mouse leaves the default alone")
+	var motion := InputEventMouseMotion.new()
+	motion.relative = Vector2.RIGHT
+	answer.gui_input.emit(motion)
+	check(g.ui._choice == 0, "moving over an answer highlights it")
+	var digit := InputEventKey.new()
+	digit.keycode = KEY_2
+	digit.pressed = true
+	g.ui._asked_at = Time.get_ticks_msec()
+	g.ui.handle(digit)
+	check(g.ui._asking, "number keys respect the opening delay")
+	g.ui._asked_at -= 400
+	g.ui.handle(digit)
+	check(not g.ui._asking, "the number key answers once the choices settle")
+	g.ui.hush()
+	await frames(2)
 	await studio()
 	await menus()
 	paintings()
