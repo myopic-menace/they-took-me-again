@@ -313,7 +313,9 @@ static func _stage(g: Game) -> void:
 		var w: Array = q.who[who]
 		var at := Vector3(w[0], 0, w[1])
 		var him: Person = p.folk.get(who)
-		if him != null and him.has_meta("dk"): continue
+		if him != null and him.has_meta("dk"):
+			if who == "Lady With A Leash" and not is_instance_valid(_n.get("leash")): _leash(him)
+			continue
 		var me := g.norb.position
 		if him != null and not g.robot and (him.position.distance_to(me) < 15.0 or p.seen(him.position)): continue # he's looking right at them
 		if not g.robot and at.distance_to(me) < 12.0 and p.seen(at) and p.inside < 0: continue
@@ -390,8 +392,8 @@ static func act(g: Game, dt: float, up := false) -> void:
 			var way := Vector3(-sin(a) * LANE.x, 0, cos(a) * LANE.y)
 			f.position = at_(job()) + by
 			f.turn(atan2(way.x, way.z))
-			f.speed = 3.1
-			_a["a"] = a + 3.1 * dt / way.length()
+			f.speed = 2.5
+			_a["a"] = a + 2.5 * dt / way.length()
 		"kite":
 			if not is_instance_valid(_n.get("kite")): return
 			var t: float = _a.t
@@ -597,7 +599,7 @@ static func marks(q: Dictionary) -> Array:
 			["The whole front is in it", func(f: Finder) -> bool: return f.whole(DOOR, 7.6, 5.0) and f.fills(DOOR, 5.0) > 0.22, "The front's got to be all in, and not too far off."], ["There's nobody in it", func(f: Finder) -> bool: return nobody(g, f), ""]]
 		"jogger":
 			var him := func() -> Vector3: return g.place.folk["Jogging Man"].position + Vector3(0, 1.1, 0) if g.place.folk.has("Jogging Man") else Vector3.ZERO
-			return [["He's in the middle", func(f: Finder) -> bool: return f.middle_(him.call(), 0.5), "He's got to be nearer the middle."], ["Close enough to tell it's him", func(f: Finder) -> bool: return f.fills(him.call(), 1.8) > 0.21, "That's too far off. It could be a bush."],
+			return [["He's in the middle", func(f: Finder) -> bool: return f.middle_(him.call(), 0.55), "He's got to be nearer the middle."], ["Close enough to tell it's him", func(f: Finder) -> bool: return f.fills(him.call(), 1.8) > 0.21, "That's too far off. It could be a bush."],
 				["He's sharp. Keep with him", func(f: Finder) -> bool: return with_him(f), ""]]
 		"kite": return [["The kite's in the middle", func(f: Finder) -> bool: return f.middle_(subject(g), 0.4), "The kite has to be in the middle."], ["Close enough to see it's a kite", func(f: Finder) -> bool: return f.fills(subject(g), 1.5) > 0.1, "That's too far off. It could be a bird, or a leaf."],
 			["The sun's right behind it", func(f: Finder) -> bool: return (subject(g) - f.cam.global_position).angle_to(Finder.sun_way(g.hour)) < 0.075, ""]]
@@ -626,7 +628,7 @@ static func nobody(g: Game, f: Finder) -> bool:
 ## He's been kept near the middle for a second and a half, all the way round.
 static func with_him(f: Finder) -> bool:
 	var dt := f.get_process_delta_time()
-	_a["held"] = clampf(float(_a.get("held", 0.0)) + (dt if f.lit[0] and f.lit[1] and f.middle_(subject(f.g), 0.36) else -dt * 3.0), 0.0, 1.7)
+	_a["held"] = clampf(float(_a.get("held", 0.0)) + (dt if f.lit[0] and f.lit[1] else -dt), 0.0, 1.7)
 	return _a.held > 1.4
 
 
