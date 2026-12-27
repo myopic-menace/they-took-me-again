@@ -22,6 +22,7 @@ const OPENS := {
 	"sit": ["Somebody might sit down next to him on a park bench.", "More people will sit down next to him.", "Even the shy ones will sit down."]}
 const NAMED := {"explain": "Explaining", "sneak": "Sneaking", "cardio": "Cardio", "rummage": "Rummaging", "talk": "Small Talk", "snack": "Snacking", "detect": "Detecting", "sit": "Sitting"}
 const KEEPS := ["knacks"]
+const NEWS := {"knacks": {"when": ["card", 5], "say": ["He's getting good at things", "Each skill opens something new at 2, 5 and 8. It's in his coat, under Himself."]}}
 const MEDALS := {"kn_all": ["Well Rounded", "Eight things I'm good at. I had to use both sides of the card.", "Do something that each of the eight skills opens."]}
 const FACTS := ["It takes ten thousand hours to get good at something. I've sat for seventy.", "A sommelier's a man who got good at drinking, and then got a pin for it.",
 	["@Jogging Man", "The first marathon had a man in it who took a car for the middle part. He still waved."], "Most mazes come out if you keep a hand on one wall. It's also how I go to the kitchen."]

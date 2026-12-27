@@ -41,6 +41,7 @@ static func chat(s: Story, who: String) -> Array:
 static func start(s: Story, q: Dictionary) -> void:
 	var g := s.g
 	var p := g.place
+	if ResourceLoader.exists("res://extras/chase.gd") and load("res://extras/chase.gd").call("on"): return g.bark("One thing at a time. I've only got the two legs.") # he's after somebody
 	if Bike.on: return g.bark("He says it has to be on foot. He's looking at my bell.")
 	g.lock()
 	await g.talk([["Norb", "From the square, to %s. On foot." % q.where], [HIM, "You're ON! I mean, I was going that way! I'm always going that way!"]])

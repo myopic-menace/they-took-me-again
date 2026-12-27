@@ -106,7 +106,7 @@ static func use(s: Story, id: String) -> bool:
 	return false
 
 
-## He starts again from the window. One line, so that it's easy to do the way the rest of the game does (nabbed.gd).
+## He's walked back the way the rest of the game does it (nabbed.gd), or to the window, for as long as that's not there.
 static func caught(s: Story) -> bool:
 	if not in_(): return false
 	var g := s.g
@@ -114,6 +114,9 @@ static func caught(s: Story) -> bool:
 	Knacks.box()["box_seen"] = n + 1
 	await g.wait(0.3)
 	await s._case_talk(SEEN[n % SEEN.size()])
+	if ResourceLoader.exists("res://extras/nabbed.gd"):
+		await load("res://extras/nabbed.gd").call("back", s, "in")
+		return true
 	await g.go(KEY, "in", 0.0)
 	Sound.play("door", -6.0)
 	await g.ui.fade(0.0, 0.4)

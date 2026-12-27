@@ -45,7 +45,7 @@ static func offer(s: Story, who: String) -> void:
 		return
 	if not known: await s._case_talk(q.talk)
 	if Purse.cash() < q.cost:
-		g.bark(Fresh.of(["It's $%d. I'm $%d short. I can smell it from here." % [q.cost, q.cost - Purse.cash()], "I'm $%d short. That's worse, now that I know." % (q.cost - Purse.cash())]))
+		g.bark(Fresh.of(["It's $%d. I'm $%d short. My stomach had already said yes." % [q.cost, q.cost - Purse.cash()], "I'm $%d short. That's worse, now that I know." % (q.cost - Purse.cash())]))
 		return
 	if not known:
 		g.lock()
