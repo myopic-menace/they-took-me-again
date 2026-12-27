@@ -33,9 +33,9 @@ const MOMENTS := {
 		"cap": "Ida's begonias. I don't know whose pants those are. They've got a lovely crease.", "note": "I was DROPPED."},
 	"al_paid": {"on": "My first paycheck since 2006. I should frame it. I should spend it immediately.", "past": "paid", "by": "Kiran", "sticker": "donut",
 		"cap": "Eleven dollars, all his own. Look quick. He only had them nine seconds.", "note": "It was an investment."},
-	"al_fall": {"on": "What do you get out of this? What's it for?", "past": "fell", "by": "the ceiling", "sticker": "visitor", "bowl": true,
+	"al_fall": {"on": "What do you get out of this? What's it for?", "past": "fell", "with": "Plorb", "tall": 5.0, "by": "the ceiling", "sticker": "visitor", "bowl": true,
 		"cap": "He fell over backward, and somebody was there. I've watched it four times.", "note": "There was a pillow."},
-	"al_cow": {"on": "It fits. It fits too well. Did somebody take my measurements?", "past": "suited", "by": "Gus", "sticker": "cow",
+	"al_cow": {"on": "It fits. It fits too well. Did somebody take my measurements?", "past": "suited", "stand": Vector3(11.0, 0, 8.0), "by": "Gus", "sticker": "cow",
 		"cap": "The front half of a cow. Gus sent two. One's for the cow.", "note": "It's CAMOUFLAGE."},
 	"al_snack": {"on": "I'm keeping my half of the chip. As evidence.", "past": "snacked", "by": "Glorna", "sticker": "pickle", "bowl": true,
 		"cap": "Two boys and one sandwich. Glorna cried. I had something in my eye.", "note": "I've still got the chip."},
@@ -61,7 +61,7 @@ const MOMENTS := {
 		"cap": "Look who was at the store. The man who took this has moved up one.", "note": ""},
 	"al_falls": {"on": "You pay for the falls?", "past": "case_falls", "by": "some folks from Dayton", "sticker": "eye",
 		"cap": "Norbert at the falls. He says there's nothing funny about them at all.", "note": "NOTHING to report."},
-	"al_moms": {"on": "Oh, honey. You wouldn't come to bowling.", "past": "truth", "by": "Glorna's sink", "sticker": "saucer", "bowl": true, "tall": 5.0,
+	"al_moms": {"on": "Oh, honey. You wouldn't come to bowling.", "past": "truth", "step": true, "by": "Glorna's sink", "sticker": "saucer", "bowl": true, "tall": 5.0,
 		"cap": "The day the boys met. We'd only been trying since 1989.", "note": "You could have CALLED."},
 	"al_tree": {"on": "Huh. It's a good tree.", "past": "sunup", "by": "Kiran", "sticker": "idea", "tall": 5.4,
 		"cap": "Twelve past seven in the morning. He's looking at a tree.", "note": "It's a good tree."},
@@ -130,8 +130,10 @@ static func heard(g: Game, who: String, words: String) -> void:
 	list().append(id)
 	if DisplayServer.get_name() == "headless": return
 	var here := g.place
-	var them := with(g, who)
-	if them: look_up(g, them, (every()[id].past as String).begins_with("case_"))
+	var it := one(id)
+	var them := with(g, it.get("with", who))
+	if it.has("stand"): await g.walk(g.norb, it.stand, 3.2, 45.0) # out from behind something
+	if them: look_up(g, them, it.has("step") or (it.past as String).begins_with("case_"))
 	await g.get_tree().create_timer(0.9).timeout # the camera's got there, and so have their faces
 	if not is_instance_valid(g.norb) or g.place != here or id not in list(): return
 	snap(g, id, them)
