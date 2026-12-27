@@ -122,6 +122,7 @@ static func tick(g: Game, dt: float) -> void:
 	if _wait <= 0.0:
 		_wait = 0.5
 		hang(g.place, g.norb.position)
+		g.place._clear_dark() # one may have come to a mailbox behind a building
 	var r := Roads.under(g.place, g.norb.position, _was)
 	if r.is_empty() or r.name == _was or g.place.inside >= 0: _on = 0.0
 	else:
