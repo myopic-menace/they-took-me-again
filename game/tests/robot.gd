@@ -190,9 +190,12 @@ func _opening() -> void:
 	if not s._enough(): fail("%d loose ends aren't enough for The Board" % s.ends().size())
 	G.cases = was
 	var n := 0
+	G.cred = 500 # everybody's heard of him
+	Extras.box("office")["mine"] = 1
 	for party in 2: # and every case turns up, whatever he does first
-		while not _fresh().is_empty() and n < 500:
-			G.cases[_fresh().pick_random()] = -1
+		while not (_fresh().is_empty() and Clients.due().is_empty()) and n < 500:
+			if not Clients.due().is_empty(): Clients.sub("known")[Clients.due().id] = 1 # they've knocked
+			if not _fresh().is_empty(): G.cases[_fresh().pick_random()] = -1
 			Pace.look_round(s)
 			n += 1
 		if party == 0: # the last one's at The Board. Some of them only come after it
