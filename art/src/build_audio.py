@@ -860,7 +860,7 @@ def airport():
 
 def sim():
     # the town again, on four beeps and no budget. It has forgotten one of the notes
-    t = Tune(132, 64)
+    t = Tune(64, 132)
     ch = 'C C Am Am F F G G  C C Am Am F G C C'.split()
     arp = {'C': 'C4 E4 G4 E4', 'Am': 'A3 C4 E4 C4', 'F': 'F3 A3 C4 A3', 'G': 'G3 B3 D4 B3'}
     low = {'C': 'C2', 'Am': 'A1', 'F': 'F1', 'G': 'G1'}

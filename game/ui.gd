@@ -145,6 +145,7 @@ func _refit() -> void:
 static func panel(c := BACK, line := LINE, pad := 12) -> PanelContainer:
 	var p := PanelContainer.new()
 	p.add_theme_stylebox_override("panel", box(c, line, pad))
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE # a click on the words is a click like any other
 	return p
 
 
@@ -344,6 +345,7 @@ func _make_talk() -> void:
 	var fr := PanelContainer.new()
 	fr.add_theme_stylebox_override("panel", box(Color("15181a"), LINE, 0))
 	fr.custom_minimum_size = Vector2(190, 190)
+	fr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	fr.size_flags_vertical = Control.SIZE_SHRINK_BEGIN # level with the name, however many answers there are
 	h.add_child(fr)
 	_face_view = SubViewport.new()

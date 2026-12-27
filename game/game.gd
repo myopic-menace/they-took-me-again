@@ -859,6 +859,10 @@ func skip(m: Mini) -> void:
 func fair(stars: int) -> int: return mini(stars, 1) if skipped else stars
 
 
+## What a job pays that's fixed, whatever the stars. Skipped, there's a dollar in it while there's still something to see there, and then nothing.
+func fair_wage(n: int, first: bool) -> int: return n if not skipped else 1 if first else 0
+
+
 ## And the same for a shift that adds up its own pay.
 func fair_pay(out: Dictionary, many: int) -> void:
 	if not skipped: return

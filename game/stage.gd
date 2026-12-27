@@ -119,6 +119,7 @@ func _ready() -> void:
 	view.add_child(fill)
 	Settings.changed.connect(_fit)
 	get_tree().root.size_changed.connect(_fit)
+	resized.connect(_fit)
 	_fit()
 
 
@@ -128,6 +129,9 @@ func _fit() -> void:
 	if Settings.pixels == 1:
 		_dots = maxi(1, roundi(win.y / 1100.0))
 	view.size = Vector2i(ceili(win.x / _dots) + 2, ceili(win.y / _dots) + 2)
+	var s := size.y / win.y * _dots # _process does this too, but not while the game's paused
+	_shot.size = Vector2(view.size) * s
+	_shot.position = Vector2(-s, -s)
 	_edge.visible = Settings.outlines
 	(_edge.material_override as ShaderMaterial).set_shader_parameter("lines", 1.0 if Settings.outlines else 0.0)
 	_hour = -1.0

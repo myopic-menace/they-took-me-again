@@ -195,6 +195,9 @@ func _form() -> void:
 	g._form()
 	await frames(4)
 	await press(JOY_BUTTON_B)
+	await frames(20)
+	check(page() is Traits.Form, "B asks before the form's gone")
+	await press(JOY_BUTTON_B)
 	await frames(80)
 	check(not page() is Traits.Form and G.traits.is_empty(), "B leaves the form blank")
 	g._form()
@@ -796,6 +799,7 @@ func bound() -> void:
 	await frames(4)
 	check(page() == null, "and then A folds it")
 	await drawn()
+	await clicks()
 	await addresses()
 
 
@@ -826,6 +830,28 @@ func drawn() -> void:
 	Extras.box("sides").clear()
 	Extras.box("sides").merge(was)
 	Track.pick(Track.STORY)
+
+
+## A click goes on to the next line wherever it lands, on the words themselves too.
+func clicks() -> void:
+	var at := {"n": 0}
+	(func() -> void:
+		await g.talk([["Norb", "One."], ["Norb", "Two."]])
+		at.n = 1).call()
+	await frames(30)
+	for i in 6:
+		if at.n: break
+		var where := g.ui.talk.get_global_rect().get_center()
+		for down: bool in [true, false]:
+			var e := InputEventMouseButton.new()
+			e.button_index = MOUSE_BUTTON_LEFT
+			e.position = where
+			e.global_position = where
+			e.pressed = down
+			get_viewport().push_input(e)
+		await frames(20)
+	check(at.n == 1, "clicking on what he's saying goes on to the next line")
+	if not at.n: g.ui.advanced.emit()
 
 
 ## With no arrow, every case in town is somewhere he can say in words, and find by a name on his map.
