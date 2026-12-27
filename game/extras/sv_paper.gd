@@ -157,7 +157,7 @@ class Heads extends ShJob:
 
 	func _draw() -> void:
 		if order.is_empty(): return
-		frame("THE NEWS DESK: %d of %d" % [mini(n + 1, many()), many()], "%s: print it! %s: stop" % [Controls.key("use"), Controls.key("back")])
+		frame("THE NEWS DESK: %d of %d" % [mini(n + 1, many()), many()], "Which one's true, and fits? %s: print it! %s: stop" % [Controls.key("use"), Controls.key("back")])
 		var a := area.position
 		var ink := Color("2a2622")
 		# the page

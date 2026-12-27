@@ -873,6 +873,12 @@ class Plan extends Mini:
 	func does() -> String:
 		var r: Array = rows()[at_]
 		if sure == r[0] + str(r[1]): return "yes, buy it"
+		var more := 0
+		match r[0]:
+			"cash": more = int(Lair.PRICES[r[1]]) - Purse.cash()
+			"paint": more = 0 if Paint.has(r[1]) else int(Paint.find(r[1])[2]) - Purse.cash()
+			"buy": if G.points < int(Lair.find(r[1])[3]): return "%s to go" % Kit.count(int(Lair.find(r[1])[3]) - G.points, "more point")
+		if more > 0: return "$%d more to go" % more
 		if r[0] == "paint": return "" if Paint.up(r[1]) else "put it up" if Paint.has(r[1]) else "buy it, and put it up"
 		return {"thing": "move it" if r[3] == "out" else "put it out", "buy": "buy it", "cash": "buy it", "throne": "build it", "fort": "build it", "move": "move it", "nose": "go and look", "cover": "send it in", "clear": "clear it", "back": "put it back", "guest": "ask them down"}.get(r[0], "")
 
@@ -958,7 +964,7 @@ class Plan extends Mini:
 			text(r.position + Vector2(r.size.x - 12 - w, 21), l[i][3], 18, UI.GREEN if l[i][3] in ["on the walls", "on the floor", "out", "impressed", "take the picture", "done"] else (UI.AMBER if l[i][0] in ["buy", "throne", "fort", "cash"] or l[i][3].begins_with("$") else UI.DIM))
 		if l.size() > SHOWN: draw_rect(Rect2(area.position + Vector2(540, 104 + 341.0 * top / l.size()), Vector2(4, 341.0 * SHOWN / l.size())), UI.LINE)
 		var at := area.position + Vector2(574, 96)
-		text(at, "The lair so far", 25, Color("d8e8f8"), Kit.hand)
+		text(at, "What guests look at", 25, Color("d8e8f8"), Kit.hand)
 		var d := Lair.score()
 		var y := 38
 		for k: String in ["m", "c", "w", "s"]:

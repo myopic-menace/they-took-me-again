@@ -247,6 +247,8 @@ class Vote extends Mini:
 	var folk: Array = []
 	var rng := RandomNumberGenerator.new()
 
+	func teach() -> Array: return ["Pick the words, have them read out, and look at the hands.", "Everybody cares about two of the parts. Half a hand's one right.", "Change a word and try again, till every hand's up."]
+
 	func begin() -> void:
 		rng.seed = int(o.get("seed", randi()))
 		parts = WsVote.MOTIONS[o.id][1]

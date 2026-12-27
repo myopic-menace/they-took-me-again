@@ -57,6 +57,8 @@ class Drum extends Mini:
 	var turn := 0.0
 	var heard: Array = [] # what's left showing on Gentle
 
+	func teach() -> Array: return ["She hums eight notes. Set the eight pins to match.", "A higher pin plays a higher note.", "Turn the handle at the end to hear yours. What's right stays put."]
+
 	func matters() -> int: return 1
 
 	func begin() -> void:
@@ -528,6 +530,8 @@ class Hide extends Mini:
 	var dark := 0.0
 	var goes := 0
 	var words := ""
+
+	func teach() -> Array: return ["Give everybody a place to hide.", "What they say tells you what they need. Each place says what it's got.", "Then try the lights. Whoever isn't happy comes back out."]
 
 	func matters() -> int: return 1
 

@@ -185,7 +185,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 		"ry_bit": _bit(o.get("which", "cow"), m)
 		"ry_sign":
 			m.size = v.call(10.0, 1.4, 0.1)
-			m.box(v.call(0, 3.0, 0), v.call(9.6, 1.2, 0.08), Color("2a4a3a"), 15).say(v.call(0, 3.1, 0.05), z0, "COUNTY MODEL RAILROAD SOCIETY", 0.5, Color("ffe08a"), "title").say(v.call(0, 2.66, 0.05), z0, "PLEASE DO NOT TOUCH. PLEASE DO NOT BREATHE HARD", 0.2, card)
+			m.box(v.call(0, 1.9, 0), v.call(9.6, 1.2, 0.08), Color("2a4a3a"), 15).say(v.call(0, 2.0, 0.05), z0, "COUNTY MODEL RAILROAD SOCIETY", 0.5, Color("ffe08a"), "title").say(v.call(0, 1.56, 0.05), z0, "PLEASE DO NOT TOUCH. PLEASE DO NOT BREATHE HARD", 0.2, card)
 		"ry_box":
 			m.size = v.call(2.6, 1.6, 1.0)
 			m.box(v.call(0, 0.55, 0), v.call(2.6, 1.1, 0.9), Color("3a6a5a"), 1).box(v.call(0, 1.13, 0), v.call(2.7, 0.08, 1.0), wood)
