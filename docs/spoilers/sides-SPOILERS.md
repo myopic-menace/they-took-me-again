@@ -256,6 +256,47 @@ Darlene shows him. They aren't running from anything. There's one bit of shade i
 four, and nobody wants to be rude, so they've all been sneaking up on it. Then they see the size of Norb's shadow. He's an acre, and he's a
 clock. From then on there's an old coat and hat of his on a beach umbrella out there, and it's just like him, only it doesn't say anything.
 
+## Until Noon (sd_noon.gd)
+Needs: zinc ($8). The wind's had the pointer off the sundial in the big park. Hester Mott has to know where noon is before the new one goes on, and
+noon's when a shadow's shortest, so somebody has to stand up on the dial in the sun, and not move, while she marks the end of his shadow with
+spoons. Norb burns, so he can't without zinc. The small game (`Still`) is lost by playing it: everything it says he can press is a trick, the
+"YOU DID IT!" as well. A slip costs the bit he's on, and after three at one bit it lets him through.
+
+The old noon line's nine minutes early. A little boy stood in for the pointer in 1992, and he leaned, because there was something round and
+shiny up there. It was the sun, and the boy was Norb. The school rings its lunch in by the dial and out by the clock, so everybody's had nine extra minutes since.
+He picks: the new pointer goes on straight, or leaning. Either way it's a little tin Norb, traced from his shadow, for good (`hand` on pk_sundial).
+
+## Nothing Down There (sd_mine.gd)
+Needs: the miner's lamp ($28), and a crank he has to find. Hazel Grady's husband Wendell worked three years in a coal mine by the old pudding works,
+and there's no coal in Pudding Falls. He's left her a note: lunchbox, locker 14. City Hall says there's no mine. Down there: a painted wall of
+coal, coal made of newspaper, forty washed mugs, a ledger that's all "COAL: NONE. WAGES: FORTY. CHARGE IT TO ROADS", a tin of soot to put on before going
+home, and a timetable of noises. The lockers are behind a gate with no crank. The tool board says Grady had it last, and he was on rocks: it's under all forty.
+
+When the works shut in 1971, the mayor made up a mine so that forty families would still have a Friday, and swore them all to say nothing, because half
+of them would've quit if anybody had called it charity. Hazel knew there was no coal, because his shirts were clean. She thought he'd lost his job
+and sat in the park all day, and for forty four years she never said, so as not to embarrass him. He really was at work. She used to hear the mine
+from her kitchen, and a whistle at ten to twelve. Norb goes back down and does all the noises (`Noises`). The whistle's in Wendell's own writing on
+the sheet: "SO SHE KNOWS WHEN." The lunchbox still has the egg salad he said he ate.
+
+## Nobody On The Tape (sd_eyes.gd)
+Needs: the telescoping pointer ($60), and it's kinder to somebody with Sneaking 5, the overshoes and the coat taken up. Morris Teague has guarded
+the water works for thirty one years, and on Monday it's five cameras and a floor that listens. If one person gets from the door to his chair and isn't
+on the tape, they'll have to keep him. Three parts, and he's only ever put back to the start of the one he's in. The front hall: two cameras that swing,
+and corners to stand in. The pumps: the floor hears him (`loud`), so he creeps, and stops; and the third camera has the way out and never moves, so he
+pushes it round with the pointer. The long hall: two more. Worked out with a search over where and when: there's a way through from nearly any moment, walking or creeping, and none past the third camera till it's turned.
+
+Morris is by the chair, with two coffees. He's heard him the whole way. The tape is twenty minutes of a hallway, and then a man pushing a cup of coffee across to nobody.
+So somebody got in, the cameras didn't see him, and the council will want to talk to whoever did. That's only Morris.
+
+## Nobody's Canoe (sd_draw.gd)
+Three ways in. Bea Lockhart's car has had first prize in the 1971 firemen's raffle on its roof for forty seven years, because the drum jammed and nobody's
+won it. She can't use a car wash. The drum's in the room over the fire station, and Cyril Budge, the committee, sits in front of the door. Norb can hand him a card
+that says "BUSY" ($20, no game), talk (he invents answers for a form, and has to give the same ones when it's read back out of order; Small Talk 5 crosses one out and
+gives more time), or hide in the coats while Cyril does his rounds (creep from one lot to the next; he hears a step). A failed try puts him back in the street, and he can try any of them again.
+
+Inside the lid: "NO. 212. IT'S MINE. I PUT IT BACK." Cyril drew his own ticket in front of the whole fire department, and said it was jammed so they wouldn't talk. The ticket book
+says Bea bought the other four he had to sell. She wanted the canoe. He gives it to her, and he's got the paddle.
+
 ## Mom's Shelf (momshelf.gd)
 In the front room, after the first finished side mission. Whatever he brings home goes through the wash in his coat, so Mom's put it out, with a card for each. She
 knows more than he thinks (she'd signed the slip before he finished asking), and she never says so. A new mission needs a line in `THINGS` and a shape in `_thing`.

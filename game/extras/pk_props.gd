@@ -323,7 +323,14 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.size = v(0.9, 1.0, 0.9)
 			m.cyl(v(0, 0, 0), 0.4, 0.34, 0.14, STONE, 13).cyl(v(0, 0.14, 0), 0.2, 0.15, 0.66, STONE, 13).cyl(v(0, 0.8, 0), 0.42, 0.42, 0.08, STONE.lightened(0.1), 13, 0, 18)
 			for i in 12: m.box(v(cos(i * TAU / 12) * 0.34, 0.885, sin(i * TAU / 12) * 0.34), v(0.04, 0.01, 0.04), IRON)
-			m.quad(v(0, 0.88, 0.2), v(0, 0.88, -0.2), v(0, 1.16, -0.2), v(0, 1.16, -0.19), GOLD).quad(v(0.012, 0.88, -0.2), v(0.012, 0.88, 0.2), v(0.012, 1.16, -0.19), v(0.012, 1.16, -0.2), GOLD)
+			match o.get("hand", ""): # what tells the time on it: see sd_noon.gd
+				"none": m.cyl(v(0, 0.88, 0), 0.03, 0.03, 0.01, IRON.darkened(0.3), 0, 0, 8)
+				"tin", "leaning": # a man in a coat, cut out of tin
+					var lean := 0.09 if o.hand == "leaning" else 0.0
+					var tin := Color("c4ccd2")
+					m.box(v(0, 1.02, 0), v(0.016, 0.28, 0.24), tin, 0, 0.08).box(v(0, 1.22, -lean * 0.6), v(0.016, 0.18, 0.18), tin, 0, 0.08)
+					m.ball(v(0, 1.37, -lean), v(0.016, 0.077, 0.07), tin, 0, 0.08).box(v(0, 1.435, -lean), v(0.018, 0.028, 0.24), tin, 0, 0.08).box(v(0, 1.49, -lean), v(0.018, 0.1, 0.13), tin, 0, 0.08)
+				_: m.quad(v(0, 0.88, 0.2), v(0, 0.88, -0.2), v(0, 1.16, -0.2), v(0, 1.16, -0.19), GOLD).quad(v(0.012, 0.88, -0.2), v(0.012, 0.88, 0.2), v(0.012, 1.16, -0.19), v(0.012, 1.16, -0.2), GOLD)
 		"pk_roses":
 			m.size = v(1.8, 0.8, 0.8)
 			for i in 4: m.ball(v(-0.6 + i * 0.4, 0.34, sin(i * 2.0) * 0.12), v(0.34, 0.34, 0.32), LEAF.darkened(0.08 * (i % 2)), 6, 0, 4, 7)

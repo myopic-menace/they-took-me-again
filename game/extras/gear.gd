@@ -16,6 +16,9 @@ const ALL := {
 	"flask": ["A half gallon thermos", 48, "pw", [1.2, 6.6], 60, "Fizz lasts a lot longer.", "Belonged to a crossing guard. He never once had to go home for lunch, my friend.", "It holds SIX cans. It's not a drink any more. It's a supply line."],
 	"point": ["A telescoping pointer", 60, "an", [1.2, 6.7], 60, "People he explains to drop off a lot sooner.", "I know what that's for. It's the only thing in here I know what it's for.", "It goes out to four feet. I've never had an argument with four feet of REACH before."],
 	"loupe": ["A jeweler's eyeglass", 50, "ck", [8.6, 6.4], 15, "Every case he closes pays $2 more, and it's worth 3 more credibility.", "Ten times larger. Please do not look at me with it. I know what is there.", "I looked at my thumb. There's a whole THUMB in there."]}
+## Things a mission can need that aren't his to wear: no effect, nobody takes them off him, and whoever put them here sells them.
+## [name, dollars, where, as it's said]. has(), give(), price(), need() and where() know them.
+const MORE := {"lens": ["A zoom lens", 30, "Circuit Barn"]}
 const ORDER := ["zinc", "cards", "lamp", "felt", "flask", "loupe", "point"] # by price
 const KEEPS := ["gear"]
 const NEWS := {"gear": {"when": ["card", 4], "in": "pudding", "say": ["Proper equipment", "I looked in at the army surplus. There's a pair of overshoes in there that would CHANGE me. I'll bet every store's got one."], "c": "e8c040"}}
@@ -37,8 +40,9 @@ static func hold(id: String, on: bool) -> void:
 static func takeable() -> Array: return ORDER.filter(func(id: String) -> bool: return worn(id) and str(Game.me.story.now.get("id", "")) != "ge_" + id)
 static func many() -> int: return ORDER.filter(has).size()
 static func medal(id: String) -> bool: return id == "ge_all" and many() == ORDER.size()
-static func name_of(id: String) -> String: return ALL[id][0]
-static func shop(id: String) -> String: return Shops.info(ALL[id][2]).name
+static func name_of(id: String) -> String: return row(id)[0]
+static func shop(id: String) -> String: return MORE[id][2] if MORE.has(id) else Shops.info(ALL[id][2]).name
+static func row(id: String) -> Array: return MORE[id] if MORE.has(id) else ALL[id]
 
 
 static func give(id: String) -> void:
@@ -60,14 +64,14 @@ static func fee() -> int: return 2 if worn("loupe") else 0
 
 
 ## What it costs, by how hard he likes it.
-static func price(id: String) -> int: return at_level(ALL[id][1])
+static func price(id: String) -> int: return at_level(row(id)[1])
 static func at_level(n: int) -> int: return roundi(n * [0.75, 1.0, 1.15, 1.3][clampi(Settings.level, 0, 3)])
 
 
 ## Whether he's got one. If not, he says what's missing, where there is one and what it costs, and that's what he's saving up for.
 static func need(g: Game, id: String) -> bool:
 	if has(id): return true
-	if Purse.cash() < price(id): Purse.want(ALL[id][0], price(id))
+	if Purse.cash() < price(id): Purse.want(name_of(id), price(id))
 	Sound.play("bonk", -8.0)
 	g.ui.toast("Needs: " + name_of(id), where(id), UI.AMBER)
 	return false
@@ -103,6 +107,20 @@ static func story(s: Story, after: String) -> Array:
 		"plate": return [{"id": "ge_loupe", "place": "pudding", "back": "porch", "goal": "Get something to read the card with", "at": "pudding:ge_loupe", "need": ["ge_loupe"], "run": func() -> void: await _begin(s, "loupe")}]
 		"bill": return [{"id": "ge_hem", "place": "pudding", "back": "porch", "goal": "Get the coat taken up", "at": "pudding:@Mom", "need": ["ge_hem"], "run": func() -> void: await _begin(s, "hem"), "on": {"@Mom": func() -> void: await _hem(s)}}]
 	return []
+
+
+## What the main story's still got to cost him in this chapter, in dollars: what it's asking for now, or the next thing it will. 0 is nothing.
+## For anybody who's about to take his money for something that can wait.
+static func owed(s: Story) -> int:
+	if G.hero != "Norb" or s == null: return 0
+	var i := s.index(str(s.now.get("id", "")))
+	while i >= 0 and i < s.steps.size() and s.steps[i].ch == s.now.get("ch", 0):
+		var id: String = s.steps[i].id
+		if id == "ge_film" and not G.did(id): return at_level(FILM)
+		var k := _of(id)
+		if k != "" and not has(k): return price(k)
+		i += 1
+	return 0
 
 
 ## The store that the story's sent him to doesn't shut.
@@ -309,6 +327,7 @@ static func thing(m: Kit.Mesher, k: String) -> void:
 # ================================================================ a test
 static func robot(g: Game) -> void:
 	var s := g.story
+	owed(s)
 	var need_ := func(ok: bool, what: String) -> void: if not ok: push_error("ROBOT FAILED: gear, " + what)
 	G.extra.erase("gear")
 	Extras.box("purse").clear()
