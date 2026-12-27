@@ -118,6 +118,7 @@ static func _set_out(p: Place) -> void:
 	RenderingServer.global_shader_parameter_set("dead_block", Vector4(BLOCK.position.x, BLOCK.position.y, BLOCK.end.x, BLOCK.end.y) if out else Vector4.ZERO)
 	for n: GeometryInstance3D in _lamps(p): n.set_instance_shader_parameter("candle", 0.0)
 	if out: for n: GeometryInstance3D in _lamps(p).slice(1, 2): n.set_instance_shader_parameter("candle", 0.35) # one candle
+	elif Hours.dark(G.hour): for n: GeometryInstance3D in _lamps(p).slice(0, 1): n.set_instance_shader_parameter("candle", 0.45) # he's still up, and he's still got it on
 	if Game.me.stage: Game.me.stage.relight()
 
 

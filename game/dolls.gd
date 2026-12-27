@@ -30,6 +30,17 @@ static func stranger(top: Color, skin: Color, hair: Color, hat := "", legs := Co
 static func him() -> Dictionary: return UI.wearing() if Game.me and G.hero == "Norb" else Cast.NORB
 
 
+## Somebody else, in whatever they've got on where he is now: a small game doesn't take anybody's gloves off them.
+static func dressed(who: String) -> Dictionary:
+	var here: Place = Game.me.place if Game.me and is_instance_valid(Game.me.place) else null
+	if here == null: return Cast.look(who)
+	var p: Variant = here.folk.get(who)
+	if p == null: # or he's down as "Somebody, by the tree"
+		for k: String in here.folk:
+			if k.begins_with(who + ","): p = here.folk[k]
+	return p.look if is_instance_valid(p) and p is Person and not p.look.is_empty() else Cast.look(who)
+
+
 ## And him in something else, for a small game that dresses him up: Dolls.him_in({"hat": ""}).
 static func him_in(what: Dictionary) -> Dictionary: return him().merged(what, true)
 
@@ -63,7 +74,7 @@ static func bust(c: CanvasItem, who: Variant, mid: Vector2, r: float, o := {}) -
 ## `u` is how many dots a meter is.
 static func _put(c: CanvasItem, who: Variant, foot: Vector2, u: float, o: Dictionary, near: bool) -> void:
 	var size := NEAR if near else Vector2(WIDE, HIGH)
-	var look: Dictionary = who if who is Dictionary else him() if who == "Norb" else Cast.look(who)
+	var look: Dictionary = who if who is Dictionary else him() if who == "Norb" else dressed(who)
 	var face: float = o.get("face", 0.0)
 	var turn: float = o.get("turn", 38.0 * absf(face))
 	var pose: String = o.get("pose", "stand")
