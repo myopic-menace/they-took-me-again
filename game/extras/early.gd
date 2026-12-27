@@ -42,7 +42,7 @@ static func idle() -> bool:
 const DISH := ["\"TAKE A PENNY. LEAVE A PENNY.\" It's a very trusting dish.", "\"TAKE A PENNY. LEAVE A PENNY.\" I've made my move.",
 	["There's more on the card now. \"NORBERT: THE ONE WITH THE NICK IN IT.\"", "There's more on the card now. \"THAT ONE'S NORBERT'S.\" It's still there. I looked.", "There's more on the card now. \"IT'S ONLY PENNIES.\" It's underlined. She's looking at me."]]
 const DRY := ["\"N.P.\" It's dry. That's permanent. I've never been permanent before.", "One hole, one finger wide. It's dry. If you put your finger in it, it's mine.", "One left sandal, in stone. They'll find that in a thousand years, and they'll wonder about the arch.", "It dried without a mark on it. You're welcome."]
-const ART := ["\"N.P.\" CONCRETE. ARTIST UNKNOWN. ...It's got my initials on it! ...Good. Let them wonder.", "\"HOLE, SMALL.\" CONCRETE. ON LOAN FROM THE SIDEWALK. They've lit it from the left. That's its good side.", "\"SANDAL, LEFT.\" CONCRETE. \"THE ARTIST IS WALKING AWAY FROM SOMETHING.\" I was going to lunch.", "\"UNTITLED.\" CONCRETE. \"NOBODY TOUCHED IT. WE MAY NEVER KNOW WHY.\" I walked around it. It took restraint."]
+const ART := ["\"N.P.\" CONCRETE. ARTIST UNKNOWN. ...Good. Let them wonder.", "\"HOLE, SMALL.\" CONCRETE. ON LOAN FROM THE SIDEWALK. They've lit it from the left. That's its good side.", "\"SANDAL, LEFT.\" CONCRETE. \"THE ARTIST IS WALKING AWAY FROM SOMETHING.\" I was going to lunch.", "\"UNTITLED.\" CONCRETE. \"NOBODY TOUCHED IT. WE MAY NEVER KNOW WHY.\" I walked around it. It took restraint."]
 const BAGS := "Folding chairs, a fire drum, and a sack the size of a sheep. \"TONIGHT, AFTER SIX. BRING A STICK. PLEASE. WE HAVE SO MANY.\""
 
 
