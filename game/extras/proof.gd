@@ -186,6 +186,9 @@ static func ring(id: String) -> void: tried(id)["rung"] = true
 ## The ones that could be crossed out: they prove nothing, and he'd still have two to choose from.
 static func _spares(id: String) -> Array:
 	var c := Cases.find(id)
+	if Leads.told(id): # it's the false one he's after, so it's the true ones that can go
+		var all := Leads.choices(id) if Leads.on(id) else []
+		return [] if all.size() < 3 else all.filter(func(i: int) -> bool: return i >= 0 and i != Leads.stop(c, int(Leads.of(id).against)) and int(c.stops[i].get("slot", i)) not in Leads.of(id).get("or", []))
 	var l := can_show(c)
 	return [] if l.size() < 3 else l.filter(func(i: int) -> bool: return i not in proves(c))
 
@@ -199,6 +202,10 @@ static func rule_out(id: String) -> bool:
 	if l.is_empty(): return false
 	tried(id).clues.append(l[0])
 	return true
+
+
+## Where the clue from one stop is on his list.
+static func at(id: String, n: int) -> int: return Clues.got(id).find(Clues.line(id, n))
 
 
 ## He was wrong. It costs what it can, and never a rank. Not on Gentle, not in the main story, and not while he's still learning.
@@ -238,8 +245,10 @@ static func solve(s: Story, c: Dictionary) -> Dictionary:
 	var t := tried(id)
 	var deal := Cases.dealt(c).filter(func(n: int) -> bool: return n not in t.names.map(func(q: Variant) -> int: return int(q))) # which of them is on each line. One he's tried comes off
 	var out := {"done": false, "first": t.names.is_empty(), "proof": false}
+	var sorted := Leads.told(id) # one of his clues wasn't so, and seeing that is as good as showing the one that proves it
+	if Leads.on(id) and not await Leads.sort(s, c): return out
 	while not t.has("named"):
-		if not t.names.is_empty() or not Clues.from_memory(id): g.ui.note(Clues.got(id), proves(c)[0] if t.has("rung") else -1)
+		if not t.names.is_empty() or not Clues.from_memory(id): g.ui.note(Clues.got(id), at(id, proves(c)[0]) if t.has("rung") else -1)
 		var own := Ways.options(c).slice(c.q.size()) if deal.size() > 2 else [] # there may be something only he'd think of. It rules one out, and he still has to say
 		var more := _more(s, id)
 		s.right = deal.find(int(c.right))
@@ -266,20 +275,27 @@ static func solve(s: Story, c: Dictionary) -> Dictionary:
 		var then := await Otherwise.wrong(s, c)
 		if then == "told":
 			out.done = true
-			box().erase(id)
+			_shut(id)
 			return out
 		if then == "back":
-			box().erase(id)
+			_shut(id)
 			g.hush()
 			g.loose()
 			return out
 	t["named"] = 1
-	if asked() and not can_show(c).is_empty():
+	if sorted: out.proof = not t.has("off")
+	elif asked() and not can_show(c).is_empty():
 		if not await _show(s, c, by): return out
 		out.proof = not t.has("off")
 	out.done = true
-	box().erase(id)
+	_shut(id)
 	return out
+
+
+## It's over, so what he tried doesn't matter any more.
+static func _shut(id: String) -> void:
+	box().erase(id)
+	Leads.box().erase(id)
 
 
 ## The right name. Now, the clue. False if he'd sooner think about it.
@@ -293,7 +309,7 @@ static func _show(s: Story, c: Dictionary, by: String) -> bool:
 	await s.say(by, _loud(by, Fresh.of(ASK_ME if by == "Norb" else ASK)))
 	while true:
 		var l := can_show(c)
-		if tried(id).has("rung"): g.ui.note(Clues.got(id), good[0])
+		if tried(id).has("rung"): g.ui.note(Clues.got(id), at(id, good[0]))
 		var more := _more(s, id)
 		for i in l.size(): if l[i] in good: s.right = i
 		var said := await g.ask(l.map(func(i: int) -> String: return Clues.line(id, i)) + more.map(func(q: Array) -> String: return q[0]) + [LATER])

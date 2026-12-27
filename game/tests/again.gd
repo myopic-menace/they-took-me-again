@@ -251,6 +251,14 @@ func _proof() -> void:
 			await _snap("pr_%s_%s" % [id, "big" if big else "small"], 0.8)
 			g.ui._pick(0)
 			g.ui.hush()
+	for id: String in Leads.ALL: # and the ones where something isn't so
+		Leads.box()[id] = {"told": 1}
+		g.ui.say("Norb", Leads.ASK[0])
+		g.ui.note(Clues.got(id), Proof.at(id, int(Leads.ALL[id].against)))
+		g.ui.ask(Leads.choices(id).map(func(n: int) -> String: return Leads.words(id, n)) + ["What's wrong with this picture?", Proof.LATER])
+		await _snap("pr_lead_" + id, 0.8)
+		g.ui._pick(0)
+		g.ui.hush()
 	Settings.large = false
 	Kit.grow_text(false)
 

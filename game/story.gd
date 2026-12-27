@@ -774,6 +774,7 @@ func _case(k: String) -> void:
 			await _computer(s.mail, 1)
 			await _case_talk(s.then)
 		Ways.aside(self, k, n)
+		await Leads.after(self, k, n)
 		if k == "daily": Daily.noted(g, n)
 		if c.has("chore") and n + 1 == c.stops.size():
 			G.cases[k] = -1

@@ -107,6 +107,17 @@ lines from `Clues.line`, only for stops he's finished, so a line must be true to
 - `static func naming(s: Story, id: String) -> Array` in any extras file adds choices to both questions: rows of `[words, callable]`.
   `Proof.rule_out(id)` crosses out one wrong clue, and `Proof.spare(id)` says whether there's one left to cross out.
 
+## False leads
+
+In some cases one of the things he's told isn't so, and before he names anybody he crosses it out (`game/extras/leads.gd`). It's instead of
+showing the clue that proves it. A case brings its own with `"false": {"stop": 1, "against": 2, "talk": [...], "line": "...", "right": [...]}`.
+
+- It's something a person says, never something he sees, and he's there when it's said. One of his other clues (`"against"`) must make it
+  impossible, in words that are on his list. If he can only guess, it isn't fair.
+- None of his other clues can be doubtful too, or that stop goes in `"or"`. It should make a wrong name look better, not only be odd.
+- Whoever says it has a reason: they're hiding something, they were fooled, or they were half asleep.
+- Not in the main story, and keep it to a few cases, or he'll stop believing anybody.
+
 ## Getting caught
 
 `game/extras/nabbed.gd`. Being seen in a step with a `"caught"` goes through `Nabbed.by` first.
