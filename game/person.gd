@@ -734,22 +734,22 @@ func _hat(m: Kit.Mesher, hat: String, y: float) -> void:
 	if Extras.hat(hat, m, y): return
 	match hat:
 		"brownfedora": _brim(m, y, Color("6a4028"), Color("3a2418"))
-		"dayfedora": _brim(m, y, Color("e8dcc0"), Color("5a7a9a"))
+		"dayfedora": _brim(m, y, Color("dccaa4"), Color("26242a"))
 		"camofedora":
-			_brim(m, y, Color("5a6a3e"), Color("3a3a28"))
+			_brim(m, y, Color("48552f"), Color("2c2c1e"))
 			for i in 9: m.ball(Vector3(cos(i * 2.4) * 0.13, y + 0.05 + (i % 3) * 0.04, sin(i * 2.4) * 0.13), Vector3(0.04, 0.025, 0.04), Color("7a6a44") if i % 2 else Color("38442a"))
 		"denimfedora":
-			_brim(m, y, Color("4a6a98"), Color("c88a3a"))
-			m.box(Vector3(0, y + 0.08, 0.145), Vector3(0.09, 0.07, 0.03), Color("3a5682"))
+			_brim(m, y, Color("33486a"), Color("26364f"))
+			m.box(Vector3(0, y + 0.08, 0.145), Vector3(0.09, 0.07, 0.03), Color("3d567c"))
 		"doublefedora":
-			_brim(m, y, Color("33313a"), Color("8a2f36"))
-			_brim(m, y + 0.16, Color("4a3a34"), Color("3a7a5a"), 15, 0.0, 0.7)
+			_brim(m, y, Color("26242c"), Color("403d48"))
+			_brim(m, y + 0.16, Color("26242c"), Color("403d48"), 15, 0.0, 0.7)
 		"leopardfedora":
-			_brim(m, y, Color("d8a858"), Color("1c1a1c"))
+			_brim(m, y, Color("b8803c"), Color("1c1a1c"))
 			for i in 14: m.ball(Vector3(cos(i * 2.4) * (0.142 - (i % 3) * 0.01), y + 0.06 + (i % 4) * 0.028, sin(i * 2.4) * (0.142 - (i % 3) * 0.01)), Vector3(0.018, 0.014, 0.018), Color("3a2418"))
-		"hivisfedora": _brim(m, y, Color("e8f040"), Color("ff7a2a"), 0, 0.35)
+		"hivisfedora": _brim(m, y, Color("f0641c"), Color("d8f040"), 0, 0.2)
 		"tenderfedora":
-			_brim(m, y, Color("d89838"), Color("f0e4c0"), 14)
+			_brim(m, y, Color("c06a1c"), Color("9a5014"), 14)
 			for i in 26: m.ball(Vector3(cos(i * 2.4) * (0.15 if i % 2 else 0.2), y + (0.03 if i % 2 == 0 else 0.05 + (i % 5) * 0.025), sin(i * 2.4) * (0.15 if i % 2 else 0.2)), Vector3(0.025, 0.02, 0.022), Color("e8b050") if i % 3 else Color("b87828"), 0, 0, 4, 5)
 		"pizzafedora":
 			_brim(m, y, Color("c8a274"), Color("b83a2a"), 9)
@@ -764,7 +764,7 @@ func _hat(m: Kit.Mesher, hat: String, y: float) -> void:
 			_brim(m, y, Color("d8c8a8"), Color("a83a5a"))
 			m.bar(Vector3(0.15, y + 0.05, -0.02), Vector3(0.24, y + 0.34, -0.12), 0.03, Color("a83a5a"), 15, 0, 6, 0.006).ball(Vector3(0.155, y + 0.05, 0.02), Vector3(0.03, 0.03, 0.03), Color("f0d060"), 0, 0.2)
 		"loopfedora": # it's always nine o'clock
-			_brim(m, y, Color("3a4a6a"), Color("e8c040"))
+			_brim(m, y, Color("26242c"), Color("403d48"))
 			m.at(Vector3(0, y + 0.08, 0.15), Vector3(76, 0, 0)).cyl(Vector3(0, 0, 0), 0.075, 0.075, 0.025, Color("f4f0e4"), 0, 0.15, 18).at()
 			m.bar(Vector3(0, y + 0.08, 0.18), Vector3(0, y + 0.135, 0.17), 0.008, Color("1c1c20")).bar(Vector3(0, y + 0.08, 0.18), Vector3(-0.045, y + 0.08, 0.178), 0.01, Color("1c1c20"))
 		"rainfedora": # the back of it is longer, so that it runs off onto somebody else
@@ -777,17 +777,17 @@ func _hat(m: Kit.Mesher, hat: String, y: float) -> void:
 			for x: float in [-1.0, 1.0]: m.at(Vector3(x * 0.145, y + 0.1, -0.01), Vector3(0, 0, x * 12)).box(Vector3.ZERO, Vector3(0.025, 0.17, 0.13), Color("9a7a54"), 15).at()
 			m.box(Vector3(0, y + 0.2, -0.01), Vector3(0.09, 0.03, 0.04), Color("a83028")).ball(Vector3(0, y + 0.2, -0.01), Vector3(0.025, 0.025, 0.03), Color("7a1f18"))
 		"duckfedora": # part of the procedure
-			_brim(m, y, Color("4a5a78"), Color("c8a8ff"))
+			_brim(m, y, Color("26242c"), Color("403d48"))
 			m.ball(Vector3(0, y + 0.24, -0.01), Vector3(0.12, 0.08, 0.145), Color("f0d03a"), 0, 0.1).ball(Vector3(0, y + 0.36, 0.07), Vector3(0.072, 0.07, 0.072), Color("f0d03a"), 0, 0.1).box(Vector3(0, y + 0.35, 0.152), Vector3(0.056, 0.024, 0.06), Color("e87a2a"))
 			for x: float in [-0.037, 0.037]: m.ball(Vector3(x, y + 0.385, 0.125), Vector3(0.013, 0.013, 0.013), Color("16161a"))
 		"wigfedora":
 			_brim(m, y, Color("2a2832"), Color("d8a840"))
 			for i in 7: m.ball(Vector3(-0.17, y - 0.04 - i % 3 * 0.09, -0.12 + i * 0.035), Vector3(0.05, 0.045, 0.05), Color("f0ece0"), 15).ball(Vector3(0.17, y - 0.04 - i % 3 * 0.09, -0.12 + i * 0.035), Vector3(0.05, 0.045, 0.05), Color("f0ece0"), 15)
 		"cornfedora":
-			_brim(m, y, Color("6a9a4a"), Color("e8c040"))
+			_brim(m, y, Color("5a4a2c"), Color("33291a"))
 			m.ball(Vector3(0.05, y + 0.28, 0), Vector3(0.08, 0.2, 0.08), Color("e8c040"), 15).ball(Vector3(-0.02, y + 0.2, 0.02), Vector3(0.05, 0.16, 0.08), Color("5a9a3a")).ball(Vector3(0.12, y + 0.2, 0.0), Vector3(0.05, 0.16, 0.08), Color("5a9a3a"))
 		"rollfedora":
-			_brim(m, y, Color("5a2a8a"), Color("e8c050"), 15)
+			_brim(m, y, Color("40205a"), Color("241432"), 15)
 			m.at(Vector3(0, y + 0.03, 0.17), Vector3(0, 0, 45)).box(Vector3.ZERO, Vector3(0.09, 0.09, 0.03), Color("e8c050"), 0, 0.3).at().say(Vector3(0, y + 0.03, 0.19), Vector3.ZERO, "20", 0.07, Color("2a1440"))
 			for i in 5: m.ball(Vector3(cos(i * 1.3 + 0.9) * 0.27, y + 0.02, sin(i * 1.3 + 0.9) * 0.27), Vector3(0.018, 0.018, 0.018), Color("ffe08a"), 0, 0.8, 4, 5)
 		"beanfedora":
@@ -819,16 +819,14 @@ func _hat(m: Kit.Mesher, hat: String, y: float) -> void:
 			m.cyl(Vector3(0, y, 0), 0.3, 0.24, 0.05, Color("aab4bc"), 0, 0, 20).cyl(Vector3(0, y - 0.03, 0), 0.2, 0.3, 0.03, Color("8a949c"), 0, 0, 20).ball(Vector3(0, y + 0.05, 0), Vector3(0.14, 0.13, 0.14), Color("8affc8"), 0, 0.5)
 			for i in 8: m.ball(Vector3(cos(i * TAU / 8) * 0.28, y + 0.02, sin(i * TAU / 8) * 0.28), Vector3(0.025, 0.02, 0.025), Color("ffb040") if i % 2 else Color("ff5a7a"), 0, 2.2)
 		"woolfedora":
-			_brim(m, y, Color("d87a9a"), Color("f0e0d0"), 16)
-			m.ball(Vector3(0, y + 0.19, 0), Vector3(0.065, 0.06, 0.065), Color("f0e0d0"), 15)
+			_brim(m, y, Color("5a6272"), Color("454c5a"), 16)
 		"goofedora":
-			_brim(m, y, Color("7ae08a"), Color("3a9a5a"), 0, 0.3)
-			for i in 6: m.bar(Vector3(cos(i * 1.05) * 0.215, y + 0.01, sin(i * 1.05) * 0.215), Vector3(cos(i * 1.05) * 0.22, y - 0.05 - (i % 3) * 0.03, sin(i * 1.05) * 0.22), 0.018, Color("7ae08a"), 0, 0.3, 5, 0.026)
+			_brim(m, y, Color("6cb81c"), Color("4a8a14"), 0, 0.2)
+			for i in 6: m.bar(Vector3(cos(i * 1.05) * 0.215, y + 0.01, sin(i * 1.05) * 0.215), Vector3(cos(i * 1.05) * 0.22, y - 0.05 - (i % 3) * 0.03, sin(i * 1.05) * 0.22), 0.018, Color("6cb81c"), 0, 0.2, 5, 0.026)
 			for x: float in [-0.05, 0.05]: m.ball(Vector3(x, y + 0.09, 0.14), Vector3(0.026, 0.026, 0.02), Color.WHITE).ball(Vector3(x, y + 0.09, 0.158), Vector3(0.011, 0.011, 0.008), Color.BLACK)
 		"moonfedora":
-			_brim(m, y, Color("c8c8cc"), Color("8a8a94"), 13)
-			for i in 6: m.ball(Vector3(cos(i * 2.4) * 0.145, y + 0.06 + (i % 3) * 0.035, sin(i * 2.4) * 0.145), Vector3(0.026, 0.026, 0.026), Color("9a9aa4"))
-			m.bar(Vector3(0.05, y + 0.14, 0), Vector3(0.05, y + 0.34, 0), 0.008, Color("e8e8e8")).box(Vector3(0.11, y + 0.3, 0), Vector3(0.12, 0.07, 0.01), Color("5a3a8a"))
+			_brim(m, y, Color("80828a"), Color("4e5058"), 13)
+			for i in 6: m.ball(Vector3(cos(i * 2.4) * 0.145, y + 0.06 + (i % 3) * 0.035, sin(i * 2.4) * 0.145), Vector3(0.026, 0.026, 0.026), Color("5e606a"))
 		"beigefedora": _brim(m, y, Color("b8a684"), Color("a89674"))
 		"cone":
 			m.box(Vector3(0, y, 0), Vector3(0.4, 0.03, 0.4), Color("e86a2a")).cyl(Vector3(0, y, 0), 0.17, 0.04, 0.42, Color("e86a2a"), 0, 0, 14).cyl(Vector3(0, y + 0.14, 0), 0.128, 0.094, 0.11, Color("f4f0ea"), 0, 0.2, 14)
@@ -862,9 +860,8 @@ func _hat(m: Kit.Mesher, hat: String, y: float) -> void:
 			m.ball(Vector3(-0.19, y - 0.13, 0.02), Vector3(0.05, 0.07, 0.06), Color("1c1c20")).ball(Vector3(0.19, y - 0.13, 0.02), Vector3(0.05, 0.07, 0.06), Color("1c1c20"))
 			m.bar(Vector3(0.2, y - 0.15, 0.05), Vector3(0.12, y - 0.25, 0.22), 0.012, Color("1c1c20")).ball(Vector3(0.11, y - 0.25, 0.23), Vector3(0.025, 0.02, 0.025), Color("d83a3a"), 0, 1.4)
 		"partyfedora":
-			_brim(m, y, Color("4a7ad0"), Color("ffd05a"))
-			m.cyl(Vector3(0, y + 0.13, 0), 0.115, 0.01, 0.26, Color("e05a8a"), 0, 0.05, 14).ball(Vector3(0, y + 0.4, 0), Vector3(0.045, 0.045, 0.045), Color("ffe8a0"), 0, 0.2)
-			for i in 7: m.ball(Vector3(cos(i * 2.4) * (0.1 - i * 0.008), y + 0.17 + i * 0.024, sin(i * 2.4) * (0.1 - i * 0.008)), Vector3(0.017, 0.017, 0.017), Color("ffe08a"), 0, 0.2, 4, 6)
+			m.cyl(Vector3(0, y - 0.01, 0), 0.165, 0.01, 0.38, Color("c84a2a"), 0, 0.05, 14).ball(Vector3(0, y + 0.38, 0), Vector3(0.05, 0.05, 0.05), Color("c84a2a"), 15, 0.05)
+			for q: Array in [[0.05, "e8b03a"], [0.14, "7a4a90"], [0.23, "3a8a8a"]]: m.cyl(Vector3(0, y + q[0], 0), 0.168 - q[0] * 0.408, 0.15 - q[0] * 0.408, 0.04, Color(q[1]), 0, 0.05, 14)
 		"gradfedora":
 			_brim(m, y, Color("2c2a32"), Color("8a2f36"))
 			m.at(Vector3(0, y + 0.17, 0), Vector3(-6, 20, 3)).box(Vector3.ZERO, Vector3(0.36, 0.02, 0.36), Color("1c1a22"), 15).bar(Vector3(0, 0.02, 0), Vector3(0.18, 0.015, 0.1), 0.008, Color("e8b83a")).bar(Vector3(0.18, 0.015, 0.1), Vector3(0.2, -0.13, 0.11), 0.012, Color("e8b83a")).at()
