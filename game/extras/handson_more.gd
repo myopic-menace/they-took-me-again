@@ -336,7 +336,7 @@ class Smile extends HandsOn.Hands:
 	var cloth: Scenery
 
 	func _draw() -> void:
-		frame(q.title, "%s picks a part. %s props it up, again and again." % [Controls.key("move"), Controls.key("use")])
+		frame(q.title, "Keep all three past the line. %s picks one. %s props it up." % [Controls.key("move"), Controls.key("use")])
 		var r := pic()
 		var a := r.position
 		var glam: bool = o.get("of", "cheese") == "glamour"

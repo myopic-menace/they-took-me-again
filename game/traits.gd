@@ -72,7 +72,7 @@ static func learn(id: String, xp: float, says := true) -> void:
 	if G.hero != "Norb" or Game.me == null or not Game.me.playing:
 		return
 	var was := level(id)
-	G.skills[id] = float(G.skills.get(id, 0.0)) + xp * Snacks.k("learn")
+	G.skills[id] = float(G.skills.get(id, 0.0)) + xp * Snacks.k("learn") * Treats.curtain()
 	var now := level(id)
 	if now == was or not says:
 		return
@@ -87,24 +87,24 @@ static func learn(id: String, xp: float, says := true) -> void:
 static func pace(run: bool, sneaking: bool) -> float:
 	var k := (1.08 if has("stride") else 1.0) * Snacks.k("pace") * Moods.pace()
 	if sneaking:
-		return 1.35 * (1.35 if has("soft") else 1.0) * (1.0 + level("sneak") * 0.03)
+		return 1.35 * (1.35 if has("soft") else 1.0) * (1.0 + level("sneak") * 0.03) * Gear.sneaks()
 	return (4.5 * (0.88 if has("flat") else 1.0) if run else 2.55) * k * Uptown.pace()
 
 
 static func thirst() -> float:
-	return (0.5 if has("camel") else 1.0) * (1.6 if has("thirsty") else 1.0) * Snacks.k("thirst")
+	return (0.5 if has("camel") else 1.0) * (1.6 if has("thirsty") else 1.0) * Snacks.k("thirst") * Gear.thirst()
 
 
 static func people() -> float:
-	return (0.5 if has("thick") else 1.0) * (1.6 if has("shy") else 1.0) * (1.0 - level("talk") * 0.05) * Snacks.k("people") * Moods.people()
+	return (0.5 if has("thick") else 1.0) * (1.6 if has("shy") else 1.0) * (1.0 - level("talk") * 0.05) * Snacks.k("people") * Moods.people() * Gear.people_()
 
 
 static func noticed() -> float:
-	return (0.85 if has("beige") else 1.0) * (1.15 if has("breather") else 1.0) * Moods.noticed()
+	return (0.85 if has("beige") else 1.0) * (1.15 if has("breather") else 1.0) * Moods.noticed() * Gear.noticed() * Treats.hem()
 
 
 static func bores() -> float:
-	return (1.35 if has("lecturer") else 1.0) * (1.0 + level("explain") * 0.05) * Snacks.k("bores") * Moods.bores()
+	return (1.35 if has("lecturer") else 1.0) * (1.0 + level("explain") * 0.05) * Snacks.k("bores") * Moods.bores() * Gear.bores()
 
 
 static func food() -> float:

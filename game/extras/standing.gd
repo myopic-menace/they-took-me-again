@@ -101,7 +101,7 @@ static func close(s: Story, c: Dictionary, first: bool) -> void:
 	elif s.ENDS.has(c.id) and not G.cases.has("last") and ends > 1: o.loose = "LOOSE END. THAT'S %d, UP ON THE BOARD" % ends
 	var skill := Traits.level("detect")
 	Traits.learn("detect", 10.0, false)
-	o["cred"] = 5 + (2 if first else 0) + Traits.level("detect")
+	o["cred"] = 5 + (2 if first else 0) + Traits.level("detect") + Gear.cred()
 	o["level"] = Traits.level("detect") if Traits.level("detect") > skill else 0
 	o["keep"] = bool(c.has("gift") and c.gift not in G.owned)
 	if o.keep: G.owned.append(c.gift)

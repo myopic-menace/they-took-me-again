@@ -125,7 +125,7 @@ static func build(p: Place) -> void:
 	_grow(p, kind, rng)
 	_things(p)
 	p.spots = {"in": Vector3(78, 0, 81.4), "hub": Vector3(69.4, 0, 62.4), "light": Vector3(60.6, 0, 59.6), "room": Vector3(36.4, 0, 63.4), "bank": Vector3(28.6, 0, 54.6), "truck": Vector3(26.4, 0, 43.4), "menu": Vector3(76.6, 0, 40.6), "toll": Vector3(63.6, 0, 20.6), "far": Vector3(50.0, 0, 20.4), "soda": Vector3(40.4, 0, 18.6), "car": Vector3(16.4, 0, 16.6), "window": Vector3(95.4, 0, 57.8), "gate": Vector3(8, 0, 80.4), "nook": Vector3(92, 0, 20.6)}
-	for q: Array in lines[0]: p.ground(floori(q[0].x), clampi(floori(q[0].y), 0, D - 1), 1, 1, FLOOR, 12) # so no tree's put across the way in
+	for q: Array in lines[0]: p.ground(floori(q[0].x), clampi(floori(q[0].y), 0, D - 1), 1, 1, DIRT, 12) # so no tree's put across the way in
 
 
 ## The two ways over the water: under the bridge, and where the plank goes. They're clear here, and back.gd shuts them
