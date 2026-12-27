@@ -108,8 +108,10 @@ static func _back_in(g: Game, talk: Array) -> void:
 		if p == null or not p.has_meta("home") or p.has_meta("cast") or not talk.any(func(l: Array) -> bool: return l[0] is String and l[0] == w): continue
 		var home: Vector3 = p.get_meta("home")[0]
 		if g.place.room_of(home) != g.place.room_of(g.norb.position) or p.position.distance_to(home) < 1.6: continue
+		g.lock() # or he could look at it again while they're on their way in, and it'd all begin twice
 		Sound.play("door", -8.0)
 		await _home(g, p, [])
+		g.loose()
 
 
 ## How far it is on foot.
