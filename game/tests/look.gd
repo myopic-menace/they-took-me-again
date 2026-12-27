@@ -5,10 +5,12 @@ func _ready() -> void:
 	var st := Stage.new()
 	add_child(st)
 	var spec: PackedStringArray = []
+	var early := -1
 	var marked := OS.get_cmdline_user_args().has("--marks") # with what every closed case leaves behind
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--notes="): # the signs and the jigsaw, this far along
 			for id: String in Notices.LIST: G.looked["nt_" + id] = int(a.get_slice("=", 1))
+		if a.begins_with("--early="): early = int(a.get_slice("=", 1))
 		if a == "--tales": # the neighbors' stories, all told
 			G.hero = "Norb"
 			for k: String in Neighbors.TALES: Neighbors.box()[k] = 9
@@ -44,6 +46,12 @@ func _ready() -> void:
 			G.hero = "Norb"
 			for id: String in Keepsake.marks(): Keepsake.box()[id] = 0.0
 			Keepsake.people(p)
+		if early >= 0: # and the small things from early on: 0 as they start, 1 to 4 with his first answer to his fourth
+			G.hero = "Norb"
+			G.chapter = 6
+			G.cases["numbers"] = -1
+			EarlyOn.box().merge({"penny": 2 * mini(early, 1), "slab": 2 * mini(early, 1), "slab_a": maxi(early - 1, 0), "slab_ch": 6})
+			EarlyOn.people(p)
 		if RealDays.now_ != "":
 			RealDays.hang(p)
 			RealDays.put_out(p, RealDays.today())
