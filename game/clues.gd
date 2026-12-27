@@ -180,6 +180,7 @@ static func got(id: String) -> Array:
 	var out: Array = []
 	for i in Cases.clues(id).x:
 		if line(id, i) != "": out.append(line(id, i))
+		if Leads.on(id) and Leads.stop(c, int(Leads.of(id).stop)) == i: out.append(Leads.of(id).line)
 	return out
 
 

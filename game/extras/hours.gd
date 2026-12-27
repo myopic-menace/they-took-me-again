@@ -193,7 +193,9 @@ static func lie_down(g: Game) -> void:
 	await g.wait(0.9)
 	await g.ui.fade(1.0, 0.8)
 	if to < g.hour: _midnight()
+	var lay := fposmod(to - g.hour, 24.0)
 	g.set_hour(to, true)
+	Needs.slept(lay)
 	G.nerve = 1.0
 	Astir.turn()
 	await g.wait(0.5)

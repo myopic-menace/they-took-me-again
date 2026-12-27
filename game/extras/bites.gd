@@ -73,14 +73,18 @@ const FACTS := ["The hot dog and the bun come in different numbers. Somebody's g
 ## How much of the bar something fills, for him: he may have a stomach, or be fussy.
 static func fizz(cost: int) -> float: return minf(1.0, WORTH[clampi(cost, 0, WORTH.size() - 1)] * Traits.food())
 static func row(name_: String, cost: int) -> String: return "%s: $%d, Fizz +%d%%" % [name_, cost, roundi(fizz(cost) * 100.0)]
-static func have() -> String: return " (Fizz %d%%. He's got $%d.)" % [roundi(G.fizz * 100.0), Purse.cash()]
+## It isn't theirs to say, so it goes on a line of its own over the choices, the next time he's asked (ui.gd).
+static func have() -> String:
+	Game.me.ui.sum = "Fizz %d%%   He's got $%d" % [roundi(G.fizz * 100.0), Purse.cash()]
+	return ""
 
 
 ## He's had it. What it cost says how much good it does.
 static func give(g: Game, cost: int) -> void:
 	G.fizz = minf(1.0, G.fizz + fizz(cost))
 	G.nerve = 1.0
-	Traits.learn("snack", 1.0)
+	if cost >= 3: Needs.ate(4.0) # a plate, and not a packet
+	Traits.learn("snack", 3.0 + cost)
 	if cost > 0: g.ui.toast("Fizz %d%%" % roundi(G.fizz * 100.0), "He's got $%d left." % Purse.cash(), Color("6fbf5f"))
 
 
@@ -172,10 +176,11 @@ static func robot(g: Game) -> void:
 			G.fizz = 0.0
 			var had := Purse.cash()
 			s.right = i
-			await use(s, id)
 			var cost: int = q.sells[i][1] if i < q.sells.size() else 0
+			var good := fizz(cost) if cost > 0 else 0.0 # before he's eaten it: he may get better at Snacking on the way down
+			await use(s, id)
 			if had - Purse.cash() != cost: bad.call("%s cost $%d" % [id, had - Purse.cash()])
-			if absf(G.fizz - (fizz(cost) if cost > 0 else 0.0)) > 0.02: bad.call("%s gave him %.2f" % [id, G.fizz])
+			if absf(G.fizz - good) > 0.02: bad.call("%s gave him %.2f" % [id, G.fizz])
 		if q.has("ask") and g.place.folk.has(q.who) and chat(s, q.who).is_empty(): bad.call(q.who + " doesn't sell anything")
 	var all := Purse.cash()
 	Purse.spend(all)

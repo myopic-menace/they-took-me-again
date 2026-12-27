@@ -59,6 +59,7 @@ static func new_game() -> bool: return G.special == "" and box().get("new", fals
 static func news() -> Dictionary:
 	var d := NEWS.duplicate()
 	d.merge(Extras.table("NEWS"))
+	if Game.me != null and Game.me.story != null: for id: String in d.keys(): if d[id].has("moot") and Game.me.story.at_least(d[id].moot): d.erase(id) # the story's told him by now
 	return d
 
 

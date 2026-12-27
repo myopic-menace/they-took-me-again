@@ -433,7 +433,7 @@ static func ride(g: Game, dt: float, run: bool) -> void:
 	var wet := g.weather.soaked()
 	var floor_ := p.underfoot(n.position)
 	var soft := floor_ in [6, 12, 15, 11]
-	var top := (FAST if run else TOP) * Treats.tires() * Perks.k("bike") * (0.74 if soft else 1.0) * (0.9 if wet else 1.0)
+	var top := (FAST if run else TOP) * Treats.tires() * Perks.k("bike") * (0.74 if soft else 1.0) * (0.9 if wet else 1.0) * Needs.legs(g, true)
 	var turned := 0.0
 	if dir != Vector3.ZERO:
 		var to_ := atan2(dir.x, dir.z)

@@ -57,6 +57,7 @@ const ECHO := {
 	"sd_inch": {"Man With A Ladder": "I've got a twelve foot ladder. I've never asked it.", "Jogging Man": "Ran a mile! Don't ask me WHOSE!", "Some Kid": "I'm four foot. Don't check."},
 	"sd_sample": {"Man With A Ladder": "John Sample never paid me for his gutters. Turns out I'd never DONE them.", "Paperboy": "Extra! Man moves to town! Everybody already KNOWS him!", "Lady With A Leash": "Duchess likes the new man, dear. She says he smells of paper."},
 	"sd_mine": {"Paperboy": "There's a mine in Pudding Falls, and there ISN'T! Page one!", "Man With A Ladder": "My dad was down that mine. Three years. He said the hours were good, and the rocks were always the same."},
+	"sd_draw": {"Man With A Ladder": "I finally got to look at the roof of Bea's car. It's a different color.", "Paperboy": "Raffle DRAWN! Forty seven years late! Man wins a canoe, gives it BACK!"},
 	"sd_eyes": {"Jogging Man": "They've got a camera on the lunch line now! I was in it TWICE!", "Paperboy": "Nobody breaks into water works! That's what it SAYS! Nobody did it!"},
 	"sd_noon": {"Some Kid": "We get nine minutes extra at lunch. Don't TELL anybody. ...Did we?", "Jogging Man": "Passed you in the park! You were made of TIN!", "Lady With A Leash": "There's a little tin man on the sundial, dear. Duchess waits for him to finish."},
 	"sd_him": {"One Peterson": "I was at your party. By the dip. That was ME, not him.", "The Other Peterson": "If he says he was by the dip, that was me."},
@@ -93,6 +94,7 @@ const WORD := {
 	"sd_sample": "There's a FINAL notice up outside City Hall. It's somebody's fourth.",
 	"sd_noon": "The sundial's broken, in the big park. There's a lady guarding it. She's got a bag of spoons.",
 	"sd_mine": "There's a lady talking to a hole. It's off Skillet Road, by the old pudding works.",
+	"sd_draw": "There's a car with a canoe on it, out front of the fire station. It's had it on for a while.",
 	"sd_eyes": "Old Morris is out by the water works gate, on Skillet Road. They're letting him go on Monday. It's cameras.",
 	"sd_him": "There's a note in the little park. I'm not to say who it's about.",
 }
@@ -123,6 +125,7 @@ const PASSING := {
 	"sd_career": ["@Ms. Whitlock", "There's a teacher over there. She's COUNTING us."],
 	"sd_noon": ["@Hester Mott", "There's a lady by the sundial. She's holding spoons."],
 	"sd_mine": ["@Hazel Grady", "There's a lady over there, looking down a hole."],
+	"sd_draw": ["@Bea Lockhart", "There's a CANOE on that car. There's no lake for a mile."],
 	"sd_eyes": ["@Morris Teague", "That's a night watchman. He's watching me already."],
 	"sd_him": ["sd_him_note", "Somebody's dropped a note. Or LEFT one."],
 }
@@ -308,7 +311,7 @@ static func _indoors(g: Game, dt: float) -> void:
 ## Where each of them begins, for when he's wandering a long way from home: [x, z]. One that isn't here only comes in its turn (the bed's only there at night).
 const START := {"sd_ducks": [-25, 103], "sd_echo": [172, -42], "sd_hydrants": [-31, 37], "sd_ladles": [30, 71], "sd_knock": [88, 92], "sd_spare": [191, 201], "sd_lodge": [172, 199], "sd_boat": [76, 35], "sd_four": [-106, 151],
 	"sd_misprint": [204, 149], "sd_key": [141, 91], "sd_hour": [339, 206], "sd_dog": [213, 37], "sd_stood": [-29, 108], "sd_career": [-100, 119],
-	"sd_slips": [322, 127], "sd_acre": [6, 229], "sd_noon": [224, 232], "sd_mine": [293, 226], "sd_eyes": [211, 271]}
+	"sd_slips": [322, 127], "sd_acre": [6, 229], "sd_noon": [224, 232], "sd_mine": [293, 226], "sd_eyes": [211, 271], "sd_draw": [252, 92]}
 const OUT := 95.0 # metres from his own front door that count as a long way
 const NEAR := 100.0 # and how far off it can begin from where he's standing
 const SIGHT := 22.0 # any closer, and he'd see it turn up
@@ -364,7 +367,7 @@ static func call_over(g: Game, alone := false) -> String:
 	return id
 
 
-const START_FOLK := {"Percy Ludlow": 1, "Delmar Fitch": 1, "Clement Abernathy": 1, "Ms. Whitlock": 1, "Hester Mott": 1, "Hazel Grady": 1, "Morris Teague": 1} # they've each got their own to talk about
+const START_FOLK := {"Percy Ludlow": 1, "Delmar Fitch": 1, "Clement Abernathy": 1, "Ms. Whitlock": 1, "Hester Mott": 1, "Hazel Grady": 1, "Bea Lockhart": 1, "Morris Teague": 1} # they've each got their own to talk about
 
 
 ## The nearest one that's out there and that nobody's told him about. Or else the nearest that could be, if he hasn't got his hands full.

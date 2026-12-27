@@ -13,7 +13,7 @@ const SAME := {
 	"Mom, singing": "Mom", "Mom, version 1": "Mom", "Moss, coach": "Mr. Moss", "Moss, lunch": "Mr. Moss", "Moss, principal": "Mr. Moss",
 	"Moss, teacher": "Mr. Moss", "Harold, Unit 1": "Harold", "The Man, up a ladder": "Man With A Ladder", "Norb, narrating": "Norb", "Plorb, Out": "Plorb",
 	"The Triplet (Norb)": "The Twin (Norb)", "The goose": "Goose", "Guard 2": "Guard", "Zib, radio": "Zib", "Glorna, phone": "Glorna",
-	"Cow 46": "Cow 47", "Hester Mott": "Mrs. Teagarden", "Hazel Grady": "Dolores", "Morris Teague": "Grandpa With A Thermos"}
+	"Cow 46": "Cow 47", "Hester Mott": "Mrs. Teagarden", "Hazel Grady": "Dolores", "Morris Teague": "Grandpa With A Thermos", "Bea Lockhart": "Mrs. Beem", "Cyril Budge": "Otha"}
 
 ## Who's only heard. Whoever isn't here, and isn't anybody, is a speaker.
 const HEARD := {

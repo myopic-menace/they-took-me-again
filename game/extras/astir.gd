@@ -365,6 +365,7 @@ static func _furnish(g: Game, now := false) -> void:
 	var n := num("turn")
 	var all := true
 	for w: String in FOLK + Hours.MORE:
+		if p.folk.has(w) and p.folk[w].has_meta("up_late"): continue # she's waiting up for him (needs.gd)
 		if p.folk.has(w) and p.folk[w].has_meta("stays"): # still where a scene left her
 			if now or FirstGames.her_show(): continue
 		if not p.folk.has(w) or WeeHours.away(p.folk[w]) or int(p.folk[w].get_meta("up", -1)) == Hours.part(): continue

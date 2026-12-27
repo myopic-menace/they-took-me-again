@@ -226,7 +226,7 @@ static func tick(g: Game, dt: float) -> void:
 		_late._end(false)
 	elif int(was) != int(live.left):
 		if was < 11.0: Sound.play("tick", -4.0)
-		elif int(was) in [120, 60]: g.bark(["TWO MINUTES. That's hardly any minutes.", "ONE MINUTE. I've had SNEEZES longer than that."][0 if int(was) == 120 else 1])
+		elif int(was) in [120, 60]: g.bark(["TWO MINUTES. That's hardly any minutes.", "ONE MINUTE. I've had sneezes longer than that."][0 if int(was) == 120 else 1])
 
 
 # ================================================================ what's in it

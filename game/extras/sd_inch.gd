@@ -434,7 +434,7 @@ static func _store(g: Game) -> void:
 	await g.talk([["Norb", "..."], ["Norb", "Birdie. This isn't a workbench."], ["Birdie", "It's got a vise on it."], ["Norb", "It's got a tail."], ["Norb", "It's got ears."], ["Birdie", "I hang my coat on those."]])
 	await g.wait(1.0)
 	await g.talk([["Birdie", "..."], ["Norb", "You asked him for a horse. And he brought you this, and he said..."], ["Birdie", "He said, \"There.\""], ["Birdie", "I thought he'd just run out of words. He only ever had about nine."], ["Norb", "And it rocked. So he cut the end off his yardstick."],
-		["Birdie", "He was out here every night, with his hand on it. I thought he was checking the VARNISH."], ["Birdie", "..."], ["Birdie", "Well. So that's why they're short."], ["Norb", "You knew?"], ["Birdie", "Hon, I've sold lumber in this town for fifty years. They come in, and they say, \"It's too long, Birdie.\" Then they look at me. And then they say, \"It's fine.\""],
+		["Birdie", "He was out here every night, with his hand on it. I thought he was checking the varnish."], ["Birdie", "..."], ["Birdie", "Well. So that's why they're short."], ["Norb", "You knew?"], ["Birdie", "Hon, I've sold lumber in this town for fifty years. They come in, and they say, \"It's too long, Birdie.\" Then they look at me. And then they say, \"It's fine.\""],
 		["Birdie", "I thought it was nice of them not to say."], ["Norb", "They had a MEETING! There were fourteen PIES!"], ["Birdie", "I know. The rhubarb was me."], ["Birdie", "Now, don't you tell them I know. It'd break their hearts."]])
 	var i := await g.ask(["I won't say a word", "I tell everybody everything", "What do I say?"])
 	g.hush()

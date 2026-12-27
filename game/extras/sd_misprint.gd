@@ -133,7 +133,7 @@ static func _paper(s: Story, i: int) -> void:
 		g.bark("\"%s.\" I've read this one. It's got a %s in it." % [PAPERS[i][0], PAPERS[i][4]] if found(i) else "It's last year's.")
 		return
 	if Sides.at(SIDE.id) != Sides.ON: await g.talk([["Norb", "It's one of the old boxes. Nobody's emptied it. There's one paper left."], ["Norb", "I'll just take a look at the..."], ["Norb", "Hold on. There's something WRONG with this."]])
-	if await g.play(Proof.new({"i": i})) <= 0.0: return
+	if await g.play(ProofSheet.new({"i": i})) <= 0.0: return
 	await g.talk([["Norb", PAPERS[i][5]]])
 	if Sides.at(SIDE.id) != Sides.ON:
 		await g.talk([["Norb", "Whoever did this did every other word right. So it isn't a mistake. It's a letter."], ["Norb", "It's a %s's paper. There'll be one for every day." % DAYS[i].capitalize()]])
@@ -275,7 +275,7 @@ static func prop(kind: String, m: Kit.Mesher, _o: Dictionary) -> bool:
 
 
 # ================================================================ one old paper
-class Proof extends Mini:
+class ProofSheet extends Mini:
 	## A page of the Post, read a word at a time. One of them's got the wrong letter in it.
 	const NOT_IT := ["It's spelled right. It's just a strange thing to say.", "No. That's how it goes. I checked it against my own head.", "That's a real word, and it's MEANT to be there.", "There's nothing wrong with that one. I looked at it until it went funny."]
 	var i := 0

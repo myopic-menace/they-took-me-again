@@ -996,8 +996,9 @@ static func _sit(g: Game, which: String, bench: Vector3, turn: float, n: int) ->
 	G.nerve = 0.0
 	Sound.play("creak", -14.0)
 	g.loose()
-	await g.talk([["Norb", AT_NIGHT[which]] if (g.hour > 21.0 or g.hour < 5.5) and n % 2 == 0 else SITS[which][n % 3]])
+	if which == "glade" or not await KnBench.join(g, bench, turn): await g.talk([["Norb", AT_NIGHT[which]] if (g.hour > 21.0 or g.hour < 5.5) and n % 2 == 0 else SITS[which][n % 3]])
 	if not is_instance_valid(g.norb): return
+	Traits.learn("sit", 2.0)
 	g.norb.pose = "stand"
 	g.norb.position = g.place.nearest_free(was)
 

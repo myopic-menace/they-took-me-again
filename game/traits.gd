@@ -30,7 +30,7 @@ const SKILLS := [
 	["talk", "Small Talk", "People wear him out less.", ["I said \"how are you\". And then I waited.", "I made it all the way to the weather.", "Somebody laughed. I'd made a joke. It was on purpose.", "I asked about her knee. She's got TWO of them. We did both.", "There was a silence. I didn't put a fact in it.", "I said \"you too\", and it was the right time to say it.", "Somebody waved. I waved back. We were BOTH finished at the same time.", "I remembered his kid's name. He had to look it up."]],
 	["snack", "Snacking", "Food does more good.", ["I can taste the year.", "I've started bringing my own napkin. It's got my initials on it.", "I've stopped chewing the easy ones.", "I had one now, and I saved one for later. Later was the porch.", "I can tell which side it was fried on.", "I shared one. I gave him the good one. I don't know what's happening to me.", "There's a right order. It's crispy, soft, crispy."]],
 	["detect", "Detecting", "Each case he closes is worth 1 more credibility.", ["I'm starting to see how it all fits. It doesn't. But I can SEE it.", "I've got a feeling about this. It's in my neck.", "Everybody's hiding something. Some of it's nice.", "I didn't say anything. I just raised the brim. He told me everything.", "It's never who you think. So I've started thinking of somebody else.", "I looked at the shoes first. It's always in the shoes.", "I was wrong twice, and I got there quicker."]],
-	["sit", "Sitting", "Nothing. He just gets better at it.", ["Lower back: loose. Mind: sharp. Chair: warm.", "I've found a new part of the chair.", "There are only four men alive who can sit like this.", "I sat so well that somebody asked me where the restroom was.", "I got up, and the chair stayed down. That's respect.", "I can do a bench now. A bench is hard. There's no arms to help you."]],
+	["sit", "Sitting", "People sit down beside him.", ["Lower back: loose. Mind: sharp. Chair: warm.", "I've found a new part of the chair.", "There are only four men alive who can sit like this.", "I sat so well that somebody asked me where the restroom was.", "I got up, and the chair stayed down. That's respect.", "I can do a bench now. A bench is hard. There's no arms to help you."]],
 ]
 const TOP := 10
 
@@ -79,32 +79,39 @@ static func learn(id: String, xp: float, says := true) -> void:
 	Sound.play("clue", -6.0)
 	for q: Array in SKILLS:
 		if q[0] == id:
-			Game.me.ui.toast("%s: level %d" % [q[1], now], q[2], Color("9ad0ff"))
+			var opened := Knacks.up(id, now)
+			Game.me.ui.toast("%s: level %d" % [q[1], now], opened if opened != "" else q[2], Color("9ad0ff"))
 			if Game.me.busy == 0:
 				Game.me.bark(q[3][(now - 1) % q[3].size()])
+
+
+## What a skill does for him by now, for its page in the coat.
+static func does(id: String) -> String:
+	for q: Array in SKILLS: if q[0] == id: return q[2] + "\n" + Knacks.page(id)
+	return ""
 
 
 static func pace(run: bool, sneaking: bool) -> float:
 	var k := (1.08 if has("stride") else 1.0) * Snacks.k("pace") * Moods.pace() * Perks.k("pace")
 	if sneaking:
 		return 1.35 * (1.35 if has("soft") else 1.0) * (1.0 + level("sneak") * 0.03) * Gear.sneaks()
-	return (4.5 * (0.88 if has("flat") else 1.0) if run else 2.55) * k * Uptown.pace()
+	return (4.5 * (0.88 if has("flat") else 1.0) if run else 2.55) * k * Uptown.pace() * Stock.k("pace")
 
 
 static func thirst() -> float:
-	return (0.5 if has("camel") else 1.0) * (1.6 if has("thirsty") else 1.0) * Snacks.k("thirst") * Gear.thirst() * Perks.k("thirst")
+	return (0.5 if has("camel") else 1.0) * (1.6 if has("thirsty") else 1.0) * Snacks.k("thirst") * Gear.thirst() * Perks.k("thirst") * Stock.k("thirst") * KnMenu.fed() * Needs.thirst()
 
 
 static func people() -> float:
-	return (0.5 if has("thick") else 1.0) * (1.6 if has("shy") else 1.0) * (1.0 - level("talk") * 0.05) * Snacks.k("people") * Moods.people() * Gear.people_() * Perks.k("people")
+	return (0.5 if has("thick") else 1.0) * (1.6 if has("shy") else 1.0) * (1.0 - level("talk") * 0.05) * Snacks.k("people") * Moods.people() * Gear.people_() * Perks.k("people") * Stock.k("people")
 
 
 static func noticed() -> float:
-	return (0.85 if has("beige") else 1.0) * (1.15 if has("breather") else 1.0) * Moods.noticed() * Gear.noticed() * Treats.hem() * Perks.k("noticed")
+	return (0.85 if has("beige") else 1.0) * (1.15 if has("breather") else 1.0) * Moods.noticed() * Gear.noticed() * Treats.hem() * Perks.k("noticed") * Stock.k("noticed") * Chill.noticed()
 
 
 static func bores() -> float:
-	return (1.35 if has("lecturer") else 1.0) * (1.0 + level("explain") * 0.05) * Snacks.k("bores") * Moods.bores() * Gear.bores() * Perks.k("bores")
+	return (1.35 if has("lecturer") else 1.0) * (1.0 + level("explain") * 0.05) * Snacks.k("bores") * Moods.bores() * Gear.bores() * Perks.k("bores") * Stock.k("bores") * Needs.bores()
 
 
 static func food() -> float:

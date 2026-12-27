@@ -983,7 +983,7 @@ func moods() -> void:
 	G.looks["pants"] = "" # he has somebody else's on, that morning
 	var plain := [Moods.running(), Traits.bores(), Traits.people(), Traits.noticed(), Traits.pace(true, false)]
 	check(plain[0] == 1.0, "nothing's up with him, and nothing changes")
-	for q: Array in [["sun", 0, 1], ["damp", 0, -1], ["nerve", 1, -1], ["pants", 2, 1], ["cow", 3, -1], ["foil", 2, -1]]: # [mood, what it changes, more or less]
+	for q: Array in [["sun", 0, 1], ["damp", 0, 1], ["nerve", 1, -1], ["pants", 2, 1], ["cow", 3, -1], ["foil", 2, -1]]: # [mood, what it changes, more or less]
 		G.sun = 1.0 if q[0] == "sun" else 0.0
 		G.nerve = 0.0 if q[0] == "nerve" else 1.0
 		g._damp = 1.0 if q[0] == "damp" else 0.0
@@ -997,7 +997,7 @@ func moods() -> void:
 	g._damp = 0.0
 	for k: String in ["pants", "hat"]: G.looks.erase(k)
 	G.fizz = 0.0
-	check(not row.call("dry").is_empty() and "can't run" in row.call("dry")[1], "out of fizz says he can't run")
+	check(not row.call("dry").is_empty() and "slow, can't run" in row.call("dry")[1], "out of fizz says he's slow and can't run")
 	G.fizz = 0.3
 	check(not row.call("fizz").is_empty() and row.call("dry").is_empty(), "low on fizz is only a warning")
 	G.fizz = 1.0
@@ -1598,6 +1598,31 @@ func winded() -> void:
 			check(going > 4.2, "level %d: with %s going on he doesn't tire, %.2f" % [k, what, going])
 			await frames(4)
 			await undisturbed.call()
+	await undisturbed.call()
+	var walks: Array = []
+	for f: float in [1.0, 0.0]: # out of fizz he's slow, he can't run, and it doesn't come back till he stops
+		Wind.reset()
+		G.fizz = f
+		if f == 0.0: Input.action_press("g_run")
+		var top := 0.0
+		var quiet := 0
+		stick(Vector2(1, 0))
+		for i in 240:
+			g.norb.position = at
+			await frames(1)
+			quiet = 0 if g.busy else quiet + 1
+			if g.busy and i % 10 == 0: await press(JOY_BUTTON_A)
+			stick(Vector2(1, 0))
+			if quiet > 60: top = maxf(top, g.norb.speed)
+		walks.append(top)
+		Input.action_release("g_run")
+	check(walks[1] > 1.5 and walks[1] < walks[0] * 0.75, "out of fizz he walks slower: %.2f, not %.2f" % [walks[1], walks[0]])
+	check(Needs.dry and Moods.now(g).any(func(m: Array) -> bool: return m[0] == "dry"), "and it's up in the corner")
+	stick(Vector2.ZERO)
+	await undisturbed.call()
+	await frames(60 * 17)
+	check(not Needs.dry, "standing still a while is enough to go on: %.2f" % G.fizz)
+	G.fizz = 1.0
 	Settings.level = was
 	Wind.reset()
 	G.save(true)
@@ -1732,6 +1757,18 @@ func photos() -> void:
 	g.norb.position = g.place.nearest_free(g.place.things.stevebox.at)
 	await frames(10)
 	check(g.aim == "stevebox" and Controls.key("photo") in g.ui.prompt_label.text, "the camera button's on it, close up: %s" % g.ui.prompt_label.text)
+	Hints._help = 60.0 # he's been given every hint there is, and still not that one twice
+	var below: Array[String] = []
+	for i in 900:
+		await frames(1)
+		if g.ui.hint_box.modulate.a > 0.0 and g.ui.prompt.visible and g.ui.hints.text not in below: below.append(g.ui.hints.text)
+	check(below.size() > 1 and not below.any(func(s: String) -> bool: return s.left(1) in g.ui.prompt_label.text), "and the same button isn't at his feet as well: %s" % [below])
+	g.bark("This is where I'd stand, if I were a picture. Which I'm not, as far as I know.")
+	for i in 60:
+		await frames(1)
+		if not g.ui.barks.is_empty(): g.ui.barks[0][3] = -1.0 # as low as talk ever gets
+	check(not g.ui.barks.is_empty() and g.ui.hint_box.modulate.a == 0.0, "nothing at his feet while there's talk there")
+	Hints._help = 0.0
 	await there.call(g.place.things.stevebox.at, "stevebox")
 	check("stevebox" in G.photos, "and the other button takes it, too: %s" % [G.photos])
 
@@ -1833,7 +1870,8 @@ func sneaking() -> void:
 	check(saw and g.busy > 0, "standing in front of a guard gets him caught")
 	await read_on()
 	await frames(60)
-	check(g.busy == 0 and g.place.room_of(g.norb.position) == g.place.room_of(g.place.spots["cell"]), "and walked back to his cell")
+	check(g.busy == 0 and Nabbed.sharp() == 0, "and walked back, with nothing worse than that the first time")
+	check(g.guards.all(func(k: Dictionary) -> bool: return k.p.position.distance_to(g.norb.position) > 2.0), "to where he isn't seen again right away")
 	q = g.guards[0]
 	g.norb.position = g.place.nearest_free(q.p.position - q.p.facing() * 1.3)
 	await frames(2)

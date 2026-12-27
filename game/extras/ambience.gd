@@ -17,7 +17,7 @@ const HOUSES := {
 	"mall": "airhall", "wpud": "airoffice", "mess": "airhall", "cabin": "airbarn", "under": "aircave", "eat": "airfair", "butter": "aircold", "spook": "airbarn", "school": "airhall", "plant": "airworks",
 	"noir": "airbooks", "terminal": "airhall", "tavern": "airfood", "dungeon": "aircave", "museum": "airhall", "dmv": "airoffice", "show": "airhome", "court": "airhall", "bunker": "airoffice", "con": "airhall", "hall": "airhall",
 	"alley": "airlanes", "cx": "airbooks", "rink": "airhall", "stacks": "airbooks", "bod": "airhall", "shop": "aircold", "ex": "airbooks", "tr": "airbooks", "stor": "airhall", "cave": "aircave", "meet": "airoffice",
-	"lk": "airbooks", "mn": "airshop", "ca": "airbooks", "tt_room": "airhome", "sp": "airboiler", "mi": "aircave", "ey": "airworks", "base": "airboiler", "zbase": "airship", "makeup": "airroom", "props": "airshop", "edit": "airroom", "rex": "airhome",
+	"lk": "airbooks", "mn": "airshop", "ca": "airbooks", "tt_room": "airhome", "sp": "airboiler", "mi": "aircave", "ey": "airworks", "dr": "airbooks", "base": "airboiler", "zbase": "airship", "makeup": "airroom", "props": "airshop", "edit": "airroom", "rex": "airhome",
 	"pet": "airhome", "cop": "airhome", "qui": "airbooks", "sev": "airhome", "led": "airhome", "jog": "airhome", "kid": "airhome",
 }
 ## Rooms that aren't like the rest of the building.

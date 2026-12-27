@@ -217,7 +217,8 @@ static func use(s: Story, id: String) -> bool:
 static func meet(s: Story, id: String) -> bool:
 	if sub("met").has(id) or not s.g.place.folk.has(info(id).who): return false
 	sub("met")[id] = true
-	await s.g.talk(all()[id].HELLO)
+	var sent := Gear.sent(id)
+	await s.g.talk(all()[id].HELLO if sent.is_empty() else sent)
 	G.save()
 	return true
 

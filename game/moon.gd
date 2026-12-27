@@ -87,8 +87,7 @@ func _spotted() -> void:
 	s.tally += 1
 	await say("Loudspeaker", SPOTTED[n % SPOTTED.size()])
 	g.hush()
-	await g.go("moon", "gate", 90.0)
-	g.ui.fade(0.0, 0.4)
+	await Nabbed.back(s, "gate", 90.0)
 	g.loose()
 	await _helped()
 

@@ -30,8 +30,7 @@ func shooed() -> void:
 	G.looked["shooed"] = n + 1
 	await say("Agent Khaki", SHOOED[n % SHOOED.size()])
 	g.hush()
-	await g.go("bunker", "landing" if not G.did("coat") else "cloak", 90.0)
-	g.ui.fade(0.0, 0.4)
+	await Nabbed.back(s, "landing" if not G.did("coat") else "cloak", 90.0)
 
 
 func steps() -> Array:
@@ -63,7 +62,7 @@ func steps() -> Array:
 			await g.talk([["Mrs. Hendershot", "9:02 AM. Beige car. Two men, beige. They parked properly. I didn't like it."], ["Norb", "Did you get the plate?"], ["Mrs. Hendershot", "I got a photo, a sketch, and a rubbing. And I don't like what they say."], ["Norb", "Show me everything."]])
 			var saw := await g.play(FirstGames.play("numberplate"))
 			await g.talk(([["Mrs. Hendershot", "There. You only had to look at it properly, dear."]] if saw < 0.7 else []) + [["Norb", "\"N0T-1.\" ...NOT ONE. Not one WHAT?"], ["Mrs. Hendershot", "That's what I made it, dear. I thought it was my glasses. I've had them cleaned twice."], ["Norb", "It isn't your glasses, Ida."], ["Mrs. Hendershot", "...Well. That's nice to know. One does wonder."], ["Norb", "You're wasted on begonias."],
-				["Mrs. Hendershot", "They went out to Route 9. By the mattress stores."], ["Norb", "...The mattress stores."], ["Mrs. Hendershot", "Two of them. Side by side. I've watched for thirty years and I've never seen anybody carry out a mattress. Not in daylight, dear."], ["Norb", "I KNEW it. I've always known it. I've got a pamphlet."], ["Mrs. Hendershot", "Will you take a cookie for the bus?"], ["Norb", "There's no time."], ["Mrs. Hendershot", "No. Well. They keep, dear."]])
+				["Mrs. Hendershot", "They went out to Route 9. By the mattress stores."], ["Norb", "...The mattress stores."], ["Mrs. Hendershot", "Two of them. Side by side. I've watched for thirty years and I've never seen anybody carry out a mattress. Not in daylight, dear."], ["Norb", "I KNEW it. I've always known it. I've got a pamphlet."], ["Mrs. Hendershot", "Will you take a cookie for the bus?"], ["Norb", "I can't. I'm working."], ["Mrs. Hendershot", "No. Well. They keep, dear."]])
 			s.done("plate")}},
 
 	{"id": "bus", "place": "pudding", "goal": "Take the bus to Route 9", "sub": "The Number 9 stops on Gravy Boulevard, just west of the lanes.", "at": "pudding:busstop", "need": ["rode"], "verbs": {"busstop": "Take the Number 9"},
