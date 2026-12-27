@@ -1011,13 +1011,16 @@ static func leave(code := 0) -> void:
 ## The case files, the dossier, and The Board: three pages of one folder.
 func papers(which: String) -> void:
 	while true:
-		var m: Mini = Mini.Board.new() if which == "board" else Petty.Book.new() if which == "book" else Secrets.Book.new() if which == "secrets" else Dossier.Page.new() if which == "people" else Cases.Files.new()
+		var m: Mini = (Wall.Page.new() if Wall.on() else Mini.Board.new()) if which == "board" else Petty.Book.new() if which == "book" else Secrets.Book.new() if which == "secrets" else Dossier.Page.new() if which == "people" else Cases.Files.new()
 		var all := ["files", "people", "board"].filter(func(k: String) -> bool: return G.did("files") if k == "files" else k == "board" or Dossier.on())
 		var called := {"files": "Files", "people": "Dossier", "board": "Board"}
 		if which in ["book", "secrets"]: m.sides = ["", "Files"]
 		elif all.size() == 2: m.sides = ["", called[all[1 - all.find(which)]]]
 		elif all.size() > 2: m.sides = [called[all[posmod(all.find(which) - 1, all.size())]], called[all[posmod(all.find(which) + 1, all.size())]]]
 		await play(m)
+		if m is Wall.Page and m.opened != "":
+			Wall.begin(self, m.opened)
+			return
 		if m is Dossier.Page and not m.way.is_empty():
 			lead(m.way)
 			return

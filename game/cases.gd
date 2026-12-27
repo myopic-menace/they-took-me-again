@@ -1001,6 +1001,7 @@ static func could(id: String) -> bool:
 	if id == "last":
 		return true
 	if int(G.cases.get(id, 0)) > 0: return true # he's on it already, in a save from when it turned up sooner
+	if c.has("thread") and not Wall.tied(id): return false # it's three photos on the wall, till he sees what they've got in common
 	if int(G.cases.get(id, 0)) == 0 and c.get("needs", []).any(func(k: String) -> bool: return int(G.cases.get(k, 0)) >= 0):
 		return false
 	return Game.me.story.at_least(c.since) if c.has("since") else G.chapter >= int(c.get("from", 1))
