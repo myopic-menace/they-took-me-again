@@ -434,7 +434,7 @@ static func _diner(p: Place) -> void:
 	p.put("sign", 23.2, 63.6, 0, {"t": "ALL YOU CAN EAT\nTENDERS *", "w": 2.0, "h": 1.0, "y": 0.8, "px": 0.26, "c": "8a2f2a"}, u("dinerstar", "All you can eat", "All I can eat? They've got no idea what they've said."))
 	p.put("bags", 6.6, 54.5)
 	p.put("bin", 6.8, 56.0, 0, {}, u("dinerbin", "Diner dumpster", "Somebody ate the whole trash bag. Not what's in it. The bag."))
-	p.ground(0, 52, 7, 12, Color("6a6862"), 7)
+	p.ground(0, 52, 8, 12, Color("6a6862"), 7)
 	p.put("car", 2.6, 60.5, 0, {"c": "4a5a7a"})
 	p.spots.merge({"wanda": Vector3(12.4, 0, 56.8), "diner": Vector3(15.4, 0, 61.6), "booth": Vector3(21.0, 0, 60.0)})
 
