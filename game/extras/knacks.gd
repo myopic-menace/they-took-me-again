@@ -15,11 +15,11 @@ const OPENS := {
 	"explain": ["A crowd will stop for him in Custard Park.", "A bigger crowd, and a harder talk.", "The whole park will come."],
 	"sneak": ["Up on tiptoe, he can listen in on whispers.", "He could get in that window at Falls Box Co.", "He could get to the back room at Falls Box Co."],
 	"cardio": ["The Jogging Man will race him.", "A longer race, and a faster Jogging Man.", "The long one. All the way across."],
-	"rummage": ["Some drawers have another bottom.", "He finds more of them, and there's cash.", "He finds the good ones."],
-	"talk": ["Dot, Kiran and Ms. Quill will tell him more.", "So will Wanda, Gus, Ida and the Sheriff.", "So will Steve. And Mom."],
-	"snack": ["Flo and Otto make things that aren't on the menu.", "So do Paulie and Vivian.", "So do Hattie and Anton."],
-	"detect": ["He notices small things around town.", "He notices more of them.", "He notices things that lead somewhere."],
-	"sit": ["Somebody might sit down next to him on a park bench.", "More people will.", "Even the shy ones."]}
+	"rummage": ["Some drawers have a false bottom.", "More false bottoms, and some have cash.", "He finds the best false bottoms."],
+	"talk": ["Dot, Kiran and Ms. Quill will tell him more.", "Wanda, Gus, Ida and the Sheriff will tell him more.", "Steve will tell him more. So will Mom."],
+	"snack": ["Flo and Otto make things that aren't on the menu.", "Paulie and Vivian make things off the menu, too.", "So do Hattie and Anton."],
+	"detect": ["He notices small things around town.", "He notices more, on more streets.", "He notices things that lead somewhere."],
+	"sit": ["Somebody might sit down next to him on a park bench.", "More people will sit down next to him.", "Even the shy ones will sit down."]}
 const NAMED := {"explain": "Explaining", "sneak": "Sneaking", "cardio": "Cardio", "rummage": "Rummaging", "talk": "Small Talk", "snack": "Snacking", "detect": "Detecting", "sit": "Sitting"}
 const KEEPS := ["knacks"]
 const MEDALS := {"kn_all": ["Well Rounded", "Eight things I'm good at. I had to use both sides of the card.", "Do something that each of the eight skills opens."]}

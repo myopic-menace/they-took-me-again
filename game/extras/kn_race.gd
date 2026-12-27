@@ -5,7 +5,6 @@ extends RefCounted
 
 const HIM := "Jogging Man"
 const FROM := "square"
-const GOAL := ["pudding", "kn_tape", "The finish"]
 ## "pace" is his, in meters a second, on Gentle and on anything else.
 const LIST := [
 	{"id": "race_1", "at": 2, "to": "et_ic", "where": "the ice cream place", "pace": [2.75, 3.0], "pay": 4, "won": [[HIM, "You're not even... you ARE out of breath!"], ["Norb", "I'm between breaths."], [HIM, "That's the most fun I've had since the dog!"]]},
@@ -20,6 +19,7 @@ static var _on := {} # {"q", "p": place, "him": Person, "way": path, "was": erra
 
 
 static func on() -> bool: return not _on.is_empty()
+static func _tape(g: Game) -> bool: return g.errand.size() > 1 and g.errand[1] == "kn_tape"
 
 
 static func next() -> Dictionary: # the first he hasn't won, and after that whichever's the longest he can run
@@ -53,7 +53,7 @@ static func start(s: Story, q: Dictionary) -> void:
 	var way := p.path(him.position, to)
 	for n: Person in [g.norb, him]: n.turn(atan2(way[mini(1, way.size() - 1)].x - from.x, way[mini(1, way.size() - 1)].z - from.z), true)
 	_on = {"q": q, "p": p, "him": him, "way": way, "was": g.errand, "said": 7.0, "t": 0.0, "to": to}
-	g.errand = GOAL.duplicate()
+	g.errand = ["pudding", "kn_tape", "The finish, at %s" % q.where] # and whoever plays without the arrow can follow him
 	Wind.reset()
 	G.fizz = maxf(G.fizz, 0.5)
 	p.enter(g.norb.position)
@@ -131,7 +131,7 @@ static func stop(g: Game) -> void:
 	var o := _on
 	_on = {}
 	if not o.is_empty() and is_instance_valid(o.p) and o.p.things.has("kn_tape"): o.p.remove("kn_tape")
-	if g.errand == GOAL: g.errand = o.get("was", [])
+	if _tape(g): g.errand = o.get("was", [])
 	KnFolk.away()
 
 
@@ -161,7 +161,7 @@ static func robot(g: Game) -> void:
 		for win: bool in [false, true]:
 			await start(g.story, q)
 			var o := _on
-			if o.is_empty() or g.errand != GOAL: return bad.call("it didn't start")
+			if o.is_empty() or not _tape(g): return bad.call("it didn't start")
 			var far := 0.0
 			for i in range(1, o.way.size()): far += o.way[i - 1].distance_to(o.way[i])
 			var his: float = far / Settings.by(q.pace[0], q.pace[1])
