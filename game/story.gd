@@ -1523,8 +1523,8 @@ func people(p: String) -> void:
 				pl.person("Human Fan", 20.0, 22.0, 200, "cheer")
 		"mall":
 			pl.person("Reginald", 11.0, 7.8, 0)
-			pl.person("Tammy", 35.0, 6.5, 0)
-			pl.person("Hank", 46.0, 6.5, 0)
+			pl.person("Tammy", 36.6, 7.9, 0) # beside her stall: behind it there's only the awning to see
+			pl.person("Hank", 47.6, 7.9, 0)
 			pl.person("Santa", 11.4, 36.5, 0, "sit")
 			pl.person("Gary", 54.4, 30.6, 300)
 			if int(G.cases.get("solder", 0)) >= 0:

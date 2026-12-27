@@ -257,7 +257,7 @@ static func tick(g: Game, _dt: float) -> void:
 		turn()
 	if g.place.key != "pudding" or g.story.now.get("no_cases", false): return
 	come_in(g, _dt)
-	var after := g.story.goal_id() + G.follow
+	var after: String = g.story.goal_id() + G.follow + (str(Sides.next(G.follow).get("at", "")) if Sides.on(G.follow) else "")
 	if after != _after: box()["furnished"] = -1 # whoever he's just been sent to had better go home
 	_after = after
 	if num("furnished") != num("turn") or _part != Hours.part() or _wet != wet(g):
@@ -280,6 +280,7 @@ static func off_duty(g: Game, w: String) -> bool:
 	if _cast(g, w): return false
 	if g.story.goal_id() == "@" + w or (g.story.now.get("on", {}) as Dictionary).has("@" + w): return false
 	if Petty.on() and Petty.wants("@" + w): return false
+	if Sides.on(G.follow) and Sides.next(G.follow).get("at", "") == "@" + w: return false # the side mission he's on has it happen where they work
 	return not sent_to().has("@" + w) and not WeeHours.heard_from().has(w)
 
 

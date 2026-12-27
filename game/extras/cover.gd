@@ -314,7 +314,7 @@ func _jobs() -> Dictionary:
 	var d := {
 		"@Sheriff Buckley": func() -> void: await talk([["Sheriff Buckley", "I wrote the saucer a ticket. If it's got a ticket, it's just a car."], ["Norb", "...That's GENIUS, Dale."]]),
 		"@Glorna": func() -> void: await talk([["Glorna", "I'd move it, dear, but it's in park. It's been in park since 1989. I'm frightened of the stick."]]),
-		"@Mrs. Hendershot": func() -> void: await talk([["Mrs. Hendershot", "I've got forty years of notes in there, Norbert. I've put a cookbook cover on every one."], ["Mrs. Hendershot", "If anybody makes page nine, they'll be sick for a week."]]),
+		"@Mrs. Hendershot": func() -> void: await talk([["Mrs. Hendershot", "I've got thirty one years of notes in there, Norbert. I've put a cookbook cover on every one."], ["Mrs. Hendershot", "If anybody makes page nine, they'll be sick for a week."]]),
 		"@Ms. Quill": func() -> void: await talk([["Ms. Quill", "I've moved everything about UFOs to the tax section. It's perfectly safe. I've never seen anybody there."]]),
 		"@Kiran": func() -> void: await talk([["Kiran", "I've turned the pigeon off, man. He's just sitting there. It's the most like a pigeon he's ever been."]]),
 		"@Wanda": func() -> void: await talk([["Wanda", "Your friends in the booth have had nine coffees, and they've eaten the cups."]]),

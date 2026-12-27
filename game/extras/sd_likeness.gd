@@ -134,7 +134,7 @@ static func use(s: Story, id: String) -> bool:
 static func _her(s: Story) -> void:
 	var g := s.g
 	await g.talk([["Norb", "You made the snow people."], [IDA, "What makes you say so, dear?"], ["Norb", "Wanda's got the pot in her left hand. You'd have to have been watching."], [IDA, "It's her wrist. I do hope she's seeing somebody about it."], ["Norb", "But WHY?"],
-		[IDA, "7:00. Nobody. 7:15. Nobody. 7:30, a glove."], ["Norb", "It was snowing. Everybody stayed in."], [IDA, "I know it was, dear. I wrote that down. It only takes up the one line."], [IDA, "Forty years, and I've never had a page with nobody on it."],
+		[IDA, "7:00. Nobody. 7:15. Nobody. 7:30, a glove."], ["Norb", "It was snowing. Everybody stayed in."], [IDA, "I know it was, dear. I wrote that down. It only takes up the one line."], [IDA, "Thirty one years, and I've never had a page with nobody on it."],
 		["Norb", "..."], [IDA, "So I put my boots on, and I put everybody out. And then I came in and filled in the page."], ["Norb", "You did my collar."], [IDA, "You always have it up on that side, when you're off somewhere."],
 		["Norb", "There's one missing."], [IDA, "There isn't. I checked them off."], ["Norb", "There's no you."], [IDA, "Well, no, dear. I'm never out there."]])
 	sub()["told"] = 1

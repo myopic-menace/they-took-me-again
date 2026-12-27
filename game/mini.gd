@@ -224,7 +224,22 @@ func plate(at: Vector2, s: String, px := 20) -> void:
 	text(at + Vector2(10, 24), s, px, UI.TEXT)
 
 
+var _way_out := Rect2() # where the button for leaving was drawn last, for a mouse
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_DRAW: _way_out = Rect2()
+
+
+## Whether a click on that is a click on the way out.
+func leaves_at(e: InputEvent) -> bool: return _way_out.has_area() and _way_out.has_point(mouse_at(e))
+
+
 func out_at(s: String, at := area.position + Vector2(area.size.x - 22, 37), c := UI.TEXT) -> void:
+	var back := s.rfind(Controls.key("back"))
+	if back >= 0:
+		var wide := Kit.ui.get_string_size(s.substr(back), HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x
+		_way_out = Rect2(at + Vector2(-wide - 6.0, -27.0), Vector2(wide + 12.0, 38.0))
 	text(at - Vector2(Kit.ui.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x, 0), s, 21, c)
 
 

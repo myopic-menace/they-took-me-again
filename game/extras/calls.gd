@@ -40,7 +40,7 @@ const BACK := [
 
 const CASES := [
 	{"id": "cl_noon", "from": 3, "turn": 10, "sticker": "donut", "tell": 1, "proves": [1, 2], "title": "The Usual Bench",
-		"client": {"who": "Lyle", "rank": 2, "pay": 12, "after": "cl_dollar",
+		"client": {"who": "Lyle", "rank": 2, "pay": 12, "for": "For listening, all that time", "after": "cl_dollar",
 			"call": [["A Man's Voice", "...It's me. I've got the machine again. That's all right."], ["A Man's Voice", "I was on the bench at noon, outside the bank. I'd made two. I've eaten both of them every day this week."],
 				["A Man's Voice", "If you'd rather I didn't, just say so, and I'll only make the one."], ["Norb", "I don't know who that is."], ["Norb", "And he doesn't know who I am. He's got the wrong number."], ["Norb", "There's a man sitting on a bench, and nobody's told him."]]},
 		"lead": "A man's been leaving messages on my machine. They aren't for me. Every day at noon, he sits on a bench outside First Pudding Savings with two sandwiches, and nobody comes.",
@@ -48,17 +48,17 @@ const CASES := [
 			{"at": "cl_seat", "place": "up_town", "hint": "Start with the bench. It's outside First Pudding Savings, in Upper Pudding.", "no": "That's crumbs, dear. I've got a brush for those.", "got": "Two sandwiches. One's had its crusts cut off. There's hair on the bench, all of it a quarter of an inch.",
 				"talk": [["Norb", "There's wax paper in the trash. It's two sandwiches. One of them's had the crusts cut off."], ["Norb", "You don't do that for yourself. You do that for somebody who makes you nervous."], ["Norb", "And there's hair on the seat. It's brown, and gray, and red. It's all a quarter of an inch long."], ["Norb", "Either he's a very strange dog, or he cuts it for a living."]]},
 			{"at": "up_mirror", "place": "up_town", "hint": "Somebody who goes to work covered in other people's hair. Lyle's barber shop is on the same street as the bank. Look by his mirrors.", "got": "It's Lyle. There's a phone number on his mirror, in shaving soap. It ends in a 1. His 1s look like 7s.",
-				"talk": [["Norb", "There's a phone number on the mirror. It's in shaving soap. It's mine."], ["Norb", "No, it isn't. Mine ends in a 7. That's a 1. He puts a little hat on them."], ["Norb", "So he wrote it down right, and he's been reading it wrong ever since."], ["Norb", "There was a heart next to it. He's tried to wipe it off. You can't, with soap. It only gets bigger."]]},
+				"talk": [["Norb", "There's a phone number on the mirror. It's in shaving soap. It's mine."], ["Norb", "No, it isn't. Mine ends in a 7. That's a 1. He puts a little hat on them."], ["Norb", "So he wrote it down right, and he's been reading it wrong ever since."], ["Norb", "There was a heart next to it. He's tried to wipe it off. You can't, with soap. It only gets bigger."], ["Norb", "I could tell him. He's right there, with a comb."], ["Norb", "But then he'd know who's been listening. A man can't sit under the scissors of a man who knows that."]]},
 			{"at": "phone", "place": "pudding", "hint": "Whose number ends in a 1? There's a phone book by my mother's telephone, upstairs in the living room.", "got": "The number that Lyle wrote down is First Pudding Savings.",
 				"talk": [["Norb", "Same as mine, but with a 1. Here it is. \"FIRST PUDDING SAVINGS.\""], ["Norb", "He hasn't been calling a person. He's been calling a bank."], ["Norb", "Nobody cuts the crusts off for a bank."]]}],
-		"at": "@Marlene", "place": "up_town", "hint": "Somebody answers the phone at First Pudding Savings. There's only one person who works there.",
+		"at": "@Marlene", "place": "up_town", "hint": "Somebody answers the phone at First Pudding Savings. There's only one person who works there. And it only matters at noon.", "hours": [12.0, 13.0], "wait": 12.0, "early": "He sits out there at noon. So that's when I've got to ask who's sitting in here.",
 		"talk": [["Norb", "Do you get many calls, Marlene?"], ["Marlene", "No, dear. I sit by it at lunchtime. I don't like to go out, in case."], ["Norb", "In case of what?"], ["Marlene", "In case it rings, dear. That's all anybody wants from one."]],
 		"q": ["Somebody's casing the bank, at lunch", "He has been calling you. He got me", "He's in love with the building"], "right": 1,
 		"wrong": ["He'd be very welcome, dear. It'd be somebody to talk to.", "", "It's a handsome door. But I don't think he'd bring it a sandwich."],
 		"after": [["Norb", "It's Lyle. His ones look like sevens. He's been telling it all to my machine."], ["Marlene", "Telling what, dear?"], ["Norb", "He's right outside, every day, at noon. He makes two. He cuts the crusts off yours."], ["Marlene", "..."],
-			["Marlene", "I've sat by that telephone since March."], ["Norb", "He's been sitting by the door."], [null, "tick"], ["Marlene", "What time is it, Mr. Plunkett?"], ["Norb", "It's..."], ["Marlene", "It's noon, dear. The bank's shut."]],
+			["Marlene", "I've sat by that telephone since March."], ["Norb", "He's been sitting by the door."], [null, "tick"], ["Marlene", "Do you have the time, Mr. Plunkett?"], ["Norb", "It's..."], ["Marlene", "It's time, dear. The bank's shut."]],
 		"truth": "Lyle was on the bench, waiting for Marlene. Marlene was by the phone, waiting for Lyle. They were thirty feet apart. They were both being careful not to miss each other.",
-		"end": "Lyle's written the number out again, very neatly. He still calls mine now and then. He says he'd gotten used to telling me things.",
+		"end": "Lyle's written the number out again, very neatly. He still calls mine now and then. He says he'd gotten used to telling me things. There were twelve dollars under my door. \"FOR THE LISTENING.\"",
 		"post": ["BANK SHUTS FOR LUNCH", "It's the first time since it opened", "First Pudding Savings will now close every day at noon, for an hour. The notice on the door gives the reason as \"egg salad.\""]},
 
 	{"id": "cl_ring", "from": 3, "turn": 12, "sticker": "broadcast", "tell": 1, "title": "It Rings At Two",
@@ -162,12 +162,86 @@ static func people(p: Place) -> void:
 		Uptown.put("machine", 1)
 		Uptown.put("since", G.seconds - 390.0)
 		Uptown._machine(p)
-	if p.key == "up_town": Clients._keep(p, "cl_seat", Clients.on("cl_noon") and not p.things.has("cl_bench"), SEAT, "A bench", "Somebody's worn a dip in it. There's room for one more.", "bench")
-	if p.key == "pudding": Clients._keep(p, "cl_booth", Clients.on("cl_ring") or Clients.at("cl_ring") < 0, BOOTH, "Something under a tarp", "It's a pay phone. It's been asked if it's here. It's said nothing.", "", 90)
+	if p.key == "up_town": Clients._keep(p, "cl_seat", (Clients.on("cl_noon") or Clients.at("cl_noon") < 0) and not p.things.has("cl_bench"), SEAT, "A bench", "Somebody's worn a dip in it. There's room for one more.", "bench")
+	if p.key == "up_town": _noon(p)
+	if p.key == "pudding":
+		var there := Clients.on("cl_ring") or Clients.at("cl_ring") < 0
+		var open_ := Clients.at("cl_ring") > 1 or Clients.at("cl_ring") < 0 # he's had the tarp up
+		if p.things.has("cl_booth") and p.get_meta("cl_open", false) != open_: p.remove("cl_booth")
+		p.set_meta("cl_open", open_)
+		if there and not p.things.has("cl_booth"): p.put("cl_booth", BOOTH.x, BOOTH.z, 90, {"open": open_}, {"id": "cl_booth", "name": "Something under a tarp", "look": "It's a pay phone. It's been asked if it's here. It's said nothing." if open_ else "It's holding very still. So am I. One of us is better at it."})
+		elif not there and p.things.has("cl_booth"): p.remove("cl_booth")
+
+
+## From noon till one, he's on the bench, as soon as Norb's had a look at it by himself. Once somebody's told her, so is she.
+const BENCHED := {"Lyle": -0.45, "Marlene": 0.45}
+
+static func benched(w: String) -> bool:
+	return G.hour >= 12.0 and G.hour < 13.0 and (Clients.at("cl_noon") < 0 or w == "Lyle" and Clients.on("cl_noon") and Clients.at("cl_noon") > 0)
+
+
+static func _noon(p: Place, seen := false) -> void:
+	for w: String in BENCHED:
+		if not p.things.has("cl_seat") or not is_instance_valid(p.folk.get(w)): continue
+		var q: Person = p.folk[w]
+		if benched(w) == q.has_meta("noon"): continue
+		var home: Array = Uptown.STAND[w]
+		var to := SEAT + Vector3(BENCHED[w], 0, 0.05) if benched(w) else Vector3(home[0], 0, home[1])
+		if seen and not (Traffic.out_of_sight(Game.me, q.position, 60.0) and Traffic.out_of_sight(Game.me, to, 60.0)): continue
+		q.position = to
+		p.things["@" + w].at = to
+		q.turn(0.0 if benched(w) else deg_to_rad(home[2]), true)
+		q.pose = "sit" if benched(w) else "stand"
+		if benched(w): q.set_meta("noon", true)
+		else: q.remove_meta("noon")
+
+
+## The first time, he gets to see it.
+static func _both(g: Game) -> void:
+	box()["both"] = 1
+	g.lock()
+	await g.ui.fade(1.0, 0.6)
+	_noon(g.place)
+	g.cam(SEAT + Vector3(0, 0.8, 0), 6.0)
+	await g.ui.fade(0.0, 0.8)
+	await g.talk([["Lyle", "I made two."], ["Marlene", "I know, dear. I've been told."], ["Lyle", "I cut the crusts off."], ["Marlene", "..."], ["Marlene", "I like the crusts."]])
+	await g.ui.fade(1.0, 0.6)
+	g.cam_back()
+	await g.ui.fade(0.0, 0.6)
+	g.loose()
+
+
+static func use(s: Story, id: String) -> bool:
+	var w := id.trim_prefix("@")
+	if not BENCHED.has(w) or s.g.place.key != "up_town" or not s.g.place.folk.has(w) or not s.g.place.folk[w].has_meta("noon") or s.case_at(id) != "": return false
+	var open_ := Clients.on("cl_noon")
+	var k := "said_%s_%s" % [w, int(G.cases.get("cl_noon", 0)) if open_ else "after"]
+	if box().has(k) and not open_: return false
+	box()[k] = 1
+	if open_ and int(G.cases.get("cl_noon", 0)) < 2: await s.g.talk([["Norb", "Is this seat taken?"], ["Lyle", "It's for somebody."], ["Norb", "Who?"], ["Lyle", "She's running late."], ["Norb", "How late?"], ["Lyle", "...March."]])
+	elif open_: await s.g.talk([["Norb", "Lyle. If somebody'd gotten a number wrong. Would he want to know?"], ["Lyle", "Is he happy?"], ["Norb", "He's got two sandwiches."], ["Lyle", "Then I'd let him finish, friend."], ["Norb", "(I'd better tell the OTHER one.)"]])
+	elif w == "Lyle": await s.g.talk([["Lyle", "She likes the crusts."], ["Norb", "You've been cutting them off since March."], ["Lyle", "I kept them. I've got a bag."]])
+	else: await s.g.talk([["Norb", "Who's watching the money?"], ["Marlene", "It's a dollar twelve, dear. It's yours. We can see it from here."]])
+	return true
+
+
+## He's had the tarp up, so now it's only half on.
+static func moved(s: Story, id: String) -> void: if id == "cl_ring" and s.g.place != null and s.g.place.key == "pudding": people(s.g.place)
 
 
 ## The light on it goes on and off.
-static func tick(g: Game, _dt: float) -> void:
+static var _t := 0.0
+
+static func tick(g: Game, dt: float) -> void:
+	if g.place.key == "up_town" and G.hero == "Norb" and g.busy == 0:
+		_t -= dt
+		if _t <= 0.0:
+			_t = 1.0
+			if Clients.at("cl_noon") < 0 and not box().has("both") and benched("Marlene") and g.place.things.has("cl_seat") and not g.tied() and g.ui.over.get_child_count() == 0 and not g.robot: await _both(g)
+			else: _noon(g.place, true)
+			if Clients.on("cl_noon") and Clients.at("cl_noon") == 0 and int(G.hour) == 12 and not box().has("napkin") and g.place.inside < 0 and g.norb.position.distance_to(SEAT) < 5.0:
+				box()["napkin"] = 1
+				g.bark("It's noon, and there's nobody. There's a napkin on the seat. \"Back in five minutes. Please don't go.\"")
 	if g.place.key != "basement" or not g.place.things.has("up_machine"): return
 	var n: Node3D = g.place.things["up_machine"].node
 	if not is_instance_valid(n) or not n.has_node("blink"): return
@@ -177,9 +251,14 @@ static func tick(g: Game, _dt: float) -> void:
 static func verb(id: String) -> String: return {"cl_seat": "Look over the bench", "cl_booth": "Look under the tarp"}.get(id, "")
 
 
-static func prop(kind: String, m: Kit.Mesher, _o: Dictionary) -> bool:
+static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 	if kind != "cl_booth": return false
 	m.size = Vector3(0.7, 1.9, 0.6)
+	if not o.get("open", false): # it could be anything. It could be a man standing very still
+		m.soft(Vector3(0, 1.72, 0), Vector3(0.5, 0.3, 0.44), 0.13, Color("4a7a9a")).soft(Vector3(0, 1.1, 0), Vector3(0.68, 1.2, 0.58), 0.12, Color("44708e")).soft(Vector3(0.03, 0.3, 0), Vector3(0.82, 0.62, 0.7), 0.1, Color("4a7a9a"))
+		for k in 4: m.bar(Vector3(-0.26 + k * 0.17, 1.55, 0.27), Vector3(-0.32 + k * 0.21, 0.08, 0.36), 0.02, Color("3a6280"))
+		m.bar(Vector3(-0.35, 1.18, 0.3), Vector3(0.35, 1.12, 0.3), 0.014, Color("e8d8a0"))
+		return true
 	m.box(Vector3(0, 0.62, 0), Vector3(0.12, 1.24, 0.12), Color("8a9094"))
 	m.box(Vector3(0, 1.32, 0.02), Vector3(0.42, 0.62, 0.3), Color("3a5a8a"), 0, 0.02).box(Vector3(-0.1, 1.36, 0.18), Vector3(0.09, 0.4, 0.05), Color("1c1c20")).box(Vector3(0.09, 1.4, 0.175), Vector3(0.17, 0.2, 0.02), Color("c8ccd0"))
 	m.soft(Vector3(0, 1.62, -0.02), Vector3(0.66, 0.2, 0.52), 0.08, Color("4a7a9a")).soft(Vector3(-0.27, 0.98, -0.02), Vector3(0.16, 1.4, 0.5), 0.06, Color("44708e")).soft(Vector3(0.1, 1.2, -0.22), Vector3(0.62, 0.9, 0.1), 0.05, Color("44708e"))
@@ -218,6 +297,17 @@ static func robot(g: Game) -> void:
 		g.robot = false
 		if not Clients.sub("known").has(c.id) or G.follow != c.id: bad.call("%s was played, and isn't open" % c.id)
 		G.cases[c.id] = -1
+	g.robot = true
+	G.cases["cl_noon"] = -1
+	await g.go("up_town", "in", 0.0, true)
+	g.ui.fade(0.0, 0.01)
+	for h: float in [12.3, 14.0]:
+		g.set_hour(h, true)
+		Extras.people(g.place)
+		for w: String in BENCHED: if (g.place.folk[w].position.distance_to(SEAT) < 1.0) != (h < 13.0): bad.call("%s is in the wrong place at %.1f" % [w, h])
+		if h < 13.0:
+			await _both(g)
+			for w: String in BENCHED: if not await use(g.story, "@" + w): bad.call("%s has nothing to say on the bench" % w)
 	for q: Array in BACK: G.cases[q[0]] = -1
 	for i in BACK.size() + 2: take()
 	if back().size() < BACK.size() - 1: bad.call("only %d of %d ever call back" % [back().size(), BACK.size()])

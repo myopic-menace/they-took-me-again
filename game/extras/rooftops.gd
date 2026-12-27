@@ -294,14 +294,14 @@ class Glass extends Control:
 		var p := UI.panel()
 		p.add_child(_hint)
 		add_child(p)
-		_hint.text = "%s  Get down off the bucket" % Controls.key("use")
+		_hint.text = "%s  Look around. Hold the ring on anything that glints.\n%s  Get down off the bucket" % [Controls.key("move"), Controls.key("use")]
 
 	func _process(dt: float) -> void:
 		t += dt
 		size = g.size
 		var p: Control = get_child(0)
 		p.position = Vector2((size.x - p.size.x) / 2.0, size.y - p.size.y - 22.0).round()
-		if g.robot and left.is_empty() or t > 0.3 and (Input.is_action_just_pressed("g_use") or Input.is_action_just_pressed("ui_cancel")):
+		if g.robot and left.is_empty() or t > 0.3 and (Input.is_action_just_pressed("g_use") or Input.is_action_just_pressed("g_back") or Input.is_action_just_pressed("ui_cancel")):
 			set_process(false)
 			done.emit()
 			return

@@ -26,6 +26,7 @@ const NAMED := [[["Norb", "Casserole."], ["Mom", "Which casserole?"], ["Norb", "
 const GO := [["Norb", "Any questions?"], ["Mom", "Have you been to the bathroom?"], ["Norb", "MOTHER."]]
 const AGAIN := [["Mom", "Shall we finish our errands, hon?"], ["Norb", "I don't know you. Yes."]]
 const SHUT := [["Mom", "The stores don't open till eight, sweetie. You could sleep. People do."]]
+const EVENING := [["Mom", "Not this late, hon. My feet are done. Ask me in the morning."]]
 const LATE := [["Mom", "They're shutting, hon, and my feet are done. We'll go on in the morning."], ["Norb", "I'll be at the usual place."], ["Mom", "The basement?"], ["Norb", "...Don't say it OUT LOUD."]]
 const ON_THE_WAY := ["Stand up straight, hon. We've never met.", "Do you want my scarf? You don't have to say who gave it to you.", "Don't walk so far ahead, sweetie. I'll lose my stranger.", "Isn't this nice? I don't know who you are, and I'm having a lovely time."]
 
@@ -38,15 +39,15 @@ const CUT := [[["Bruno", "Every time I look up, she's combing you."], ["Norb", "
 	[["Bruno", "Two people. Never met. I'd swear to it in court."], ["Norb", "You may HAVE to."]]]
 const FUNNY := [["Bruno", "And the usual, ma'am? The one at the back?"], ["Mom", "Is he still there?"], ["Bruno", "Nobody ever wants that one. He came out kind of sideways."], ["Mom", "Then I'll have him, too. Somebody should."], ["Norb", "You ask for the FUNNY one?"], ["Mom", "Every week."],
 	["Norb", "What's wrong with the others?"], ["Mom", "Not a thing, hon. They'll be fine."]]
-const SAT := [["Mom", "Oof. Hold my coupons a second, hon."], ["Norb", "We've never met."], ["Mom", "People can meet on a bench."], ["Norb", "...So. Stranger. What do you do?"], ["Mom", "I used to be on the switchboard. Before you came along."], ["Norb", "What's that?"],
-	["Mom", "It's a big board with everybody in town on it. You took a string, and you hooked this one up to that one. All day long."], ["Norb", "With string."], ["Mom", "It was a cord. Mine were red."], ["Norb", "And did you ever listen in?"], ["Mom", "Only to the end, to see if they'd say \"I love you\"."],
+const SAT := [["Mom", "Oof. Hold my coupons a second, hon."], ["Norb", "We've never met."], ["Mom", "People can meet on a bench."], ["Norb", "...So. Stranger. What do you do?"], ["Mom", "I used to be on the switchboard. Before you came along."], ["Norb", "Like a forum?"],
+	["Mom", "It was a big board with everybody in town on it. You took a string, and you hooked this one up to that one. All day long."], ["Norb", "With string."], ["Mom", "It was a cord. Mine were red."], ["Norb", "And did you ever listen in?"], ["Mom", "Only to the end, to see if they'd say \"I love you\"."],
 	["Norb", "Did they?"], ["Mom", "Mostly they said, \"Call your mother.\""]]
 const BACK := [["Norb", "There's one at the back that you've never used. It's gone yellow."], ["Norb", "\"THE GREASY COMET. ONE BANANA SPLIT. MOTHER AND SON. BOTH MUST BE PRESENT.\""], ["Mom", "Oh, that. That's from 1994."], ["Norb", "It hasn't run out. There's no date on it."], ["Mom", "I know. I look."]]
 const WHY := [["Norb", "So why haven't you used it?"], ["Mom", "Well, it says both, hon."]]
 const CATCH := [["Norb", "What's in it for THEM?"], ["Mom", "A dollar ninety nine, and somebody has to wash the dish."]]
 const PRESENT := [["Norb", "...I'm present."], ["Mom", "Are you sure? You've got your cases."], ["Norb", "I've got a sideways CHICKEN, ma'am. I'm not in a hurry."]]
 
-const COMET := [["Wanda", "Sit down, the both of you. Bruno called. He says there's a fella going around town who's got no mother."], ["Norb", "I've got a coupon."], ["Wanda", "\"Mother and son.\" Well, now I've got a problem, sugar. Birdie AND Bruno say you two have never met."], ["Norb", "That was a cover."],
+const COMET := [["Wanda", "Sit down, the both of you. Bruno called. He says there's a fella going around town who's got no mother."], ["Norb", "I've got a coupon."], ["Wanda", "\"Mother and son.\" Well, now I've got a problem, sugar. Bruno says you two have never met. He'd swear to it in court."], ["Norb", "That was a cover."],
 	["Wanda", "Anybody can walk in here with a lady. I'll need some proof."]]
 ## What Wanda asks: the question, what he could say, which one's right, how it goes on, and what Mom lets slip if he's got it wrong. He's heard them all today.
 const PROOF := [
@@ -65,12 +66,13 @@ static var _quiet := 25.0
 static func sub() -> Dictionary: return Sides.sub(SIDE.id)
 static func leg() -> int: return int(sub().get("leg", 0))
 static func out() -> bool: return Sides.on(SIDE.id) and bool(sub().get("out", false))
-static func day() -> bool: return G.hour >= FROM and G.hour < TILL - 2.0
+## Whether she'd set out now. Once the stores are done with, it's only a bench and the Comet.
+static func day() -> bool: return G.hour >= FROM and G.hour < (TILL - 2.0 if leg() < 2 else 20.0)
 static func can(p: Place) -> bool: return p.key == "pudding" and p.has_meta("shops") and p.get_meta("shops").has("hw") and p.get_meta("shops").has("bu") and p.folk.has("Mom") and p.folk.has("Wanda")
 
 
 static func note() -> Dictionary:
-	if not out(): return {"hint": "Mom wants to finish her errands. She's at home, and the stores are open from 8 to 6.", "at": "@Mom"}
+	if not out(): return {"hint": "Mom wants to finish her errands. She's at home. %s" % ("The stores are open from 8 to 6, and she won't set out after 4." if leg() < 2 else "It's only a bench and the Greasy Comet now. She'll come till 8 at night."), "at": "@Mom"}
 	return [{"hint": "Foil trays. Birdie's got them, at Grommet & Daughter, on Maple Street, downtown. We go in separately.", "at": "@Birdie" if _here("Birdie") else "sh_hw_door"},
 		{"hint": "Two chickens. That's Bruno, at Prime Suspects, on Gravy Boulevard, downtown. I've never seen her before.", "at": "@Bruno" if _here("Bruno") else "sh_bu_door"},
 		{"hint": "She wants to sit down for a minute. There's a bench by the duck pond, over the road from the Comet.", "at": "sd_lim_bench"},
@@ -128,6 +130,7 @@ static func _come(g: Game, m: Person) -> void:
 	m.set_meta("stays", true)
 	m.set_meta("sd_lim", true)
 	m.pose = "stand"
+	_dressed(m, true)
 	if m.position.distance_to(g.norb.position) > 6.0: m.position = g.place.nearest_free(g.norb.position + Vector3(-1.4, 0, 1.0))
 	_trail = PackedVector3Array([m.position, g.norb.position])
 
@@ -138,8 +141,18 @@ static func _home(p: Place, m: Person) -> void:
 	m.turn(h[1], true)
 	m.pose = h[2]
 	m.speed = 0.0
+	_dressed(m, false)
 	for k: String in ["stays", "sd_lim"]: m.remove_meta(k)
 	if p.things.has("@Mom"): p.things["@Mom"]["at"] = m.position
+
+
+## Her good coat, and her purse. The curlers stay in. It's only downtown.
+static func _dressed(m: Person, out_: bool) -> void:
+	var l: Dictionary = Cast.LOOKS["Mom"].duplicate()
+	if out_:
+		l.erase("apron")
+		l.merge({"coat": "4e6a86", "holds": "purse"})
+	m.wear(l)
 
 
 ## Where he's been, a few steps behind. If he takes the bus, or the bicycle, she's there when he gets off. She never says how.
@@ -196,7 +209,7 @@ static func first(s: Story, id: String) -> bool:
 	if not Sides.on(SIDE.id) or id.begins_with("@") and s.case_at(id) != "" and G.follow != SIDE.id: return false
 	if id == "@Mom":
 		if out(): await s.g.talk([["Mom", ["We're looking for foil trays, sir.", "I hear there's a very good butcher, sir.", "My feet would like a word, hon.", "I've got my appetite on, sweetie."][mini(leg(), 3)]]])
-		elif not day(): await s.g.talk(SHUT)
+		elif not day(): await s.g.talk(SHUT if G.hour < FROM and leg() < 2 else EVENING)
 		else:
 			await s.g.talk(AGAIN)
 			sub()["out"] = true
@@ -211,7 +224,13 @@ static func first(s: Story, id: String) -> bool:
 	return true
 
 
-static func _with_her(s: Story, l: Array) -> void: await s._case_talk([[null, "go:Mom:Norb"]] + l)
+static func _with_her(s: Story, l: Array) -> void: await s._case_talk([[null, "go:Mom:Norb"]] + named(l))
+
+
+## The code name he gave her, wherever he calls her "ma'am".
+static func named(l: Array) -> Array:
+	var i := int(sub().get("name", 2))
+	return l if i == 2 else l.map(func(q: Array) -> Array: return [q[0], (q[1] as String).replace("ma'am", CALLS[i])] if q[0] == "Norb" else q)
 
 
 static func _on(g: Game, words: String) -> void:
@@ -261,7 +280,7 @@ static func _bench(s: Story) -> void:
 	await g.talk(BACK)
 	var i := await g.ask(["Why haven't you USED it?", "What's in it for THEM?"])
 	g.hush()
-	await g.talk((WHY if i == 0 else CATCH + WHY) + PRESENT)
+	await g.talk((WHY if i == 0 else CATCH + WHY) + named(PRESENT))
 	await g.ui.fade(1.0, 0.3)
 	_up(g, was)
 	g.cam_back()
@@ -284,6 +303,7 @@ static func _comet(s: Story) -> void:
 	var p := g.place
 	var m: Person = p.folk["Mom"]
 	var w: Person = p.folk["Wanda"]
+	if Astir.strolling(p, "Wanda"): await Blocking.at_home(s, {"at": "@Wanda"})
 	var was := g.norb.position
 	var home := [w.position, w.rotation.y, w.pose]
 	g.lock()
@@ -312,7 +332,7 @@ static func _comet(s: Story) -> void:
 	await g.wait(0.6)
 	g.ui.fade(0.0, 0.5)
 	await g.wait(0.5)
-	await g.talk(CHERRY)
+	await g.talk(named(CHERRY))
 	Sound.play("munch")
 	await g.wait(0.9)
 	await g.talk(ATE)
@@ -417,14 +437,27 @@ class Strangers extends Mini:
 
 	var shop: Scenery
 
+	## What's on his wall: where everything is on a chicken.
+	func _chart(c: Vector2) -> void:
+		var ink := Color("a8493a")
+		for x: float in [-6.0, 8.0]: draw_rect(Rect2(c + Vector2(x, 14), Vector2(3, 14)), ink)
+		draw_circle(c, 19, ink)
+		draw_circle(c, 16, Color("f0c8a0"))
+		draw_circle(c + Vector2(24, -15), 10, ink)
+		draw_circle(c + Vector2(24, -15), 7, Color("f0c8a0"))
+		draw_colored_polygon(PackedVector2Array([c + Vector2(33, -18), c + Vector2(44, -14), c + Vector2(33, -11)]), Color("e0a030"))
+		draw_colored_polygon(PackedVector2Array([c + Vector2(-16, -8), c + Vector2(-34, -20), c + Vector2(-30, 2)]), ink)
+		for l: Array in [[Vector2(-5, -15), Vector2(-5, 15)], [Vector2(-5, 0), Vector2(16, 0)]]: draw_dashed_line(c + l[0], c + l[1], ink, 2.0, 4.0)
+
 	func _draw() -> void:
 		frame("TWO STRANGERS", "Hold %s to let her fix you. Let go before Bruno looks up." % Controls.key("use"))
 		var a := area.position + Vector2(24, 62)
 		if shop == null:
 			shop = Scenery.new(self, Vector2(832, 416), 250)
 			shop.wall(Color("e8dcd0"), 0, Color("a84038")).ground(Color("b8b0a8"), 5)
-			for i in 2: shop.panel(Rect2(70 + i * 262, 40, 168, 96), Color("7a4a34"), 0, 0.05).panel(Rect2(78 + i * 262, 48, 152, 80), Color("f4ead8"), 0, 0.07)
+			shop.panel(Rect2(318, 40, 168, 96), Color("7a4a34"), 0, 0.05).panel(Rect2(326, 48, 152, 80), Color("f4ead8"), 0, 0.07)
 		shop.show(self, a)
+		_chart(a + Vector2(402, 80))
 		var box := Rect2(a, Vector2(832, 416))
 		# Bruno, with his counter in front of him
 		var b := a + Vector2(190, 178 + (10.0 if not up and not hm else 0.0))

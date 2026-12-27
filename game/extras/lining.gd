@@ -8,7 +8,7 @@ extends Mini
 
 const FULL := Vector2(1280, 800)
 const PLANK := 674.0 # where what's staying at home stands
-const DOES := {"zinc": ["The sun takes twice", "as long to get to him"], "cards": ["People tire him out", "a lot less"], "lamp": ["Finds more in drawers,", "and for dark holes"], "felt": ["Sneaks faster, and", "he's harder to notice"],
+const DOES := {"zinc": ["The sun takes twice", "as long to get to him"], "cards": ["People tire him out", "a lot less"], "lamp": ["Finds more in drawers,", "and sees in dark holes"], "felt": ["Sneaks faster, and", "he's harder to notice"],
 	"flask": ["Fizz lasts", "a lot longer"], "loupe": ["Every case pays more", "and counts for more"], "point": ["People he explains to", "drop off sooner"]}
 ## Two lines for a pocket, if it doesn't go on one.
 const SHORT := {"cards": "Cards that say \"BUSY\"", "point": "A telescoping pointer"}

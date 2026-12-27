@@ -18,6 +18,12 @@ func _ready() -> void:
 ## Walking asks the stick where it is, so nothing here changes that.
 func _input(e: InputEvent) -> void:
 	Adrift.heard(e)
+	if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+		var m := _page()
+		if m == null or m.ended or not m.leaves_at(e): return
+		get_viewport().set_input_as_handled()
+		_push("g_back")
+		return
 	if not e is InputEventJoypadMotion: return
 	var k := Vector2i(e.device, e.axis)
 	var was: int = _was.get(k, 0)
@@ -42,10 +48,7 @@ func _sideways(pad: int) -> void:
 	var x := Input.get_joy_axis(pad, JOY_AXIS_LEFT_X)
 	if _was.get(k, 0) != 0 or absf(x) <= 0.55 or absf(Input.get_joy_axis(pad, JOY_AXIS_LEFT_Y)) > absf(x): return
 	_was[k] = int(signf(x))
-	var e := InputEventAction.new()
-	e.action = "g_right" if x > 0.0 else "g_left"
-	e.pressed = true
-	get_viewport().push_input(e)
+	_push("g_right" if x > 0.0 else "g_left")
 
 
 func _page() -> Mini:
@@ -86,7 +89,11 @@ func _process(dt: float) -> void:
 	_wait -= dt
 	if _wait > 0.0: return
 	_wait = EACH
+	_push("g_" + way)
+
+
+func _push(action: String) -> void:
 	var e := InputEventAction.new()
-	e.action = "g_" + way
+	e.action = action
 	e.pressed = true
 	get_viewport().push_input(e)
