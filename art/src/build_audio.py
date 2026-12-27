@@ -1188,6 +1188,8 @@ def floors():
         'stepmetal': scuff(.2, 500, 3200, 50, .7, 150, 300) + .28 * np.sin(2 * np.pi * 610 * tt(.2)) * np.exp(-tt(.2) * 26) + .16 * np.sin(2 * np.pi * 987 * tt(.2)) * np.exp(-tt(.2) * 30),
         'stepdirt': seq((scuff(.12, 300, 2600, 34, .4, 85, 50), 0), (scuff(.05, 1500, 5000, 70) * .4, .05)),
         'stepwet': seq((scuff(.12, 400, 3000, 32, .3, 90, 60) * .7, 0), (sweep(520, 900, .07) * np.hanning(int(.07 * R)) * .22, .03)),
+        # loose stones: one heavy push, and then a dozen of them knocking together as they settle
+        'stepgravel': seq((scuff(.16, 260, 2100, 24, .35, 95, 40) * .8, 0), *[(scuff(.035, 1500 + 260 * (i % 5), 5200 + 380 * (i % 4), 95) * (.75 - .045 * i), .008 + .0135 * i + .004 * (i % 3)) for i in range(12)]),
     }
     for k, x in s.items():
         x = x / (np.abs(x).max() + 1e-9) * .8

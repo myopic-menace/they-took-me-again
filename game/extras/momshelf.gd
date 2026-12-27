@@ -23,6 +23,8 @@ const THINGS := {
 	"sd_ticket": ["A Parking Ticket", "\"Vehicle: large.\" He isn't large. It's the coat.", "Thank you, Mother."],
 	"sd_ladles": ["A Stub Of Chalk", "He told me twice that he didn't see anybody. So they must've been nice.", "I didn't see anybody."],
 	"sd_spare": ["A Grape", "This is the old one. He asked me to keep it, so he can compare.", "It's the CONTROL grape."],
+	"sd_rungs": ["A Rung", "It came off a ladder that wasn't using it. He's been up on the library, and he didn't think I'd mind.", "I had a hand on it the whole TIME, Mom."],
+	"sd_fork": ["A Gray Wool Thread", "He's wearing socks over his sandals now. He says it's professional.", "It IS professional. You didn't hear me come in."],
 	"sd_paper": ["A Wet Paint Sign", "That coat's been through the wash three times. You can still read it.", "Tew Tniap. He got AWAY with it."],
 	"sd_lodge": ["An Onion", "He asked me not to cook this one. He asked me very seriously.", "It goes in first. That's all I can say."],
 	"sd_sender": ["A Canceled Stamp", "He says it's been proved that he isn't him. I told him to eat something.", "I had to be sure."],
@@ -270,6 +272,8 @@ static func _thing(m: Kit.Mesher, id: String) -> void:
 		"sd_hole": m.cyl(Vector3.ZERO, 0.055, 0.012, 0.17, Color("f07a28")).cyl(Vector3(0, 0.06, 0), 0.042, 0.03, 0.045, Color("f8f4e8")).box(Vector3(0, 0.008, 0), Vector3(0.14, 0.016, 0.14), Color("e86a20"))
 		"sd_guest": m.box(Vector3(0, 0.05, 0.02), Vector3(0.18, 0.1, 0.008), paper).say(Vector3(0, 0.055, 0.026), Vector3.ZERO, "PEMBROKE", 0.03, Color("3a3a40"))
 		"sd_ward": m.bar(Vector3(-0.07, 0.012, 0), Vector3(0.04, 0.012, 0), 0.009, Color("d0d4dc"), 0, 0.2).ball(Vector3(0.065, 0.014, 0), Vector3(0.034, 0.01, 0.024), Color("d0d4dc"), 0, 0.2)
+		"sd_rungs": m.bar(Vector3(-0.13, 0.03, 0), Vector3(0.13, 0.03, 0), 0.026, Color("f0b428")).box(Vector3(-0.14, 0.035, 0), Vector3(0.02, 0.07, 0.07), Color("4a4a50")).box(Vector3(0.14, 0.035, 0), Vector3(0.02, 0.07, 0.07), Color("4a4a50"))
+		"sd_fork": for k in 14: m.bar(Vector3(sin(k * 1.1) * 0.05, 0.02 + k * 0.011, cos(k * 1.1) * 0.05), Vector3(sin(k * 1.1 + 1.1) * 0.05, 0.031 + k * 0.011, cos(k * 1.1 + 1.1) * 0.05), 0.012, Color("9a9ca4"))
 		"sd_noon": m.bar(Vector3(0.03, 0.02, 0), Vector3(-0.02, 0.2, 0), 0.01, steel).ball(Vector3(-0.034, 0.25, 0), Vector3(0.036, 0.055, 0.015), steel).ball(Vector3(0.03, 0.02, 0), Vector3(0.05, 0.03, 0.05), Color("6a9450"))
 		"sd_mine": m.ball(Vector3(0, 0.07, 0), Vector3(0.085, 0.07, 0.075), Color("1c1c22"), 13, 0, 4, 6).box(Vector3(0.02, 0.09, 0.066), Vector3(0.06, 0.035, 0.012), Color("d8d0b8"))
 		"sd_draw": m.box(Vector3(0, 0.05, 0), Vector3(0.2, 0.1, 0.012), Color("f0c84a")).say(Vector3(0, 0.05, 0.008), Vector3.ZERO, "212", 0.07, Color("8a2a24"))

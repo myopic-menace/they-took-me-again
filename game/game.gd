@@ -397,7 +397,8 @@ func _from_title() -> void:
 ## Where he is, if he's free to go anywhere: what a save comes back to.
 func standing() -> Array:
 	if not playing or tied() or norb == null or place == null or place.key != G.place or story._busy_enter: return []
-	return [G.place, G.step_id, norb.position.x, norb.position.z, rad_to_deg(norb.rotation.y)]
+	var at := Rooftops.foot() if Rooftops.on() else norb.position # a save comes back to the bottom of the ladder
+	return [G.place, G.step_id, at.x, at.z, rad_to_deg(norb.rotation.y)]
 
 
 func begin() -> void:
@@ -638,7 +639,7 @@ func retune() -> void:
 
 
 ## What he walks on, by the pattern it's drawn with. Anything else is hard.
-const UNDERFOOT := {1: "stepwood", 4: "stepsoft", 15: "stepsoft", 11: "stepsoft", 6: "stepgrass", 12: "stepdirt", 10: "stepmetal"}
+const UNDERFOOT := {1: "stepwood", 4: "stepsoft", 15: "stepsoft", 11: "stepsoft", 6: "stepgrass", 12: "stepdirt", 10: "stepmetal", 30: "stepgravel"}
 
 const SCUFF := {"stepgrass": -6.0, "stepdirt": -5.0, "stepwet": -5.0, "stepmetal": -4.0} # these carry
 
@@ -647,6 +648,7 @@ func _footstep() -> void:
 	if place == null or norb == null: return
 	var n: String = UNDERFOOT.get(place.underfoot(norb.position), "step")
 	if place.sky and place.inside < 0 and weather.amount > 0.4: n = "stepwet"
+	if Racket.step(self): return # a board that creaks, or gravel: it sees to what that sounds like
 	Sound.play(n, SCUFF.get(n, 0.0) + (-24.0 if norb.sneaking else -19.0 if norb.speed < 3.0 else -13.0), randf_range(0.88, 1.12))
 
 
@@ -1176,6 +1178,9 @@ func _closeness() -> float:
 
 
 func _look_from(k: float) -> void:
+	if Rooftops.on(): # it's only for up there
+		stage.want_zoom = clampf(stage.want_zoom * k, 8.0, Rooftops.WIDE)
+		return
 	stage.want_zoom = clampf(stage.want_zoom * k, 6.0, 22.0)
 	Settings.near = clampf(stage.want_zoom / _usual(), 0.6, 1.6)
 
@@ -1347,7 +1352,7 @@ func guard(who: String, look: String, points: Array, opts := {}) -> Person:
 	cone.material_override = m
 	cone.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	place.add_child(cone)
-	guards.append({"p": p, "who": who, "points": points, "i": 0, "path": PackedVector3Array(), "wait": 1.0, "cone": cone, "bored": 0.0, "sleep": 0.0, "reach": opts.get("reach", 5.5), "speed": opts.get("speed", 1.5), "turns": opts.get("turns", false), "saw": 0.0})
+	guards.append({"p": p, "who": who, "points": points, "i": 0, "path": PackedVector3Array(), "wait": 1.0, "cone": cone, "bored": 0.0, "sleep": 0.0, "reach": opts.get("reach", 5.5), "speed": opts.get("speed", 1.5), "turns": opts.get("turns", false), "deaf": opts.get("deaf", false), "saw": 0.0})
 	p.tree_exiting.connect(func() -> void:
 		if is_instance_valid(cone): cone.queue_free())
 	return p
@@ -1371,6 +1376,7 @@ func _guards(dt: float) -> void:
 			continue
 		if q.bored > 0.0:
 			p.speed = 0.0
+		elif Racket.seeing_to(self, q, dt): pass
 		elif q.wait > 0.0:
 			q.wait -= dt
 			p.speed = 0.0
@@ -1395,11 +1401,11 @@ func _guards(dt: float) -> void:
 		var reach: float = q.reach * Settings.by(0.8, 1.0) * (0.72 if norb.sneaking else 1.0) * Traits.noticed() * story.easier() * Nabbed.reach()
 		var sees := false
 		var to_me := norb.position - p.position
-		if locker == "" and not tied() and q.bored <= 0.0 and not story.let_by and not Nabbed.fooled() and to_me.length() < reach:
+		if (locker == "" or q.get("onto", false)) and not tied() and q.bored <= 0.0 and not story.let_by and not Nabbed.fooled() and to_me.length() < reach:
 			var a := absf(angle_difference(p.rotation.y, atan2(to_me.x, to_me.z)))
 			# in beige, only somebody interesting gets noticed: running, sneaking or explaining
 			var dull: bool = G.looks.get("coat", "") == "beige" and not norb.sneaking and norb.speed < 3.2 and norb.pose != "lecture"
-			sees = not dull and (a < 0.62 or to_me.length() < 0.9) and place.clear(p.position, norb.position)
+			sees = not dull and not Rooftops.on() and (a < 0.62 or to_me.length() < 0.9) and place.clear(p.position, norb.position)
 		if sees and Disguise.grace > 0.0: sees = false # they're still working out what was wrong with him
 		elif sees and Disguise.fits(G.place, q.who): # one of them, as far as they know
 			sees = false
@@ -1424,6 +1430,8 @@ func _guards(dt: float) -> void:
 	if worst >= 1.0 and not tied() and not robot:
 		for q in guards:
 			q.saw = 0.0
+			q.erase("heard")
+		Tucked.get_out(self)
 		Sound.play("caught")
 		story.caught()
 
@@ -1590,6 +1598,7 @@ func _process(dt: float) -> void:
 			_medal = 0.0
 			Medals.give(self)
 		elif Medals.some(self): _medal = 0.0
+	Rooftops.mind(self)
 	place.tick(dt, norb.position)
 	_lecture(dt)
 	_guards(dt)
@@ -1658,7 +1667,7 @@ func _move(dt: float) -> void:
 	if _led and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT): _led = false
 	if _led and Time.get_ticks_msec() > _led_at:
 		_led_at = Time.get_ticks_msec() + 160
-		route = place.path(norb.position, stage.to_ground(get_viewport().get_mouse_position()))
+		route = place.path(norb.position, stage.to_ground(get_viewport().get_mouse_position(), norb.position.y))
 		_still_t = 0.0
 	if Settings.run_on and Input.is_action_just_pressed("g_run"): _running = not _running
 	if s.length() < 0.1 and route.is_empty(): _running = false
@@ -1758,7 +1767,9 @@ const SECOND := ["sp_catalog"] # it's right up against something he'd rather hav
 
 func _in_reach(id: String) -> float:
 	var q: Dictionary = place.things[id]
+	if q.has("aloft") != place.up_there(norb.position): return 99.0 # one of them is on a roof, and the other isn't
 	var d: Vector3 = (q.at - norb.position) * Vector3(1, 0, 1)
+	if q.has("aloft"): return d.length() if d.length() <= q.reach else 99.0
 	if d.length() > q.reach + 0.35:
 		return 99.0
 	if q.has("door") and q.door.lock == "":
@@ -1930,9 +1941,7 @@ func use(id: String) -> void:
 	norb.face_to(q.at)
 	Sound.play("tick", -10.0)
 	if id.begins_with("hide"):
-		locker = id
-		norb.visible = false
-		Sound.play("door")
+		Tucked.get_in(self, id)
 		return
 	story.use(id)
 
@@ -1979,9 +1988,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	if Bike.pressed(self, e): return
 	if e.is_action_pressed("g_use"):
 		if locker != "":
-			locker = ""
-			norb.visible = true
-			Sound.play("door")
+			Tucked.get_out(self)
 		elif near != "":
 			use(near)
 		elif norb.speed > 0.5: _pressed = 0.22
@@ -2027,7 +2034,7 @@ func _click(at: Vector2) -> void:
 		if d < far:
 			far = d
 			best = id
-	var to: Vector3 = place.things[best].at if best != "" else stage.to_ground(at)
+	var to: Vector3 = place.things[best].at if best != "" else stage.to_ground(at, norb.position.y)
 	route_use = best
 	_led = best == ""
 	_led_at = Time.get_ticks_msec() + 200
