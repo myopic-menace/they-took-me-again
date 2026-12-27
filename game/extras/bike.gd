@@ -114,6 +114,9 @@ static func paint() -> Color:
 static func _o() -> Dictionary:
 	var o := {"c": paint().to_html(false)}
 	for q: Array in BITS: if own().has(q[0]): o[q[0]] = true
+	for q: Array in Gearbox.LIST: if own().has(q[0]): o[q[0]] = Gearbox.looks[q[0]]
+	if o.has("gb_lamp"): o.erase("bi_lamp") # they took the little one in part payment
+	if o.has("gb_basket") and Parcels.carried() != "": o["load"] = Parcels.carried()
 	return o
 
 
@@ -227,6 +230,7 @@ static func get_on(g: Game) -> void:
 	g.norb.turn(head, true)
 	g.norb.pose = "ride"
 	node = make(_o())
+	Gearbox.light(node)
 	g.norb.add_child(node)
 	box()["home"] = false
 	if Cats._at == p and Cats.here.has("chip") and is_instance_valid(Cats.here.chip.node) and (Cats.here.chip.node as Node3D).position.distance_to(at) < 3.2: _hop_in(g)
@@ -319,6 +323,7 @@ static func watch(g: Game, dt: float) -> void:
 		get_off(g)
 		return
 	if g.norb.pose != "ride": g.norb.pose = "ride"
+	Gearbox.shine(g, dt)
 	_saved -= dt
 	if _saved <= 0.0: # it could be saved at any moment, and he won't be on it when it's loaded
 		_saved = 0.5
@@ -433,7 +438,7 @@ static func ride(g: Game, dt: float, run: bool) -> void:
 	var wet := g.weather.soaked()
 	var floor_ := p.underfoot(n.position)
 	var soft := floor_ in [6, 12, 15, 11]
-	var top := (FAST if run else TOP) * Treats.tires() * (0.74 if soft else 1.0) * (0.9 if wet else 1.0)
+	var top := (FAST if run else TOP) * Gearbox.speed() * (Gearbox.soft() if soft else 1.0) * (Gearbox.wet() if wet else 1.0)
 	var turned := 0.0
 	if dir != Vector3.ZERO:
 		var to_ := atan2(dir.x, dir.z)
@@ -512,6 +517,7 @@ static func _bonk(g: Game) -> void:
 	speed = 0.0
 	if _bump > 0.0: return
 	_bump = 7.0
+	if Parcels.bump(g): return
 	g.bark(Fresh.of(BONK))
 
 
@@ -599,7 +605,9 @@ static func _shop(s: Story) -> void:
 	var at := 0
 	while true:
 		var rows: Array = []
-		for q: Array in BITS:
+		var bits: Array = Gearbox.LIST.filter(func(q: Array) -> bool: return Gearbox.ready(q[0])).map(func(q: Array) -> Array: return [q[0], q[1], Gearbox.cost(q[0]), q[3]])
+		bits += BITS.filter(func(q: Array) -> bool: return q[0] != "bi_lamp" or not Gearbox.has("gb_lamp"))
+		for q: Array in bits:
 			rows.append(["%s   %s" % [q[1], "on it" if own().has(q[0]) else "$%d" % q[2]], func() -> void: pass, 0, q[3]])
 		for q: Array in PAINT:
 			rows.append(["%s   %s" % [q[1], "that's the one" if box().get("c", "red") == q[0] else "$5"], func() -> void: pass, 0, "Paint. For all of it. It'll dry on the way home."])
@@ -610,15 +618,15 @@ static func _shop(s: Story) -> void:
 		var i := int(await g.play(m))
 		if i < 0: return
 		at = i
-		if i < BITS.size():
-			var q: Array = BITS[i]
+		if i < bits.size():
+			var q: Array = bits[i]
 			if own().has(q[0]): g.bark("I've got that one. It's ON it.")
 			elif not Purse.spend(q[2], q[1]): g.bark("I don't have $%d. I've got a very good button." % q[2])
 			else:
 				own()[q[0]] = true
 				Sound.play("item")
 		else:
-			var q: Array = PAINT[i - BITS.size()]
+			var q: Array = PAINT[i - bits.size()]
 			if box().get("c", "red") == q[0]: g.bark("It's that color now. That's how good it is.")
 			elif not Purse.spend(5): g.bark("Five dollars. For a color. I've got colors at home.")
 			else:
@@ -679,6 +687,7 @@ static func _frame(m: Kit.Mesher, o: Dictionary) -> void:
 	m.bar(v.call(-0.078, 0.98, -0.5), v.call(0.078, 0.98, -0.5), 0.012, chrome)
 	m.soft(v.call(0, 0.665, -0.23), v.call(0.18, 0.08, 0.5), 0.04, Color("f0e8d8")).soft(v.call(0, 0.71, -0.45), v.call(0.18, 0.1, 0.1), 0.04, Color("f0e8d8")) # a banana, more or less
 	m.box(v.call(0.05, WHEEL, -0.2), v.call(0.02, 0.09, 0.4), c.darkened(0.25)) # over the chain
+	Gearbox.frame(m, o)
 	var blue := Color("3a78b8") # the evidence crate
 	m.box(v.call(0, 0.57, -0.68), v.call(0.36, 0.03, 0.32), blue.darkened(0.2))
 	for y: float in [0.63, 0.7, 0.77]:
@@ -703,7 +712,8 @@ static func _front(m: Kit.Mesher, o: Dictionary, no_wheel := false) -> void:
 		m.bar(v.call(x * 0.285, 0.38, -0.1), v.call(x * 0.31, 0.375, -0.24), 0.024, Color("2a2a30"), 0, 0, 8)
 		if o.has("bi_stream"):
 			for i in 5: m.bar(v.call(x * 0.31, 0.375, -0.24), v.call(x * (0.33 + i * 0.022), 0.23 - (i % 2) * 0.05, -0.34 - (i % 3) * 0.03), 0.006, Color(["ff5a8a", "f6f6f2", "5ab8ff", "ffd03a", "8ae05a"][i]), 0, 0.2, 4)
-	m.box(v.call(0, 0.24, 0.045), v.call(0.25, 0.11, 0.012), Color("f4ecd0")).say(v.call(0, 0.24, 0.054), v.call(0, 0, 0), "NORB", 0.085, Color("2a3a7a"))
+	if not o.has("gb_basket"): Gearbox.plate(m, v.call(0, 0.24, 0.045))
+	Gearbox.front(m, o)
 	if o.has("bi_horn"): m.ball(v.call(0.16, 0.24, -0.06), v.call(0.05, 0.05, 0.06), Color("2a2a30")).cyl(v.call(0.16, 0.27, 0.0), 0.02, 0.02, 0.02, chrome).bar(v.call(0.16, 0.25, -0.01), v.call(0.16, 0.25, 0.15), 0.014, Color("e0b84a"), 0, 0, 8, 0.055)
 	else: m.ball(v.call(0.17, 0.2, 0.0), v.call(0.032, 0.026, 0.032), Color("e0b84a"), 0, 0.2)
 	if o.has("bi_lamp"): m.bar(v.call(0, 0.08, 0.03), v.call(0, 0.08, 0.11), 0.045, chrome, 0, 0, 10, 0.06).ball(v.call(0, 0.08, 0.112), v.call(0.05, 0.05, 0.014), Color("fff2b8"), 0, 1.6)
