@@ -110,7 +110,8 @@ static func wants(id: String) -> bool:
 
 
 static func verb(id: String) -> String:
-	for f: GDScript in having("verb"):
+	for f: GDScript in Sides.wanting(id) + having("verb"):
+		if not Sides.has(f, "verb"): continue
 		var v: String = f.call("verb", id)
 		if v != "": return v
 	return ""

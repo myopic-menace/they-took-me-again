@@ -127,7 +127,9 @@ static func _lay(p: Place) -> void:
 		if not p.things.has("sd_st%d" % i): p.put("sd_stud", STUDS[i][0], STUDS[i][1], 45, {}, {"id": "sd_st%d" % i, "name": "A brass stud", "reach": 1.4, "free": true, "y": 0.015})
 
 
-static func verb(id: String) -> String: return "Read it" if id.begins_with("sd_st") and id != "sd_stand" else ""
+## Only its own five: "sd_stand" and "sd_st_pencil" are somebody else's, and they'd never get to them.
+static func _stud(id: String) -> bool: return id.begins_with("sd_st") and id.trim_prefix("sd_st").is_valid_int()
+static func verb(id: String) -> String: return "Read it" if _stud(id) else ""
 static func wants(id: String) -> bool: return id == "@" + PERCY and Sides.at(SIDE.id) == Sides.WAITING
 
 
@@ -135,7 +137,7 @@ static func use(s: Story, id: String) -> bool:
 	if id == "@" + PERCY:
 		await _percy(s)
 		return true
-	if not id.begins_with("sd_st") or id == "sd_stand": return false
+	if not _stud(id): return false
 	var i := int(id.trim_prefix("sd_st"))
 	if Sides.on(SIDE.id) and many("st") == STUDS.size() and not has("line"): # he quit in the middle of it, before 0.58.2
 		await _line(s)
