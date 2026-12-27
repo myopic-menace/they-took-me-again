@@ -188,7 +188,12 @@ static func thing(id: String) -> Dictionary:
 			return {"name": Snacks.find(k)[1], "words": "It's in a jar. It's moving.", "say": "Somebody in town has a craving for one of these. Ask people about snacks.", "to": []}
 	if id == "postcard" and int(G.cases.get("postcard", 0)) < 0: return {"name": G.ITEMS[id][0], "words": G.ITEMS[id][1], "say": "She's read it. She let me keep hold of it. Just to keep.", "to": []}
 	var w: Array = G.ITEMS.get(id, ["?", ""])
+	if id == "form" and signed() > 0: w = ["Form 88-B, signed", "Five residents. In ink. One of them drew a horse."] if signed() == 5 else ["Form 88-B", "%d of the five lines are filled in." % signed() if signed() > 1 else "One of the five lines is filled in."]
 	return {"name": w[0], "words": w[1], "say": (STORY.get(id, "") as String).format({"photo": Controls.key("photo"), "torch": Controls.key("torch")}), "to": []}
+
+
+## How many have put their names on his form.
+static func signed() -> int: return Story.SIGNERS.values().filter(func(k: String) -> bool: return G.did(k)).size()
 
 
 # ================================================================ the robot
