@@ -11,7 +11,7 @@ const SIDE := {"id": "sd_shovel", "n": 41, "long": true, "title": "Nobody Shovel
 const FACTS := ["Shoveling snow's one of the only jobs where you can see exactly how much you've done, and then it snows.",
 	["@Wanda", "A pie box folds out of one piece of cardboard. No glue. It's held up by nothing but SPITE."]]
 const KIDS := {"Augie": "Augie, with a shovel", "Posy": "Posy, with the sled", "Moe": "Moe, with a bucket"}
-const WALK := {"Augie": [21.6, 36.9, 60, "hold"], "Posy": [23.3, 37.2, 300, "stand"], "Moe": [22.6, 38.0, 330, "stand"]} # by the walk between his place and Mrs. Hendershot's
+const WALK := {"Augie": [25.4, 37.0, 60, "hold"], "Posy": [27.0, 37.3, 300, "stand"], "Moe": [26.2, 38.0, 330, "stand"]} # by the walk between his place and Mrs. Hendershot's
 const FORT := {"Augie": [48.3, 50.6, 90, "stand"], "Posy": [48.0, 51.9, 90, "stand"], "Moe": [50.6, 50.0, 200, "stand"]}
 const WALLS := [[49.3, 51.6, 90], [52.3, 51.6, 90]] # theirs, and his
 const ENOUGH := 3
@@ -76,8 +76,11 @@ static func _set_out(p: Place, now := false) -> void:
 			var a := p.nearest_free(Vector3(at[0], 0, at[1]))
 			p.person(who, a.x, a.z, at[2], at[3], name_)
 			p.things["@" + name_].name = who
-	if spots == WALK and not p.things.has("sd_sh_sled") and near(p, 24.2, 38.2, 40.0): p.put("sd_sh_sled", 24.4, 37.6, 80, {}, {"id": "sd_sh_sled", "name": "A sled, full of snow", "reach": 1.2, "free": true})
-	elif spots != WALK and p.things.has("sd_sh_sled") and not near(p, 24.2, 38.2, 14.0): p.remove("sd_sh_sled")
+	if spots == WALK and not p.things.has("sd_sh_sled") and near(p, 28.0, 38.2, 40.0):
+		p.put("sd_sh_sled", 28.2, 37.5, 80, {}, {"id": "sd_sh_sled", "name": "A sled, full of snow", "reach": 1.2, "free": true})
+		p.put("sd_sh_shovel", 24.85, 37.35, 40, {}, {"id": "sd_sh_shovel", "free": true})
+	elif spots != WALK and p.things.has("sd_sh_sled") and not near(p, 28.0, 38.2, 14.0):
+		for it: String in ["sd_sh_sled", "sd_sh_shovel"]: p.remove(it)
 
 
 static var _t := 0.0
@@ -206,6 +209,11 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			for i in 4: m.box(Vector3(-0.21 + i * 0.14, 0.18, 0), Vector3(0.11, 0.03, 1.15), Color("c89a5a"), 1)
 			m.ball(Vector3(0, 0.28, -0.05), Vector3(0.34, 0.26, 0.5), c, 6).ball(Vector3(0.08, 0.38, 0.15), Vector3(0.24, 0.2, 0.28), c, 6)
 			m.bar(Vector3(0, 0.22, 0.7), Vector3(0.1, 0.06, 1.3), 0.01, Color("e8d8b0"))
+		"sd_sh_shovel": # stuck upright in what he's dug so far
+			m.size = Vector3(0.5, 1.2, 0.5)
+			m.ball(Vector3(0, 0.05, 0), Vector3(0.42, 0.26, 0.36), c, 6).ball(Vector3(0.24, 0.02, 0.1), Vector3(0.26, 0.16, 0.24), c, 6)
+			m.box(Vector3(0, 0.32, 0), Vector3(0.36, 0.34, 0.04), Color("b83a30"))
+			m.bar(Vector3(0, 0.45, 0), Vector3(0, 1.1, -0.08), 0.022, Color("c89a5a")).bar(Vector3(-0.1, 1.12, -0.08), Vector3(0.1, 1.12, -0.08), 0.022, Color("2a2a34"))
 		_: return false
 	return true
 
