@@ -429,10 +429,22 @@ static func wake(g: Game, i: int) -> void:
 	Sound.play("alert", -12.0)
 	var at: Vector3 = _doors(g.place)[i]
 	var n := g.place.put("bulb", at.x, at.z + 0.7, 0, {"lc": "ffe0a0", "e": 1.6, "r": 6.0}, {"free": true})
+	if i < 2: n.add_child(_panes(g.place, ["ida", "steve"][i], n.position))
 	n.create_tween().tween_callback(func() -> void: if is_instance_valid(n): n.queue_free()).set_delay(9.0)
 	g.bark(WOKE[i], n)
-	await g.wait(1.6)
+	await g.wait(4.4) # when that's been read, or the two are on top of each other
 	if g.busy == 0: g.bark(Fresh.of(DOWN))
+
+
+## The windows of a house that he can go into, with the light on. The ones on the lots have their own: hs_lots.gd's lamps().
+static func _panes(p: Place, house: String, from: Vector3) -> Node3D:
+	var m := Kit.Mesher.new()
+	var r := Rect2i(p.houses[house].rect)
+	for k: Vector3i in p.edges:
+		if p.edges[k].kind != "window": continue
+		if k.z == 0 and k.y == r.end.y and k.x >= r.position.x and k.x < r.end.x: m.box(Vector3(k.x + 0.5, 1.47, k.y) - from, Vector3(0.94, 1.0, 0.05), Color("ffe0a0"), 0, 1.3)
+		elif k.z == 1 and k.x == r.end.x and k.y >= r.position.y and k.y < r.end.y: m.box(Vector3(k.x, 1.47, k.y + 0.5) - from, Vector3(0.05, 1.0, 0.94), Color("ffe0a0"), 0, 1.3)
+	return Kit.show(m.done())
 
 
 static func _bag(g: Game, id: String) -> void:
