@@ -53,7 +53,7 @@ func _all() -> void:
 		for q: Dictionary in l[1]:
 			q["ch"] = 7 if q.id == "after" else l[0]
 			steps.append(q)
-			for more: Dictionary in {"photos": PressDay.new(self).steps, "board": sus.thursday, "museum": sus.museum}[q.id].call() if q.id in ["photos", "board", "museum"] else []:
+			for more: Dictionary in {"photos": PressDay.new(self).steps, "board": sus.thursday, "museum": sus.museum}[q.id].call() if q.id in ["photos", "board", "museum"] else Gear.story(self, q.id):
 				more["ch"] = l[0]
 				steps.append(more)
 
@@ -167,7 +167,7 @@ func come_back() -> void:
 
 ## In the open parts of the story, "right where you left it" is exactly that: the same spot, at the same hour, with nothing
 ## said twice.
-const SETS_UP := ["pie", "photos", "lecture", "cf_ask", "circle"] # how these begin has to happen again
+const SETS_UP := ["pie", "photos", "lecture", "cf_ask", "circle", "ge_film", "ge_felt", "ge_loupe", "ge_hem"] # how these begin has to happen again
 const ONLY_TALK := ["job", "parts", "pants", "cows_look", "card", "busride", "bp_home", "arrive", "after"] # and these have said it
 
 
@@ -463,10 +463,10 @@ func _use(id: String) -> void:
 				else: # and every one after that goes to somebody
 					var cows := int(G.looked.get("claw_cows", 0)) + 1
 					G.looked["claw_cows"] = cows
-					G.points += 1
+					if cows <= 5: G.points += 1 # any more, and it's a way to get as many as he likes
 					G.save()
 					g.bark(["Another cow. I've given her to a kid by the fountain. He saluted.", "That's a second one for the kid. He's got a herd.", "This one's for Wanda. She's put it by the register. It's watching the tips.", "I left her on Mrs. Hendershot's step. She'll think it's a warning.", "Mother's got one now. She's knitted it a coat."][(cows - 1) % 5])
-					g.ui.toast("A cow for somebody", "One Good Boy Point. That's %d he's given away." % cows, UI.AMBER)
+					g.ui.toast("A cow for somebody", ("One Good Boy Point. " if cows <= 5 else "") + "That's %d he's given away." % cows, UI.AMBER)
 			else:
 				g.bark("It's rigged. It's got the grip of a wet sock. ...One more go.")
 		"room6":
@@ -2252,7 +2252,7 @@ func _two() -> Array:
 
 	{"id": "camera", "place": "pudding", "back": "copshop", "goal": "Get a camera from Circuit Barn", "sub": "The Sheriff wants a photo, in focus. East on Maple Street, past the square.", "at": "@Kiran", "need": ["asked_kiran"],
 		"on": {"@Kiran": func() -> void:
-			await g.talk([["Kiran", "Norbert. We talked about the staring."], ["Norb", "Kiran, my good man. I require a camera. For first contact."], ["Kiran", "Instant camera, eleven dollars."], ["Norb", "I can offer you exposure. The forum has six active users."], ["Kiran", "Eleven dollars."], ["Norb", "Four of them are me."]])
+			await g.talk([["Kiran", "Norbert. We talked about the staring."], ["Norb", "Kiran, my good man. I require a camera. For first contact."], ["Kiran", "Instant camera, eleven dollars. Film's, like, separate."], ["Norb", "I can offer you exposure. The forum has six active users."], ["Kiran", "Eleven dollars."], ["Norb", "Four of them are me."]])
 			var taped := RealDays.today() == "xmas" and str(RealDays.box().get("gift", "")) != "" and Purse.cash() >= 11 # he may well have it on him, today of all days
 			var rich := [["Norb", "I've GOT eleven dollars. It was taped to July."], ["Kiran", "So... eleven dollars."], ["Norb", "I can't break JULY, Kiran. She taped it."]] if taped \
 				else [["Norb", "I DO have money. It's all spoken for. It's for a FIGURINE."], ["Kiran", "So buy the camera instead."], ["Norb", "He's already got a space on the SHELF, Kiran."]] if Purse.cash() >= 11 else []
