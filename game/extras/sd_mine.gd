@@ -18,11 +18,11 @@ const PLACES := {KEY: {"door": "in", "out": "sd_mi_out", "zoom": 11.0, "clock": 
 const AT := [292.0, 224.0]
 ## [what he says about it, what goes on its page]
 const CLUES := {
-	"seam": ["That's a lot of coal. It's very black. It's very SHINY. ...There's a drip on it. This wall's been painted. He did the corners first.", "The coal's a wall, painted black. Two coats."],
+	"seam": ["That's a lot of coal. It's very black. It's very shiny. ...There's a drip on it. This wall's been painted. He did the corners first.", "The coal's a wall, painted black. Two coats."],
 	"cart": ["It's a cart full of coal. It weighs nothing. It's newspaper and paste. This lump's got a headline on it. \"PUDDING WORKS SHUTS. FORTY LAID OFF.\"", "The coal in the cart's made of old newspaper. \"PUDDING WORKS SHUTS. FORTY LAID OFF.\""],
 	"mugs": ["Forty hooks. Forty mugs. They've been washed, and turned upside down. Nobody who runs a place like THIS washes up.", "Forty mugs. Washed."],
-	"book": ["\"MONDAY. COAL: NONE. TUESDAY. COAL: NONE. WEDNESDAY. COAL: SOME. (IT WAS A BOOT.) FRIDAY. WAGES: FORTY. CHARGE IT TO ROADS.\" It's three years long. It's all NONE.", "The ledger. No coal, not ever. Forty wages, every single Friday. Charged to the roads."],
-	"soot": ["There's a tin of soot, and a mirror, and a sign. \"BEFORE YOU GO UP: A LITTLE ON THE CHIN. NOT TOO MUCH, FRANK.\" They were in DISGUISE.", "A tin of soot, by the mirror. They put it on to go HOME."],
+	"book": ["\"MONDAY. COAL: NONE. TUESDAY. COAL: NONE. WEDNESDAY. COAL: SOME. (IT WAS A BOOT.) FRIDAY. WAGES: FORTY. CHARGE IT TO ROADS.\" It's three years long. It's all none.", "The ledger. No coal, not ever. Forty wages, every single Friday. Charged to the roads."],
+	"soot": ["There's a tin of soot, and a mirror, and a sign. \"BEFORE YOU GO UP: A LITTLE ON THE CHIN. NOT TOO MUCH, FRANK.\" They were in DISGUISE.", "A tin of soot, by the mirror. They put it on to go home."],
 	"sheet": ["\"NOISES. 8:00, PICKS. 8:30, CART. 9:00, SOMEBODY COUGH.\" It's a timetable. For noises. They were making the noise of a mine. The last line's in different writing.", "A timetable of noises. So that up top, they'd hear a mine."]}
 const REST := {
 	"cal": "It's a calendar. \"MAY 17, 1974.\" It's a Friday. Somebody's written \"LAST ONE\" on it, and somebody else has written \"DINER?\"",
@@ -188,7 +188,7 @@ static func _down(g: Game) -> void:
 	g.ui.fade(0.0, 0.8)
 	if Sides.on(SIDE.id) and not has("been"):
 		sub()["been"] = true
-		await g.talk([["Norb", "(It's very dark. It's very quiet. It doesn't smell of ANYTHING.)"], ["Norb", "(I've been in basements that were more like a mine than this.)"]])
+		await g.talk([["Norb", "(It's very dark. It's very quiet. It doesn't smell of anything.)"], ["Norb", "(I've been in basements that were more like a mine than this.)"]])
 
 
 static func use(s: Story, id: String) -> bool:
@@ -205,7 +205,7 @@ static func use(s: Story, id: String) -> bool:
 		"head":
 			if Sides.at(SIDE.id) == Sides.WAITING: g.bark("\"DANGER. HOLE.\" It's boarded up, and somebody's put flowers on it. Who brings flowers to a hole?")
 			elif Gear.need(g, "lamp"): await _down(g)
-			else: g.bark("I got down four rungs. I couldn't see the fifth. I couldn't see ME.")
+			else: g.bark("I got down four rungs. I couldn't see the fifth. I couldn't see me.")
 		"out":
 			await g.go("pudding", g.get_place("pudding").nearest_free(Vector3(AT[0], 0, AT[1] + 2.2)))
 			g.ui.fade(0.0, 0.5)
@@ -229,7 +229,7 @@ static func _look(g: Game, k: String) -> void:
 	_seen(k)
 	Sides.found(g, SIDE.id, CLUES[k][1])
 	var n := CLUES.keys().filter(saw).size()
-	if n == 3: g.bark("This isn't a mine. It's a SET. They were filming something down here. I'll bet it had a flag in it.")
+	if n == 3: g.bark("This isn't a mine. It's a set. They were filming something down here. I'll bet it had a flag in it.")
 
 
 static func _seen(k: String) -> void:
@@ -250,7 +250,7 @@ static func _gate(g: Game) -> void:
 	sub()["gate"] = true
 	g.place.unlock("sd_mi_gate")
 	g.loose()
-	g.bark("It goes around like it was oiled yesterday. ...Somebody always oiled it. It was on somebody's LIST.")
+	g.bark("It goes around like it was oiled yesterday. ...Somebody always oiled it. It was on somebody's list.")
 	G.save()
 
 
@@ -262,7 +262,7 @@ static func _rocks(g: Game) -> void:
 		g.bark("Forty rocks. They're numbered. They're very smooth. You don't get a rock that smooth unless a lot of people have HELD it.")
 		return
 	g.lock()
-	await g.talk([["Norb", "The crank's gone, and Grady had it. And Grady was on rocks."], ["Norb", "It's an odd day, so they brought them over from there. And they'd have put them down on top of ANYTHING."], ["Norb", "..."], ["Norb", "There's forty of them."]])
+	await g.talk([["Norb", "The crank's gone, and Grady had it. And Grady was on rocks."], ["Norb", "It's an odd day, so they brought them over from there. And they'd have put them down on top of anything."], ["Norb", "..."], ["Norb", "There's forty of them."]])
 	await g.ui.fade(1.0, 0.6)
 	for i in 5:
 		Sound.play("thud", -4.0 - i, 0.8 + (i % 3) * 0.12)
@@ -273,7 +273,7 @@ static func _rocks(g: Game) -> void:
 	g.set_hour(fmod(G.hour + 1.0, 24.0), true)
 	await g.ui.fade(0.0, 0.6)
 	Sound.play("item")
-	await g.talk([["Norb", "(Thirty eight. Thirty nine. Forty.)"], ["Norb", "I've GOT it! The crank! It was right at the bottom!"], ["Norb", "And there's a card with it. \"GOOD WORK, FELLAS. TOMORROW, THE OTHER WAY.\""], ["Norb", "..."], ["Norb", "They'd have moved them all BACK."]])
+	await g.talk([["Norb", "(Thirty eight. Thirty nine. Forty.)"], ["Norb", "I've GOT it! The crank! It was right at the bottom!"], ["Norb", "And there's a card with it. \"GOOD WORK, FELLAS. TOMORROW, THE OTHER WAY.\""], ["Norb", "..."], ["Norb", "They'd have moved them all back."]])
 	g.loose()
 	Sides.found(g, SIDE.id, "The gate crank. It was under all forty.")
 
@@ -306,7 +306,7 @@ static func _talk(s: Story) -> void:
 		sub()["k"] = k + 1
 		await g.talk(AFTER[k % AFTER.size()])
 	elif Sides.at(SIDE.id) != Sides.ON:
-		await g.talk([[HAZEL, "Mind the hole, dear."], ["Norb", "What hole?"], [HAZEL, "The one that says HOLE."],
+		await g.talk([[HAZEL, "Mind the hole, dear."], ["Norb", "What hole?"], [HAZEL, "The one that says hole."],
 			[HAZEL, "My husband worked down there. Three years. Number One Shaft, Pudding Falls Coal."], ["Norb", "There's no coal in Pudding Falls."], [HAZEL, "Well, that's what I always said."],
 			[HAZEL, "I lost Wendell in the spring. Last week I got out his good shoes, to give them a polish. There was a note in the left one."], ["...", "(\"HAZEL. LUNCHBOX. LOCKER 14. I SHOULD'VE SAID.\")"], ["Norb", "Should have said WHAT?"], [HAZEL, "That's what I'd like to know. He had forty four years to say it in. We weren't busy."],
 			[HAZEL, "I asked at City Hall. They told me there's no mine."], ["Norb", "We're standing next to it."], [HAZEL, "I told them that. They said it's a garden feature."], ["Norb", "..."], ["Norb", "I'll need to see that locker."],
@@ -331,7 +331,7 @@ static func _read(s: Story) -> void:
 		["Norb", "It's a cover-up. It's a REAL one. It went all the way to the mayor."], [HAZEL, "..."], [HAZEL, "I washed that man's shirts for three years. There was never a speck on them."],
 		[HAZEL, "I thought he'd lost his job. I thought he went and sat in the park all day with his lunchbox, and he couldn't bring himself to tell me."], ["Norb", "And you never SAID anything?"], [HAZEL, "Well, I didn't want to embarrass him."], [HAZEL, "Forty four years. I was so careful."],
 		[HAZEL, "..."], [HAZEL, "And he was at work. He really was at work."], ["Norb", "I moved those rocks, ma'am. I did it once, and I had to sit on one."],
-		[HAZEL, "I used to hear it from my kitchen, you know. The picks, and the cart. And every day at ten to twelve, somebody whistled. So I'd know to put the eggs on."], ["Norb", "..."], ["Norb", "That's on the SHEET."], [HAZEL, "What sheet?"],
+		[HAZEL, "I used to hear it from my kitchen, you know. The picks, and the cart. And every day at ten to twelve, somebody whistled. So I'd know to put the eggs on."], ["Norb", "..."], ["Norb", "That's on the sheet."], [HAZEL, "What sheet?"],
 		["Norb", "Ma'am, go home. And open the kitchen window."]])
 	sub()["told"] = true
 	await g.ui.fade(1.0, 0.4)
@@ -344,13 +344,13 @@ static func _read(s: Story) -> void:
 static func _noises(s: Story) -> void:
 	var g := s.g
 	g.lock()
-	await g.talk([["Norb", "\"NOISES.\" There's a pick, and a cart, and a hammer for the pipe. It's all still here."], ["Norb", "I've been told to keep it down my whole LIFE."]])
+	await g.talk([["Norb", "\"NOISES.\" There's a pick, and a cart, and a hammer for the pipe. It's all still here."], ["Norb", "I've been told to keep it down my whole life."]])
 	var how := await g.play(Noises.new())
 	if how <= 0.0:
 		await g.talk([["Norb", "It takes forty men. I've got to get my breath."]])
 		g.loose()
 		return
-	await g.talk([["Norb", "And that's the last line. The one in different writing."], ["Norb", "\"11:50. WHISTLE. SO SHE KNOWS WHEN.\""], ["Norb", "..."], ["Norb", "I'm M. Grady's handwriting's biggest FAN."]])
+	await g.talk([["Norb", "And that's the last line. The one in different writing."], ["Norb", "\"11:50. WHISTLE. SO SHE KNOWS WHEN.\""], ["Norb", "..."], ["Norb", "All the rest of it was for the town. That one was for the kitchen."]])
 	await g.ui.fade(1.0, 0.8)
 	await g.go("pudding", g.get_place("pudding").nearest_free(Vector3(AT[0], 0, AT[1] + 2.2)), 60.0, true)
 	g.set_hour(12.2, true)
@@ -377,7 +377,7 @@ class Noises extends Mini:
 		["10:30", "CART, COMING BACK", 1], ["11:00", "BIG COUGH", 2], ["11:20", "PICKS. NEARLY LUNCH", 0], ["11:50", "whistle", 3]]
 	const EACH := 2.1
 	const SAID := ["Tink. Tink. Tink.", "Rumble, rumble, rumble.", "Ahem. HEM.", "..."]
-	const WRONG := ["That's not on the sheet. She'll think there's been an ACCIDENT.", "Wrong noise. That was a cough with a cart in it.", "Late. A mine doesn't go quiet. That's when people come and look."]
+	const WRONG := ["That's not on the sheet. She'll think there's been an accident.", "Wrong noise. That was a cough with a cart in it.", "Late. A mine doesn't go quiet. That's when people come and look."]
 	var n := 0
 	var been := 0.0
 	var done := false # this line
@@ -485,7 +485,7 @@ class Noises extends Mini:
 		for i in range(maxi(0, n - 2), mini(SHEET.size(), n + 4)):
 			var y := r.position.y + 80 + (i - n + 2) * 40.0 - (40.0 if n < 2 else 0.0) * (2 - mini(n, 2)) * 0.0
 			var q: Array = SHEET[i]
-			var c := Color("3a3028") if i >= n else Color("a89a80")
+			var c := Color("3a3028") if i >= n else Color("6e614e")
 			if i == n:
 				draw_rect(Rect2(r.position.x + 8, y - 26, 344, 36), Color("f0d060"))
 				draw_rect(Rect2(r.position.x + 8, y + 6, 344 * clampf(1.0 - been / long(), 0.0, 1.0), 4), Color("c03a2a"))

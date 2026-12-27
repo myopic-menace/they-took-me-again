@@ -34,7 +34,10 @@ const HEARD := {
 		"Mrs. Hendershot": [["Mrs. Hendershot", "Thirty years I've watched that lodge, Norbert. What do they DO in there?"], ["Norb", "I took an OATH, Ida."], ["Mrs. Hendershot", "Is it soup?"], ["Norb", "..."], ["Mrs. Hendershot", "I can smell it from here, dear. I only wanted to see your face."]]},
 	"sd_mine": {
 		"Sheriff Buckley": [["Sheriff Buckley", "I pulled the file on that mine, son. There's one page in it."], ["Norb", "What does it SAY, Dale?"], ["Sheriff Buckley", "\"Mind your own business. Nicely.\""]],
-		"Wanda": [["Wanda", "Forty men used to come in the diner every Friday, sugar. Clean as a whistle. One smudge each, on the chin."], ["Norb", "And you never ASKED?"], ["Wanda", "I'd never seen a smudge in the same place forty times, hon. I figured they had their reasons."]]},
+		"Wanda": [["Wanda", "Forty men used to come in the diner every Friday, sugar. Clean as a whistle. One smudge each, on the chin."], ["Norb", "And you never asked?"], ["Wanda", "I'd never seen a smudge in the same place forty times, hon. I figured they had their reasons."]]},
+	"sd_eyes": {
+		"Sheriff Buckley": [["Sheriff Buckley", "Got a report of nobody, down at the water works."], ["Norb", "What did he LOOK like, Dale?"], ["Sheriff Buckley", "Morris says about your height."]],
+		"Mom": [["Mom", "Morris Teague called, hon. He said thank you."], ["Norb", "What for? I wasn't there."], ["Mom", "That's what he said you'd say."]]},
 	"sd_noon": {
 		"Ms. Quill": [["Ms. Quill", "I went to that school, Mr. Plunkett. We had a perfectly ordinary lunch."], ["Norb", "It got longer. In 1992."], ["Ms. Quill", "..."], ["Ms. Quill", "I'd like those nine minutes looked into."]],
 		"Mom": [["Mom", "You've caught the sun, hon."], ["Norb", "It's been after me since I was eight, Mother."], ["Mom", "I know, sweetie. I got the note."]]},
