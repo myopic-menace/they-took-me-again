@@ -10,6 +10,7 @@ global uniform sampler2D snow_mask : filter_nearest, repeat_disable;
 global uniform float snow;
 global uniform float wet; // rained on
 global uniform float mist;
+global uniform float mains; // 0 when the power's out: nothing's lit that's plugged in (extras/bigday.gd)
 global uniform float indoors; // 1 while he's in a house, and in between on the way through the door
 global uniform float daylight; // 1 with the sun up, 0 at night
 global uniform vec4 home_rect; // that house: x, z, and the far corner
@@ -18,6 +19,7 @@ global uniform vec4 far_off; // the dark past the edge of the map, and whether t
 global uniform vec4 leaves; // the time of year (seasons.gd): turned, fallen, in blossom, and lying on the grass
 global uniform vec4 turf; // and lower down: straw, small flowers, the flowers on the bushes, and how hard the sun's on the snow
 instance uniform float dry = 0.0; // people shake it off
+instance uniform float candle = 0.0; // how much of its glow is its own, whatever the power's doing
 instance uniform float in_season = 0.0; // 1 in a small game that's out of doors, and less if it's seen from too high up for leaves
 instance uniform vec4 flash : source_color = vec4(0.0);
 varying vec3 world_at;
