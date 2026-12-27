@@ -6,6 +6,10 @@ func _ready() -> void:
 	add_child(st)
 	var spec: PackedStringArray = []
 	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--cases="): # what those cases have put out, this far along (-1 is closed): --cases=ls1=-1,ls2=3
+			G.hero = "Norb"
+			G.chapter = 9
+			for q: String in a.trim_prefix("--cases=").split(","): G.cases[q.get_slice("=", 0)] = int(q.get_slice("=", 1))
 		if a.begins_with("--notes="): # the signs and the jigsaw, this far along
 			for id: String in Notices.LIST: G.looked["nt_" + id] = int(a.get_slice("=", 1))
 		if a == "--tales": # the neighbors' stories, all told
@@ -30,6 +34,7 @@ func _ready() -> void:
 		if not places.has(f[0]): places[f[0]] = Places.make(f[0])
 		var p: Place = places[f[0]]
 		if G.looked.has("nt_rake"): Notices.furnish(p)
+		if not G.cases.is_empty(): Extras.people(p)
 		Neighbors.people(p)
 		Town.people(p)
 		if p.key in ["pudding", "bk_woods"]:

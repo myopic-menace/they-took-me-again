@@ -15,6 +15,7 @@ var life := false
 var life_on := false
 var where: PackedStringArray = [] # --life=farm,mall does only those
 var only: PackedStringArray = [] # --case=pie,santa plays just these, after the story
+var boxed: PackedStringArray = []
 var over := false # playing the missions over, one after the other
 var half := 0 # --half=1 to 4 plays every fourth case, and takes the others as solved, so that four can share the work
 var clumsy := false
@@ -59,6 +60,7 @@ func _ready() -> void:
 		if a.begins_with("--case="):
 			only = a.get_slice("=", 1).split(",")
 			cases = true
+		if a.begins_with("--box="): boxed = a.trim_prefix("--box=").split(",") # --box=lessons:how1=2 is something he chose in an earlier case, for one that goes on from it
 		if a.begins_with("--half="):
 			half = int(a.get_slice("=", 1))
 		if a == "--air": # every episode of the radio show
@@ -1266,6 +1268,7 @@ func _process(dt: float) -> void:
 			return
 	if not only.is_empty() and (g.story.case_id() == "" or G.follow not in only):
 		G.flags["files"] = true
+		for q in boxed: if not Extras.box(q.get_slice(":", 0)).has(q.get_slice(":", 1).get_slice("=", 0)): Extras.box(q.get_slice(":", 0))[q.get_slice(":", 1).get_slice("=", 0)] = int(q.get_slice("=", 1))
 		var more := false
 		for k in only:
 			if G.did("case_" + k) or int(G.cases.get(k, 0)) < 0: continue

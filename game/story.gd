@@ -731,7 +731,7 @@ func _not_yet(k: String, id: String) -> bool:
 		await g.wait(0.4)
 		await g.ui.fade(0.0, 0.6)
 		g.loose()
-	return false
+	return s.has("door") and id == s.door # it's open now. He's still got to go in
 
 
 func _clock(h: float) -> String: return "%d %s" % [(int(h) + 11) % 12 + 1, "in the morning" if h < 12.0 else "at night"]
@@ -768,7 +768,7 @@ func _case(k: String) -> void:
 			g.ui.toast("Case opened: " + c.title, c.lead if G.follow == k else "%s: switch to it, in The Files." % Controls.key("board"), UI.AMBER)
 		if s.has("find") and not (Plus.changed(k) and int(Plus.MIXED[k].clue[0]) == n): await g.play(Finds.make(s.find))
 		await _case_talk(s.talk, Cases.clues(k).y > 0 and not s.has("story"))
-		if s.has("play") or s.has("mini"):
+		if (s.has("play") or s.has("mini")) and OnTheDay.fits(s.get("mini_if", "")): # some small games go with only one way of doing it
 			await g.play(Mini.Timing.new(s.play) if s.has("play") else Chores.play(s.mini))
 			await _case_talk(s.then)
 		elif s.has("mail"):
@@ -784,7 +784,8 @@ func _case(k: String) -> void:
 			g.ui.toast("Chore done: " + c.title, "+%d Good Boy Point%s" % [c.chore, "" if c.chore == 1 else "s"], UI.AMBER)
 			G.save()
 			return
-		G.cases[k] = n + 1
+		G.cases[k] = n + 1 + (await _choose(s.choose) if s.has("choose") else 0)
+		Extras.moved_on(self, k)
 		if n == 0: Pace.look_round(self)
 		if Cases.clues(k).y > 0 and not s.has("story"): _got(k)
 		if s.has("cast"):
@@ -845,9 +846,11 @@ func _case(k: String) -> void:
 	if c.has("encore"): # and he's right, and it isn't over
 		await g.play(Chores.play(c.encore.mini))
 		await _case_talk(c.encore.then)
+	if c.has("choose"): await _choose(c.choose)
 	G.cases[k] = -1
 	Plus.shut(k, first)
 	Pace.shut(k)
+	Extras.moved_on(self, k)
 	if G.follow == k: G.follow = Pace.after(k)
 	G.listeners += int(c.get("listeners", 0))
 	G.flags["case_" + k] = true
@@ -858,6 +861,10 @@ func _case(k: String) -> void:
 	if Track.now() == "" and Track.choice(): g.ui.toast("Nothing's being tracked", "%s: pick the next one, in The Files." % Controls.key("board"), UI.GREEN)
 	if _enough(): await _to_the_board()
 	G.save()
+
+
+## How he goes about it is up to him: "file:what" is choose(story, what) in extras/file.gd, which says how many stops that leaves out.
+func _choose(q: String) -> int: return await load("res://extras/%s.gd" % q.get_slice(":", 0)).choose(self, q.get_slice(":", 1))
 
 
 ## He's found something out. What it was, how many that makes, and whether that's all there is.
@@ -878,6 +885,10 @@ func _case_talk(lines: Array, big := false) -> void:
 			continue
 		if Blocking.is_one(l):
 			await Blocking.run(self, l)
+			continue
+		if l[0] == null and (l[1] as String).begins_with("show:"): # something to look at, as big as it goes
+			g.hush()
+			await g.play(Chores.play(l[1].substr(5)))
 			continue
 		if l[0] == null:
 			g.hush()

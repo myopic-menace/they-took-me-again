@@ -189,6 +189,7 @@ static func shut(k: String) -> void:
 	var l: Array = box().get("last", [])
 	l.append(k)
 	box()["last"] = l.slice(-3)
+	sub("shut_at")[k] = [Cases.closed(), G.seconds] # some of them come back, but not for a good while
 
 
 static func _at(c: Dictionary) -> String:

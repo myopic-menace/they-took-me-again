@@ -66,7 +66,7 @@ static func got() -> Array:
 static func people(p: Place) -> void:
 	if p.key != "pudding" or G.hero != "Norb" or Sides.at(SIDE.id) == Sides.NONE: return
 	if not p.things.has("sd_ticket"): p.put("sd_ticket_meter", AT[0], AT[1], 0, {"n": 1 if Sides.at(SIDE.id) == Sides.WAITING else 0}, {"id": "sd_ticket", "name": "A ticket, on a meter" if Sides.at(SIDE.id) == Sides.WAITING else "A parking meter", "reach": 1.4})
-	if Sides.at(SIDE.id) != Sides.DONE: return
+	if Sides.at(SIDE.id) != Sides.DONE or Lessons.has_him(p): return
 	var up := G.hour >= 9.0 and G.hour < 17.0
 	if up and not p.folk.has(HIM): _him(p, Vector3(AT[0] + 2.6, 0, AT[1] + 0.2), 330)
 	elif not up: p.drop(HIM)
