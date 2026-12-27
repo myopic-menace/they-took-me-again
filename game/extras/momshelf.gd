@@ -52,6 +52,7 @@ const THINGS := {
 	"sd_draw": ["Ticket Number 212", "He gave this back to the man who won it, and the man gave it to him.", "Nobody wants to be holding it. It's got a CANOE on it."],
 	"sd_eyes": ["A Thermos Cup", "It's Morris's. He says Norbert was never there, and that he left it behind.", "I wasn't. I did."],
 	"sd_desk": ["The Front Page", "I told that paper nine times how it's spelled.", "She did. They've kept the messages."],
+	"sd_limit": ["A Long Spoon", "There were two of them. I put the other one in my purse. I don't know who that woman was.", "It's stealing. ...Which one's mine?"],
 	"sd_him": ["A Folded Note", "I've never seen this before in my life.", "She's never seen it before in her life. ...She underlined it."],
 	"sd_tour": ["A Camera Strap", "People pay to look at our street now. I've been doing it for free.", "Third stop. They slow down for it."],
 	"sd_apron": ["A Big Price Tag", "\"OATMEAL.\" I can read it from the stairs. I've asked him for one that says \"NORBERT\".", "I'm not for SALE, Mother."],
@@ -304,6 +305,7 @@ static func _thing(m: Kit.Mesher, id: String) -> void:
 			m.box(Vector3(0, 0.13, 0), Vector3(0.21, 0.26, 0.012), Color("e4dcc6")).box(Vector3(0, 0.225, 0.008), Vector3(0.17, 0.025, 0.004), Color("241f1a")).box(Vector3(-0.035, 0.13, 0.008), Vector3(0.1, 0.11, 0.004), Color("6a8aa0"))
 			m.box(Vector3(-0.035, 0.115, 0.011), Vector3(0.03, 0.07, 0.003), Color("6a4a34")).box(Vector3(-0.035, 0.155, 0.012), Vector3(0.05, 0.012, 0.003), Color("4a3224"))
 			for i in 4: m.box(Vector3(0.058, 0.17 - i * 0.03, 0.008), Vector3(0.05, 0.007, 0.004), Color("6a5f4e"))
+		"sd_limit": m.bar(Vector3(-0.12, 0.03, 0.02), Vector3(0.06, 0.03, 0), 0.01, steel).ball(Vector3(0.1, 0.03, 0), Vector3(0.05, 0.016, 0.034), steel)
 		"sd_him": m.box(Vector3(0, 0.07, 0.02), Vector3(0.16, 0.13, 0.01), paper).box(Vector3(0, 0.07, -0.02), Vector3(0.16, 0.13, 0.01), paper.darkened(0.12))
 
 

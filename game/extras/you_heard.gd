@@ -106,6 +106,10 @@ const HEARD := {
 	"sd_misprint": {
 		"Ms. Quill": [["Ms. Quill", "There's a correction in the Post, Mr. Plunkett. It's fifty seven years late."], ["Norb", "It was only one letter."], ["Ms. Quill", "It generally is."]],
 		"Wanda": [["Wanda", "Virgil came in with a lady, sugar. He asked for one menu."], ["Norb", "They could've had two."], ["Wanda", "I offered, hon. She said they weren't going to risk it."]]},
+	"sd_limit": {
+		"Mom": [["Mom", "There's a space at the back of my coupon book now, hon."], ["Norb", "What's going in it?"], ["Mom", "I'm looking for one that takes two."]],
+		"Mrs. Hendershot": [["Mrs. Hendershot", "I've got you leaving the house with a strange woman, Norbert."], ["Norb", "That was my MOTHER, Ida."], ["Mrs. Hendershot", "That's what she told me, dear. I've put \"claims to be\"."]],
+		"Wanda": [["Wanda", "I've put that coupon up by the register, sugar."], ["Norb", "It's used."], ["Wanda", "I know. It took long enough."]]},
 	"sd_whoever": {
 		"Mrs. Hendershot": [["Mrs. Hendershot", "Mrs. Beem's put out a window box. So Mr. Pell's put out a bigger one."], ["Norb", "I SETTLED that!"], ["Mrs. Hendershot", "Don't you dare, Norbert. I've bought a chair for it."]],
 		"Mom": [["Mom", "Where did you get flowers, hon?"], ["Norb", "They're for whoever, Mother. And that's me. It's official."], ["Mom", "Well, tell whoever they want water."]]},

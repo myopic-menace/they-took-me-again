@@ -93,7 +93,7 @@ static func due() -> String:
 
 static func mom(g: Game) -> Person:
 	var m: Variant = g.place.folk.get("Mom")
-	return m if is_instance_valid(m) and m.visible and m.pose not in ["lie", "asleep"] and not m.has_meta("up_late") else null
+	return m if is_instance_valid(m) and m.visible and m.pose not in ["lie", "asleep"] and not m.has_meta("up_late") and not m.has_meta("sd_lim") else null
 
 
 static func words(id: String) -> Array:
