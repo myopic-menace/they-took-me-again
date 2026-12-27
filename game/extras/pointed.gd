@@ -21,7 +21,7 @@ const OVER := {
 	"nk_rhyme3": ["There's a poem on Noodle Street, out at the west end. It's one line to a sign. You've got to walk it.", ["", ""], 2],
 	"bsc_spoon": ["That big spoon on Custard Street's got stones all around it. In a ring. I've never asked.", ["biscuit", "box"], 2],
 	"nb_maple": ["I walked under the maple on Maple Street, and it asked me for a password.", ["nb", "up"], 2],
-	"pk_oak": ["There are strings hanging out of the big oak in the little park on Custard Street. They GO somewhere.", ["", ""], 2],
+	"pk_oak": ["There are strings hanging out of the big oak in Pocket Park on Custard Street. They GO somewhere.", ["", ""], 2],
 	"es_light": ["Last Street's got a lighthouse, and a man up it. He says it's the sea that's late.", ["", ""], 2],
 	"es_float": ["There's a fellow fishing off the end of a pier, south of Last Street. It's a lawn.", ["", ""], 2],
 	"dz_band": ["There's a gnome with an accordion on Last Street. He's got a cup out.", ["loose", "dz_band"], 3],
@@ -31,7 +31,7 @@ const OVER := {
 	"ah_key": ["The clock on Syrup Street's an hour out, over on the hill. They all go by it. I was early for my own lunch.", ["north", "back"], 3],
 	"ah_table": ["They've got a breakfast table out on Waffle Street, on the hill. At all hours.", ["", ""], 3],
 	"ew_big": ["Custard Street's all gnomes out east, and Biscuit's all flamingos. They've got a checkpoint.", ["", ""], 3],
-	"tp_tube": ["There's a teapot the size of a house in the big park, by Skillet Road. I knocked. It asked how I take it.", ["parks", "tea"], 3],
+	"tp_tube": ["There's a teapot the size of a house in Custard Park, by Skillet Road. I knocked. It asked how I take it.", ["parks", "tea"], 3],
 	"pk_nine": ["Plot nine's going spare, at the community garden on Pickle Street. Nobody'll say who had it.", ["parks", "picked"], 3],
 	"corn_box": ["There's a box of money out by the corn, on Skillet Road. Nobody watches it. I had to go home and sit down.", ["", ""], 3],
 }

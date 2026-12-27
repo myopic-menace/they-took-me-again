@@ -4,6 +4,11 @@ const FILE := "res://known.gd"
 const FROM := ["res://cases.gd", "res://petty.gd", "res://extras/secrets.gd", "res://story.gd"]
 const MOVES := ["sd_dog", "sd_dish", "@Josephine", "@One Peterson", "@The Other Peterson", "@Paperboy", "@Some Kid", "@Man With A Ladder", "@Woman Who's New Here", "@Piano Tuner", "@Bus Driver Off Duty", "@Real Estate Agent"] # not always in the same spot
 
+
+## And everybody who's only out walking (lf_folk.gd).
+static func moves(id: String) -> bool: return id in MOVES or PassersBy.NAMES.has(id.trim_prefix("@"))
+
+
 func _ready() -> void:
 	RealDays.now_ = "2026-03-03"
 	G.path = "user://known.json"
@@ -59,7 +64,7 @@ static func live(p: Place) -> Dictionary:
 	for n: String in p.folk: if p.folk[n].has_meta("home"): ids["@" + n] = true
 	var o := {}
 	for id: String in ids:
-		if not p.things.has(id) or id in MOVES: continue
+		if not p.things.has(id) or moves(id): continue
 		var at: Vector3 = p.things[id].at
 		if id.begins_with("@"):
 			var who: Person = p.folk.get(id.substr(1))
@@ -101,4 +106,4 @@ static func away(p: Place) -> Dictionary:
 
 
 static func astray(far: Dictionary) -> Array: # people don't always stand on the very same spot
-	return far.keys().filter(func(k: String) -> bool: return k not in MOVES and absi(int(Known.AWAY.get(k, -99)) - far[k]) > 12).map(func(k: String) -> String: return "%s is %d meters away, and it's written down as %d" % [k, far[k], Known.AWAY.get(k, -99)])
+	return far.keys().filter(func(k: String) -> bool: return not moves(k) and absi(int(Known.AWAY.get(k, -99)) - far[k]) > 12).map(func(k: String) -> String: return "%s is %d meters away, and it's written down as %d" % [k, far[k], Known.AWAY.get(k, -99)])

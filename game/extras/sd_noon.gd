@@ -1,12 +1,12 @@
 class_name SdNoon
 extends RefCounted
-## Until Noon. The sundial in the big park has lost its pointer, and somebody has to stand in for it till noon, in the sun, and not move.
+## Until Noon. The sundial in Custard Park has lost its pointer, and somebody has to stand in for it till noon, in the sun, and not move.
 ## He can't do it without zinc on his nose, and that's for sale (gear.gd). SPOILERS: docs/spoilers/sides-SPOILERS.md
 ##
 ## Sides.sub("sd_noon"): told (she's asked), stood (he's done it), way ("tin" straight, or "leaning"), k (talks since).
 
 const SIDE := {"id": "sd_noon", "n": 1.4, "title": "Until Noon", "sticker": "idea",
-	"lead": "The sundial in the big park's lost its pointer. So nobody in town can prove it's noon. Not ONE person.",
+	"lead": "The sundial in Custard Park's lost its pointer. So nobody in town can prove it's noon. Not ONE person.",
 	"truth": "I stood in for a clock. Twice. The first time I was eight, and I leaned."}
 const HESTER := "Hester Mott"
 const NAMES := {HESTER: "e8c8e0"}
@@ -35,7 +35,7 @@ static func can(p: Place) -> bool:
 
 static func note() -> Dictionary:
 	if not Gear.has("zinc"): return {"hint": "I'd burn. She says to get zinc, for my nose. It's $%d at Pill Hill Drugs, on Gravy Boulevard, downtown." % Gear.price("zinc"), "at": "ge_zinc"}
-	return {"hint": "I've got the zinc. She's by the sundial, in the big park. It's got to be a dry day, before one o'clock.", "at": "@" + HESTER}
+	return {"hint": "I've got the zinc. She's by the sundial, in Custard Park. It's got to be a dry day, before one o'clock.", "at": "@" + HESTER}
 
 
 static func got() -> Array:
