@@ -568,7 +568,7 @@ func _here() -> void:
 	sheet.draw_colored_polygon(PackedVector2Array([q + ahead * 9, q - ahead * 6 + ahead.orthogonal() * 9, q - ahead * 6 - ahead.orthogonal() * 9]), Color("1a1a1e"))
 	q = here
 	if place.w + place.d > 110 and not all: # it goes on past the edge of the paper
-		var way := "%s Look around" % Controls.key("move")
+		var way := "%s Look around    %s Reset view" % [Controls.key("move"), Controls.key("lecture")]
 		var long := Kit.ui.get_string_size(way, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x + 22
 		sheet.draw_rect(Rect2(8, sheet.size.y - 42, long, 34), Color(0.05, 0.05, 0.06, 0.88))
 		sheet.draw_string(Kit.ui, Vector2(18, sheet.size.y - 18), way, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, UI.TEXT)
