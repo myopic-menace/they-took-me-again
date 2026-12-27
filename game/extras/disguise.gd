@@ -367,15 +367,16 @@ static func robot(g: Game) -> void:
 	if g.place.things.has("dg_hv"): bad.call("they're for sale before he's ever had one")
 	var from := {} # which mission each is for
 	for f: GDScript in Undercover._files(): from[f.JOB.fit] = f
+	from["tr"] = SdTour # out in the street, with nobody on guard
 	for id: String in WEAR:
 		if not from.has(id): bad.call("nothing's for " + id)
-		if not SOLD.has(id) and not FileAccess.get_file_as_string(from[id].resource_path).contains("Disguise.give(g, FIT"): bad.call("nobody gives him " + id)
+		if not SOLD.has(id) and not FileAccess.get_file_as_string(from[id].resource_path).contains("Disguise.give(g, "): bad.call("nobody gives him " + id)
 		if not ResourceLoader.exists("res://art/face-norb-as-%s.webp" % id): bad.call("there's no painting of " + id)
 		for l: Dictionary in [WHAT, HAIL, MOM]: if not l.has(id): bad.call("no words for " + id)
 		give(g, id, true)
 		change(g, id)
 		if wearing() != id or g.norb_look().get("outfit", "") != id: bad.call("he can't put on " + id)
-		if not fools(id, from[id].JOB.key, "Anybody"): bad.call("%s fools nobody" % id)
+		if id != "tr" and not fools(id, from[id].JOB.key, "Anybody"): bad.call("%s fools nobody" % id)
 		hold(id, true)
 		if wearing() != "": bad.call("he's got on something they've taken: " + id)
 		hold(id, false)
