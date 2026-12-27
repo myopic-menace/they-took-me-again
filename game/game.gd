@@ -1925,7 +1925,7 @@ func _moods(dt: float) -> void:
 	if weather.soaked(): _damp = minf(1.0, _damp + dt / 25.0)
 	else: _damp = maxf(0.0, _damp - dt / 40.0)
 	G.sun = clampf(G.sun + (dt / (75.0 if Traits.has("pale") else 150.0) / Gear.sun() if out else -dt / 60.0), 0.0, 1.0)
-	G.nerve = clampf(G.nerve + (dt / 200.0 if place.key in ["basement", "zib"] else -dt / 2600.0 * Traits.people()), 0.0, 1.0)
+	G.nerve = clampf(G.nerve + (dt / 200.0 * Perks.k("rest") if place.key in ["basement", "zib"] else -dt / 2600.0 * Traits.people()), 0.0, 1.0)
 	if _mood_t > 0.0:
 		return
 	_mood_t = 0.5

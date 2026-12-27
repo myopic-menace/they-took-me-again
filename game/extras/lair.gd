@@ -10,6 +10,7 @@ extends RefCounted
 const HATS := [["lr_crown", "The Paper Crown", "From a children's meal. Mom's kept it since 1991. It still fits. I've been a KING this whole time.", "won"]]
 const MEDALS := {"lr_king": ["Lord Of The Basement", "I've had seven guests. SEVEN. That's six more than ever.", "Impress all seven guests who come to see the lair."], "lr_fort": ["Fort Crunch", "It'll stand for a thousand years. Or until somebody wants a chip.", "Finish the snack fort."], "lr_sets": ["Interior Decorator", "It's all about the flow. The flow's blocked by a tub.", "Put out seven matching sets, one time or another."], "lr_cover": ["Cover Star", "Ten covers. My mother's got them all. The mailman's got one.", "Be on the front of Modern Basement, every issue."], "lr_air": ["Fresh Air", "I felt a draft. I've never had my own draft before.", "Get the basement down to Stuffy 10 or less."]}
 const ROOM := Rect2(1, 1, 9, 9)
+const BOARD := Rect2(6.8, 1, 1.9, 1.6) # nothing new goes in front of The Board
 ## Everything: [id, name, where ("floor", "wall", "flat"), points (0 if it's found), majesty, comfort, weirdness, smell, what he says about it]
 const THINGS := [
 	["rope", "Velvet rope", "floor", 1, 3, 0, 0, 0, "It's there to keep people out. It's never been tested."],
@@ -220,7 +221,8 @@ static func matched(g: Game) -> void:
 			sub("sets")[q[0]] = true
 			G.points += 1
 			Sound.play("win")
-			g.ui.toast("A matching set: " + q[1], "%d of %d. +1 Good Boy Point" % [sub("sets").size(), SETS.size()], Color("ffb070"))
+			g.ui.toast("A matching set: " + q[1], Perks.SETS[q[0]][2] + " +1 Good Boy Point", Color("ffb070"))
+			Perks.first(q[0])
 			g.bark(q[4])
 
 
@@ -506,6 +508,7 @@ static func _plans(s: Story) -> void:
 				Sound.play("win")
 				g.ui.toast("The Throne: " + THRONE[num("throne") - 1][1], "", Color("ffb070"))
 				g.bark(THRONE[num("throne") - 1][2])
+				Perks.risen(g)
 				break
 			"fort":
 				if not sub("at").has("fort"):
@@ -520,6 +523,7 @@ static func _plans(s: Story) -> void:
 					_put(g.place, "fort", a[0], a[1], a[2])
 				Sound.play("win")
 				g.bark(FORT[num("fort") - 1])
+				Perks.risen(g)
 				break
 			"move": await arrange(g, "fort")
 			"nose":
@@ -529,6 +533,7 @@ static func _plans(s: Story) -> void:
 				if m.pick[0] == "clear": clear(g.place)
 				else: back_again(g.place)
 				if g.norb and g.place.grid.is_point_solid(g.place.cell(g.norb.position)): g.norb.position = g.place.nearest_free(g.norb.position)
+				Perks.risen(g)
 				Sound.play("thump")
 				g.bark("It's all in the pile. It echoes. I don't like what it's saying." if m.pick[0] == "clear" else "Everything's back. I missed it. I missed the cone.")
 				break
@@ -558,6 +563,7 @@ static func _sniff(g: Game) -> void:
 	if num("sniffs") <= 5: G.points += 1
 	if n <= 85 and g.place.things.has("lr_flies"): g.place.remove("lr_flies")
 	g.ui.toast("The air: %s (%d)" % [smell(n), n], "Mom left a Good Boy Point on the stairs." if num("sniffs") <= 5 else "It'll be back.", Color("ffb070"))
+	Perks.risen(g)
 
 
 ## Carrying it about, until it's down or put away again.
@@ -584,10 +590,12 @@ static func arrange(g: Game, id: String) -> void:
 		move(p, real, m.at.x, m.at.z, m.turn)
 		Sound.play("thump")
 		matched(g)
+		Perks.risen(g)
 	elif other or (id == "fort" and was): move(p, real, was[0], was[1], was[2]) # that one can't be put away
 	else:
 		sub("at").erase(id)
 		p.remove(real)
+	Perks.again()
 	if g.norb and p.grid.is_point_solid(p.cell(g.norb.position)): g.norb.position = p.nearest_free(g.norb.position)
 	G.save()
 
@@ -814,12 +822,16 @@ class Plan extends Mini:
 					for k: String in q[1]: want += ("" if want == "" else ", ") + Lair.ASKS[k] % q[1][k] + (" (it's %d)" % Lair.count(k) if k not in ["m", "c", "w"] else "")
 					l.append(["cover", "", "Modern Basement: " + q[0], "take the picture" if Lair.short_of(q[1]).is_empty() else "not yet", "%s It wants: %s." % [q[2], want]])
 			if not (Lair.box().get("kept", {}) as Dictionary).is_empty(): l.append(["back", "", "Put it all back", "%d things" % Lair.box().kept.size(), "Just how it was. I took a picture. In my mind."])
-			elif Lair.out_().size() > 3: l.append(["clear", "", "Clear the room", "%d things" % Lair.out_().size(), "It all goes in the pile, and I'll remember where it was. I've got a gift."])
+			elif Lair.out_().size() > 3: l.append(["clear", "", "Clear the room", "%d things" % Lair.out_().size(), "I'll remember where it all was. I've got a gift. It doesn't help from the pile, though."])
+			var d := Lair.score()
+			for k: String in Perks.SCORES:
+				var up := Perks.step(k, d[k])
+				l.append(["look", "", Lair.NEED[k][0] if k != "s" else "Fresh air", "step %d of 3" % up, Perks.says(k, d[k])])
 			for q: Array in Lair.SETS:
 				var in_: int = q[2].filter(func(id: String) -> bool: return Lair.sub("at").has(id)).size()
 				var names := ""
 				for id: String in q[2]: names += ("" if names == "" else ", ") + ((Lair.find(id)[1] as String) if Lair.has(id) or Lair.find(id)[3] > 0 else "???")
-				l.append(["look", "", "Set: " + q[1], "out" if Lair.whole(q) else ("%d of %d%s" % [in_, q[2].size(), ", done once" if Lair.sub("sets").has(q[0]) else ""]), names + "."])
+				l.append(["look", "", "Set: " + q[1], "out" if Lair.whole(q) else ("%d of %d%s" % [in_, q[2].size(), ", done once" if Lair.sub("sets").has(q[0]) else ""]), Perks.SETS[q[0]][2] + " Needs: " + names + "."])
 		elif page == 4:
 			l = Lair.hobbies()
 		else:
@@ -961,7 +973,7 @@ class Plan extends Mini:
 			var dull: bool = l[i][0] == "none"
 			text(r.position + Vector2(12, 22), l[i][2], 21, UI.DIM if dull else UI.TEXT)
 			var w := Kit.ui.get_string_size(l[i][3], HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x
-			text(r.position + Vector2(r.size.x - 12 - w, 21), l[i][3], 18, UI.GREEN if l[i][3] in ["on the walls", "on the floor", "out", "impressed", "take the picture", "done"] else (UI.AMBER if l[i][0] in ["buy", "throne", "fort", "cash"] or l[i][3].begins_with("$") else UI.DIM))
+			text(r.position + Vector2(r.size.x - 12 - w, 21), l[i][3], 18, UI.GREEN if l[i][3] in ["on the walls", "on the floor", "out", "impressed", "take the picture", "done", "step 3 of 3"] else (UI.AMBER if l[i][0] in ["buy", "throne", "fort", "cash"] or l[i][3].begins_with("$") else UI.DIM))
 		if l.size() > SHOWN: draw_rect(Rect2(area.position + Vector2(540, 104 + 341.0 * top / l.size()), Vector2(4, 341.0 * SHOWN / l.size())), UI.LINE)
 		var at := area.position + Vector2(574, 96)
 		text(at, "What guests look at", 25, Color("d8e8f8"), Kit.hand)
@@ -970,6 +982,9 @@ class Plan extends Mini:
 		for k: String in ["m", "c", "w", "s"]:
 			text(at + Vector2(0, y), Lair.NEED[k][0], 20, Color("a8c4e0"))
 			bar(at + Vector2(100, y - 14), 126, d[k] / (100.0 if k == "s" else 55.0), Color("8ab84a") if k == "s" else Color("e8c040"))
+			for n: int in Perks.MARKS[k]: # a notch for every step
+				var x := 100 + 126 * n / (100.0 if k == "s" else 55.0)
+				draw_rect(Rect2(at + Vector2(x - 1, y - 16), Vector2(2, 16)), Color("1c3a5a") if d[k] >= n else Color("a8c4e0"))
 			text(at + Vector2(238, y), str(d[k]), 21, Color.WHITE, Kit.bold)
 			y += 34
 		text(at + Vector2(0, y), "\"%s\"" % Lair.smell(d.s), 21, Color("8ab84a"), Kit.hand)
@@ -977,7 +992,7 @@ class Plan extends Mini:
 		text(at + Vector2(200, y + 34), "$%d" % Purse.cash(), 22, Purse.GREEN, Kit.bold)
 		var words: String = said if said != "" else l[at_][4]
 		var px := 23
-		while px > 16 and Kit.hand.get_multiline_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, 270, px).y > (100.0 if l[at_][0] == "paint" else 118.0): px -= 1 # all of it, over what's at the bottom
+		while px > 16 and Kit.hand.get_multiline_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, 270, px).y > (100.0 if l[at_][0] in ["paint", "thing", "buy", "cash"] else 118.0): px -= 1 # all of it, over what's at the bottom
 		draw_multiline_string(Kit.hand, at + Vector2(0, y + 82), words, HORIZONTAL_ALIGNMENT_LEFT, 270, px, 6, Color("ff9a8a") if said != "" else Color("f0f4f8"))
 		if l[at_][0] == "paint": # a bit of it, to look at
 			var q := Paint.find(l[at_][1])
@@ -986,6 +1001,7 @@ class Plan extends Mini:
 		if l[at_][0] in ["thing", "buy", "cash"]:
 			var q := Lair.find(l[at_][1])
 			if q: text(area.position + Vector2(574, 470), "Majesty %d  Comfort %d  Weird %d%s" % [q[4], q[5], q[6], "  Stuffy %+d" % q[7] if q[7] != 0 else ""], 16, Color("a8c4e0"))
+			for r: Array in Lair.SETS: if l[at_][1] in r[2]: text(area.position + Vector2(574, 450), "Set: " + r[1], 16, UI.AMBER)
 
 
 # ================================================================ putting it down
@@ -1049,6 +1065,7 @@ class Decor extends Mini:
 		n.position = Vector3(at.x, n.position.y, at.z)
 		n.rotation.y = deg_to_rad(turn)
 		ok = Lair.fits(g.place, o.id, at, turn, o.how)
+		if ok and o.how == "floor" and Lair.foot(g.place, o.id, at, turn).intersects(Lair.BOARD): ok = not o.from.is_empty() and at.is_equal_approx(Vector3(o.from[0], 0, o.from[1])) # what's already there may stay
 
 	func step(dt: float) -> void:
 		if ended or g == null or robot: return
