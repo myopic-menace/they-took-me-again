@@ -406,7 +406,7 @@ class Book extends Mini:
 		draw_set_transform(Vector2.ZERO)
 		for x: float in [-1.0, 1.0]: _washi(at + Vector2(c.size.x / 2.0 * x, -c.size.y / 2.0).rotated(turn_), 0.7 * x, id)
 		if q.get("note", "") == "": return
-		if w > 300: _note(at + Vector2(s.x * 0.5 - 68.0, s.y * 0.5 - 14.0), q.note, 0.05, true)
+		if w > 300: _note(at + Vector2(s.x * 0.5 - 68.0, s.y * 0.5 + 18.0 - _tall(Kit.hand, q.note, 21, 158.0) / 2.0), q.note, 0.05, true)
 		else: _note(at + Vector2(s.x * 0.5 - 66.0, s.y * 0.5 - 24.0 + _tall(Kit.hand, q.note, 18, 150.0) / 2.0), q.note, 0.03, false) # it hangs off the bottom of a small one, so there's a picture left to look at
 
 	func _washi(at: Vector2, a: float, id: String) -> void:
