@@ -157,7 +157,7 @@ static func note(id: String) -> String:
 	var far := left_of(id)
 	var today := float(box()[id].due) - Hours.days() * 24.0 < 24.0
 	if Settings.level == 0 and today and far <= 0.26: return " It's running late. There's still time."
-	return " It goes at 9:30 tonight." if today else " It's on again tomorrow, at 9:30." if int(box()[id].late) > 0 else " It goes at 9:30 tomorrow night."
+	return " It goes at 9:30 tonight." if today else " It's on again tomorrow, at 9:30." if int(box()[id].late) > 0 else " I've got till 9:30 tomorrow night."
 
 
 static func _watch(g: Game) -> void:
@@ -276,6 +276,7 @@ static func _thing(p: Place, id: String, where: Vector3, turn: float, want: bool
 
 const CROWD := {"Sheriff Buckley": [Vector3(-1.6, 0, 1.9), 0], "Wanda": [Vector3(-0.2, 0, 2.1), 0], DRIVER: [Vector3(2.9, 0, 1.9), 0], "Dot": [Vector3(-3.2, 0, 3.3), 120], "Mrs. Hendershot": [Vector3(2.1, 0, 3.2), 215], "Mom": [Vector3(-2.2, 0, 4.4), 150]} # in the road, on this side of it, from the middle of the bus
 static var _from := {}
+static var _trees: Array = [] # and what stood in front of them
 
 ## Half past nine, and there they all are.
 static func send_off(g: Game) -> void:
@@ -297,7 +298,11 @@ static func send_off(g: Game) -> void:
 		if w == "Wanda": p.put("tn_cake", q.position.x + 0.1, q.position.z + 0.42, 0, {}, {"id": "tn_cake", "name": "The cake", "free": true, "y": 0.0, "reach": 0.0})
 	g.norb.position = BUS + Vector3(1.0, 0, 2.2)
 	if p.folk.has("Sheriff Buckley"): g.norb.face_to(p.folk["Sheriff Buckley"].position)
-	g.cam(BUS + Vector3(-0.2, 0.6, 2.4), 7.5)
+	for n: Variant in p._trees: # nothing's in the way of it
+		if is_instance_valid(n) and n.visible and Rect2(BUS.x - 9.0, BUS.z + 1.0, 22.0, 18.0).has_point(Vector2(n.position.x, n.position.z)):
+			n.visible = false
+			_trees.append(n)
+	g.cam(BUS + Vector3(1.4, 0.0, 4.4), 8.0) # they're in the upper half, and what they say is under them
 	await g.ui.fade(0.0, 0.8)
 	await g.talk([["Sheriff Buckley", "\"In all that time, she never once left anybody behind.\""], ["Sheriff Buckley", "\"Rain or snow, always there. You could hear her coming a mile off.\""], ["Sheriff Buckley", "\"Smelled a little...\""], ["Sheriff Buckley", "..."], ["Dot", "We got used to it, Dale."],
 		["...", "(He folds it up, very small, and he puts it in his hat.)"], ["Mrs. Hendershot", "Somebody give me a hand up. I'm not saying goodbye to her from down here."], ["Norb", "It's a big step, Mrs. Hendershot."], ["Mrs. Hendershot", "It always was, dear. I used to have a run at it."],
@@ -320,6 +325,8 @@ static func all_home(g: Game) -> void:
 		q.pose = _from[w][2]
 		if not _from[w][3]: q.remove_meta("busy")
 	_from.clear()
+	for n: Variant in _trees: if is_instance_valid(n): n.visible = true
+	_trees.clear()
 	p.remove("tn_cake")
 	g.cam_back()
 	await g.ui.fade(0.0, 0.7)
@@ -579,7 +586,7 @@ class Load extends Turns.Desk:
 	func step(dt: float) -> void:
 		super(dt)
 		if side == 0 or done: return
-		gone += dt * (8.0 if robot else 0.62)
+		gone += dt * (8.0 if robot else 0.4) # his answer has to be read while it's still there
 		if gone < 1.0: return
 		side = 0
 		gone = 0.0
@@ -589,6 +596,7 @@ class Load extends Turns.Desk:
 			end(marks(), 0.6)
 			return
 		n += 1
+		said = ""
 
 	func _input(e: InputEvent) -> void:
 		if ended or done or side != 0: return
