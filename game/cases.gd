@@ -1197,11 +1197,10 @@ class Files extends Mini:
 		if id != Track.now() or not Game.me.errand.is_empty(): # he may only want to drop what he asked the way to
 			Sound.play("item")
 			Hints.used("track")
-		elif id == Track.STORY: return
-		else:
+			Track.pick(id)
+		elif Track.can_stop():
 			Sound.play("tick")
-			id = Track.STORY
-		Track.pick(id)
+			Track.stop()
 
 	## Whether the map has somewhere to point to, for the one he's reading.
 	func mappable() -> bool:
@@ -1294,8 +1293,8 @@ class Files extends Mini:
 		if Track.now() != id: return "%s: track this one" % use
 		if not Game.me.errand.is_empty(): return "%s: back to tracking this one" % use
 		if id == Track.STORY: return "Tracking this one"
-		if not Track.on_case(): return "Tracking this one, as soon as I can"
-		return "Tracking this one.  %s: %s" % [use, "stop" if Track.story_goal() == "" else "main story instead"]
+		if Track.can_stop(): return "Tracking this one.  %s: stop" % use
+		return "Tracking this one" if Track.on_case() else "Tracking this one, as soon as I can"
 
 	## What there is to go to for it, in the place he's in.
 	func _thing(id: String) -> String:
