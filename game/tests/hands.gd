@@ -1141,6 +1141,17 @@ func buttons() -> void:
 	check(k.is_action_pressed("g_sneak") and not k.is_action_pressed("g_use"), "a spare key goes to whoever asks for it")
 	k.physical_keycode = KEY_ENTER
 	check(k.is_action_pressed("g_use"), "Enter always works")
+	var mine: Dictionary = Settings.buttons.duplicate(true)
+	for q: Array in [["back", 1, JOY_BUTTON_A], ["sneak", 1, JOY_BUTTON_A], ["back", 0, KEY_E], ["pause", 0, KEY_M], ["use", 1, JOY_BUTTON_B], ["bag", 1, JOY_BUTTON_RIGHT_SHOULDER]]:
+		Controls.reset()
+		Controls.put(q[0], q[1], q[2])
+		check(Controls.button(q[0], q[1]) == q[2], "%s goes where it's put" % q[0])
+		for a: String in Controls.KEYS:
+			for b: String in Controls.KEYS:
+				if a < b and Controls._clash(a, b) and Controls.button(a, q[1]) >= 0:
+					check(Controls.button(a, q[1]) != Controls.button(b, q[1]) or [a, b] == ["back", "pause"], "with %s moved, %s and %s aren't on one button" % [q[0], a, b])
+	Settings.buttons = mine
+	Settings.save()
 	Settings._ready()
 	Controls.set_up()
 	check(Controls.button("sneak", 1) == JOY_BUTTON_X, "it's kept for next time")

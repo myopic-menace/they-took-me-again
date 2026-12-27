@@ -22,7 +22,7 @@ const FACTS := ["The oldest excuse there is was found on a clay tablet. He'd bee
 ## By part of the story, one for each time: what they ask him, and then what he could say and what they say to that. The first one works.
 const EXCUSES := {
 	"sneak2": [
-		["Sir? The pad's for luggage.", ["\"I'm luggage.\"", "...So you are. Wide load. Mind the door."], ["\"I'm stretching my legs.\"", "They look long enough to me, sir."], ["\"I'm lost.\"", "Then it's lucky I found you."]],
+		["Sir? The pad's for luggage.", ["\"I'm luggage.\"", "...So you are. Wide load. Watch the door."], ["\"I'm stretching my legs.\"", "They look long enough to me, sir."], ["\"I'm lost.\"", "Then it's lucky I found you."]],
 		["Have we met, sir?", ["(Arms out. Be a coat rack.)", "...Could you hold this? It's only till six."], ["\"Never.\"", "You said that last time."], ["\"At lunch.\"", "Lunch is the other way, sir. I'll walk with you."]]],
 	"lanyard": [
 		["What's this cow doing in the corridor?", ["\"Moo.\"", "Fair enough."], ["\"I'm looking for the bathroom.\"", "Cows don't ask."], ["\"What cow?\"", "That's just what a cow would say, if it was up to something."]],

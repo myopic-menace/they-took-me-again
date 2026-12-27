@@ -270,6 +270,15 @@ static func robot(g: Game) -> void:
 	people(p)
 	var why: String = await SneakIn.check(g, load("res://extras/sd_gutter.gd"), LOOKS.keys())
 	if why != "": bad.call(why)
+	Sides.put("sd_toaster", Sides.ON) # somebody's in the Barn tonight as well
+	Sides.sub("sd_toaster")["asked"] = true
+	var stood := g.norb.position
+	for q: Array in [["barndoor", SdToaster], ["lanesdoor", SdGutter]]:
+		g.norb.position = p.nearest_free(p.things[q[0]].at + Vector3(0, 0, 2.0))
+		if SneakIn._due() != q[1]: bad.call("two on one night, and nobody's in behind the %s" % q[0])
+	g.norb.position = stood
+	Sides.box().at.erase("sd_toaster")
+	Sides.box().erase("sd_toaster")
 	AfterHours.settle(g)
 	if p.doors.any(func(d: Dictionary) -> bool: return d.id == "lanesdoor" and d.lock != ""): bad.call("the shoe doesn't hold the door")
 	for id: String in LOOKS:
