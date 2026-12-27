@@ -1362,7 +1362,8 @@ class Files extends Mini:
 
 	## What they make of him, along the bottom.
 	func _standing() -> void:
-		var at := area.position + Vector2(410, 516)
+		var at := area.position + Vector2(410, 503)
+		text(at + Vector2(0, 27), Standing.next(), 14 if Settings.large else 16, UI.DIM)
 		text(at, "Credibility %d: %s" % [G.cred, Standing.name_of()], 17 if Settings.large else 19, Standing.GOLD, Kit.bold)
 		draw_rect(Rect2(at + Vector2(0, 7), Vector2(300, 5)), Color(UI.DIM, 0.35))
 		draw_rect(Rect2(at + Vector2(0, 7), Vector2(300 * Standing.along(G.cred), 5)), Standing.GOLD)
