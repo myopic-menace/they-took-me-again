@@ -19,7 +19,7 @@ global uniform vec4 far_off; // the dark past the edge of the map, and whether t
 global uniform vec4 leaves; // the time of year (seasons.gd): turned, fallen, in blossom, and lying on the grass
 global uniform vec4 turf; // and lower down: straw, small flowers, the flowers on the bushes, and how hard the sun's on the snow
 instance uniform float dry = 0.0; // people shake it off
-instance uniform float candle = 0.0; // how much of its glow is its own, whatever the power's doing
+instance uniform float candle = 0.0; // how much of its glow is its own, whatever the power's doing. 2: it's got a battery, or a truck
 instance uniform float in_season = 0.0; // 1 in a small game that's out of doors, and less if it's seen from too high up for leaves
 instance uniform vec4 flash : source_color = vec4(0.0);
 varying vec3 world_at;

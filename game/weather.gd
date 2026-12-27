@@ -152,6 +152,7 @@ static func in_the_air() -> Array[GeometryInstance3D]:
 func due() -> String:
 	if force != "": return force
 	if G.special != "" or G.hero != "Norb" or Dreams.on != "" or not G.did("files") or g.place == null or g.place.snow: return ""
+	if BigDay.kind() != "" and G.place == "pudding": return "snow" if BigDay.deep(g.place) > 0.0 else ""
 	if g.story.now.get("no_cases", false) or g.story.now.has("tick") or not g.guards.is_empty(): return ""
 	var k := drawn(int(G.seconds / SLOT))
 	if k != "" and not G.looked.has("wx_rain"): k = "rain" # it always starts with that

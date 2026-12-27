@@ -50,7 +50,7 @@ static func between(a: float, b: float, h := -1.0) -> bool:
 
 ## Somebody he needs stays up: the story, the case he follows, or one he's in the middle of that has them talking.
 static func needed(g: Game, who: String) -> bool:
-	if not Astir.off_duty(g, who): return true
+	if not Astir.off_duty(g, who) or BigDay.up(who): return true
 	if G.follow != "" and Cases.next(G.follow).get("at", "") == "@" + who: return true # a favor or a tip, too, and not only a case
 	if Trouble.ev.get("kind", "") == "row" and who in [Trouble.ev.q.a, Trouble.ev.q.b]: return true
 	return heard_from().has(who)

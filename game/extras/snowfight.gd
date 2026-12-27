@@ -351,9 +351,10 @@ class Fight extends HandsOn.Hands:
 	func begin() -> void:
 		var l: Array = o.get("who", ["Some Kid"])
 		need = [4, 6, 7, 8][mini(l.size(), 4) - 1]
-		most = int(Settings.by(9, 6))
+		need = o.get("need", need)
+		most = int(Settings.by(9, 6)) + int(o.get("most", 0))
 		for i in l.size(): kids.append({"who": l[i], "x": SPOTS[[2, 0, 4, 1][i]], "up": 0.0, "to": 0.0, "wait": 1.4 + i * 0.9, "wind": -1.0, "fake": false, "sore": 0.0, "stay": 0.0})
-		say("They've got a wall. I've got a smaller wall.")
+		say("They've got a wall. I've got a smaller wall." if not o.has("wall") else "They've got a wall. I've got a BETTER wall.")
 
 	func auto() -> void: # the robot can throw, too: it stands in front of whoever's up
 		for k: Dictionary in kids:

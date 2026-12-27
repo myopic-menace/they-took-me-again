@@ -56,6 +56,10 @@ const ECHO := {
 	"sd_career": {"Some Kid": "How do you know?", "Paperboy": "My little sister's got a NOTEBOOK now, mister. She's asking about the lunch lady."},
 	"sd_inch": {"Man With A Ladder": "I've got a twelve foot ladder. I've never asked it.", "Jogging Man": "Ran a mile! Don't ask me WHOSE!", "Some Kid": "I'm four foot. Don't check."},
 	"sd_sample": {"Man With A Ladder": "John Sample never paid me for his gutters. Turns out I'd never DONE them.", "Paperboy": "Extra! Man moves to town! Everybody already KNOWS him!", "Lady With A Leash": "Duchess likes the new man, dear. She says he smells of paper."},
+	"sd_shovel": {"Some Kid": "I had a dollar offered to me. I said no. I still think about it.", "Man With A Ladder": "They did my walk for free. I've checked it twice for a catch."},
+	"sd_likeness": {"Lady With A Leash": "Duchess won't walk past the snow Sheriff, dear. She thinks she's done something.", "Paperboy": "Snowman takes statement! Sheriff says it's INADMISSIBLE!"},
+	"sd_nine14": {"One Peterson": "I was making a sandwich at 9:14. I had no idea HE was.", "The Other Peterson": "I'd only gotten up for a sandwich.", "Jogging Man": "I run during the commercials! That was ALL of us?"},
+	"sd_cord": {"Lady With A Leash": "We had Duchess's blanket on that cord, dear. She's never slept so well.", "Man With A Ladder": "One of those nineteen cords is mine. I'm not asking for it back."},
 	"sd_him": {"One Peterson": "I was at your party. By the dip. That was ME, not him.", "The Other Peterson": "If he says he was by the dip, that was me."},
 }
 
@@ -89,6 +93,10 @@ const WORD := {
 	"sd_inch": "Dot's put a strip of numbers on her door, at the Gulp 'n' Go. It's been upsetting people.",
 	"sd_sample": "There's a FINAL notice up outside City Hall. It's somebody's fourth.",
 	"sd_him": "There's a note in the little park. I'm not to say who it's about.",
+	"sd_shovel": "Three kids are shoveling Maple Street, and they won't take any money. It's not natural.",
+	"sd_likeness": "There's a snowman outside the Sheriff's. I told it about my neighbor. It was very patient.",
+	"sd_nine14": "There's a truck from the power company on Maple Street, by Spoon Lane. There's a man next to it. He looks lost.",
+	"sd_cord": "Somebody's got a LAMP on, over on Biscuit Street. The Sheriff's had forty calls.",
 }
 ## What he says when he's about to walk past one that's waiting: the thing it starts with, and only what can be seen from there.
 const PASSING := {
@@ -116,6 +124,9 @@ const PASSING := {
 	"sd_stood": ["@Clement Abernathy", "He's holding a photograph up to the whole town."],
 	"sd_career": ["@Ms. Whitlock", "There's a teacher over there. She's COUNTING us."],
 	"sd_him": ["sd_him_note", "Somebody's dropped a note. Or LEFT one."],
+	"sd_shovel": ["sd_sh_sled", "Those kids are shoveling. For whom?"],
+	"sd_likeness": ["sd_li_cop", "That's the Sheriff. No. That's SNOW."],
+	"sd_nine14": ["sd_ni_truck", "That's the power company. He's reading the manual."],
 }
 const SEES := 15.0 # meters
 const SAYS_AGAIN := 900.0 # seconds till he says the same one again

@@ -10,6 +10,18 @@ const HEARD := {
 	"sd_dish": {
 		"Wanda": [["Wanda", "The dish was on my step this morning, sugar. Twenty years I've fed this town. Nobody ever left ME supper."], ["Norb", "What was in it?"], ["Wanda", "I don't know yet, hon. I'm still looking at the lid."]],
 		"Gus": [["Gus", "Dish came."], ["Norb", "Did you fill it?"], ["Gus", "Eggs."], ["Norb", "How many eggs?"], ["Gus", "It's a big dish."]]},
+	"sd_shovel": {
+		"Regular Steve": [["Regular Steve", "I HAVE SEEN WHERE MY SNOW WENT."], ["Norb", "Did you want it back?"], ["Regular Steve", "NO. IT HAS FOUND WORK."]],
+		"Ms. Quill": [["Ms. Quill", "They've returned the castle book, Mr. Plunkett. There's a drawing in the back."], ["Norb", "Of WHAT?"], ["Ms. Quill", "A wall, with a hat behind it. I've filed it under local history."]]},
+	"sd_likeness": {
+		"Sheriff Buckley": [["Sheriff Buckley", "It was Ida, was it?"], ["Norb", "I can't reveal my SOURCES, Dale."], ["Sheriff Buckley", "She got my belt right. My own mother never got my belt right."]],
+		"Wanda": [["Wanda", "She noticed my wrist."], ["Norb", "She notices everything."], ["Wanda", "Nobody else has, sugar. I took her over a pie."]]},
+	"sd_nine14": {
+		"Kiran": [["Kiran", "So it was, like, all of us, dude?"], ["Norb", "All at once."], ["Kiran", "I've been watching that show alone for six years, man. I could've been watching it with everybody."]],
+		"Mom": [["Mom", "They showed the end again on Sunday, hon. For everybody who missed it."], ["Norb", "What was behind the door?"], ["Mom", "Another door."]]},
+	"sd_cord": {
+		"Sheriff Buckley": [["Sheriff Buckley", "I told all forty of them whose it was."], ["Norb", "Were they angry?"], ["Sheriff Buckley", "Thirty of them asked if there was a waiting list."]],
+		"Mrs. Hendershot": [["Mrs. Hendershot", "10:40. Your mother, in her good coat, with a very long rope and a little girl."], ["Norb", "You KNEW?"], ["Mrs. Hendershot", "I'm on the third socket, dear."]]},
 	"sd_ducks": {
 		"Mrs. Hendershot": [["Mrs. Hendershot", "I've been to count those ducks, Norbert. I get six, and a hat."], ["Norb", "That's the official figure, Ida."], ["Mrs. Hendershot", "The hat sneezed."]],
 		"Sheriff Buckley": [["Sheriff Buckley", "That number four's the best swimmer of the lot."], ["Norb", "(Don't say pine. Don't say pine.) He's very... dry, Dale."], ["Sheriff Buckley", "That's training."]]},
