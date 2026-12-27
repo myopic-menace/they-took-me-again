@@ -70,7 +70,7 @@ static func sub(k: String) -> Dictionary:
 
 
 ## What could change: everything in a front yard, and what's his own street's.
-static func about(p: Place) -> Array:
+static func yards(p: Place) -> Array:
 	if _place == p: return _all
 	_place = p
 	_all = []
@@ -110,7 +110,7 @@ static func look(g: Game) -> void:
 	var p := g.place
 	var me := g.norb.position
 	if p.inside < 0:
-		for q: Array in about(p):
+		for q: Array in yards(p):
 			var d: float = Vector2(q[1].x - me.x, q[1].z - me.z).length()
 			if d > BY: continue
 			sub("past")[q[0]] = G.seconds
@@ -132,7 +132,7 @@ static func change(g: Game) -> String:
 	if Vector2(home.x - me.x, home.z - me.z).length() < AWAY: return ""
 	var way := p.path(me, p.nearest_free(home + Vector3(0, 0, 1.5)))
 	var spent: Array = sub("at").values()
-	var can := about(p).filter(func(q: Array) -> bool:
+	var can := yards(p).filter(func(q: Array) -> bool:
 		if q[2] in spent or not sub("past").has(q[0]) or not p.things.has(q[0]) or Vector2(q[1].x - me.x, q[1].z - me.z).length() < HID: return false
 		for i in range(0, way.size(), 4): if Vector2(way[i].x - q[1].x, way[i].z - q[1].z).length() < 7.5: return true
 		return false)
@@ -164,11 +164,11 @@ static func robot(g: Game) -> void:
 	await g.go("pudding", "porch")
 	var p := g.place
 	for k: String in HsYards.LIST: if not CHANGED.has(k): bad.call("nothing ever happens to the " + k)
-	for q: Array in about(p):
+	for q: Array in yards(p):
 		g.norb.position = p.nearest_free(q[1] + Vector3(0, 0, 1.5))
 		look(g)
 	if not sub("at").is_empty(): bad.call("something's changed before he's done anything")
-	var here := about(p).map(func(q: Array) -> String: return q[2])
+	var here := yards(p).map(func(q: Array) -> String: return q[2])
 	for k: String in CHANGED: if k not in here: bad.call("there's no %s in town" % k)
 	var n := 0
 	for spot: Array in [[-100, 16], [-90, -40], [14, -40], [340, 36], [340, -12], [20, 208], [96, 128], [200, 208], [-40, 72], [340, 128], [180, -12], [250, 16]]:
@@ -185,7 +185,7 @@ static func robot(g: Game) -> void:
 		await g.story.use(id)
 		await g.story.use(id)
 	if sub("told").size() != got.size() or not medal("wh_ten"): bad.call("he didn't notice them all")
-	for q: Array in about(p): # and the ones that didn't come up
+	for q: Array in yards(p): # and the ones that didn't come up
 		if q[2] in sub("at").values(): continue
 		sub("at")[q[0]] = q[2]
 		people(p)

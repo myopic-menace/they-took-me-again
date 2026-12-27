@@ -40,7 +40,7 @@ func _ready() -> void:
 	var p := g.place
 	if "home" in only:
 		var had := {}
-		for q: Array in WayHome.about(p):
+		for q: Array in WayHome.yards(p):
 			if had.has(q[2]) or not (kinds.is_empty() or q[2] in kinds): continue
 			had[q[2]] = 1
 			WayHome.sub("at")[q[0]] = q[2]
