@@ -308,7 +308,7 @@ class Tomorrow extends Turns.Desk:
 		paper(n, Color("f4ecc0"))
 		tack(n.position + Vector2(n.size.x / 2, 6))
 		block(Rect2(n.position + Vector2(16, 18), Vector2(232, 24)), "WHAT I KNOW", 19, RED, Kit.bold)
-		block(Rect2(n.position + Vector2(16, 48), Vector2(232, 156)), "She'll be so ANNOYED." if done >= 0.0 else HOLES[at_][3], 25, INK)
+		block(Rect2(n.position + Vector2(16, 48), Vector2(232, 156)), "She'll be so annoyed." if done >= 0.0 else HOLES[at_][3], 25, INK)
 		var k := key_()
 		paper(k, Color("c8d8b8") if done < 0.0 else Color("a8a490"))
 		block(k.grow(-8), "PRINT IT", 26, INK, Kit.bold, true)
