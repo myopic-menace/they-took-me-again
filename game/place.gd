@@ -1410,8 +1410,9 @@ func _hide_unseen(me: Vector2i, near: int) -> void:
 const TREES := ["tree", "pine", "pk_oak", "nb_maple"]
 ## Things he walks up to because of how tall they are. They stay whole, or four cows come down to one as soon as he's next to them.
 const SIGHTS := ["wy_garage", "cowstack", "bsc_spoon", "dinosaur", "watertower", "es_light", "sv_mast", "radiotower", "ferrisbase", "pk_rocket", "hollowtree", "silo",
-	"cv_fountain", "pk_tomb", "dessie", "bk_treecar", "ew_big", "nk_noodle"]
+	"cv_fountain", "pk_tomb", "dessie", "bk_treecar", "ew_big", "nk_noodle", "tp_pot", "ah_clock"]
 const AIRY := ["fairstall", "ticketbooth", "bandstand", "gradstage", "pk_bandroof", "bus", "cv_ambulance", "et_truck", "ld_truck", "cx_truck", "rangertruck", "fj_tow", "satvan", "oh_corn"] # what he sees past, even so, or it's only a truck
+const VAST := 200.0 # square metres. Everything up to a shop is smaller
 const ROUND := 24.0 # how close a building has to be to be in the way of anything
 
 var _parts := {} # a house -> all that's drawn of it out of doors: [meshes, words, where it stands, how high it goes, what else stands around it, once that's been asked, how far out it hides the ground, and the wings it's made of]
@@ -1459,8 +1460,14 @@ func dark(p: Vector3, most := 1.7, own := "") -> bool:
 			var b := (r.end - from) / way
 			var in_ := maxf(maxf(minf(a.x, b.x), minf(a.y, b.y)), 0.0)
 			var out_ := minf(minf(maxf(a.x, b.x), maxf(a.y, b.y)), 1.0)
-			if (out_ - in_) * way.length() > most: return true
+			if (out_ - in_) * way.length() > most and (1.0 - out_) * way.length() < _reach(id) * 2.0: return true
 	return false
+
+
+## How many metres past a building it's quite dark. What's in front of City Hall can't be seen from behind it at all, but a house that
+## put half the screen out would be worse than one that's in the way.
+func _reach(id: String) -> float:
+	return 1000.0 if (_parts[id][2] as Rect2).get_area() > VAST else 4.0
 
 
 ## A lamp post or a tree on the far side would be a black shape across what he can see past it, so it goes, and its shadow too.
@@ -1471,6 +1478,8 @@ func _clear_dark() -> void:
 		if _parts[id][4] == null: _parts[id][4] = _tall.filter(func(n: Variant) -> bool: return is_instance_valid(n) and (_parts[id][2] as Rect2).grow(20.0).has_point(Vector2(n.position.x, n.position.z)))
 		for n: Variant in _parts[id][4]:
 			if is_instance_valid(n) and dark(n.position, 1.2, n.get_meta("part", "")): unseen[n] = true
+	for k: Array in get_meta("lf_plates", []): # the numbers go from mailbox to mailbox (lf_signs.gd)
+		if is_instance_valid(k[0]) and k[0].visible and dark(k[0].position, 1.2): unseen[k[0]] = true
 	for n: Variant in _unseen.keys():
 		if unseen.has(n): continue
 		_unseen.erase(n)
@@ -1640,13 +1649,13 @@ func _unpaint(n: GeometryInstance3D, on: bool) -> void:
 	elif n.layers == (1 if on else 0): n.layers = 0 if on else 1
 
 
-## The ones that are down, or on the way, the nearest first: [where it stands, how far down, which].
+## The ones that are down, or on the way, the nearest first: [where it stands, how far down, which, how far past it it's dark].
 func lows() -> Array:
 	var l := []
 	if inside_house != "": return l
 	for id: String in _round:
 		if _round[id] > 0.0 and _blocks(id):
-			for r: Rect2 in _parts[id][6]: l.append([r, _round[id], hash(id)])
+			for r: Rect2 in _parts[id][6]: l.append([r, _round[id], hash(id), _reach(id)])
 	if l.size() > 1:
 		var me := Vector2(looks_from.x, looks_from.z)
 		var off := func(r: Rect2) -> float: return me.distance_squared_to(me.clamp(r.position, r.end))

@@ -13,17 +13,21 @@ uniform int lows = 0;
 uniform vec4 low[6]; // where each one stands: x, z, and the far corner
 uniform float low_how[6];
 uniform int low_of[6]; // which building it's a wing of
+uniform float low_far[6]; // how far past it the dark goes (Place._reach)
 uniform vec2 eye; // where he is
 global uniform vec4 far_off;
 
-// How many metres of a building there are between him and that spot.
-float through(vec2 to, vec4 r) {
+// How dark a building makes that spot: by how many metres of it are in between, and how far past it the spot is (Place.dark is the same).
+// Beyond a house it's soon light again, and other roofs and treetops stand out of the dark. Beyond a big building there's nothing to see.
+float hides(vec2 to, float high, vec4 r, float reach) {
 	vec2 d = to - eye;
 	d += vec2(abs(d.x) < 0.001 ? 0.001 : 0.0, abs(d.y) < 0.001 ? 0.001 : 0.0);
 	vec2 a = (r.xy - eye) / d; vec2 b = (r.zw - eye) / d;
 	float in_ = max(max(min(a.x, b.x), min(a.y, b.y)), 0.0);
 	float out_ = min(min(max(a.x, b.x), max(a.y, b.y)), 1.0);
-	return max(out_ - in_, 0.0) * length(d);
+	float dark = smoothstep(0.1, 1.8, max(out_ - in_, 0.0) * length(d));
+	if (reach < 100.0) dark *= (1.0 - smoothstep(reach, reach * 2.6, (1.0 - out_) * length(d))) * (1.0 - smoothstep(1.2, 3.0, high));
+	return dark;
 }
 void vertex() { POSITION = vec4(VERTEX.xy, 1.0, 1.0); }
 float far(vec2 uv, mat4 inv) {
@@ -53,9 +57,9 @@ void fragment() {
 		vec3 out_ = (INV_VIEW_MATRIX * vec4(n, 0.0)).xyz; // a wall belongs to the side it faces
 		float dark = 0.0;
 		vec2 to = at.xz + out_.xz * 0.3;
-		int on = -1; // the one it's on top of, which doesn't hide its own roof
+		int on = -1; // the one it's on top of, which doesn't hide its own roof. Nor does a house take a bite out of the next one's
 		for (int i = 0; i < lows; i++) if (at.y > 0.55 && all(greaterThan(to, low[i].xy - 0.12)) && all(lessThan(to, low[i].zw + 0.12))) on = low_of[i];
-		for (int i = 0; i < lows; i++) if (low_of[i] != on) dark = max(dark, smoothstep(0.1, 1.8, through(to, low[i])) * low_how[i]);
+		for (int i = 0; i < lows; i++) if (low_of[i] != on && (on == -1 || low_far[i] > 100.0)) dark = max(dark, hides(to, at.y, low[i], low_far[i]) * low_how[i]);
 		c = mix(c, far_off.rgb, dark);
 	}
 	ALBEDO = c;

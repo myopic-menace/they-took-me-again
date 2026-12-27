@@ -55,7 +55,7 @@ there's a house (`p.house` or `Closed.building`) inside it.
 
 ## So that he can see behind it
 
-A building he's behind, or that has something he can use behind it, goes down until it's only as high as `Place.LOW`, with a flat top, and comes up again when he's past (`Place._see_round()`, `building.gdshader`). It's still in his way: what's on the far side of it is dark (`Stage._far_side()`, `edges.gdshader`), and people, trees and lamp posts there aren't drawn (`Place.dark()`). Shadows and light stay as they were. Houses, shut lots, and big props such as trailers get all this by themselves. Trees don't go down.
+A building he's behind, or that has something he can use behind it, goes down until it's only as high as `Place.LOW`, with a flat top, and comes up again when he's past (`Place._see_round()`, `building.gdshader`). It's still in his way: what's on the far side of it is dark (`Stage._far_side()`, `edges.gdshader`), and people, trees and lamp posts there aren't drawn (`Place.dark()`). Behind anything bigger than `Place.VAST`, City Hall say, that goes on as far as he can see. Behind a house it ends a few metres on (`Place._reach()`), and roofs and treetops stand out of it, or half the screen would be gone. Shadows and light stay as they were. Houses, shut lots, and big props such as trailers get all this by themselves. Trees don't go down.
 
 When you build one:
 
