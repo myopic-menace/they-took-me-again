@@ -17,6 +17,7 @@ func _ready() -> void:
 
 ## Walking asks the stick where it is, so nothing here changes that.
 func _input(e: InputEvent) -> void:
+	Adrift.heard(e)
 	if not e is InputEventJoypadMotion: return
 	var k := Vector2i(e.device, e.axis)
 	var was: int = _was.get(k, 0)
@@ -45,6 +46,7 @@ func _slides(m: Mini) -> bool:
 
 
 func _process(dt: float) -> void:
+	if is_instance_valid(Game.me) and not Game.me.robot and not get_tree().paused: Adrift.tick(Game.me, dt)
 	var m := _page()
 	var page: bool = m != null and (m is Mini.Menu or m is ButtonsPage and not m.asking or Game.is_page(m))
 	if m == null or m.ended or not page and (m._soon > 0.0 or m.rolls().is_empty()):
@@ -52,7 +54,7 @@ func _process(dt: float) -> void:
 		return
 	var way := ""
 	var most := 0.0
-	for a: String in WAYS: # whichever way it's pushed the most
+	for a: String in WAYS if not Adrift.ignored() or Adrift.keys() != Vector2.ZERO else []: # whichever way it's pushed the most
 		if Input.is_action_pressed("g_" + a) and Input.get_action_strength("g_" + a) > most and (a in m.rolls() if not page else a in ["up", "down"] or _slides(m)):
 			way = a
 			most = Input.get_action_strength("g_" + a)
