@@ -31,7 +31,7 @@ const FACTS := ["A good deed's the only crime with no motive. So I look into ALL
 ## What people say in passing once it's over, each of them once. Only for who's in Life.PASSING.
 const ECHO := {
 	"sd_late": {"Some Kid": "Our substitute gave everybody an A. He said he'd finished his book.", "Lady With A Leash": "The library closed early, dear. The lights were ON. I heard somebody say, \"The PIANO TUNER?\""},
-	"sd_curb": {"Man With A Ladder": "The trash man was reading at the red light. It went green twice.", "Jogging Man": "Don't tell me how it ends! The one about the STREETLIGHT!"},
+	"sd_curb": {"Man With A Ladder": "The trash man was reading at the red light. It went green twice.", "Jogging Man": "Did he ever find the guy by the STREETLIGHT? ...Don't TELL me!"},
 	"sd_steps": {"Jogging Man": "She kept UP with me! With a CLIPBOARD!", "Some Kid": "She got second place. The volcano didn't follow anybody.", "Paperboy": "Hundred percent of the town's being followed! Page two! There's a CHART!"},
 	"sd_left": {"One Peterson": "My left slipper drove itself home. It's been inspected.", "The Other Peterson": "Nobody took mine. I'm trying not to read into it."},
 	"sd_dish": {"Man With A Ladder": "The dish came to us Monday. I put a meatloaf in it. My first.", "Lady With A Leash": "We had the dish last week, dear. Duchess had the corner piece.", "Jogging Man": "Had seconds! Out of the dish! Running it OFF!"},

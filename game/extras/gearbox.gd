@@ -55,6 +55,11 @@ static func jumps() -> bool: return on("gb_gears") == "rainbow"
 ## The stick shift: away faster, and a kick for a moment when he stands on the pedals.
 static func off() -> float: return 1.9 if on("gb_gears") == "stick" else 1.0
 static func a_day() -> int: return 2 if on("gb_basket") == "crate" else 1
+## How many more things he can carry before they slow him down: while the bicycle's there to carry them.
+static func holds(g: Game) -> int:
+	if not has("gb_basket") or not Bike.built() or g.place == null: return 0
+	var with := Bike.on or g.place.things.has(Bike.THING) and (g.place.things[Bike.THING].at as Vector3).distance_to(g.norb.position) < 25.0
+	return int({"wire": 4, "wicker": 7, "crate": 12}[on("gb_basket")]) if with else 0
 static func lined() -> bool: return on("gb_basket") == "wicker"
 
 

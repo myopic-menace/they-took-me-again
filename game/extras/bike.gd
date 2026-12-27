@@ -489,7 +489,7 @@ static func ride(g: Game, dt: float, run: bool) -> void:
 	var wet := g.weather.soaked()
 	var floor_ := p.underfoot(n.position)
 	var soft := floor_ in [6, 12, 15, 11]
-	var top := (FAST if run else TOP) * Gearbox.speed() * (Gearbox.soft() if soft else 1.0) * (Gearbox.wet() if wet else 1.0)
+	var top := (FAST if run else TOP) * Gearbox.speed() * (Gearbox.soft() if soft else 1.0) * (Gearbox.wet() if wet else 1.0) * Flat.drag()
 	_rest = maxf(0.0, _rest - dt)
 	_kick = maxf(0.0, _kick - dt)
 	if run and _rest <= 0.0 and Gearbox.off() > 1.0 and speed > 3.0 and speed < top * 0.97:
@@ -554,6 +554,7 @@ static func ride(g: Game, dt: float, run: bool) -> void:
 		if _air <= 0.0:
 			n.position.y = 0.0
 			Sound.play("clunk", -14.0, 1.2)
+	elif Flat.on() and _air <= 0.0: n.position.y = absf(sin(n.crank * 1.7)) * 0.035 # it limps
 	if _held > 0.25 and dir != Vector3.ZERO: # wheeled round by hand, till there's room again. He could always walk out of here, so it can too
 		n.position = p.slide(n.position, dir * 1.7 * dt)
 		if _room(p, n.position, head): _held = 0.0

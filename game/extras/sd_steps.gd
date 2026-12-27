@@ -15,7 +15,7 @@ const GO := ["There. THERE. Steps. Small ones. I'm not turning around.", "They'v
 const SHOUTS := ["I KNOW you're there!", "I've got EYES back here! ...I don't!", "This is a FREE SIDEWALK!"]
 const ASKS := [
 	[[HER, "Excuse me. On a scale of one to five?"], ["Of WHAT?", "Five", "One. I'm very calm"], [[HER, "I can't tell you that. It would change your answer."], [HER, "Five. Thank you. You're my fifth five."], [HER, "You're sweating, though. I'll put \"one, wet\"."]]],
-	[[HER, "And is it more on the left, or more on the right?"], ["It's BEHIND me", "The left", "Both. They take turns"], [[HER, "There isn't a box for that. I'll draw a box."], [HER, "Everybody says left. I'm left-handed. I hadn't thought of that."], [HER, "I'm going to need another page."]]],
+	[[HER, "And is it more on the left, or more on the right?"], ["It's BEHIND me", "The left", "Both. They take turns"], [[HER, "\"Behind.\" That's not on here. I'll draw you a box."], [HER, "Everybody says left. I'm left-handed. I hadn't thought of that."], [HER, "I'm going to need another page."]]],
 	[[HER, "Last one. When did it start?"], ["1993", "About ten minutes ago", "Who SENT you?"], [[HER, "I only go back to September."], [HER, "Ten minutes. That matches."], [HER, "Mrs. Beem. She's got the scissors."]]]]
 const FACTS := ["If you think somebody's staring at the back of your head, and you turn around, then they look at you. Because you turned around. So the test RUINS the test."]
 

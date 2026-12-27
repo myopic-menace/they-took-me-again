@@ -13,7 +13,7 @@ const LIST := [
 		[["Norb", "One muffler. For the tuba."], ["Inez", "Finally. The dentist next door has been sending me letters."], ["Norb", "Does it work?"], ["Inez", "It takes an inch off the bottom end. And now it smells of highway."]]],
 	["do", "ck", "A dozen donuts", "box", true,
 		[["Dutch", "A dozen for Ansel. Keep them flat, or the jelly gets ideas."], ["Norb", "He eats TWELVE?"], ["Dutch", "One an hour, on the hour. By closing he's never sure if he's full or it's five."]],
-		[["Ansel", "Ah! What time is it?"], ["Norb", "You're asking ME?"], ["Ansel", "If it's half past, I'm allowed half."]]],
+		[["Ansel", "Ah! What time is it?"], ["Norb", "You're asking ME?"], ["Ansel", "If it's early, I'm allowed half."]]],
 	["ph", "la", "Something private", "box", false,
 		[["Mr. Fenn", "THIS IS FOR IRMA! IT'S PRIVATE! IT'S HER HAND CREAM!"], ["Norb", "..."], ["Mr. Fenn", "(I've put it in a plain bag.)"]],
 		[["Norb", "I've got something for you. I can't say what."], ["Irma", "It's my hand cream, honey."], ["Norb", "Who TOLD you?"], ["Irma", "He did. I had the dryers off."]]],
