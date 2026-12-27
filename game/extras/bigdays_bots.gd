@@ -128,7 +128,7 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			for i in 6: m.box(v.call(-3.8 + i * 1.5, 0.13, 2.4 - (i % 3) * 1.8), v.call(0.2, 0.04, 0.3), [Color("d8a060"), steel, Color("d83a6a")][i % 3])
 		"bd_b_sign":
 			m.size = v.call(9.0, 1.5, 0.1)
-			m.box(v.call(0, 3.3, 0), v.call(9.0, 1.3, 0.08), Color("e8dcc0"), 15).say(v.call(0, 3.38, 0.05), z0, "ROBOT RUMBLE", 1.0, Color("c83a6a"), "title").say(v.call(0, 2.8, 0.05), z0, "PLEASE BRING YOUR OWN TAPE", 0.24, dark)
+			m.box(v.call(0, 1.85, 0), v.call(9.0, 1.3, 0.08), Color("e8dcc0"), 15).say(v.call(0, 1.93, 0.05), z0, "ROBOT RUMBLE", 1.0, Color("c83a6a"), "title").say(v.call(0, 1.35, 0.05), z0, "PLEASE BRING YOUR OWN TAPE", 0.24, dark)
 		"bd_b_bench":
 			m.size = v.call(3.2, 1.0, 1.0)
 			m.box(v.call(0, 0.86, 0), v.call(3.2, 0.1, 1.0), wood, 1)

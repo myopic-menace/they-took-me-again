@@ -332,7 +332,7 @@ class Dial extends Mini:
 	func to_(at: float, r: float) -> Vector2: return mid() + Vector2(cos(at) - sin(at), (cos(at) + sin(at)) * 0.58) * r * 0.72
 
 	func _draw() -> void:
-		frame("WHICH WAY'S THE HUM?", "%s turn it     %s pin a string     %s puts it away" % [Controls.key("move"), Controls.key("use"), Controls.key("back")])
+		frame("WHICH WAY'S THE HUM?", "%s turn it till it's loudest     %s pin a string     %s puts it away" % [Controls.key("move"), Controls.key("use"), Controls.key("back")])
 		var ink := Color("3a3f6a")
 		var ring := PackedVector2Array()
 		for i in 49: ring.append(to_(i * TAU / 48.0, 205.0))

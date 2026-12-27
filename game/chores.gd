@@ -295,11 +295,12 @@ class Page extends Mini:
 			draw_multiline_string(Kit.hand, x + Vector2(18, 262), said, HORIZONTAL_ALIGNMENT_LEFT, 374, 24, 3, Color("a83028"))
 		var use_ := ""
 		if not shop: use_ = "Tracking it. Drop it" if G.follow == it.id else "Track this one" if int(G.cases.get(it.id, 0)) >= 0 else ""
-		elif it[0] not in G.owned: use_ = "Buy it"
+		elif it[0] not in G.owned: use_ = "Get it" if G.points >= Treats.cost(it) else "%s to go" % Kit.count(Treats.cost(it) - G.points, "more point")
 		elif it[4] == "hat": use_ = "Take it off" if G.looks.get("pick", "") == it[0] else "Put it on"
 		if use_ != "":
-			draw_rect(Rect2(x + Vector2(0, 338), Vector2(410, 34)), Color("3a6a3a"))
-			text(x + Vector2(12, 362), "%s %s" % [Controls.key("use"), use_], 21, Color("f4efdc"), Kit.bold)
+			var short: bool = use_.ends_with(" to go")
+			draw_rect(Rect2(x + Vector2(0, 338), Vector2(410, 34)), Color("8a8272") if short else Color("3a6a3a"))
+			text(x + Vector2(12, 362), use_ if short else "%s %s" % [Controls.key("use"), use_], 21, Color("f4efdc"), Kit.bold)
 
 	func _star(p: Vector2, r: float, c: Color) -> void:
 		var pts := PackedVector2Array()

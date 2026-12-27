@@ -283,16 +283,12 @@ class Page extends Mini:
 			draw_rect(Rect2(area.position + Vector2(442, 62), Vector2(4, full)), Color("24282c"))
 			draw_rect(Rect2(area.position + Vector2(442, 62 + full * top / rows), Vector2(4, full * ROWS / rows)), UI.GREEN)
 		var page := Rect2(area.position + Vector2(456, 60), Vector2(404, 432))
-		draw_rect(Rect2(page.position + Vector2(5, 6), page.size), Color(0, 0, 0, 0.4))
-		draw_rect(page, Color("efe8d2"))
-		draw_rect(Rect2(page.position, Vector2(page.size.x, 6)), Color("d8bf8a"))
+		Filing.folder(self, page, 6.0)
 		var k: String = who[at_]
 		var f: Dictionary = Dossier.folk()[k]
 		var ink := Color("2a2420")
-		_photo(self, k, Rect2(page.position + Vector2(16, 18), Vector2(112, 112)))
-		draw_set_transform(page.position + Vector2(72, 16), -0.06)
-		draw_rect(Rect2(-28, -8, 56, 16), Color("e8e0b0", 0.85)) # tape
-		draw_set_transform(Vector2.ZERO)
+		Filing.photo(self, page.position + Vector2(72, 76), 100, face(k), "", -0.04)
+		Filing.clip(self, page.position + Vector2(52, 14), -0.08, 0.8)
 		var x := page.position + Vector2(142, 0)
 		var big := 30
 		while big > 20 and Kit.title.get_string_size(k, HORIZONTAL_ALIGNMENT_LEFT, -1, big).x > 250: big -= 1

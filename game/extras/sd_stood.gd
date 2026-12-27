@@ -25,7 +25,7 @@ const NEAR := 2.2
 const AFTER := [
 	[[HIM, "I've put them up in the hall. In order. I go for a walk every morning, and I don't get wet."]],
 	[["Norb", "Did you ever get the house?"], [HIM, "We got a smaller one. She said the other had too much roof."], ["Norb", "It does. It leaks."], [HIM, "She'd have liked to know that."]],
-	[[HIM, "Would you take one of me, young man? With the umbrella?"], ["Norb", "I don't have a camera."], [HIM, "That's all right. You just look, and I'll hold still."]],
+	[[HIM, "Would you take one of me, young man? With the umbrella?"], ["Norb", "Right in the middle?"], [HIM, "A little to the side. She'd say I was in the way of the tree."], ["...", "(Click.)"], ["Norb", "It's mostly thumb."], [HIM, "Hers were, too, till about 1960."]],
 ]
 
 static var _prints := {} # {which: its picture}, made from the town when it's first wanted
