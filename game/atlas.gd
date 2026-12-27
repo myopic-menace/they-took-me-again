@@ -162,10 +162,19 @@ func _track() -> void:
 
 ## The one under the mouse, if there is one.
 func _under(e: InputEvent) -> int:
+	var pointer := mouse_at(e) - sheet.position
+	if not Rect2(Vector2.ZERO, sheet.size).has_point(pointer): return -1
+	var best := -1
+	var distance := 14.0
 	for i in open_.size():
 		var a: Variant = Game.me.story.target(open_[i][1])
-		if a != null and spot(a.x, a.z).distance_to(mouse_at(e) - sheet.position) < 14.0: return i
-	return -1
+		if a == null: continue
+		var gap := spot(a.x, a.z).distance_to(pointer)
+		# Several leads can send him to the same person. Honour the one he's previewing.
+		if gap < distance or (i == sel and best >= 0 and gap == distance):
+			distance = gap
+			best = i
+	return best
 
 
 func _input(e: InputEvent) -> void:
@@ -183,10 +192,18 @@ func _input(e: InputEvent) -> void:
 		for i in WORLD.size():
 			if known(WORLD[i][0]) and mouse_at(e).distance_to(area.position + WORLD[i][2]) < 34: at_ = i
 	elif page != 1 and e.is_action_pressed("g_bag") and open_.size() > 1: _look_at(sel + 1)
+	elif page == 0 and place.w + place.d > 110 and e.is_action_pressed("g_lecture"):
+		_look_at(sel)
 	elif page != 1 and e is InputEventMouseMotion:
-		if _under(e) >= 0: sel = _under(e)
+		var hit := _under(e)
+		if hit >= 0: sel = hit
+	elif page != 1 and e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+		var hit := _under(e)
+		if hit > 0:
+			sel = hit
+			_track()
 	elif page == 1 and not away.is_empty() and e.is_action_pressed("g_use"): _track()
-	elif page != 1 and sel > 0 and (e.is_action_pressed("g_use") or e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and _under(e) == sel): _track()
+	elif page != 1 and sel > 0 and e.is_action_pressed("g_use"): _track()
 	elif e.is_action_pressed("g_back") or e.is_action_pressed("g_map") or e.is_action_pressed("g_use"):
 		end()
 	else:
@@ -510,7 +527,7 @@ func _here() -> void:
 	sheet.draw_colored_polygon(PackedVector2Array([q + ahead * 9, q - ahead * 6 + ahead.orthogonal() * 9, q - ahead * 6 - ahead.orthogonal() * 9]), Color("1a1a1e"))
 	q = here
 	if place.w + place.d > 110 and not all: # it goes on past the edge of the paper
-		var way := "%s Look around" % Controls.key("move")
+		var way := "%s Look around    %s Reset view" % [Controls.key("move"), Controls.key("lecture")]
 		var long := Kit.ui.get_string_size(way, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x + 22
 		sheet.draw_rect(Rect2(8, sheet.size.y - 42, long, 34), Color(0.05, 0.05, 0.06, 0.88))
 		sheet.draw_string(Kit.ui, Vector2(18, sheet.size.y - 18), way, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, UI.TEXT)
