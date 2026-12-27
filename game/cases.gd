@@ -111,7 +111,7 @@ const TOWN := [
 			{"at": "idaboard", "hint": "Get a look at Mrs. Hendershot's board. Her house is next to yours, and the back room's where she keeps it.", "talk": [["Norb", "A microphone. A sixty foot antenna, disguised as a clothesline. And a code book. \"EGGS. MILK. PRUNES.\""], ["Norb", "Prunes. What does PRUNES mean? Is that a city?"], ["Norb", "There's a little card tucked in. \"DOT. BY EIGHT, PLEASE.\" She's got a contact."], ["Norb", "And the microphone's still on. I could put in a word of my own. One word. And see where it turns up."]],
 				"mini": "turns:voice", "turn": true, "then": [["Norb", "It's gone out. MARSHMALLOWS. Whoever's taking orders from this thing, they'll be taking that one."]]},
 			{"at": "@Dot", "once": true, "hint": "\"DOT. BY EIGHT, PLEASE.\" Go and see what her contact does with the message. The Gulp 'n' Go.", "talk": [["Norb", "Fourteen paper bags. In a row. And every one of them's the same. Eggs, milk, prunes. And... MARSHMALLOWS."], ["Dot", "That's a new one. I had to go up to the attic. The phone hasn't stopped, hon."], ["Norb", "I did that. I did that with one word. Who are they all for?"], ["Dot", "It's just the pickup. One's Olmstead. One's both Pams."], ["Norb", "They've all had the same orders."], ["Dot", "They've all got the same radio."], ["Norb", "Mr. Olmstead's got prunes sticking out of his COAT, Dot. Does he like prunes?"], ["Dot", "I don't believe anybody does. They keep getting them, though."]]}],
-		"at": "@Mrs. Hendershot", "hint": "Confront Mrs. Hendershot.", "talk": [["Mrs. Hendershot", "I was out in the yard, Norbert, and I heard myself on the radio. I wanted marshmallows."], ["Norb", "...How was I?"], ["Mrs. Hendershot", "You slouched."], ["Norb", "I know what the numbers are. And I know how many people are listening."]],
+		"at": "@Mrs. Hendershot", "hint": "Confront Mrs. Hendershot, next door.", "talk": [["Mrs. Hendershot", "I was out in the yard, Norbert, and I heard myself on the radio. I wanted marshmallows."], ["Norb", "...How was I?"], ["Mrs. Hendershot", "You slouched."], ["Norb", "I know what the numbers are. And I know how many people are listening."]],
 		"q": ["Those are LAUNCH codes. For the big one", "It's your shopping. They all COPY it", "It's my weight, over time"], "right": 1,
 		"wrong": ["Launch what? I can't even launch the dog.", "", "Those numbers don't go that high."],
 		"after": [["Mrs. Hendershot", "I only read it out for Dot. I don't care for the telephone. It's tapped."], ["Norb", "By who?"], ["Mrs. Hendershot", "By me. I know what goes on."], ["Norb", "Fourteen houses, Ida. If you say eggs, they have eggs. You're the most powerful woman in Ohio."],
@@ -329,7 +329,7 @@ const TOWN := [
 		"stops": [
 			{"at": "radio", "place": "basement", "hint": "Listen to the forecast, on the rig in the basement.", "talk": [["Lonesome Lou, radio", "And now the weather. Showers, starting at six. Clearing up by ten past."], ["Norb", "Ten past? Nobody knows that. Nobody knows when rain's going to stop."], ["Norb", "Unless he's the one with his hand on the faucet."]]},
 			{"at": "wxset", "place": "hill", "hint": "WPUD, up on the hill. Studio A. Find out where he keeps the weather.", "talk": [["Norb", "It's a TV. It says \"WEATHER\" on it. It's raining. On the TV."], ["Norb", "That's not the parking lot. That's not the hill. So where's THIS?"], ["Norb", "There's a gnome in it. There's a gnome in the corner of the weather."]]},
-			{"at": "skycam", "place": "pudding", "hint": "The picture had a gnome in it. There's only one house with a gnome problem.", "talk": [["Norb", "\"WPUD SKYCAM 1.\" It's slipped. There's one screw left in it. It's been looking down."], ["Norb", "It's not looking at the sky at all. It's looking at..."]]},
+			{"at": "skycam", "place": "pudding", "hint": "The picture had a gnome in it. There's only one house with a gnome problem. It's next door.", "talk": [["Norb", "\"WPUD SKYCAM 1.\" It's slipped. There's one screw left in it. It's been looking down."], ["Norb", "It's not looking at the sky at all. It's looking at..."]]},
 			{"at": "sprinkler", "place": "pudding", "hint": "The skycam's pointing at Mrs. Hendershot's lawn. Be there at six in the MORNING, when the showers start.", "hours": [5.9, 6.4], "wait": 6.0, "early": "It's a lawn. It isn't SIX yet. If he says six, I want to be standing here at six.", "talk": [["Norb", "Every morning, at six. For ten minutes. Then it clears up."], ["Norb", "Oh, Lou. Oh, LOU."]]}],
 		"at": "@Lonesome Lou", "place": "hill", "hint": "Go and tell Lou. Gently. He's on.", "talk": [["Lonesome Lou", "Shh. I've got ninety seconds, and then it's the weather."], ["Norb", "It's the weather I've come about, Lou."]],
 		"q": ["\"You've got a machine that makes RAIN.\"", "\"It's not the sky you've been looking at.\"", "\"Who's PAYING you to say showers?\""], "right": 1,
@@ -465,7 +465,7 @@ const TOWN := [
 	{"id": "dice", "from": 3, "gift": "rollfedora", "title": "Roll For Suspicion", "lead": "I've got one lucky die. Old Twenty. I've had it since I was nine. It lives in a box, on a sock. And tonight there's just the sock.",
 		"stops": [
 			{"at": "@Kiran", "place": "pudding", "hint": "Four people know about that box. Kiran's one of them. He's at Circuit Barn.", "talk": [["Norb", "Kiran. Where's Old Twenty?"], ["Kiran", "Your die? Isn't it in the box?"], ["Norb", "How do you know it was in a box?"], ["Kiran", "You showed us, man. You do a little speech."], ["Norb", "Somebody's TAKEN it. You. Brad. Mrs. Hendershot. Or the Sheriff. Nobody else has seen the speech."], ["Kiran", "So what are you going to do?"], ["Norb", "I'm going to get everybody I suspect in one room. I'm going to look them in the eye. And I'm going to tell them there's a goblin."], ["Kiran", "...Is it game night?"], ["Norb", "It's game night. Bring chips."]], "story": "rs_table"}],
-		"at": "@Sheriff Buckley", "place": "pudding", "hint": "The Sheriff's back on duty. He's not Not The Sheriff anymore.", "talk": [["Sheriff Buckley", "Good game, Norbert. I've still got a coaster stuck to my boot."], ["Norb", "It came back. Old Twenty. It was in the box this morning. On the sock."], ["Sheriff Buckley", "Did it? Well. How about that."], ["Norb", "It's got a little HOLE in it. Somebody's drilled a little hole."], ["Sheriff Buckley", "..."]],
+		"at": "@Sheriff Buckley", "place": "pudding", "hint": "The Sheriff's back on duty, on Maple Street. He's not Not The Sheriff anymore.", "talk": [["Sheriff Buckley", "Good game, Norbert. I've still got a coaster stuck to my boot."], ["Norb", "It came back. Old Twenty. It was in the box this morning. On the sock."], ["Sheriff Buckley", "Did it? Well. How about that."], ["Norb", "It's got a little HOLE in it. Somebody's drilled a little hole."], ["Sheriff Buckley", "..."]],
 		"q": ["\"You're under ARREST.\"", "\"Will it still roll?\"", "\"It was the CHAIR.\""], "right": 1,
 		"wrong": ["You can't arrest me, Norbert. I'd have to do the paperwork.", "", "He couldn't have. He's got no hands."],
 		"after": [["Sheriff Buckley", "I expect so. Give it a try."], [null, "roll"], ["Norb", "Twenty."], ["Sheriff Buckley", "You're a lucky man."], ["Norb", "It's not luck. I held it up to the window this morning. I'd never really looked. They're ALL twenties."], ["Sheriff Buckley", "...All of them?"], ["Norb", "Every side. My dad gave me that die."], ["Sheriff Buckley", "..."], ["Norb", "I'm still going to use it."], ["Sheriff Buckley", "I would."]],
@@ -517,7 +517,7 @@ const TOWN := [
 	{"id": "ohio", "from": 6, "gift": "cornfedora", "title": "The Happiest State", "lead": "Regular Steve's got a leaflet. It's for a theme park, and the theme's Ohio. It isn't in Ohio. It isn't in anywhere. Who'd build another one? What was wrong with THIS one?",
 		"stops": [
 			{"at": "@Regular Steve", "place": "pudding", "hint": "Steve's got a leaflet. He keeps showing it to the mailbox.", "talk": [["Regular Steve", "HELLO NORBERT. I HAVE TWO TICKETS. TO A PLACE OF FUN."], ["Norb", "\"OHIOLAND.\" Steve. We're IN Ohio."], ["Regular Steve", "YES. IT IS LIKE HERE. BUT CORRECT."], ["Norb", "There's a picture of a LAWN on this. There's a height limit."], ["Regular Steve", "I HAVE BEEN NINE TIMES. I CRY AT THE TRAFFIC."], ["Norb", "...How do we get there?"], ["Regular Steve", "STAND CLOSER TO ME. IT IS A FAMILY TICKET."]], "story": "oh_gate"}],
-		"at": "@Regular Steve", "place": "pudding", "hint": "Tell Steve who's behind it.", "talk": [["Regular Steve", "DID YOU ENJOY THE STATE."], ["Norb", "I know who BUILT it, Steve. And I know why."]],
+		"at": "@Regular Steve", "place": "pudding", "hint": "Tell Steve who's behind it. He's on Maple Street.", "talk": [["Regular Steve", "DID YOU ENJOY THE STATE."], ["Norb", "I know who BUILT it, Steve. And I know why."]],
 		"q": ["\"It's practice. For the INVASION.\"", "\"Somebody missed her friend.\"", "\"It's the gift shop. It's ALWAYS the gift shop.\""], "right": 1,
 		"wrong": ["NOBODY WOULD INVADE OHIO. THERE IS A LINE.", "", "THE GIFT SHOP LOSES MONEY. THEY GIVE THE KEYS AWAY."],
 		"after": [["Regular Steve", "..."], ["Regular Steve", "THAT IS WHY I GO ALSO."], ["Norb", "You miss somebody, Steve?"], ["Regular Steve", "NO. WHEN I AM THERE I MISS HERE. THEN I COME HOME. AND IT IS STILL HERE."], ["Norb", "That's the best review of Ohio I've ever heard."]],
@@ -750,7 +750,7 @@ const TOWN := [
 	{"id": "guess", "from": 5, "title": "How Does She Know?", "lead": "Madame Ounce, at the fair. She guesses your weight, your age, and your secrets. She got all three. I've never told ANYBODY all three.",
 		"stops": [
 			{"at": "@Madame Ounce", "place": "fair", "hint": "The Harvest Fair. The Number 9 goes there. She's next to the big scale.", "talk": [["Madame Ounce", "Two hundred and forty pounds."], ["Norb", "That's the coat."], ["Madame Ounce", "Thirty four years old. Going on nine."], ["Norb", "...That's classified."], ["Madame Ounce", "And you sleep with a stuffed rabbit."], ["Norb", "His name is MAJOR. WHO TOLD YOU?"]]},
-			{"at": "weighscale", "place": "fair", "hint": "Look at her scale, or ask Skip what she guessed about him. Whichever I like first.", "either": {}, "talk": [["Norb", "It isn't plugged in. It isn't even a scale. It's a clock."], ["Norb", "I weigh twenty past four."]]},
+			{"at": "weighscale", "place": "fair", "hint": "Look at the big scale next to her, or ask Skip, at the wheel, what she guessed about him. Whichever I like first.", "either": {}, "talk": [["Norb", "It isn't plugged in. It isn't even a scale. It's a clock."], ["Norb", "I weigh twenty past four."]]},
 			{"at": "@Skip", "place": "fair", "hint": "See if she's done it to anybody else. Ask the kid who runs the big wheel.", "talk": [["Norb", "What did she guess about YOU?"], ["Skip", "That I don't care."], ["Norb", "And was she right?"], ["Skip", "Whatever."], ["Norb", "...She's a witch."]]},
 			{"at": "@Mom", "place": "pudding", "once": true, "hint": "Set a trap. Tell Mom something that isn't true, and see if it gets to the fair.",
 				"talk": [["Mom", "You're blocking the stairs, hon. I've got to be somewhere at two."], ["Norb", "This won't take long, Mother. I've got some news."]], "mini": "turns:lies",
@@ -828,7 +828,7 @@ const TOWN := [
 			{"at": "pc", "place": "basement", "hint": "Read his latest review. It's on the computer, in the basement. Bring a tissue.", "talk": [["Norb", "\"There is a moment, just before the bite, when the whole world holds its breath.\""], ["Norb", "\"The tender knows. You know. And then... thunder.\""], ["Norb", "...I read it out to the toaster. It popped."], ["Norb", "He posted it from The Greasy Comet. Eleven minutes ago. He's local."]]},
 			{"at": "@Wanda", "hint": "He eats at The Greasy Comet. Wanda sees everybody. Ask her.", "talk": [["Norb", "I'm looking for a poet, Wanda. He'd be alone. He'd be chewing."], ["Wanda", "Back booth. Hood up. Sunglasses. Orders a salad, real loud."], ["Norb", "A SALAD?"], ["Wanda", "Then he whispers \"and the usual\". Then he cries a little. Good tipper."]]},
 			{"at": "dinerbin", "cast": true, "hint": "Somebody ordered a salad, and never ate it. Check the dumpster, around the side of the diner.", "talk": [["Norb", "Salads. Forty salads. Not one of them's been touched. Somebody wants to be SEEN with a salad."], ["Norb", "And a protein shake. And a parking ticket. For a truck with a SAUCER crossed out on the door."]]}],
-		"at": "@Brad", "hint": "Somebody's crossed out a SAUCER on the door of his own truck. I only know one man who'd do that. Take a tender. Watch his eyes.", "talk": [["Norb", "Nice day, Brad. Tender?"], ["Brad", "Nah, bro. I'm clean. Chicken, rice, abs."], ["Norb", "It's going cold, Brad. It's losing its thunder."], ["Brad", "...Don't."]],
+		"at": "@Brad", "hint": "Somebody's crossed out a SAUCER on the door of his own truck. I only know one man who'd do that. Brad, on Maple Street. Take a tender. Watch his eyes.", "talk": [["Norb", "Nice day, Brad. Tender?"], ["Brad", "Nah, bro. I'm clean. Chicken, rice, abs."], ["Norb", "It's going cold, Brad. It's losing its thunder."], ["Brad", "...Don't."]],
 		"q": ["\"You KNOW CrunchDaddy!\"", "\"You're scared of chicken!\"", "\"You ARE CrunchDaddy!\""], "right": 2,
 		"wrong": ["I... yeah. He's a friend. He's a really good writer. Everybody says.", "I'm not SCARED of it, bro. That's the whole problem.", ""],
 		"after": [["Brad", "Keep it DOWN! I'm sponsored by a lettuce company!"], ["Norb", "\"And then... thunder.\" You wrote THAT?"], ["Brad", "It just comes OUT, man. I take one bite, and I'm, like... Shakespeare."], ["Norb", "It's the best thing I've ever read."], ["Brad", "...For real?"], ["Norb", "I've got it on my wall, Brad. I hated you so much."], ["Brad", "Bro. You're TruthHound? You wrote \"Golden. Brave. Slightly to the left of perfect\"?"], ["Norb", "You read that?"], ["Brad", "I've got it on my mirror."]],
@@ -840,7 +840,7 @@ const TOWN := [
 			{"at": "pc", "place": "basement", "hint": "It's on the computer. Look at it. Then look BEHIND you.", "talk": [["Norb", "\"2:14 PM. NORBERT IS AT HIS COMPUTER.\" ...Anybody could guess that."], ["Norb", "\"2:15 PM. NORBERT HAS PUT HIS LEFT HAND UP.\""], ["Norb", "...\"2:15 PM. NORBERT HAS PUT IT DOWN AGAIN.\""]],
 				"mini": "turns:knows", "then": [["Norb", "It's right. I was JUST about to look for a camera."], ["Norb", "And it's got subscribers."]]},
 			{"at": "gnome5", "hint": "There's got to be a camera. Something small, out front, that never blinks. Try under a gnome.", "talk": [["Norb", "No wires. No lens. Just a worm. He looks as surprised as I am."], ["Norb", "And a pencil shaving. Fresh. It's from up there. Somebody's been sharpening. At a window."]]},
-			{"at": "idalog", "hint": "A sharp pencil, at a window. I know a woman like that. Check her logbooks.", "talk": [["Norb", "\"2:15 PM. LEFT HAND UP.\" It's all here. In pencil. It's word for word."], ["Norb", "There's a stamp inside the cover. \"PROPERTY OF THE LIBRARY. SCANNED DAILY.\" She isn't posting it. Somebody's COLLECTING her."]]}],
+			{"at": "idalog", "hint": "A sharp pencil, at a window. I live next door to a woman like that. Check her logbooks, in the back room.", "talk": [["Norb", "\"2:15 PM. LEFT HAND UP.\" It's all here. In pencil. It's word for word."], ["Norb", "There's a stamp inside the cover. \"PROPERTY OF THE LIBRARY. SCANNED DAILY.\" She isn't posting it. Somebody's COLLECTING her."]]}],
 		"at": "@Ms. Quill", "hint": "Property of the library. Go and ask Ms. Quill what I'm doing in there.", "talk": [["Norb", "I'm on the INTERNET, Ms. Quill."], ["Ms. Quill", "You're in the archive, Mr. Plunkett. It happens to be ON the internet."]],
 		"q": ["\"You've made me a REALITY SHOW?\"", "\"You're selling me to the BUREAU?\"", "\"I'm LOCAL HISTORY?\""], "right": 2,
 		"wrong": ["There's no prize, and very little reality. Think quietly.", "They asked. I told them it was reference only.", ""],
@@ -1265,7 +1265,8 @@ class Files extends Mini:
 			draw_colored_polygon(PackedVector2Array([area.position + Vector2(370, 476), area.position + Vector2(390, 476), area.position + Vector2(380, 488)]), UI.AMBER)
 		var id: String = l[at_]
 		var page := Rect2(area.position + Vector2(410, 58), Vector2(450, 414))
-		draw_rect(page, Color("efe8d2"))
+		Filing.folder(self, page, 6.0)
+		Filing.clip(self, page.position + Vector2(326, 3), -0.05, 0.8)
 		sheet.position = page.position + Vector2(0, 6)
 		sheet.size = Vector2(450, page.size.y - 48)
 		if _shut(id):
@@ -1332,14 +1333,16 @@ class Files extends Mini:
 			y = _para(y, Kit.hand, c.get("truth", "It was a party. It was MY party."), 22, ink) + 12
 			if Ways.note(id) != "": y = _para(y, Kit.hand, Ways.note(id), 21, Color("3a6a3a")) + 12
 			if c.has("end"):
-				y = _para(y, Kit.bold, "LOOSE END", 19, red)
-				y = _para(y, Kit.hand, c.end, 21, red) + 6
-				if Np.knew(c.end) != "": y = _para(y, Kit.hand, Np.knew(c.end), 23, Color("3a6a3a")) + 6
+				var knew := Np.knew(c.end)
+				var high := 19.0 + Kit.bold.get_height(19) + Kit.hand.get_multiline_string_size(c.end, HORIZONTAL_ALIGNMENT_LEFT, 410, 21).y + (Kit.hand.get_multiline_string_size(knew, HORIZONTAL_ALIGNMENT_LEFT, 410, 23).y if knew != "" else 0.0)
+				Filing.sheet(sheet, Rect2(10, y, 426, high), Filing.NOTE)
+				Filing.tape(sheet, Vector2(330, y + 2), 0.04, 66.0)
+				y = _para(y + 7, Kit.bold, "LOOSE END", 19, red)
+				y = _para(y, Kit.hand, c.end, 21, red)
+				if knew != "": y = _para(y, Kit.hand, knew, 23, Color("3a6a3a"))
+				y += 14
 			y = Badges.draw(sheet, id, y)
-			sheet.draw_set_transform(Vector2(180, 88 - scroll), -0.12)
-			sheet.draw_rect(Rect2(-66, -24, 150, 40), Color(red, 0.45), false, 4)
-			sheet.draw_string(Kit.title, Vector2(-58, 6), "CLOSED", HORIZONTAL_ALIGNMENT_LEFT, -1, 30, Color(red, 0.45))
-			sheet.draw_set_transform(Vector2.ZERO)
+			Filing.stamp(sheet, Vector2(190, 82 - scroll), "CLOSED", 28, Color(red).lightened(0.15), -0.1)
 		else:
 			y = _para(y, Kit.bold, "NEXT", 19, Color("3a6a3a"))
 			y = _para(y, Kit.hand, Game.me.story.case_hint(id), 22, ink)
@@ -1362,7 +1365,8 @@ class Files extends Mini:
 
 	## What they make of him, along the bottom.
 	func _standing() -> void:
-		var at := area.position + Vector2(410, 516)
+		var at := area.position + Vector2(410, 503)
+		text(at + Vector2(0, 27), Standing.next(), 14 if Settings.large else 16, UI.DIM)
 		text(at, "Credibility %d: %s" % [G.cred, Standing.name_of()], 17 if Settings.large else 19, Standing.GOLD, Kit.bold)
 		draw_rect(Rect2(at + Vector2(0, 7), Vector2(300, 5)), Color(UI.DIM, 0.35))
 		draw_rect(Rect2(at + Vector2(0, 7), Vector2(300 * Standing.along(G.cred), 5)), Standing.GOLD)

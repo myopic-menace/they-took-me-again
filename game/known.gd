@@ -81,6 +81,8 @@ const TOWN := {
 	"fx_box": "Biscuit Street",
 	"fx_wagon": "Custard Street",
 	"gassign": "Gravy Boulevard",
+	"ge_felt": "Surplus, Custard Street",
+	"ge_loupe": "Clocks, Maple Street",
 	"gnome0": "Maple Street",
 	"gnome2": "Maple Street",
 	"gnome5": "Maple Street",
