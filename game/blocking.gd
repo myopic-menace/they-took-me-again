@@ -88,7 +88,7 @@ static func at_home(s: Story, stop: Dictionary) -> void:
 	var w := (stop.at as String).trim_prefix("@")
 	var p: Person = here.folk.get(w)
 	if stop.at == w: await _back_in(g, stop.get("talk", []))
-	if here.key != "pudding" or stop.at == w or stop.has("anywhere") or not COME.has(w) or p == null or p.has_meta("cast") or not p.has_meta("home"): return
+	if here.key != "pudding" or stop.at == w or stop.has("anywhere") or not COME.has(w) or p == null or who(g, w) != p or p.has_meta("cast") or not p.has_meta("home"): return
 	if stop.has("scene") and p.has_meta("stays"): return # a scene's left them there
 	var home: Vector3 = p.get_meta("home")[0]
 	if p.position.distance_to(home) < 1.6: return
