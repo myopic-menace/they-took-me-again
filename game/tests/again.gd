@@ -232,7 +232,7 @@ func _closing() -> void:
 	await _snap("cl_close", 2.0)
 	var long_: Array = Cases.LIST.filter(func(c: Dictionary) -> bool: return c.has("q"))
 	long_.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return (str(a.truth) + str(a.end)).length() > (str(b.truth) + str(b.end)).length())
-	await _page(Standing.Card.new({"c": Cases.find("pie"), "first": true, "points": 2, "was": 212, "cred": 9, "level": 2, "keep": false, "paper": true, "rank": 0, "loose": "LOOSE END"}), "cl_card", func() -> void: g.ui.over.get_child(-1).t = 3.0)
+	await _page(Standing.Card.new({"c": Cases.find("pie"), "first": true, "points": 2, "was": 212, "cred": 9, "level": 2, "keep": false, "paper": true, "rank": 0, "loose": "LOOSE END", "cash": 6, "why": true}), "cl_card", func() -> void: g.ui.over.get_child(-1).t = 3.0)
 	await _page(Standing.Card.new({"c": long_[0], "first": false, "points": 2, "was": 295, "cred": 7, "level": 0, "keep": true, "paper": false, "rank": 5, "loose": "LOOSE END. THAT'S 7, UP ON THE BOARD"}), "cl_card_long", func() -> void: g.ui.over.get_child(-1).t = 3.0)
 	for large in [false, true]:
 		Settings.large = large
@@ -240,7 +240,7 @@ func _closing() -> void:
 		var f := Cases.Files.new()
 		f.sides = ["Medals", "The dossier"]
 		await _page(f, "cl_files%s" % ("_large" if large else ""), func() -> void: f.at_ = 3)
-	await _page(Standing.Card.new({"c": long_[0], "first": true, "points": 3, "was": 295, "cred": 7, "level": 3, "keep": true, "paper": false, "rank": 5, "loose": "LOOSE END. THAT'S 7, UP ON THE BOARD"}), "cl_card_large", func() -> void: g.ui.over.get_child(-1).t = 3.0)
+	await _page(Standing.Card.new({"c": long_[0], "first": true, "points": 3, "was": 295, "cred": 7, "level": 3, "keep": true, "paper": false, "rank": 5, "loose": "LOOSE END. THAT'S 7, UP ON THE BOARD", "cash": 18, "why": true}), "cl_card_large", func() -> void: g.ui.over.get_child(-1).t = 3.0)
 
 
 ## The squares in the corner, new and read, and their page.

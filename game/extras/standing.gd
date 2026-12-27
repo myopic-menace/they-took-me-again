@@ -3,7 +3,8 @@ extends RefCounted
 ## What closing a case is worth: Good Boy Points, credibility, and one card that says so, in place of a string of notices.
 ## Credibility is G.cred, which nearly everything he does has always added to. It's never spent. A rank comes with every so many.
 ##
-## Extras.box("standing"): "rank" the last one he was told about, "hush" when somebody in the street may next say something.
+## Extras.box("standing"): "rank" the last one he was told about, "cards" how many have said what it's all for, "told" {"points",
+## "cred", "cash": he's been told what that one's for}, "hush" when somebody in the street may next say something.
 
 ## [how much, what he's called, what comes with it, what he says]. Ranks only ever go on the end.
 const RANKS := [
@@ -16,6 +17,9 @@ const RANKS := [
 	[420, "The Authority", "Every case he closes pays 1 more Good Boy Point.", "The Authority. On what? They didn't say. So: EVERYTHING."],
 ]
 const GOLD := Color("ffd05a")
+## What each thing he gets is for, wherever it's shown. The card has room for no more than this.
+const FOR := {"points": "For rewards on Mom's chart", "cred": "Fills up to his next rank", "cash": "For the shops in town", "detect": "Each case earns more credibility"}
+const CARDS := 2 # how many cards say so
 const HATS := [["cr_press", "The Press Hat", "There's a card in the band. It says press. People tell you things. Mostly the time.", "won"]]
 const HELLO := {
 	2: ["Aren't you the one with the folder?", "Found anything good today?", "My cousin says you found something out. Good for you, dear.", "You're the detective. From Maple Street."],
@@ -97,7 +101,7 @@ static func close(s: Story, c: Dictionary, first: bool) -> void:
 	elif s.ENDS.has(c.id) and not G.cases.has("last") and ends > 1: o.loose = "LOOSE END. THAT'S %d, UP ON THE BOARD" % ends
 	var skill := Traits.level("detect")
 	Traits.learn("detect", 10.0, false)
-	o["cred"] = 5 + (2 if first else 0) + Traits.level("detect")
+	o["cred"] = 5 + (2 if first else 0) + Traits.level("detect") + Gear.cred()
 	o["level"] = Traits.level("detect") if Traits.level("detect") > skill else 0
 	o["keep"] = bool(c.has("gift") and c.gift not in G.owned)
 	if o.keep: G.owned.append(c.gift)
@@ -113,6 +117,10 @@ static func close(s: Story, c: Dictionary, first: bool) -> void:
 	Said.note("Notice", "%s: %s" % [str(o.loose).capitalize(), c.end], Color("ff8a7a"))
 	G.save()
 	Sound.play("win")
+	o["why"] = int(box().get("cards", 0)) < CARDS
+	if o.why:
+		box()["cards"] = int(box().get("cards", 0)) + 1
+		for k: String in WHERE: told()[k] = 1
 	await s.g.play(Card.new(o))
 	Purse.enough(s.g, had)
 	Purse.earn(s.g, Purse.late(), "The Post went back and counted. It's for all the other ones.")
@@ -128,20 +136,60 @@ static func chapter() -> void:
 
 
 class Card extends Mini:
-	## One sheet of paper: what it was, what's left over, and what he got for it.
-	var wide_ := 840.0 if Settings.large else 640.0
-	const INK := Color("2a2420")
-	const RED := Color("a83028")
-	const GREEN := Color("2f6a38")
-	var tall := 0.0
+	## His own folder, open: what it was and what's left over on one page, and what he got for it on the other.
+	const WIDE := 1180.0
+	const SHEET := 536.0
+	const IN := 484.0 # how wide the writing is
+	var tall := 0.0 # all of it, with the tab and the line underneath
+	var page := 600.0 # one page
+	var px := 29 # his handwriting
+	var row := 98.0 # how tall one thing he got is
+	var across := false # the loose end is on the other page, when there's a lot to say about what it was
+	var him: Texture2D = null
 	var stickers: Texture2D = Art.pic("stickers")
+	var who := ""
+	var pic: Texture2D = null
+	var rows: Array = [] # [sticker, how much, of what, what it's for]
+	var was := 0.0
+	var now := 0.0
 
 	func _init(o_ := {}) -> void:
 		super(o_)
 		page_only = true
 
 	func begin() -> void:
-		tall = lay(false)
+		texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		who = Card.about(o.c)
+		pic = Art.face(who, {}) if who != "" else null
+		rows = got()
+		now = Standing.along(G.cred)
+		was = 0.0 if o.rank > 0 else minf(now, Standing.along(G.cred - int(o.cred)))
+		if o.paper: him = Art.face("Norb", {})
+		var least := 78.0 if Kit.large <= 1.0 else 88.0
+		var more := 102.0 if o.paper else 0.0
+		var best := 0.0
+		var writes := px
+		for side: bool in [false, true]: # whichever leaves the writing biggest
+			for i in range(29, 19, -1):
+				px = i
+				var high := maxf(560.0, maxf(_left(not side), 100.0 + rows.size() * least + more + (_note() + 40.0 if side else 0.0)))
+				var k := (minf(px, 24.0) + px * 0.1) * _fits_at(high) * (0.94 if side else 1.0) # what he got has to be read too
+				if k > best + 0.01:
+					best = k
+					page = high
+					across = side
+					writes = i
+		px = writes
+		row = clampf((page - 100.0 - more - (_note() + 40.0 if across else 0.0)) / rows.size(), least, 118.0)
+		tall = page + 152.0
+
+	## Whoever he told, or else the last one he asked. Nobody, now and then.
+	static func about(c: Dictionary) -> String:
+		var l: Array = [c] + c.get("stops", []).duplicate()
+		for i in l.size():
+			var at_: String = str(l[0 if i == 0 else -i].get("at", ""))
+			if at_.begins_with("@"): return at_.substr(1).get_slice(",", 0)
+		return ""
 
 	func auto() -> void: end()
 
@@ -154,55 +202,116 @@ class Card extends Mini:
 
 	func step(_dt: float) -> void: queue_redraw()
 
-	func top() -> Vector2: return area.get_center() - Vector2(wide_, tall) / 2.0
+	## As big as it can be with all of it on the screen.
+	func grow(_tall := 0.0) -> void:
+		var k := _fits_at(page)
+		pivot_offset = size / 2.0
+		if not is_equal_approx(scale.x, k):
+			scale = Vector2(k, k)
+			self_modulate.a = 0.0
 
-	func _say(y: float, f: Font, s: String, px: int, c: Color, wide: float, draws: bool, x := 26.0) -> float:
-		if draws: draw_multiline_string(f, top() + Vector2(x, y + f.get_ascent(px)), s, HORIZONTAL_ALIGNMENT_LEFT, wide, px, -1, c)
-		return y + f.get_multiline_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, wide, px).y
+	func _fits_at(high: float) -> float: return minf(1.1, minf(size.x / (WIDE + 40.0), size.y / (high + 152.0)))
 
-	## What he got, on one line, and anything that doesn't come with every case under it.
 	func got() -> Array:
-		var l: Array = ["+%d Good Boy Point%s     +%d credibility" % [o.points, "" if o.points == 1 else "s", o.cred]]
-		if int(o.get("cash", 0)) > 0: l.append("+$%d %s (%s)" % [o.cash, o.get("from", Purse.FROM[0]), Purse.so_far()])
-		if o.keep: l.append("Something new in his pockets")
-		if o.level > 0: l.append("Detecting: level %d" % o.level)
-		if o.paper: l.append("He's in the paper! The box is on Maple Street.")
-		if o.rank > 0: l.append("New rank: %s" % Standing.RANKS[o.rank][1])
+		var why: bool = o.get("why", false)
+		var l: Array = [["points", "+%d" % o.points, "Good Boy Point%s" % ("" if o.points == 1 else "s"), FOR.points]]
+		l.append(["cred", "+%d" % o.cred, "Credibility", "New rank: %s" % RANKS[o.rank][1] if o.rank > 0 else "The top rank there is" if Standing.along(G.cred) >= 1.0 else FOR.cred])
+		if int(o.get("cash", 0)) > 0: l.append(["cash", "+$%d" % o.cash, "from the Post", FOR.cash if why else Purse.so_far().left(1).to_upper() + Purse.so_far().substr(1)])
+		if o.level > 0: l.append(["detect", "Level %d" % o.level, "Detecting", FOR.detect])
+		if o.keep: l.append(["gift", "New", "in his pockets", "It's in his coat"])
 		return l
 
-	## Works out how tall it is, or draws it.
-	func lay(draws: bool) -> float:
-		var c: Dictionary = o.c
-		var y := 22.0
-		y = _say(y, Kit.bold, "CASE CLOSED", 20, RED, wide_ - 200, draws)
-		y = maxf(_say(y, Kit.bold, c.title, 30, INK, wide_ - 200, draws) + 10, 132.0)
-		y = _say(y, Kit.hand, c.truth, 23, INK, wide_ - 52, draws) + 10
-		y = _say(y, Kit.bold, "LOOSE END", 19, RED, wide_ - 52, draws)
-		y = _say(y, Kit.hand, c.end, 22, RED, wide_ - 52, draws) + 10
-		if Np.knew(c.end) != "": y = _say(y, Kit.hand, Np.knew(c.end), 24, GREEN, wide_ - 52, draws) + 10
-		if draws: draw_line(top() + Vector2(26, y), top() + Vector2(wide_ - 26, y), Color(INK, 0.25), 2.0)
-		y += 8
-		for s: String in got(): y = _say(y, Kit.bold, s, 21, GREEN, wide_ - 52, draws) + 2
-		return y + 18
+	func _high(f: Font, s: String, size_: int, wide: float) -> float: return f.get_multiline_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, wide, size_).y
+
+	func _say(at: Vector2, f: Font, s: String, size_: int, c: Color, wide := -1.0) -> void:
+		draw_multiline_string(f, at + Vector2(0, f.get_ascent(size_)), s, HORIZONTAL_ALIGNMENT_LEFT, wide, size_, -1, c)
+
+	## The note that's taped on, by itself.
+	func _note() -> float:
+		var y := 48.0 * Kit.large + _high(Kit.hand, o.c.end, px, 400)
+		if Np.knew(o.c.end) != "": y += 4.0 + _high(Kit.hand, Np.knew(o.c.end), px, 400)
+		return y + 12.0
+
+	## How long the page about what happened has to be.
+	func _left(note: bool) -> float: return 272.0 + _high(Kit.hand, o.c.truth, px, IN) + (34.0 + _note() if note else 0.0) + 26.0
 
 	func _draw() -> void:
-		grow(maxf(600.0, tall + 90.0))
-		draw_rect(Rect2(-size, size * 3), Color(0, 0, 0, 0.55 * clampf(t * 5.0, 0.0, 1.0)))
-		var r := Rect2(top(), Vector2(wide_, tall))
-		draw_rect(Rect2(r.position + Vector2(-8, -16), Vector2(150, 24)), Color("d8bf8a").darkened(0.12)) # the folder it goes in
-		draw_rect(r.grow(8), Color("d8bf8a"))
-		draw_rect(r, Color("efe8d2"))
-		lay(true)
-		draw_set_transform(top() + Vector2(wide_ - 84, 78), 0.06)
-		draw_texture_rect_region(stickers, Rect2(-54, -54, 108, 108), Art.sticker(o.c.id))
-		var hit := clampf((t - 0.15) / 0.18, 0.0, 1.0) # the stamp comes down on it
-		if hit > 0.0 and o.first:
-			draw_set_transform(top() + Vector2(wide_ - 104, 104), -0.14, Vector2.ONE * lerpf(2.2, 1.0, hit))
-			draw_rect(Rect2(-78, -20, 156, 38), Color("efe8d2", 0.85 * hit))
-			draw_rect(Rect2(-78, -20, 156, 38), Color(RED, hit), false, 3)
-			middle(Vector2(0, 9), "FIRST TRY", 24, Color(RED, hit), Kit.bold)
+		grow()
+		draw_rect(Rect2(-size, size * 3), Color(0, 0, 0, 0.6 * clampf(t * 5.0, 0.0, 1.0)))
+		var r := Rect2(size / 2.0 - Vector2(WIDE / 2.0, tall / 2.0 - 48.0), Vector2(WIDE, page + 50.0))
+		var tab := r.position
+		draw_colored_polygon(PackedVector2Array([tab + Vector2(28, 2), tab + Vector2(50, -46), tab + Vector2(478, -46), tab + Vector2(500, 2)]), Filing.TAN.darkened(0.1))
+		Filing.soft(self, r, Vector2(6, 10), 0.1, 7)
+		draw_rect(r, Filing.TAN)
+		draw_texture_rect(Filing.grain(), r, true)
+		draw_rect(r, Color("8a6a34"), false, 2.0)
+		Filing.mid(self, tab + Vector2(264, -21), o.c.title, Filing.fits(Kit.bold, o.c.title, 32, 400), Filing.INK, Kit.bold)
+		for i in 2: # the fold down the middle
+			var x := r.get_center().x
+			var l := PackedVector2Array([Vector2(x, r.position.y + 1), Vector2(x, r.end.y - 1), Vector2(x - 26 + i * 52, r.end.y - 1), Vector2(x - 26 + i * 52, r.position.y + 1)])
+			draw_polygon(l, PackedColorArray([Color(0.25, 0.15, 0, 0.4), Color(0.25, 0.15, 0, 0.4), Color(0.25, 0.15, 0, 0), Color(0.25, 0.15, 0, 0)]))
+		_what(r.position + Vector2(26, 25))
+		_paid(r.position + Vector2(618, 25))
+		middle(Vector2(size.x / 2.0, r.end.y + 38), "%s: file it" % Controls.key("use"), 23, UI.TEXT)
+
+	func _what(a: Vector2) -> void:
+		var high := page
+		Filing.sheet(self, Rect2(a + Vector2(6, 6), Vector2(SHEET, high)), Filing.PAPER.darkened(0.07), -0.006)
+		Filing.sheet(self, Rect2(a, Vector2(SHEET, high)))
+		var y := a.y + 272.0
+		var gap := _high(Kit.hand, "A", px, -1)
+		var line := y + Kit.hand.get_ascent(px) + 7.0
+		Filing.ruled(self, Vector2(a.x + 24, line), IN + 4, gap, int((a.y + high - 12.0 - line) / gap) + 1)
+		if pic: Filing.photo(self, a + Vector2(128, 122), 164, pic, who, -0.05)
+		var at_ := a + (Vector2(376, 196) if pic else Vector2(128, 140))
+		draw_set_transform(at_, 0.1)
+		draw_texture_rect_region(stickers, Rect2(-56, -56, 112, 112) if pic else Rect2(-84, -84, 168, 168), Art.sticker(o.c.id))
 		draw_set_transform(Vector2.ZERO)
-		middle(Vector2(area.get_center().x, r.end.y + 36), "%s: file it" % Controls.key("use"), 21, UI.TEXT)
+		Filing.clip(self, a + Vector2(98, 18))
+		_say(Vector2(a.x + 26, y), Kit.hand, o.c.truth, px, Filing.INK, IN)
+		if not across:
+			y += _high(Kit.hand, o.c.truth, px, IN) + 34.0
+			_loose(Vector2(a.x + 46, maxf(y, minf(a.y + 440.0, a.y + high - 26.0 - _note()))))
+		Filing.stamp(self, a + Vector2(376, 82), "CASE CLOSED", 40, Filing.RED, -0.09, clampf((t - 0.15) / 0.18, 0.0, 1.0))
+
+	## What nobody's explained yet, on a note of its own.
+	func _loose(at: Vector2) -> void:
+		var note := Rect2(at, Vector2(444, _note()))
+		Filing.sheet(self, note, Filing.NOTE)
+		Filing.tape(self, Vector2(note.get_center().x, note.position.y))
+		_say(at + Vector2(22, 10), Kit.bold, o.loose, Filing.fits(Kit.bold, o.loose, 22, 400), Filing.RED)
+		var y := at.y + 46.0 * Kit.large
+		_say(Vector2(at.x + 22, y), Kit.hand, o.c.end, px, Filing.RED, 400)
+		if Np.knew(o.c.end) != "": _say(Vector2(at.x + 22, y + 4 + _high(Kit.hand, o.c.end, px, 400)), Kit.hand, Np.knew(o.c.end), px, Filing.GREEN, 400)
+
+	func _paid(b: Vector2) -> void:
+		Filing.sheet(self, Rect2(b, Vector2(SHEET, page)))
+		_say(b + Vector2(28, 22), Kit.bold, "WHAT HE GOT", 30, Filing.INK)
+		if o.first: Filing.stamp(self, b + Vector2(430, 44), "FIRST TRY", 26, Filing.BLUE, 0.06, clampf((t - 0.45) / 0.18, 0.0, 1.0), Kit.bold)
+		var y := b.y + 86.0
+		for q: Array in rows:
+			draw_line(Vector2(b.x + 26, y), Vector2(b.x + SHEET - 26, y), Color(Filing.INK, 0.18), 2.0)
+			var m := y + row / 2.0 # the middle of it
+			Filing.icon(self, q[0], Vector2(b.x + 68, m), minf(1.05, row / 94.0))
+			var x := b.x + 122.0
+			var w := Kit.bold.get_string_size(q[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 36).x
+			_line(Vector2(x, m - 5), Kit.bold, q[1], 36, Filing.GREEN)
+			_line(Vector2(x + w + 12, m - 5), Kit.bold, q[2], Filing.fits(Kit.bold, q[2], 25, SHEET - 160.0 - w), Filing.INK)
+			var room := SHEET - 150.0 - (134.0 if q[0] == "cred" else 0.0)
+			_line(Vector2(x, m + 29), Kit.ui, q[3], Filing.fits(Kit.ui, q[3], 22, room), Color("5f5244"))
+			if q[0] == "cred": Filing.meter(self, Rect2(b.x + SHEET - 142, m + 15, 116, 13), was, lerpf(was, now, clampf((t - 0.7) / 0.6, 0.0, 1.0)))
+			y += row
+		if o.paper: # a piece out of it, the first time
+			var r := Rect2(b.x + 34, y + 6, 468, 88)
+			Filing.sheet(self, r, Color("ddd8c8"), 0.008)
+			draw_texture_rect(him, Rect2(r.position + Vector2(12, 12), Vector2(64, 64)), false, Color(0.92, 0.88, 0.8))
+			draw_rect(Rect2(r.position + Vector2(12, 12), Vector2(64, 64)), Filing.INK, false, 1.5)
+			_line(r.position + Vector2(92, 40), Kit.black, "He's in the paper!", 31, Filing.INK)
+			_line(r.position + Vector2(92, 69), Kit.ui, "The box is on Maple Street.", 21, Color("4a4238"))
+			y += 102.0
+		if across: _loose(Vector2(b.x + 46, minf(y + 40.0, b.y + page - 24.0 - _note())))
+
+	func _line(at: Vector2, f: Font, s: String, size_: int, c: Color) -> void: draw_string(f, at, s, HORIZONTAL_ALIGNMENT_LEFT, -1, size_, c)
 
 
 # ================================================================ where it shows
@@ -251,8 +360,44 @@ static func hat(which: String, m: Kit.Mesher, y: float) -> bool:
 	return true
 
 
+## The three things he collects, where each one goes, and what's worth having it for: for the notices, and for the page in the
+## pause menu. Somebody who's had them for hours is told as well, once.
+const WHERE := {"points": "Spend them at Mom's chart, in the kitchen.", "cred": "More of it raises his rank. Ranks come with perks.", "cash": "For the shops in town. Cases and odd jobs pay."}
+const EVERY := 45.0 # seconds between them
+static var _calm := 0.0
+
+
+static func told() -> Dictionary: return box().get_or_add("told", {})
+
+
+static func has(k: String) -> int: return G.points if k == "points" else G.cred if k == "cred" else Purse.cash()
+
+
+static func called(k: String) -> String:
+	if k == "points": return "%d Good Boy Point%s" % [G.points, "" if G.points == 1 else "s"]
+	return "Credibility: %d" % G.cred if k == "cred" else "$%d" % Purse.cash()
+
+
+## What the next rank brings, and when.
+static func next() -> String:
+	return "" if rank() + 1 >= RANKS.size() else "At %d: %s" % [RANKS[rank() + 1][0], RANKS[rank() + 1][2]]
+
+
+static func _explain(g: Game, dt: float) -> void:
+	if told().size() >= WHERE.size() or G.special != "" or G.hero != "Norb": return
+	_calm = 0.0 if g.tied() or g.ui.toasts.get_child_count() > 0 or Pace.hush(g.story) else _calm + dt
+	if _calm < 6.0 or G.seconds < float(box().get("next", 0.0)): return
+	for k: String in WHERE:
+		if told().has(k) or has(k) <= 0: continue
+		told()[k] = 1
+		box()["next"] = G.seconds + EVERY
+		g.ui.toast(called(k), WHERE[k], {"points": UI.AMBER, "cred": GOLD, "cash": Purse.GREEN}[k])
+		return
+
+
 static func tick(g: Game, dt: float) -> void:
 	if not g.story.cases_open(): return
+	_explain(g, dt)
 	if not box().has("rank") and rank() > 0 and G.cred > 25: # he'd earned it before anybody was counting
 		var n := risen()
 		g.ui.toast("Word's got around: \"%s\"" % RANKS[n][1], "There's a hat with it." if n >= 3 else RANKS[n][2], GOLD)
