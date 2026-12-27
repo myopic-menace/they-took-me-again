@@ -24,7 +24,7 @@ const WHO := {
 	"Boy Selling Candy Bars": {"out": [14.5, 19.5], "pace": 1.1, "with": "box", "news": "The candy's two dollars. This part's free."},
 	"Baker On The Early Shift": {"out": [1.0, 6.5], "pace": 1.4, "news": "It's early, so I'll keep it down."},
 	"Mail Carrier": {"out": [9.0, 16.0], "pace": 1.45, "with": "bag", "mail": true, "news": "It came postage due."},
-	"Bus Driver Off Duty": {"out": [18.5, 2.0], "pace": 1.1, "news": "Fella in the third row was saying."},
+	"Bus Driver Off Duty": {"out": [18.0, 20.8], "pace": 1.1, "news": "Fella in the third row was saying."},
 }
 const NAMES := {"Retired Pilot": "a8c4e8", "Real Estate Agent": "f0b8a0", "Retired Crossing Guard": "ffb05a", "Substitute Teacher": "c8d890", "Man In An Interview Suit": "c0c8d8", "Woman Who's New Here": "f0c8e0", "Teenager": "a8a8b8", "Woman With A Petition": "e8d870",
 	"Piano Tuner": "c8b0f0", "Grandpa With A Thermos": "d8b890", "Night Nurse": "98d8d8", "Man Walking Backwards": "b8e0a8", "Girl With A Clipboard": "ff9a9a", "Woman In Gardening Gloves": "a0d8a0", "Boy Selling Candy Bars": "e8b870", "Baker On The Early Shift": "f0e4c8", "Bus Driver Off Duty": "90b8e8", "Mail Carrier": "a8c8ff"}

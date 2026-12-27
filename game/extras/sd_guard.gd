@@ -28,7 +28,7 @@ const WHO := {
 	SUB: [[Vector3(4.0, 0, 11.8), Vector3(4.0, 0, 16.2), Vector3(9.4, 0, 16.2)], ["I'll wait. ...I can wait all night.", "Who can tell me how many sides a box has? Anybody? The BOX?"], "He told the boxes he'd wait for quiet. They were quiet. He waited anyway.",
 		["A librarian", "A judge", "A substitute teacher"], 2, "I only ever get called on Mondays. Here they need somebody every night."],
 	BUS: [[Vector3(17.6, 0, 11.6), Vector3(17.6, 0, 16.0), Vector3(12.8, 0, 16.0)], ["Next stop, crates. Crates, next.", "Watch the doors, folks. Move all the way to the back."], "He walked past the crates, and he called the stop. Then he waited for somebody to get off.",
-		["A bus driver", "A pilot", "An usher"], 0, "I get off at two in the morning, and I'm awake. I'd only drive around. I saw a light on."]}
+		["A bus driver", "A pilot", "An usher"], 0, "I get off at eight at night, and I'm wide awake. I'd only drive around. I saw a light on."]}
 
 const JOB := {"key": KEY, "side": "sd_guard", "fit": FIT,
 	"busy": {
@@ -304,7 +304,7 @@ static func robot(g: Game) -> void:
 	await g.wait(0.5)
 	if not can(g.place): return bad.call("it can't happen")
 	Sides.put(SIDE.id, Sides.WAITING)
-	await s.use("@" + DALE)
+	await use(s, "@" + DALE)
 	if not Sides.on(SIDE.id): return bad.call("it doesn't begin")
 	G.follow = SIDE.id
 	await s.use(DOOR)

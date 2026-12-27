@@ -379,7 +379,7 @@ static func robot(g: Game) -> void:
 	if not can(g.place): return bad.call("it can't happen")
 	if not g.place.things[HOLE].node.get_meta("open"): bad.call("it isn't dug at 8")
 	Sides.put(SIDE.id, Sides.WAITING)
-	await s.use("@" + IRMA)
+	await use(s, "@" + IRMA)
 	if not Sides.on(SIDE.id): return bad.call("it doesn't begin")
 	G.follow = SIDE.id
 	await s.use(HOLE)

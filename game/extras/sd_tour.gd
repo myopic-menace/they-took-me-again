@@ -312,7 +312,7 @@ static func robot(g: Game) -> void:
 	if not can(g.place): return bad.call("it can't happen")
 	Sides.put(SIDE.id, Sides.WAITING)
 	if not wants("@" + IDA): bad.call("she doesn't say so")
-	await s.use("@" + IDA)
+	await use(s, "@" + IDA)
 	if not Sides.on(SIDE.id) or not Disguise.has(FIT): return bad.call("it doesn't begin")
 	G.follow = SIDE.id
 	Sides.nip(g, STOPS[0].at + Vector3(0, 0, 3))

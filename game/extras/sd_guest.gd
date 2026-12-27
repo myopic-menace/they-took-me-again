@@ -328,7 +328,7 @@ static func robot(g: Game) -> void:
 	await g.wait(0.5)
 	if not can(g.place): return bad.call("it can't happen")
 	Sides.put(SIDE.id, Sides.WAITING)
-	await s.use("@" + WANDA)
+	await use(s, "@" + WANDA)
 	if not Sides.on(SIDE.id): return bad.call("it doesn't begin")
 	G.follow = SIDE.id
 	if not g.place.things.has("dg_tx"): return bad.call("there's no suit for sale")

@@ -71,6 +71,7 @@ static func enter(g: Game, j: Dictionary, spot := "in", turn := 0.0) -> bool:
 		Disguise.put_on(g, j.fit)
 		Sound.play("item")
 	await g.go(j.key, spot, turn)
+	g.ui.fade(0.0, 0.4)
 	g.loose()
 	_next = G.seconds + HURRY
 	_did.clear()
@@ -100,6 +101,7 @@ static func leave(g: Game, j: Dictionary) -> void:
 	await g.go("pudding", f.gate(g.get_place("pudding")))
 	Disguise.put_on(g, _was.get("on", ""))
 	_was = {}
+	g.ui.fade(0.0, 0.4)
 	g.loose()
 
 

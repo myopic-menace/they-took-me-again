@@ -420,7 +420,7 @@ static func robot(g: Game) -> void:
 	if not can(g.place): return bad.call("it can't happen")
 	if not g.place.folk.has(BOSS): return bad.call("she isn't in")
 	Sides.put(SIDE.id, Sides.WAITING)
-	await s.use("@" + BOSS)
+	await use(s, "@" + BOSS)
 	if not Sides.on(SIDE.id) or not Disguise.has(FIT): return bad.call("it doesn't begin")
 	G.follow = SIDE.id
 	Disguise.hold(FIT, true)
