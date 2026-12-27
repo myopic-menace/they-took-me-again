@@ -279,7 +279,7 @@ static func robot(g: Game) -> void:
 	g.set_hour(8.0, true)
 	if day() != 1 or not pickup(): push_error("ROBOT FAILED: it's day %d, and there's no truck" % day())
 	for i in 30 * 100:
-		Traffic.tick(g, 1.0 / 30.0)
+		Traffic.run(g, 1.0 / 30.0)
 		_drive(g, 1.0 / 30.0)
 		if not _truck.is_empty() and _truck.done.size() > 1: break
 	if _truck.is_empty() or _truck.done.size() < 2: push_error("ROBOT FAILED: the trash hasn't been picked up: %s" % ["no truck" if _truck.is_empty() else _truck.done.size()])

@@ -68,7 +68,7 @@ static func _camp(p: Place) -> void:
 	p.door(50, 16, 0, {"id": "messdoor", "name": "Mess hall", "c": "5a3a22"})
 	p.window(46, 16, 0, 2)
 	p.window(54, 16, 0, 2)
-	p.put("board", 50.5, 16.1, 0, {"t": "MESS", "w": 2.0, "c": "4a3422", "tc": "f0dca8"}, {"free": true})
+	p.put("board", 50.5, 16.46, 0, {"t": "MESS", "w": 2.0, "c": "4a3422", "tc": "f0dca8"}, {"free": true})
 	for q: Array in [[47.4, 9.4], [47.4, 12.6], [53.4, 12.6]]:
 		p.put("picnic", q[0], q[1], 0, {})
 	p.put("counter", 54.0, 6.7, 0, {"w": 3.4}, u("messhatch", "Serving hatch", "\"TODAY'S MENU: BEANS. TOMORROW'S MENU: YOU'LL SEE.\"", {"reach": 1.7}))
@@ -83,7 +83,7 @@ static func _camp(p: Place) -> void:
 	p.door(66, 24, 0, {"id": "cabindoor", "name": "Cabin 4", "c": "4a3020"})
 	p.window(64, 24, 0, 1)
 	p.window(68, 24, 0, 2)
-	p.put("board", 66.5, 24.1, 0, {"t": "CABIN 4", "w": 1.6, "h": 0.4, "c": "4a3422", "tc": "f0dca8"}, {"free": true})
+	p.put("board", 66.5, 24.46, 0, {"t": "CABIN 4", "w": 1.6, "h": 0.4, "c": "4a3422", "tc": "f0dca8"}, {"free": true})
 	p.put("bunk", 64.1, 18.4, 0, {}, u("bunk1", "Bunk", "Somebody's carved \"DOUG WUZ IT\". There's a second one under it. \"DOUG IZ STILL IT\"."))
 	p.put("bunk", 69.9, 18.4, 0, {"c": "7a3a3a"}, u("cabinbunk", "The counselor's bunk", "A sleeping bag, rolled. A flashlight. A diary, with a lock you could open with a look."))
 	p.put("bunk", 69.9, 22.4, 0, {"c": "4a6a4a"})

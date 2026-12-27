@@ -561,17 +561,69 @@ func _make_house(id: String, walls: Array) -> void:
 				m.loose = false
 			m.at()
 		else:
-			m.box(mid + Vector3(0, 0.08, 0), Vector3(r.size.x + 0.1, 0.16, r.size.y + 0.1), rc, 13) # inside the edge, or the two show through each other
-			for q: Array in [[0, -1], [0, 1], [-1, 0], [1, 0]]:
-				var along: bool = q[0] == 0
-				m.box(mid + Vector3(q[0] * (r.size.x / 2.0 + 0.05), 0.3, q[1] * (r.size.y / 2.0 + 0.05)), Vector3(r.size.x + 0.4 if along else 0.2, 0.55, 0.2 if along else r.size.y + 0.4), Color(o.get("c", "a8a090")).darkened(0.1), 13)
+			var side := Color(o.get("c", "a8a090")).darkened(0.1)
+			var over := _roofed(id, r)
+			var one := over.size() == 1
+			for q: Rect2 in over:
+				var c := Vector3(q.get_center().x, top, q.get_center().y)
+				m.box(c + Vector3(0, 0.08, 0), Vector3(q.size.x + (0.1 if one else 0.0), 0.16, q.size.y + (0.1 if one else 0.0)), rc, 13) # inside the edge, or the two show through each other
+			for q: Array in _brim(over):
+				m.box(Vector3(q[0].x, top + 0.3, q[0].y), Vector3(q[1].x, 0.55, q[1].y), side, 13)
 			m.loose = true
-			m.box(mid + Vector3(r.size.x * 0.2, 0.5, -r.size.y * 0.15), Vector3(1.3, 0.8, 1.0), Props.STEEL.darkened(0.2))
-			m.cyl(mid + Vector3(-r.size.x * 0.25, 0.15, -r.size.y * 0.2), 0.16, 0.16, 0.7, Props.STEEL)
+			for q: Array in [[Vector2(0.2, -0.15), true], [Vector2(-0.25, -0.2), false]]:
+				var at: Vector2 = Vector2(mid.x, mid.z) + Vector2(r.size) * q[0]
+				if not over.any(func(k: Rect2) -> bool: return k.grow(-0.7).has_point(at)): continue
+				if q[1]: m.box(Vector3(at.x, top + 0.5, at.y), Vector3(1.3, 0.8, 1.0), Props.STEEL.darkened(0.2))
+				else: m.cyl(Vector3(at.x, top + 0.15, at.y), 0.16, 0.16, 0.7, Props.STEEL)
 			m.loose = false
 		var n := Kit.show(m.done())
 		add_child(n)
 		h.roof = n
+
+
+## What a flat roof covers: all of it, or, where a corner has no rooms in it (the motel's pool), only what has.
+func _roofed(id: String, r: Rect2i) -> Array:
+	var mine: Array = rooms.filter(func(m: Dictionary) -> bool: return m.house == id).map(func(m: Dictionary) -> Rect2i: return m.rect)
+	var out: Array = []
+	if mine.is_empty(): return [Rect2(r)]
+	for z in range(r.position.y, r.end.y):
+		var from := -1
+		for x in range(r.position.x, r.end.x + 1):
+			var has := x < r.end.x and mine.any(func(k: Rect2i) -> bool: return k.has_point(Vector2i(x, z)))
+			if has and from < 0: from = x
+			elif not has and from >= 0:
+				var above: Array = out.filter(func(k: Rect2) -> bool: return k.position.x == from and k.end.x == x and k.end.y == z)
+				if above.is_empty(): out.append(Rect2(from, z, x - from, 1))
+				else: out[out.find(above[0])] = Rect2(from, above[0].position.y, x - from, above[0].size.y + 1)
+				from = -1
+	return out
+
+
+## The raised edge round a flat roof, [middle, size] a piece: along whatever has no more roof beyond it.
+func _brim(over: Array) -> Array:
+	var out: Array = []
+	if over.size() == 1:
+		var r: Rect2 = over[0]
+		for q: Vector2 in [Vector2(0, -1), Vector2(0, 1), Vector2(-1, 0), Vector2(1, 0)]:
+			out.append([r.get_center() + q * (r.size / 2.0 + Vector2(0.05, 0.05)), Vector2(r.size.x + 0.4, 0.2) if q.x == 0 else Vector2(0.2, r.size.y + 0.4)])
+		return out
+	var has := func(x: float, z: float) -> bool: return over.any(func(k: Rect2) -> bool: return k.has_point(Vector2(x, z)))
+	for r: Rect2 in over:
+		for q: Vector2 in [Vector2(0, -1), Vector2(0, 1), Vector2(-1, 0), Vector2(1, 0)]:
+			var flat := q.x == 0
+			var from := -1.0
+			var n := int(r.size.x if flat else r.size.y)
+			for i in n + 1:
+				var a := r.position + (Vector2(i + 0.5, 0) if flat else Vector2(0, i + 0.5))
+				var b := Vector2(a.x, r.position.y - 0.5 if q.y < 0 else r.end.y + 0.5) if flat else Vector2(r.position.x - 0.5 if q.x < 0 else r.end.x + 0.5, a.y)
+				var edge: bool = i < n and not has.call(b.x, b.y)
+				if edge and from < 0.0: from = i
+				elif not edge and from >= 0.0:
+					var mid := (from + i) / 2.0
+					var at := Vector2(r.position.x + mid, r.position.y if q.y < 0 else r.end.y) if flat else Vector2(r.position.x if q.x < 0 else r.end.x, r.position.y + mid)
+					out.append([at + q * 0.05, Vector2(i - from + 0.3, 0.2) if flat else Vector2(0.2, i - from + 0.3)])
+					from = -1.0
+	return out
 
 
 func _make_wall(m: Kit.Mesher, k: Vector3i, h: Dictionary, tall: float) -> void:
@@ -1274,7 +1326,7 @@ const SIGHTS := ["cowstack", "bsc_spoon", "dinosaur", "watertower", "es_light", 
 const AIRY := ["fairstall", "ticketbooth", "bandstand", "gradstage", "pk_bandroof", "bus", "cv_ambulance", "et_truck", "ld_truck", "cx_truck", "rangertruck", "fj_tow", "satvan", "oh_corn"] # what he sees past, even so, or it's only a truck
 const ROUND := 24.0 # how close a building has to be to be in the way of anything
 
-var _parts := {} # a house -> all that's drawn of it out of doors: [meshes, words, where it stands, how high it goes, what else stands around it, once that's been asked, how far out it hides the ground]
+var _parts := {} # a house -> all that's drawn of it out of doors: [meshes, words, where it stands, how high it goes, what else stands around it, once that's been asked, how far out it hides the ground, and the wings it's made of]
 var _whose := {} # a tile -> the house on it
 const LOW := 0.7 # how high a building still is when it's down, as in world.gdshaderinc
 const BESIDE := 6.0 # how near something has to be for a building to go down for it
@@ -1314,11 +1366,12 @@ func dark(p: Vector3, most := 1.7) -> bool:
 	if absf(way.y) < 0.001: way.y = 0.001
 	for id: String in _round:
 		if _round[id] < 0.5 or not _blocks(id): continue
-		var a: Vector2 = (_parts[id][2].position - from) / way
-		var b: Vector2 = (_parts[id][2].end - from) / way
-		var in_ := maxf(maxf(minf(a.x, b.x), minf(a.y, b.y)), 0.0)
-		var out_ := minf(minf(maxf(a.x, b.x), maxf(a.y, b.y)), 1.0)
-		if (out_ - in_) * way.length() > most: return true
+		for r: Rect2 in _parts[id][6]:
+			var a := (r.position - from) / way
+			var b := (r.end - from) / way
+			var in_ := maxf(maxf(minf(a.x, b.x), minf(a.y, b.y)), 0.0)
+			var out_ := minf(minf(maxf(a.x, b.x), maxf(a.y, b.y)), 1.0)
+			if (out_ - in_) * way.length() > most: return true
 	return false
 
 
@@ -1398,12 +1451,14 @@ func _see_round(at: Vector3, dt := 0.0) -> void:
 ## do that. What only stands on the roof is thin, and doesn't count.
 func _hides(id: String) -> Vector2:
 	var r: Rect2 = _parts[id][2]
+	var wings: Array = _parts[id][6]
 	var far := Vector2.ZERO
 	for n: Variant in _parts[id][0]:
 		if not is_instance_valid(n) or not n is MeshInstance3D or n.mesh == null or n.has_meta("up"): continue
 		var xf: Transform3D = n.global_transform
 		var box: AABB = xf * (n as MeshInstance3D).get_aabb()
-		if box.end.y * 1.1316 - maxf(box.position.x - r.position.x, 0.0) <= far.x and box.end.y * 1.1316 - maxf(box.position.z - r.position.y, 0.0) <= far.y: continue
+		r = _parts[id][2]
+		if wings.size() == 1 and box.end.y * 1.1316 - maxf(box.position.x - r.position.x, 0.0) <= far.x and box.end.y * 1.1316 - maxf(box.position.z - r.position.y, 0.0) <= far.y: continue
 		for i in n.mesh.get_surface_count():
 			var l: Array = n.mesh.surface_get_arrays(i)
 			var kinds: PackedVector2Array = l[Mesh.ARRAY_TEX_UV2] if l[Mesh.ARRAY_TEX_UV2] != null else PackedVector2Array()
@@ -1411,6 +1466,9 @@ func _hides(id: String) -> Vector2:
 			for k in v.size():
 				var p := v[k]
 				if p.y < 1.5: continue
+				if wings.size() > 1:
+					for q: Rect2 in wings:
+						if q.grow(0.3).has_point(Vector2(p.x, p.z)): r = q
 				var x := p.y * 1.1316 - maxf(p.x - r.position.x, 0.0)
 				var z := p.y * 1.1316 - maxf(p.z - r.position.y, 0.0)
 				if x <= far.x and z <= far.y or kinds.size() > k and fposmod(kinds[k].x, 1.0) > 0.1: continue
@@ -1421,7 +1479,10 @@ func _hides(id: String) -> Vector2:
 ## Whether it's to go down: he's behind it, or somebody or something to use is that he's near and could see from there.
 ## Not for what's farther off, or whole houses would go up and down all along the street.
 func _worth_it(id: String, at: Vector3) -> bool:
-	var r: Rect2 = _parts[id][2]
+	return _parts[id][6].any(func(r: Rect2) -> bool: return _wing_worth_it(id, r, at))
+
+
+func _wing_worth_it(id: String, r: Rect2, at: Vector3) -> bool:
 	var is_down: bool = _down.get(id, false)
 	var out_: Vector2 = _parts[id][5]
 	if covers(r, at, out_ + Vector2.ONE * (0.4 if is_down else -0.5), 1.3 if is_down else 0.6): return true
@@ -1447,7 +1508,8 @@ func _part(at: Vector3, dt: float) -> void:
 	_ask(ids[_turn], at)
 	var moved := false
 	for id: String in ids:
-		if covers(_parts[id][2], at, _parts[id][5] - Vector2.ONE * 0.5, 0.6): _down[id] = true # but he's never out of sight himself
+		for r: Rect2 in _parts[id][6]:
+			if covers(r, at, _parts[id][5] - Vector2.ONE * 0.5, 0.6): _down[id] = true # but he's never out of sight himself
 		var want := 1.0 if _down.get(id, false) else 0.0
 		if _going.get(id, 0.0) == want: continue
 		_going[id] = move_toward(_going.get(id, 0.0), want, dt * 3.6)
@@ -1489,17 +1551,18 @@ func _unpaint(n: GeometryInstance3D, on: bool) -> void:
 	elif n.layers == (1 if on else 0): n.layers = 0 if on else 1
 
 
-## The ones that are down, or on the way, the nearest first: [where it stands, how far down].
+## The ones that are down, or on the way, the nearest first: [where it stands, how far down, which].
 func lows() -> Array:
 	var l := []
 	if inside_house != "": return l
 	for id: String in _round:
-		if _round[id] > 0.0 and _blocks(id): l.append([_parts[id][2], _round[id]])
+		if _round[id] > 0.0 and _blocks(id):
+			for r: Rect2 in _parts[id][6]: l.append([r, _round[id], hash(id)])
 	if l.size() > 1:
 		var me := Vector2(looks_from.x, looks_from.z)
 		var off := func(r: Rect2) -> float: return me.distance_squared_to(me.clamp(r.position, r.end))
 		l.sort_custom(func(a: Array, b: Array) -> bool: return off.call(a[0]) < off.call(b[0]))
-	return l.slice(0, 4)
+	return l.slice(0, 6)
 
 
 func _swap(id: String, on: bool, at := Vector3.ZERO) -> void:
@@ -1534,7 +1597,8 @@ func _sort_parts() -> void:
 	for id: String in houses:
 		var r: Rect2i = houses[id].rect
 		if houses[id].o.has("body"): r = Rect2i((houses[id].o.body as Rect2i).position + r.position, (houses[id].o.body as Rect2i).size) # without its yard
-		_parts[id] = [[], [], Rect2(r), 0.0, null, Vector2.ZERO]
+		_parts[id] = [[], [], Rect2(r), 0.0, null, Vector2.ZERO, [Rect2(r)]]
+		if houses[id].o.get("roof", "gable") not in ["gable", "none"] and not houses[id].o.has("roof_by"): _parts[id][6] = _roofed(id, r) # an L has two
 		for x in range(r.position.x, r.end.x + 1):
 			for z in range(r.position.y, r.end.y + 1):
 				if r.has_point(Vector2i(x, z)) or not _whose.has(Vector2i(x, z)): _whose[Vector2i(x, z)] = id
@@ -1579,7 +1643,8 @@ func _sort_part(n: Node) -> void:
 		if box.end.y > 1.2 and n.get_parent() == _still: _tall.append(n)
 		return
 	id = "%s %s" % [kind, mid]
-	_parts[id] = [[], [], Rect2(box.position.x, box.position.z, box.size.x, box.size.z), 0.0, null, Vector2.ZERO]
+	var r := Rect2(box.position.x, box.position.z, box.size.x, box.size.z)
+	_parts[id] = [[], [], r, 0.0, null, Vector2.ZERO, [r]]
 	_claim(n, id)
 
 
@@ -1657,7 +1722,7 @@ func enter(at: Vector3) -> void:
 	rs.global_shader_parameter_set("vision_a", _tex[1])
 	rs.global_shader_parameter_set("vision_b", _tex[0])
 	rs.global_shader_parameter_set("vision_rect", Vector4(x0, z0, w, d))
-	rs.global_shader_parameter_set("open_sky", 0.85 if sky else 0.0)
+	rs.global_shader_parameter_set("open_sky", 0.85 if sky or key == "moon" else 0.0) # there's no weather up there, but there are roofs
 	Seasons.show(self)
 	if snow: rs.global_shader_parameter_set("snow_mask", _white)
 	_mix = 1.0

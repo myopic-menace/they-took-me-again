@@ -157,4 +157,4 @@ func _left_out(p: Place, id: String, at: Vector3, hit: Vector3, stand: Vector3) 
 	_down[id] = 1.0
 	if at.y >= Place.LOW: return true
 	var top := at + LOOK * (Place.LOW - at.y) / LOOK.y # it's still that high
-	return not (p._parts[id][2] as Rect2).has_point(Vector2(top.x, top.z))
+	return not p._parts[id][6].any(func(r: Rect2) -> bool: return r.has_point(Vector2(top.x, top.z)))

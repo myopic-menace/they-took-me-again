@@ -52,6 +52,7 @@ void fragment() {
 		float open = roofless();
 		vec2 grit = floor(world_at.xz * 14.0);
 		float up = kind == 3 ? world_n.y + 0.3 : world_n.y; // shingles hold it on a steep roof too, or half of it's bare and it's all speckle
+		if (kind == 6 && world_at.y > 0.35 && world_n.y > 0.15) up = 0.52 + world_n.y * 0.14; // a pine's as white at the top, where it's steepest, as at the bottom
 		float lie = smoothstep(0.42, 0.62, up + (hash(grit) - 0.5) * 0.22) * open * (1.0 - dry);
 		if (kind == 7) { // roads get driven on
 			float rut = smoothstep(0.18, 0.4, abs(fract(over * 0.5 + 0.25) - 0.5));
@@ -66,7 +67,8 @@ void fragment() {
 	float seen = sight(at);
 	float away = indoors > 0.0 && world_at.y < 500.0 ? indoors * (1.0 - at_home()) : 0.0;
 	float dim = away > 0.0 ? held_back(seen) : 1.0;
-	if (world_at.y > 2.62) seen = max(seen, open_sky);
+	if (kind == 6 || kind == 20 || kind == 22) seen = max(seen, open_sky * smoothstep(0.6, 3.4, world_at.y)); // a tree comes up out of the shade bit by bit, or it's two trees
+	else if (world_at.y > 2.62) seen = max(seen, open_sky);
 	seen = mix(seen, dim, away);
 	if (world_at.y > 500.0) seen = 1.0; // portraits live far above the world
 	c = mix(c, flash.rgb, flash.a);

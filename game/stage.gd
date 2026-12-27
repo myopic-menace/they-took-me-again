@@ -322,14 +322,18 @@ func _far_side() -> void:
 	if _lows == 0: return
 	var where := PackedVector4Array()
 	var how := PackedFloat32Array()
+	var of := PackedInt32Array()
 	for q: Array in l:
 		var r: Rect2 = q[0]
 		where.append(Vector4(r.position.x, r.position.y, r.end.x, r.end.y))
 		how.append(q[1])
-	where.resize(4)
-	how.resize(4)
+		of.append(q[2])
+	where.resize(6)
+	how.resize(6)
+	of.resize(6)
 	m.set_shader_parameter("low", where)
 	m.set_shader_parameter("low_how", how)
+	m.set_shader_parameter("low_of", of)
 	m.set_shader_parameter("eye", Vector2(place.looks_from.x, place.looks_from.z))
 
 
