@@ -559,10 +559,12 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 				m.box(v(x, 1.62, 1.51), v(1.3, 0.74, 0.04), Color("f0ece0")).box(v(x, 1.62, 1.53), v(1.16, 0.6, 0.03), Color("2e3a44"))
 				for e: float in [-0.44, 0.44]: m.box(v(x + e, 1.62, 1.55), v(0.24, 0.58, 0.02), t.lightened(0.35))
 			for i in 2: m.box(v(1.5, 0.14 + i * 0.17, 1.95 - i * 0.24), v(1.1, 0.28 + i * 0.3 if i == 0 else 0.34, 0.32), Color("8a8478"), 13)
+			m.loose = true
 			if n % 3 == 0: # an awning
 				for i in 7: m.box(v(-3.4 + i * 0.36, 2.12, 1.86), v(0.36, 0.05, 0.8), Color("f4f0e4") if i % 2 else t)
 			if n % 3 == 1: m.bar(v(-3.0, 2.5, -0.4), v(-3.0, 3.6, -0.4), 0.02, TIN).bar(v(-3.4, 3.4, -0.4), v(-2.6, 3.4, -0.4), 0.016, TIN).bar(v(-3.3, 3.15, -0.4), v(-2.7, 3.15, -0.4), 0.016, TIN)
 			if n % 3 == 2: m.box(v(3.0, 2.7, -0.5), v(0.9, 0.42, 0.8), TIN)
+			m.loose = false
 			m.at(v(-4.5, 0.4, 0), v(0, 0, 0)).bar(Vector3.ZERO, v(-0.6, 0, 0), 0.05, Color("3a3a3c")).at()
 		"ld_lamps": # its windows, with somebody in
 			m.size = Vector3.ZERO

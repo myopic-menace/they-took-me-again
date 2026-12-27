@@ -205,6 +205,7 @@ static func top(m: Kit.Mesher, o: Dictionary) -> void:
 			if q[2] > FLOOR:
 				m.at(v(0, 0, d / 2 + (1.77 if o.porch == "deep" else 0.07)))
 				window(m, q[1], q[2], q[3], q[4])
+	m.loose = true
 	for i in int(o.get("dormers", 0)):
 		var x: float = (i - (o.dormers - 1) / 2.0) * w * 0.5
 		var z := span * (0.4 if o.roof == "dutch" else 0.35)
@@ -213,6 +214,7 @@ static func top(m: Kit.Mesher, o: Dictionary) -> void:
 		m.at(v(x, y + 2.25, z - 1.1), v(0, 90, 0)).gable(v(0, 0, 0), v(2.6, 0.62, 1.9), rc, 3, c, p)
 		m.at(v(0, 0, z))
 		window(m, x, y + 1.15, 0.95, 0.9)
+	m.loose = false
 	if o.has("gablet"): # a second, steeper gable, at the front
 		var x: float = o.gablet
 		m.at().box(v(x, FLOOR / 2, d / 2 + 0.2), v(3.4, FLOOR, 0.5), c, p)
@@ -231,11 +233,15 @@ static func top(m: Kit.Mesher, o: Dictionary) -> void:
 			for a: float in [-20.0, 50.0]:
 				m.at(v(x, 0, d / 2 - 0.4) + v(sin(deg_to_rad(a)), 0, cos(deg_to_rad(a))) * 1.5, v(0, a, 0))
 				window(m, 0, q, 0.8, 1.1)
+		m.loose = true
 		m.at().ball(v(x, y + 3.15, d / 2 - 0.4), v(0.12, 0.12, 0.12), Color("c8a040"))
+		m.loose = false
 	if o.has("chimney"):
 		var x: float = w * o.chimney
 		var t: float = y + h + (0.55 if absf(o.chimney) < 0.45 else 0.0)
+		m.loose = true
 		m.at().box(v(x, (y + t) / 2, -d * 0.12), v(0.8, t - y, 0.7), Color("8a5a4a"), 2).box(v(x, t, -d * 0.12), v(0.95, 0.14, 0.85), Color("6a4a40")).cyl(v(x, t, -d * 0.12), 0.16, 0.14, 0.3, Color("a86a4a"), 0, 0, 8)
+		m.loose = false
 	m.at()
 
 
