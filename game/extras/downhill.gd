@@ -266,7 +266,7 @@ class Bounce extends Turns.Desk:
 			m.ball(hill.floor_at(q[0], q[1]) + Vector3(0, 0.25, 0), Vector3.ONE * float(q[2]), Color("3f7a3c"), 20)
 		var k := Kit.Mesher.new()
 		Downhill.orange(k, Vector3(0, 0.3, 0), 0.3)
-		fruit = Scenery.alone(self, Kit.show(k.done()), Vector2(60, 60))
+		fruit = Scenery.alone(self, Kit.show(k.done()), Vector2(130, 130)) # no smaller, or it squashes
 
 	func _bar(at_: Vector2, how: float, half: float, thick: float, c: Color) -> void:
 		var d := Vector2.from_angle(how)
