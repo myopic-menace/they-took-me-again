@@ -1474,6 +1474,9 @@ func _lecture(dt: float) -> void:
 	if Bike.on:
 		if not tied() and Input.is_action_just_pressed("g_lecture"): Bike.ring(self)
 		return
+	if Chase.on():
+		if not tied() and Input.is_action_just_pressed("g_lecture"): Chase.shout(self)
+		return
 	var on := Input.is_action_pressed("g_lecture") and not tied() and locker == ""
 	if G.hero == "Goose":
 		if on and Input.is_action_just_pressed("g_lecture"): Flock.honk(self)
@@ -1672,7 +1675,7 @@ func _move(dt: float) -> void:
 	if Settings.run_on and Input.is_action_just_pressed("g_run"): _running = not _running
 	if s.length() < 0.1 and route.is_empty(): _running = false
 	var run := (_running if Settings.run_on else Input.is_action_pressed("g_run")) and not norb.sneaking
-	run = run and (G.fizz > 0.05 and (not Needs.dry or Needs.spared(self)) or G.hero != "Norb") and Wind.can(self)
+	run = run and (G.fizz > 0.05 and (not Needs.dry or Needs.spared(self)) or G.hero != "Norb" or Chase.on()) and Wind.can(self)
 	if Bike.on:
 		Bike.ride(self, dt, run)
 		return

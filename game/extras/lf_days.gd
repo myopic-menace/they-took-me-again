@@ -104,7 +104,7 @@ static func _drive(g: Game, dt: float) -> void:
 	if _truck.is_empty() or _truck.n == null or not is_instance_valid(_truck.n) or _truck.n.get_parent() != g.place:
 		_truck = {}
 		_wait -= dt
-		if _wait > 0.0 or not pickup() or not g.place.has_meta("lf_bins") or g.place.get_meta("lf_bins").is_empty(): return
+		if _wait > 0.0 or SdCurb.after() or not pickup() or not g.place.has_meta("lf_bins") or g.place.get_meta("lf_bins").is_empty(): return
 		_wait = 9.0
 		_truck = _start(g)
 		if _truck.is_empty(): return

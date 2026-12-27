@@ -8,6 +8,7 @@ extends RefCounted
 const FAR := 46.0 # somebody this far off has gone home
 
 static var _in: Place
+static var taken := {} # whoever's busy with a mission, and isn't out for a walk
 static var _out: Array = [] # {"who", "p": the Person, "road", "along", "low": on the north or west side, "dir", "to": where they're off to, "path", "cross", "wait", "stop"}
 static var _next := 1.0
 static var _hush := 6.0
@@ -176,7 +177,7 @@ static func step(g: Game, dt: float) -> void:
 
 
 static func _come(g: Game) -> void:
-	var l := PassersBy.WHO.keys().filter(func(who: String) -> bool: return not home(who, g.hour) and not g.place.folk.has(who))
+	var l := PassersBy.WHO.keys().filter(func(who: String) -> bool: return not home(who, g.hour) and not g.place.folk.has(who) and not taken.has(who))
 	if l.is_empty(): return
 	var who: String = "Mail Carrier" if "Mail Carrier" in l and randf() < 0.3 else Fresh.of(l)
 	var w := _somewhere(g, PassersBy.WHO[who].has("mail"))
@@ -218,6 +219,22 @@ static func _carry(who: Person, what: String) -> void:
 		"bag": m.soft(Vector3(-0.3, 0.72, 0.02), Vector3(0.16, 0.36, 0.44), 0.05, Color("8a6a44")).box(Vector3(-0.39, 0.8, 0.02), Vector3(0.02, 0.18, 0.4), Color("6e5234")).bar(Vector3(-0.28, 0.9, 0.0), Vector3(0.16, 1.34, 0.12), 0.02, Color("6e5234"))
 		"box": m.box(Vector3(0, 0.9, 0.36), Vector3(0.46, 0.2, 0.3), Color("c85a3a")).box(Vector3(0, 1.0, 0.36), Vector3(0.4, 0.06, 0.24), Color("5a3424"))
 	if not m.v.is_empty(): who.add_child(Kit.show(m.done()))
+
+
+## A mission wants them, there. Whoever was out for a walk has gone.
+static func take(p: Place, who: String, at: Vector3, turn := 0.0) -> Person:
+	taken[who] = 1
+	for i in range(_out.size() - 1, -1, -1):
+		if _out[i].who == who: _out.remove_at(i)
+	var q := p.person(who, at.x, at.z, turn)
+	_carry(q, PassersBy.WHO[who].get("with", ""))
+	return q
+
+
+static func let_go(p: Place, who: String) -> void:
+	if not taken.has(who): return
+	taken.erase(who)
+	p.drop(who)
 
 
 ## He's talking to them.

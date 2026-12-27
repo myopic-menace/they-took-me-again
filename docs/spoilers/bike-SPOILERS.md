@@ -19,3 +19,13 @@ He puts it back together at the hedge (three parts, a chain to wind on, a tire t
 - Where the parts are: a spot of the same name in the place (`bi_hedge`, `bi_wheel`, `bi_chain`, `bi_seat`, `bi_home`), or else `SPOTS`.
 
 `tests/bike.tscn` takes pictures of all of it, `--extra=bike` rides it round town for six minutes without looking, and `tests/hands.tscn` rides it with a thumb.
+
+## What it can have on it (`gearbox.gd`, `parcels.gd`, `shines.gd`)
+
+Nine parts to buy at `bi_counter`, one basket, one lamp and one set of gears at a time. Paid for is paid for: swapping back is free. Each does something of its own (`Gearbox.LIST`, prices and when it's in the shop too).
+
+- Baskets: parcels between shops, one a day ($18 wire, $30 wicker, where nothing breaks, $44 crate, two a day). They also let him carry more (`Gearbox.holds`: 4, 7 or 12 things) while the bike's with him.
+- Lamps: twelve things that shine by the curb at night ($26 round, $34 lantern, light all around, also when it's parked, $46 twin, twice as many a night).
+- Gears: $48 gold (fastest, and good on grass and in the rain), $60 stick (a quick start and a kick), $72 rainbow (it jumps, over low things only, and never anywhere he couldn't walk to).
+- Nights in town are a third darker (`Gearbox.nights`), but not before the first lamp can be bought.
+- Never more than 35% faster than it was (`MOST`), or it can't be steered.

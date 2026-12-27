@@ -14,6 +14,10 @@ const THINGS := {
 	"sd_bells": ["A Doorbell Button", "He was picking leaves off his hat all evening. I asked who he'd been with. He said, \"Nobody.\"", "It's a term."],
 	"sd_last": ["A Piece Of String", "There's one biscuit left in the tin. It's been there since he told me about this. We both know it's there.", "It's hers. ...She says it's mine."],
 	"sd_manager": ["A Ballpoint Pen", "Kenny at the store has a very nice mustache now. I told him so the first week. He must have thought I meant his tie.", "She knew?"],
+	"sd_late": ["An Envelope", "It's empty. It says \"To Be Opened Standing Still\". He came home and ate two suppers.", "I ran a LONG way with that."],
+	"sd_curb": ["A Strip Of Tape", "\"DO NOT.\" I've put it up here, so I'll see it. The box is by the stairs again. The trash man sent a bookmark.", "He's on year five. Don't tell him anything."],
+	"sd_steps": ["A Pencil", "Tooth marks. They aren't his. I checked it against the other pencils.", "Then whose ARE they?"],
+	"sd_left": ["One Clog", "It came to us by mistake, in a tiny car. I rang everybody. Nobody's owned up to it.", "Somebody out there's got the right one."],
 	"sd_dish": ["A Serving Spoon", "The dish went right back out. I kept the spoon, so they'd have to come and ask.", "She's running an operation."],
 	"sd_radio": ["A Nine Volt Battery", "It was still going when I took it out of the wash. It was humming.", "I do NOT hum."],
 	"sd_ducks": ["A Leg Ring", "Norbert's a duck now. It's every spring. I've put his scarf out.", "One, large. It's on the record."],
@@ -220,10 +224,10 @@ static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 	m.box(Vector3(0, 0.72, -0.15), Vector3(1.74, 1.4, 0.03), wood.darkened(0.25))
 	for y: float in [0.1, 0.55, 1.0, 1.45]: m.box(Vector3(0, y, 0), Vector3(1.82 if y > 1.4 else 1.72, 0.045, 0.34 if y > 1.4 else 0.31), wood.lightened(0.08))
 	var i := 0
-	var row := maxi(10, ceili(THINGS.size() / 3.0)) # ten on each, or closer together once there are more than 30
+	var row := maxi(14, ceili(THINGS.size() / 3.0)) # fourteen on each, or closer together and smaller once there are more than 42
 	for id: String in o.get("has", []): # from the top, as they come
 		if not THINGS.has(id): continue
-		m.at(Vector3(-0.756 + (i % row) * 1.512 / (row - 1), 1.025 - (i / row) * 0.45, 0.0))
+		m.at(Vector3(-0.78 + (i % row) * 1.56 / (row - 1), 1.025 - (i / row) * 0.45, 0.02 if i % 2 else -0.04), Vector3.ZERO, Vector3.ONE * minf(0.74, 10.4 / row))
 		_thing(m, id)
 		m.box(Vector3(0, 0.03, 0.125), Vector3(0.13, 0.055, 0.008), Color("f6f0de"))
 		i += 1
@@ -237,6 +241,10 @@ static func _thing(m: Kit.Mesher, id: String) -> void:
 	var paper := Color("f0ead8")
 	var steel := Color("b8bcc4")
 	match id:
+		"sd_late": m.box(Vector3(0, 0.08, -0.02), Vector3(0.22, 0.15, 0.008), paper).bar(Vector3(-0.11, 0.155, -0.014), Vector3(0, 0.08, -0.012), 0.004, Color("c8bca0")).bar(Vector3(0.11, 0.155, -0.014), Vector3(0, 0.08, -0.012), 0.004, Color("c8bca0")).ball(Vector3(0, 0.08, -0.01), Vector3(0.018, 0.018, 0.008), Color("a83a34"))
+		"sd_curb": m.box(Vector3(0, 0.1, -0.02), Vector3(0.24, 0.08, 0.008), Color("e8dca8")).say(Vector3(0, 0.1, -0.012), Vector3.ZERO, "DO NOT", 0.05, Color("26222a"))
+		"sd_steps": m.bar(Vector3(-0.09, 0.02, 0), Vector3(0.08, 0.02, 0.02), 0.014, Color("f0b83a")).bar(Vector3(0.08, 0.02, 0.02), Vector3(0.12, 0.02, 0.025), 0.009, Color("e8cfa0")).bar(Vector3(-0.12, 0.02, -0.004), Vector3(-0.09, 0.02, 0), 0.015, Color("e88a9a"))
+		"sd_left": m.soft(Vector3(0, 0.02, 0), Vector3(0.09, 0.04, 0.22), 0.015, Color("7a4a26")).soft(Vector3(0, 0.065, 0.05), Vector3(0.09, 0.08, 0.13), 0.035, Color("3a6a3a"))
 		"sd_dish", "sd_four":
 			if id == "sd_dish": m.bar(Vector3(0, 0, 0), Vector3(0, 0.22, -0.05), 0.012, steel).ball(Vector3(0, 0.27, -0.06), Vector3(0.05, 0.07, 0.02), steel)
 			else: m.cyl(Vector3.ZERO, 0.07, 0.03, 0.09, Color("e0762a")).ball(Vector3(0, 0.19, 0), Vector3(0.07, 0.11, 0.07), Color("7a4226")).box(Vector3(0, 0.2, 0.066), Vector3(0.012, 0.08, 0.012), paper)

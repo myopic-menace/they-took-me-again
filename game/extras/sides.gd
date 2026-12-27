@@ -36,6 +36,10 @@ const ECHO := {
 	"sd_bells": {"One Peterson": "Somebody knocked at ours. I thought, \"Who died?\"", "Paperboy": "I KNOCK now! My hand hurts!", "Man With A Ladder": "I've got one of those bells. Nobody's ever rung it. I found out it was off."},
 	"sd_last": {"Jogging Man": "Had the last BANANA! Didn't even slow DOWN!", "Paperboy": "Man takes last cookie! Nobody HURT!", "Lady With A Leash": "I took the last biscuit, dear. Duchess won't look at me."},
 	"sd_manager": {"Man With A Ladder": "I told Kenny I liked it. He held the door for me for ten minutes. I was already in.", "Lady With A Leash": "I thought it was gravy, dear. Duchess knew."},
+	"sd_late": {"Some Kid": "Our substitute gave everybody an A. He said he'd finished his book.", "Lady With A Leash": "The library closed early, dear. The lights were ON. I heard somebody say, \"The PIANO TUNER?\""},
+	"sd_curb": {"Man With A Ladder": "The trash man was reading at the red light. It went green twice.", "Jogging Man": "Did he ever find the guy by the STREETLIGHT? ...Don't TELL me!"},
+	"sd_steps": {"Jogging Man": "She kept UP with me! With a CLIPBOARD!", "Some Kid": "She got second place. The volcano didn't follow anybody.", "Paperboy": "Hundred percent of the town's being followed! Page two! There's a CHART!"},
+	"sd_left": {"One Peterson": "My left slipper drove itself home. It's been inspected.", "The Other Peterson": "Nobody took mine. I'm trying not to read into it."},
 	"sd_dish": {"Man With A Ladder": "The dish came to us Monday. I put a meatloaf in it. My first.", "Lady With A Leash": "We had the dish last week, dear. Duchess had the corner piece.", "Jogging Man": "Had seconds! Out of the dish! Running it OFF!"},
 	"sd_ducks": {"Some Kid": "I asked my teacher about the ducks. She had to sit down.", "Paperboy": "Six ducks! Page four! Count 'em YOURSELF!"},
 	"sd_echo": {"Some Kid": "I shouted a bad word on Butter Street. It said, \"LANGUAGE!\"", "One Peterson": "I shouted at that echo, and HE answered. It was him. He'd been standing behind the sign."},
@@ -88,6 +92,10 @@ const WORD := {
 	"sd_bells": "There's a flyer up on Waffle Street, the downtown end. They can't get any PEACE up there.",
 	"sd_last": "Bruno's down to ONE sandwich. Prime Suspects, on Gravy Boulevard, downtown. There's a sign.",
 	"sd_manager": "Somebody's been drawing on the manager. On the sign, outside Spoon & Save, downtown.",
+	"sd_late": "There's a man reading on Maple Street, by himself. Every time a door opens, he hides the book.",
+	"sd_curb": "Somebody's trash went out on Maple Street, right by your place. It's left a very clean square.",
+	"sd_steps": "There's a pencil rolling around on Biscuit Street, by Colander Lane. It's got tooth marks.",
+	"sd_left": "I went by your porch. There's one sandal on it. ONE.",
 	"sd_dish": "There's a casserole dish on Maple Street, right by your place. Nobody's claimed it.",
 	"sd_ducks": "Somebody's taped a letter over the duck sign. It's down past the west end of Biscuit Street.",
 	"sd_echo": "There's a sign on Butter Street, up by Ladle Lane. You're supposed to SHOUT at it.",
@@ -140,6 +148,10 @@ const PASSING := {
 	"sd_bells": ["sd_be_flyer", "There's a flyer on a stick. It's in a lot of different handwriting."],
 	"sd_last": ["sd_lo_board", "\"ONE MEATBALL SANDWICH LEFT.\" One."],
 	"sd_manager": ["sd_ma_sign", "Somebody's drawn on that man's face."],
+	"sd_late": ["@Substitute Teacher", "He's reading. He looks around after every line."],
+	"sd_curb": ["sd_cu_tape", "That's a very clean square. It's a very FAMILIAR size."],
+	"sd_steps": ["sd_st_pencil", "That pencil's still rolling. So who dropped it?"],
+	"sd_left": ["sd_le_mat", "I put TWO sandals there."],
 	"sd_dish": ["sd_dish", "That's a dish. With nobody holding it."],
 	"sd_echo": ["sd_ec_0", "What's that sign want? It says shout."],
 	"sd_ducks": ["sd_ducks_letter", "Somebody's taped a letter to the duck sign."],
@@ -325,7 +337,7 @@ static func finish(g: Game, id: String) -> void:
 ## When he gets to town, there may be something new in it. One at a time, and never more than two he hasn't finished. One he hasn't found
 ## for a long while still waits, but it doesn't count.
 static func people(p: Place) -> void:
-	if p.key != "pudding" or G.hero != "Norb" or G.special != "" or not Pace.open("sides") or not Game.me.story.cases_open(): return
+	if p.key != "pudding" or G.hero != "Norb" or G.special != "" or not Pace.open("sides") or not Game.me.story.cases_open() or Chase.on(): return
 	if G.seconds < float(box().get("next", 0.0)): return
 	var l := _sorted().filter(func(f: GDScript) -> bool: return at(f.SIDE.id) != DONE and f.can(p))
 	for f: GDScript in l: # one that everything he's done so far leads to doesn't wait for the rest
@@ -360,7 +372,7 @@ static func _indoors(g: Game, dt: float) -> void:
 
 
 ## Where each of them begins, for when he's wandering a long way from home: [x, z]. One that isn't here only comes in its turn (the bed's only there at night).
-const START := {"sd_desk": [93, 37], "sd_pair": [99.4, 36.2], "sd_nightlog": [31.0, 34.5], "sd_tomorrow": [94.4, 36.0], "sd_bells": [168.9, 7.8], "sd_manager": [212.1, 145.9], "sd_last": [194.2, 61.9], "sd_ducks": [-25, 103], "sd_echo": [172, -42], "sd_hydrants": [-31, 37], "sd_ladles": [30, 71], "sd_knock": [88, 92], "sd_spare": [191, 201], "sd_lodge": [172, 199], "sd_boat": [76, 35], "sd_four": [-106, 151],
+const START := {"sd_late": [57, 37], "sd_curb": [18, 37], "sd_steps": [228, 93], "sd_desk": [93, 37], "sd_pair": [99.4, 36.2], "sd_nightlog": [31.0, 34.5], "sd_tomorrow": [94.4, 36.0], "sd_bells": [168.9, 7.8], "sd_manager": [212.1, 145.9], "sd_last": [194.2, 61.9], "sd_ducks": [-25, 103], "sd_echo": [172, -42], "sd_hydrants": [-31, 37], "sd_ladles": [30, 71], "sd_knock": [88, 92], "sd_spare": [191, 201], "sd_lodge": [172, 199], "sd_boat": [76, 35], "sd_four": [-106, 151],
 	"sd_misprint": [204, 149], "sd_key": [141, 91], "sd_hour": [339, 206], "sd_dog": [213, 37], "sd_stood": [-29, 108], "sd_career": [-100, 119],
 	"sd_slips": [322, 127], "sd_acre": [6, 229], "sd_noon": [224, 232], "sd_mine": [293, 226], "sd_eyes": [211, 271], "sd_draw": [252, 92]}
 const OUT := 95.0 # metres from his own front door that count as a long way
@@ -382,7 +394,7 @@ static func tick(g: Game, dt: float) -> void:
 	if _look > 0.0: return
 	_look = 1.0
 	var p := g.place
-	if g.robot or p == null or p.key != "pudding" or g.norb == null or g.tied() or p.inside >= 0 or not g.guards.is_empty(): return
+	if g.robot or p == null or p.key != "pudding" or g.norb == null or g.tied() or p.inside >= 0 or not g.guards.is_empty() or Chase.on(): return
 	if _answer > 0:
 		_answer -= 1
 		if _answer == 0: g.bark(Fresh.of(ALL_RIGHT))

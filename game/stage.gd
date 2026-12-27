@@ -249,6 +249,9 @@ func light(hour: float) -> void:
 		sun.light_energy = 0.42
 		env.ambient_light_color = Color("5a6a9c")
 		env.ambient_light_energy = 0.95 if place.key == "hill" else 0.55 # few lamps up there
+		if place.key in Bike.RIDES: # and darker still, once there's a lamp for his bicycle
+			sun.light_energy *= Gearbox.nights()
+			env.ambient_light_energy *= Gearbox.nights()
 	fill.light_color = env.ambient_light_color
 	fill.light_energy = 0.10 + up * 0.1
 	back = Color("2c3a2a").lerp(Color("0a0e16"), 1.0 - up)

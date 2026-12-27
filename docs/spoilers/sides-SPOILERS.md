@@ -322,6 +322,27 @@ the kite in front of the sun (stand in its shadow), Duchess looking at the camer
 leash and a collar), the motel sign (at night THE SECOND WIND flickers down to THE END), the water tower (all of it in), and himself (the timer: point,
 press, run). On the last, if he stands still, Mom comes out and gets in it too. That's the only one where they spell his name right. It's on her shelf, laminated.
 
+# The four chases (chase.gd)
+Two on foot, two on the bicycle. Nobody can fail one for good: whoever gets away stops for a rest near a corner, the hint says which, and the next try is
+a little easier (Chase.lost). They pay a dollar or two more for not losing them. No chase starts while something else is going on (Chase.clear).
+
+## Sixteen Years Overdue (sd_late.gd, on foot, "catch")
+The Substitute Teacher is reading on Maple Street. He sees the library card in Norb's hat, steps on his foot and runs. He's had "Death Takes The Stairs"
+for sixteen years. It stops at page 311, and he thinks he'd be blamed. Ms. Quill has had page 312 all that time, from the floor under the return slot,
+so she knows it was the piano tuner and not what he did. The envelope is the page. She closes early to read the rest.
+
+## Do Not (sd_curb.gd, by bike, "truck")
+Mom's put out his box about the streetlights. It said DO NOT THROW OUT, and the DO NOT fell off. The trash truck's driver has read every box she's put
+out, on his breaks, and has to know who the man on Biscuit Street is, who does everything Norb does. It's his reflection in a store window.
+
+## On A Scale Of One To Five (sd_steps.gd, on foot, "shake")
+Small steps behind him that stop one step late. It's the Girl With A Clipboard, with a science fair project on whether people feel followed. It was four
+percent until she started going after them for the last question. He gets away and comes up behind her, or she gets all three answers. The pencil isn't hers.
+
+## The Left One (sd_left.gd, by bike, "tail")
+A toy car drives off with his left sandal, and he follows it to three open houses. The Real Estate Agent's left shoe went down a storm drain, and she's
+borrowing left shoes with her nephew's car until one fits. His does. She sells the house in it.
+
 ## Mom's Shelf (momshelf.gd)
 In the front room, after the first finished side mission. Whatever he brings home goes through the wash in his coat, so Mom's put it out, with a card for each. She
 knows more than he thinks (she'd signed the slip before he finished asking), and she never says so. A new mission needs a line in `THINGS` and a shape in `_thing`.
