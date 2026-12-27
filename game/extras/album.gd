@@ -129,20 +129,52 @@ static func heard(g: Game, who: String, words: String) -> void:
 	if id in list(): return
 	list().append(id)
 	if DisplayServer.get_name() == "headless": return
-	await g.get_tree().create_timer(0.7).timeout # the camera's got there, and so have their faces
-	if is_instance_valid(g.norb) and g.place != null and id in list(): snap(g, id, g.place.folk.get(who))
+	var here := g.place
+	var them := with(g, who)
+	if them: look_up(g, them, (every()[id].past as String).begins_with("case_"))
+	await g.get_tree().create_timer(0.9).timeout # the camera's got there, and so have their faces
+	if not is_instance_valid(g.norb) or g.place != here or id not in list(): return
+	snap(g, id, them)
+	if is_instance_valid(them) and g.norb.pose == "stand": g.face(g.norb, them)
 
 
-## Whoever's in it is in the middle of it.
-static func snap(g: Game, id: String, them: Node3D = null) -> void:
+## Whoever's in it with him: who's talking, or else who's closest.
+static func with(g: Game, who: String) -> Person:
+	var p: Variant = g.place.folk.get(who)
+	if is_instance_valid(p) and p != g.norb and p.position.distance_to(g.norb.position) < 5.0: return p
+	var far := 3.0
+	var best: Person = null
+	for q: Variant in g.place.folk.values():
+		if not is_instance_valid(q) or q == g.norb or not q.visible or q.position.distance_to(g.norb.position) >= far: continue
+		far = q.position.distance_to(g.norb.position)
+		best = q
+	return best
+
+
+## Nobody's the back of a hat in his mother's album. They turn a little toward whoever's taking it, and he steps out from in front.
+static func look_up(g: Game, them: Person, step: bool) -> void:
+	var cam := g.stage.cam.global_transform.basis
+	if g.norb.pose != "stand": return
+	var at := them.position
+	var side := cam.x * Vector3(1, 0, 1)
+	if step and absf((g.norb.position - at).dot(side)) < 0.8:
+		var best := Vector3.INF
+		for i in 12:
+			var to := at + Vector3(1.2, 0, 0).rotated(Vector3.UP, i * PI / 6.0)
+			if absf((to - at).dot(side)) < 0.9 or g.place.nearest_free(to).distance_to(to) > 0.3 or not g.place.clear(g.norb.position, to): continue
+			if not best.is_finite() or to.distance_to(g.norb.position) < best.distance_to(g.norb.position): best = to
+		if best.is_finite(): await g.walk(g.norb, best, 3.2)
+	if not is_instance_valid(them) or not is_instance_valid(g.norb): return
+	var out := atan2(cam.z.x, cam.z.z)
+	for p: Person in [g.norb, them]:
+		if p.pose != "stand" or Blocking.working(p): continue
+		var d := (at if p == g.norb else g.norb.position) - p.position
+		p.turn(lerp_angle(atan2(d.x, d.z), out, 0.55))
+
+
+static func snap(g: Game, id: String, them: Person = null) -> void:
 	var at := g.norb.position
-	if is_instance_valid(them) and them != g.norb and them.position.distance_to(at) < 5.0: at = (at + them.position) / 2.0
-	elif not is_instance_valid(them) or them == g.norb:
-		var far := 3.0
-		for q: Person in g.place.folk.values():
-			if q != g.norb and q.visible and q.position.distance_to(g.norb.position) < far:
-				far = q.position.distance_to(g.norb.position)
-				at = (g.norb.position + q.position) / 2.0
+	if is_instance_valid(them): at = (at + them.position) / 2.0
 	var im := look(g.stage, at, float(one(id).get("tall", TALL)))
 	if im == null: return
 	if one(id).has("thumb"): Photos.thumb(im, 3)
@@ -200,7 +232,7 @@ static func tick(g: Game, dt: float) -> void:
 	_t -= dt
 	if _t > 0.0 or not hers(): return
 	_t = 2.0
-	catch_up()
+	if not g.robot: catch_up() # it plays things he's already done, and those get a picture
 	if g.place.key == "pudding" and there() and not g.place.things.has(ID) and g.norb.position.distance_to(Vector3(AT[0], 0, AT[1])) > 14.0: people(g.place)
 
 
@@ -261,8 +293,9 @@ static func prop(kind: String, m: Kit.Mesher, _o: Dictionary) -> bool:
 class Book extends Mini:
 	## Three to two pages: a big one on the left, and two on the right.
 	const EACH := 3
-	const LOOKS := ["black", "scrap", "sleeve"]
-	static var look := "black"
+	const PEN := Color("2c4a94")
+	const PAPERS := [Color("e59a9a"), Color("8fb8a0"), Color("9ab0d8"), Color("e8c070")]
+	const TAPES := [Color("d86a7a"), Color("5a9a7a"), Color("5a7ac0"), Color("d89a3a")]
 	var at_ := 0
 	var turned := 1.0
 
@@ -322,17 +355,14 @@ class Book extends Mini:
 
 	func _cover(b: Rect2) -> void:
 		Filing.soft(self, b.grow(12), Vector2(5, 8), 0.14)
-		draw_rect(b.grow(11), {"black": Color("5e2029"), "scrap": Color("c86a6a"), "sleeve": Color("b8702a")}[look])
+		draw_rect(b.grow(11), Color("c86a6a"))
 		draw_rect(b.grow(11), Color(0, 0, 0, 0.5), false, 2.0)
 		draw_rect(b.grow(7), Color(1, 1, 1, 0.12), false, 1.5)
 		for i in 3: draw_rect(Rect2(b.position + Vector2(-3 + i, 3 - i), b.size + Vector2(6 - i * 2, 0)), Color("d8ccb0").darkened(0.35 - i * 0.1))
-		draw_rect(b, {"black": Color("26221f"), "scrap": Color("f4ead0"), "sleeve": Color("e9d9a8")}[look])
-		if look == "sleeve": for i in 41: draw_line(b.position + Vector2(0, 10 + i * 12.0), b.position + Vector2(b.size.x, 10 + i * 12.0), Color("c9b070", 0.35), 1.0)
-		draw_texture_rect(Filing.grain(), b, true, Color(1, 1, 1, 0.6 if look == "black" else 1.0))
+		draw_rect(b, Color("f4ead0"))
+		draw_texture_rect(Filing.grain(), b, true)
 		var mid := b.get_center().x
 		for i in 14: draw_rect(Rect2(mid - i * 2.0, b.position.y, i * 4.0, b.size.y), Color(0, 0, 0, 0.025)) # it goes down in the middle
-
-	func ink() -> Color: return {"black": Color("f2eee2"), "scrap": Color("2c4a94"), "sleeve": Color("fffaf0")}[look]
 
 	func _big(r: Rect2, id: String) -> void:
 		_pic(r.position + Vector2(r.size.x / 2.0, 166), 330.0, id, -0.018)
@@ -347,10 +377,10 @@ class Book extends Mini:
 	func _pic(at: Vector2, w: float, id: String, turn_: float) -> void:
 		var q := MomBook.one(id)
 		var s := Vector2(w, w * 0.8)
-		var rim := w * (0.035 if look != "scrap" else 0.03)
+		var rim := w * 0.03
 		var o_ := Rect2(-s / 2.0, s)
 		draw_set_transform(at, turn_)
-		if look == "scrap": draw_rect(o_.grow(rim + 7), [Color("e59a9a"), Color("8fb8a0"), Color("9ab0d8"), Color("e8c070")][absi(id.hash()) % 4])
+		draw_rect(o_.grow(rim + 7), PAPERS[absi(id.hash()) % 4])
 		Filing.soft(self, o_.grow(rim))
 		draw_rect(o_.grow(rim), Color("fbf8ee"))
 		var p := MomBook.tex(id)
@@ -364,23 +394,13 @@ class Book extends Mini:
 			draw_texture_rect_region(sheet, Rect2(-k / 2.0, -k / 2.0, k, k), Rect2(i % 6 * 192, i / 6 * 192, 192, 192))
 		draw_rect(o_, Color(0, 0, 0, 0.35), false, 1.0)
 		var c := o_.grow(rim)
-		match look:
-			"black": # corners
-				for x: float in [-1.0, 1.0]: for y: float in [-1.0, 1.0]:
-					var e := Vector2(c.size.x / 2.0 * x, c.size.y / 2.0 * y) + Vector2(x, y) * 3.0
-					var k := w * 0.045 + 13.0
-					draw_colored_polygon(PackedVector2Array([e, e - Vector2(k * x, 0), e - Vector2(0, k * y)]), Color("c8b898"))
-					draw_line(e - Vector2(k * x, 0), e - Vector2(0, k * y), Color("7a6c50"), 1.5, true)
-			"sleeve": # the film over it, and the light on that
-				draw_colored_polygon(PackedVector2Array([Vector2(c.position.x + w * 0.1, c.position.y), Vector2(c.position.x + w * 0.34, c.position.y), Vector2(c.position.x + w * 0.04, c.end.y), Vector2(c.position.x, c.end.y), Vector2(c.position.x, c.position.y + w * 0.4)]), Color(1, 1, 1, 0.13))
 		draw_set_transform(Vector2.ZERO)
-		if look == "scrap":
-			for x: float in [-1.0, 1.0]: _washi(at + Vector2(c.size.x / 2.0 * x, -c.size.y / 2.0).rotated(turn_), 0.7 * x, id)
+		for x: float in [-1.0, 1.0]: _washi(at + Vector2(c.size.x / 2.0 * x, -c.size.y / 2.0).rotated(turn_), 0.7 * x, id)
 		if q.get("note", "") != "": _note(at + Vector2(s.x * 0.5 - (54.0 if w > 300 else 50.0), s.y * 0.5 - (18.0 if w > 300 else 6.0)), q.note, 0.05, w > 300)
 
 	func _washi(at: Vector2, a: float, id: String) -> void:
 		draw_set_transform(at, a)
-		var c := [Color("d86a7a"), Color("5a9a7a"), Color("5a7ac0"), Color("d89a3a")][(absi(id.hash()) + 1) % 4] as Color
+		var c := TAPES[(absi(id.hash()) + 1) % 4] as Color
 		draw_rect(Rect2(-32, -9, 64, 18), Color(c, 0.85))
 		for i in 7: draw_line(Vector2(-28 + i * 9, -9), Vector2(-32 + i * 9, 9), Color(1, 1, 1, 0.5), 2.5)
 		draw_set_transform(Vector2.ZERO)
@@ -403,35 +423,15 @@ class Book extends Mini:
 	func _words(r: Rect2, id: String, px: int) -> void:
 		var q := MomBook.one(id)
 		var from := "from " + str(q.by)
-		if look == "sleeve": return _label(r, q.cap, from, px)
 		var small := px - 7
 		var f: Font = Kit.hand
 		while px > 15 and _tall(f, q.cap, px, r.size.x) + _tall(f, from, small, r.size.x) + 8.0 > r.size.y:
 			px -= 1
 			small = maxi(14, px - 6)
 		var y := r.position.y + px * Kit.grown(f) * 0.9
-		draw_multiline_string(f, Vector2(r.position.x, y), q.cap, HORIZONTAL_ALIGNMENT_CENTER, r.size.x, px, -1, ink())
+		draw_multiline_string(f, Vector2(r.position.x, y), q.cap, HORIZONTAL_ALIGNMENT_CENTER, r.size.x, px, -1, PEN)
 		y += _tall(f, q.cap, px, r.size.x) + 8.0 - px * 0.9 + small * 0.9
-		draw_multiline_string(f, Vector2(r.position.x, y), from, HORIZONTAL_ALIGNMENT_CENTER, r.size.x, small, -1, Color(ink(), 0.7))
-
-	## Off a label maker, a strip to a line.
-	func _label(r: Rect2, cap: String, from: String, px: int) -> void:
-		px = int(px * 0.62)
-		var y := r.position.y
-		for w: Array in [[cap.to_upper(), px, Color("1f3f78")], [from, px, Color("a8322c")]]:
-			var line := ""
-			for q: String in (w[0] + " \n").split(" "):
-				if q == "\n" or Kit.bold.get_string_size(line + q, HORIZONTAL_ALIGNMENT_LEFT, -1, w[1]).x > r.size.x - 14.0:
-					var wide := Kit.bold.get_string_size(line.strip_edges(), HORIZONTAL_ALIGNMENT_LEFT, -1, w[1]).x + 14.0
-					var o_ := Rect2(r.position.x + (r.size.x - wide) / 2.0, y, wide, w[1] + 8.0)
-					Filing.soft(self, o_, Vector2(1, 2), 0.08, 2)
-					draw_rect(o_, w[2])
-					draw_line(o_.position + Vector2(0, 1.5), o_.position + Vector2(wide, 1.5), Color(1, 1, 1, 0.25), 1.5)
-					draw_string(Kit.bold, o_.position + Vector2(7, w[1] * 0.92 + 3.0), line.strip_edges(), HORIZONTAL_ALIGNMENT_LEFT, -1, w[1], Color("f4f4f0"))
-					y += w[1] + 11.0
-					line = ""
-				line += q + " "
-			y += 6.0
+		draw_multiline_string(f, Vector2(r.position.x, y), from, HORIZONTAL_ALIGNMENT_CENTER, r.size.x, small, -1, Color(PEN, 0.7))
 
 	func _sewn(l: Rect2, r: Rect2) -> void:
 		var c := Color("d8483a")
@@ -467,14 +467,16 @@ static func robot(g: Game) -> void:
 	G.flags["eyes"] = true
 	G.flags.erase(OPENS)
 	_t = 0.0
+	catch_up()
 	tick(g, 1.0)
 	if not g.place.things.has(ID): return bad.call("it isn't there")
 	if "al_exam" not in list() or "al_exam" in pages() or not sewn(): bad.call("what's at the back isn't sewn shut")
 	g.norb.position = g.place.nearest_free(Vector3(AT[0], 0, AT[1] + 1.2))
 	if g._in_reach(ID) > 90.0: bad.call("he can't reach it")
 	if not wants(ID): bad.call("no marker")
+	var new := fresh()
 	await g.story.use(ID)
-	if fresh() != 0 or wants(ID): bad.call("he's looked at it, and it doesn't know")
+	if fresh() != maxi(0, new - Book.EACH) or wants(ID): bad.call("he's looked at it, and it doesn't know")
 	G.flags[OPENS] = true
 	for id: String in every(): G.flags[every()[id].past] = true
 	catch_up()
