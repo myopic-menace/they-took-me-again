@@ -811,32 +811,9 @@ func _case(k: String) -> void:
 		await g.play(Chores.play(c.doubt.mini))
 		await _case_talk(c.doubt.then)
 	g.lock()
-	var by := (c.at as String).substr(1) if (c.at as String).begins_with("@") else "Norb"
-	var first := true
-	var deal := Cases.dealt(c) # which of them is on each line. One he's tried comes off
-	while true:
-		right = deal.find(int(c.right))
-		if not first or not Clues.from_memory(k): g.ui.note(Clues.got(k), -1 if first else Clues.tell(k))
-		var own := Ways.options(c).slice(c.q.size()) if deal.size() > 2 else [] # there may be something only he'd think of. It rules one out, and he still has to say
-		var said := await g.ask(deal.map(func(n: int) -> String: return c.q[n]) + own)
-		right = -1
-		if said >= deal.size():
-			var out: int = deal.filter(func(n: int) -> bool: return n != int(c.right))[0]
-			await Ways.solve(self, c, out)
-			deal.erase(out)
-			continue
-		var i: int = deal[said]
-		if i == c.right:
-			break
-		first = false
-		deal.remove_at(said)
-		await say(by, c.wrong[i])
-		var then := await Otherwise.wrong(self, c)
-		if then == "told": break
-		if then == "back":
-			g.hush()
-			g.loose()
-			return
+	var got := await Proof.solve(self, c) # who it was, and how he knows
+	if not got.done: return
+	var first: bool = got.first
 	Sound.play("slam")
 	g.stage.shake = 0.35
 	g.stage.lean_in(4.0)
@@ -852,7 +829,7 @@ func _case(k: String) -> void:
 	G.listeners += int(c.get("listeners", 0))
 	G.flags["case_" + k] = true
 	G.looked.erase("either_" + k)
-	await Standing.close(self, c, first)
+	await Standing.close(self, c, first, got.proof)
 	await Np.think(self)
 	Pace.look_round(self)
 	if Track.now() == "" and Track.choice(): g.ui.toast("Nothing's being tracked", "%s: pick the next one, in The Files." % Controls.key("board"), UI.GREEN)
