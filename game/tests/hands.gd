@@ -788,6 +788,10 @@ func bound() -> void:
 	await press(JOY_BUTTON_BACK)
 	var a: Atlas = page()
 	await press(JOY_BUTTON_Y)
+	a.look = Vector2(500, 200)
+	var before_reset := Track.now()
+	await press(JOY_BUTTON_X)
+	check(a.look != Vector2(500, 200) and a.sel == 1 and Track.now() == before_reset, "resetting the map keeps the preview without tracking it")
 	var then: String = a.open_[a.sel][0]
 	check(a.sel == 1 and then != near, "Y looks at another lead: " + then)
 	await press(JOY_BUTTON_A)
