@@ -109,7 +109,9 @@ static func _back_in(g: Game, talk: Array) -> void:
 		var home: Vector3 = p.get_meta("home")[0]
 		if g.place.room_of(home) != g.place.room_of(g.norb.position) or p.position.distance_to(home) < 1.6: continue
 		Sound.play("door", -8.0)
+		g.lock() # or he can start the same talk again while they walk
 		await _home(g, p, [])
+		g.loose()
 
 
 ## How far it is on foot.
