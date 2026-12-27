@@ -9,15 +9,15 @@ extends RefCounted
 const SETS := {
 	"sample": {"kind": "squeak", "title": "ONE SMALL SAMPLE", "ask": "It's not breathing in if it's for science.",
 		"words": ["This", "is a", "SERIOUS", "inquiry.", "I'm a", "calm", "and", "ordinary", "man."], "name": "NORBERT PLUN...", "last": "\"...KETT!\" ...Who SAID that?"},
-	"elbow": {"kind": "sink", "title": "WHAT TENDERS?", "who": "Wanda", "ask": "I've got three papers. One of them's got her NAME on it, more or less.",
-		"papers": ["Every tender at the Gulp 'n' Go, sold. For quarters, and one pie.", "Forty bags, all empty. And the honey mustard's still sealed.", "By the dumpster, Wanda patted a tender. She told it, \"Not yet.\""],
+	"elbow": {"kind": "sink", "title": "IS WANDA FIBBING?", "who": "Wanda", "ask": "I've got three papers. One of them's got her NAME on it, more or less.",
+		"papers": ["Every tender at the Gulp 'n' Go, sold. For quarters, and one pie.", "Forty bags, and the sauce still sealed. Nobody ATE any.", "By the dumpster, Wanda patted a tender. She told it, \"Not yet.\""],
 		"says": [["I haven't bought a tender since June, hon. I lost my taste for them.", 0, "It's a very common pie, sugar. Lots of people have that pie."],
 			["All right. We had a rush on. Folks came in and ate everything.", 1, "...They like them dry, hon."],
 			["I'd never let you go without, Norbert. You know that.", -1, "There's a basket under the counter. It's had your name on it since Monday."],
 			["And they're only tenders. There's nothing special about these ones.", 2, "You weren't meant to hear that. IT wasn't meant to hear that."]],
 		"no": ["That's got nothing to do with it, hon. More coffee?", "You've put down the wrong paper, sugar. I'll wait.", "Read it back to yourself, hon. Slowly."]},
-	"cherry": {"kind": "sink", "title": "JUST ADMIRING YOUR CUP", "who": "Sheriff Buckley", "ask": "He's going to say things. I've got three papers. Whichever one says he's fibbing, that's the one.",
-		"papers": ["A clean fork, and a napkin folded into a triangle.", "A very small star, off a uniform. It was on the floor, in the crust.", "What he told Wanda about her pie. \"Swamp gas.\""],
+	"cherry": {"kind": "sink", "title": "IS THE SHERIFF FIBBING?", "who": "Sheriff Buckley", "ask": "I've got three papers. If he fibs, one of them's going to TELL on him.",
+		"papers": ["A napkin folded into a triangle, from Wanda's kitchen.", "A small star off a uniform, from Wanda's kitchen floor.", "What he told Wanda, when her pies went missing: \"Swamp gas.\""],
 		"says": [["I've never been in that kitchen, son. I wouldn't know where she keeps the stool.", 1, "...So that's where that went. I've been using a sticker."],
 			["This napkin? It fell like that. You won't see another one in the county.", 0, "...They teach us that at the academy. It's the only thing I passed."],
 			["It's a long night, son, when you're the only one up.", -1, "Thank you, son. ...It's a big house, is all. You hear the fridge."],
@@ -38,12 +38,13 @@ const SETS := {
 			["The boot print in the glitter's a size twelve.", ["Mrs. Hendershot", "Dot"], "That leaves two people with very big feet and very kind faces."],
 			["Reported on Monday. Stolen on Wednesday. Whoever TYPED this up knew before it happened.", ["Wanda"], "Wanda doesn't have a typewriter. I know somebody who does. I can HEAR it."]],
 		"last": "The report's got one name on it. It's at the bottom. He SIGNED it."},
-	"mom": {"kind": "sink", "title": "THE ONLY SUSPECT", "who": "Mom", "ask": "Three papers against one woman in an apron. She's going to slip.",
+	"mom": {"kind": "sink", "title": "IS MOM FIBBING?", "who": "Mom", "ask": "Three papers against one woman in an apron. If she slips, I'll have her.",
 		"papers": ["Mrs. Hendershot's log. \"9:40 PM. Barb's light goes out.\"", "My comics, in order of love. To her, they're all one comic.", "Bare footprints, from the bed to the washer. Size ten."],
 		"says": [["I was asleep by ten, sweetie.", -1, "Ida writes it down, hon. I can always look it up, if I'm not sure."], ["I'd never touch your comics. I dusted one in 2003, and you didn't speak till supper.", -1, "It was meatloaf. You held out till the gravy."],
 			["And I've got very small feet.", -1, "Size five, honey. You borrowed my slippers once. They went on your thumbs."]],
 		"no": ["That doesn't say I did, hon. It says I didn't. Read me the end again.", "Careful of the chart, sweetie. You're leaning on my nose.", "Take your time. I've got a pie in the oven."]},
-	"nine": {"kind": "sink", "title": "CLEVELAND'S ON THE LINE", "who": "Cleveland", "stamp": ["THAT'S TRUE", "EXPLAINED"], "true": "Say nothing. For once in my life.",
+	"nine": {"kind": "sink", "title": "CLEVELAND'S ON THE LINE", "who": "Cleveland", "stamp": ["THAT'S TRUE", "EXPLAINED"], "true": "Say nothing. For once in my life.", "wants": "Which paper explains that? Or do I say nothing?",
+		"how": ["Cleveland asks about what you wrote.", "Pick the paper that explains it away.", "If none of them does, pick the green card."],
 		"ask": "I wrote these people four pages. Now I've got to talk them out of me.",
 		"papers": ["Flood report. \"EIGHT FEET of water, aisle nine.\"", "My hearing test. \"HEARS THINGS.\" Mom had it framed.", "The rule book. \"Four hundred WELCOMES a day.\""],
 		"says": [["Mr. Plunkett? You wrote to us. \"There is a gap, eight feet wide, and I have PACED it.\"", 0, "Eight feet of water. Eight feet of gap. ...That does add up. I like it when it adds up."],
@@ -163,7 +164,8 @@ const SETS := {
 		"cards": ["\"Hello. Please write back. It can be short. Carol's a ghost. She likes mail.\"", "\"Please write back. Carol is a ghost, and she would like some mail.\"", "\"Write back. Carol is a ghost, and she is waiting.\"", "\"Pass this on. Carol is a ghost. She knows if you didn't.\"", "\"FORWARD THIS TO TEN PEOPLE, OR CAROL WILL BE DISAPPOINTED.\""],
 		"tight": {1: "Somebody's taken out \"it can be short\". That was the nicest bit.", 3: "And that's where it stopped asking for a letter, and started asking for ten."},
 		"last": "It didn't start out as a threat. It was somebody saying please."},
-	"todd": {"kind": "sink", "title": "IT'S STILL GOING ON", "who": "Todd", "pic": "tree", "ask": "He thinks it's been an afternoon. I've got three things on me that say it hasn't.",
+	"todd": {"kind": "sink", "title": "IT'S STILL GOING ON", "who": "Todd", "pic": "tree", "stamp": ["THAT'S TRUE", "THAT ISN'T SO"], "wants": "Which one shows that isn't so? Or is he right?",
+		"how": ["Todd says something. Is it so?", "If one of your three things shows it isn't, pick that.", "If he's right, pick the green card."], "ask": "He thinks it's been an afternoon. I've got three things on me that say it hasn't.",
 		"papers": ["A Pudding Post. It's today's. It's got the YEAR on it.", "The camp sign. \"CLOSED. AUGUST, 1986.\"", "Doug's business card. \"D. FENN. DENTIST. TWO LOCATIONS.\""],
 		"says": [["It hasn't been THAT long. They'll be putting lunch out.", 0, "...That's a very big number. Is that the price?"],
 			["I can hear the other kids. They're just over there.", 1, "Then those are owls. ...They've been very good owls."],
@@ -499,6 +501,8 @@ class Who extends Desk:
 
 	func begin() -> void: said = o.get("ask", "")
 
+	func teach() -> Array: return ["Read the note at the top.", "Cross out every word it rules out." if o.has("bits") else "Cross out everybody it rules out.", "Do that for each note, till there's only one left."]
+
 	func left_() -> Array: return (o.facts[n][1] as Array).filter(func(w: String) -> bool: return w not in out)
 
 	func spot(i: int) -> Rect2:
@@ -551,7 +555,7 @@ class Who extends Desk:
 			end(marks(), 2.8)
 
 	func _draw() -> void:
-		frame(o.title, "%s: pick     %s: cross them out" % [Controls.key("move"), Controls.key("use")])
+		frame(o.title, "%s: pick     %s: cross out what the note rules out" % [Controls.key("move"), Controls.key("use")])
 		cork(Rect2(area.position + Vector2(16, 54), Vector2(848, 376)))
 		var top := Rect2(area.position + Vector2(60, 64), Vector2(760, 52))
 		paper(top, Color("f4ecc0"))
@@ -594,6 +598,8 @@ class Order extends Desk:
 	const NOPE := ["Closer. The string's gone a bit less SAGGY.", "That's an order. It isn't THE order.", "Time only goes one way. I've checked with a clock."]
 
 	func matters() -> int: return 1
+
+	func teach() -> Array: return ["Put the cards in order, the first on the left.", "Pick one up, move it along, and put it down.", "The string goes tight between two that are right."]
 
 	func begin() -> void:
 		var many: int = o.cards.size()
@@ -673,7 +679,7 @@ class Order extends Desk:
 			slide[row[i]] = to if not slide.has(row[i]) else (slide[row[i]] as Vector2).lerp(to, 1.0 - exp(-dt * 16.0))
 
 	func _draw() -> void:
-		frame(o.title, "%s: move along     %s: %s" % [Controls.key("move"), Controls.key("use"), "pin it here" if held else "take it off the string"])
+		frame(o.title, "%s: move along     %s: %s" % [Controls.key("move"), Controls.key("use"), "put it here" if held else "pick it up"])
 		cork(Rect2(area.position + Vector2(16, 54), Vector2(848, 376)))
 		block(Rect2(area.position + Vector2(40, 62), Vector2(800, 40)), o.get("ask", ""), 25, PAPER, Kit.hand, true)
 		var many := row.size()
@@ -706,7 +712,11 @@ class Sink extends Desk:
 	## who: who's talking. papers: what's in the file, up to three, a line each.
 	## says: [[what they say, which paper shows it isn't so, or -1 if it's true, what they say to that], ...]
 	## no: [what they say to the wrong paper]. pic: "tree", for somebody who's in one. With no face and no pic, it's the phone
-	const TRUE := "That one's true. Let them have it."
+	## wants: what he's to work out about each thing they say. how: how it's played, if it isn't about fibbing.
+	const TRUE := "THAT'S TRUE. None of these says it isn't."
+	const WANTS := "Does a paper prove that's a fib? Or is it true?"
+	const HOW := ["They say something. Is it a fib?", "If a paper proves it is, pick that paper.", "If none of them does, pick the green card."]
+	var tried: Array = [] # what he's put down for this one, and it was something else
 	var room: Scenery
 	var tree: Scenery
 	var pick := 0
@@ -719,7 +729,15 @@ class Sink extends Desk:
 
 	func begin() -> void: said = o.get("ask", "")
 
+	func teach() -> Array: return o.get("how", HOW)
+
 	func many() -> int: return o.papers.size() + 1
+
+	## Along the row, past whatever he's tried already.
+	func _along(by: int) -> void:
+		for i in many():
+			pick = posmod(pick + by, many())
+			if pick not in tried: return
 
 	## Whoever it is, they've only rung up.
 	func _phone(r: Rect2) -> void:
@@ -777,9 +795,10 @@ class Sink extends Desk:
 	func _input(e: InputEvent) -> void:
 		if ended: return
 		var w := way(e)
-		if w.x != 0: pick = posmod(pick + w.x, many())
+		if w.x != 0:
+			if back == "": _along(w.x)
 		elif e is InputEventMouseMotion:
-			for i in many(): if spot(i).has_point(mouse_at(e)): pick = i
+			for i in many(): if back == "" and i not in tried and spot(i).has_point(mouse_at(e)): pick = i
 		elif Mini.pressed(e):
 			get_viewport().set_input_as_handled()
 			if back != "":
@@ -795,6 +814,8 @@ class Sink extends Desk:
 		if which() != int(q[1]):
 			var l: Array = o.get("no", ["That's got nothing to do with it."])
 			say("\"%s\"" % l[slips % l.size()], false)
+			tried.append(pick)
+			_along(1)
 			hush = 0.3
 			return
 		fine = int(q[1]) < 0
@@ -822,6 +843,7 @@ class Sink extends Desk:
 		clock = 0.0
 		shown = 0.0
 		pick = 0
+		tried = []
 
 	func _draw() -> void:
 		frame(o.title, "%s: pick a paper     %s: %s" % [Controls.key("move"), Controls.key("use"), "go on" if back != "" else "put it on the table"])
@@ -848,20 +870,23 @@ class Sink extends Desk:
 		if back != "" and since < 0.8:
 			var k := clampf(since / 0.14, 0.0, 1.0)
 			draw_set_transform(b.get_center(), -0.09, Vector2.ONE * lerpf(2.0, 1.0, k))
-			var s: String = o.get("stamp", ["FAIR ENOUGH", "THAT ISN'T SO"])[0 if fine else 1]
+			var s: String = o.get("stamp", ["THAT'S TRUE", "THAT'S A FIB"])[0 if fine else 1]
 			var c := Color("2f6a38") if fine else RED
 			draw_rect(Rect2(-190, -36, 380, 68), Color(PAPER, 0.9))
 			draw_rect(Rect2(-190, -36, 380, 68), c, false, 5)
 			middle(Vector2(0, 14), s, 38, c, Kit.bold)
 			draw_set_transform(Vector2.ZERO)
+		if back == "" and shown > float((o.says[n][0] as String).length()): # till then, there's nothing to answer yet
+			shout(area.position + Vector2(440, 292), o.get("wants", WANTS) if tried.is_empty() else "Not that one. " + o.get("wants", WANTS), 23, UI.AMBER if tried.is_empty() else Color("ffc9a0"), Kit.bold)
 		for i in many():
 			var p := spot(i)
 			var on := i == pick and back == ""
 			if on: p.position.y -= 8
 			if back != "" and i == pick: p.position.y -= 22.0 * clampf(since * 6.0, 0.0, 1.0)
 			var last: bool = i == o.papers.size()
-			paper(p, Color("dce8cc") if last else PAPER, on)
-			block(p.grow_individual(-10, -10, -10, -6), o.get("true", TRUE) if last else o.papers[i], 20, Color("2f6a38") if last else BLUE, Kit.hand, last)
+			var gone := i in tried and back == ""
+			paper(p, (Color("dce8cc") if last else PAPER).darkened(0.5 if gone else 0.0), on)
+			block(p.grow_individual(-10, -10, -10, -6), o.get("true", TRUE) if last else o.papers[i], 20, INK if gone else Color("2f6a38") if last else BLUE, Kit.hand, last)
 		speaks(436)
 
 
@@ -1002,6 +1027,8 @@ class Pairs extends Desk:
 			order.shuffle()
 			tries += 1
 
+	func teach() -> Array: return ["Everything on the left goes with something on the right." if o.has("bits") else "Everything on the left goes with somebody on the right.", "Pick one, then tie it to where it belongs."]
+
 	func many() -> int: return o.left.size()
 
 	func spot(i: int) -> Rect2: return Rect2(area.position + Vector2(36, 62 + i * 73), Vector2(470, 66))
@@ -1080,7 +1107,7 @@ class Pairs extends Desk:
 		draw_polyline(pts, c, 4.0)
 
 	func _draw() -> void:
-		frame(o.title, "%s: pick     %s: %s" % [Controls.key("move"), Controls.key("use"), ("tie it to that" if o.has("bits") else "tie it to them") if held else "take the string"])
+		frame(o.title, "%s: pick     %s: %s" % [Controls.key("move"), Controls.key("use"), ("tie it to that" if o.has("bits") else "tie it to them") if held else "take its string"])
 		cork(Rect2(area.position + Vector2(16, 54), Vector2(848, 376)))
 		if order.size() < many(): return
 		for i in many():

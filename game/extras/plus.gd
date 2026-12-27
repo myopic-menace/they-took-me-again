@@ -462,6 +462,7 @@ static func robot(g: Game) -> void:
 		if m.wrong[m.right] != "" or m.q.size() != m.wrong.size() or m.wrong.count("") != 1: push_error("ROBOT FAILED the answers to " + c.id)
 		if not changed(c.id) and m.q[m.right] != c.q[c.right]: push_error("ROBOT FAILED the wrong answer's right: " + c.id)
 	G.flags["files"] = true
+	Blocking.anywhere = true # he's in his basement for all of these
 	for id: String in MIXED:
 		for way in 2:
 			var c := Cases.find(id)

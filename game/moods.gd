@@ -6,7 +6,7 @@ extends RefCounted
 const READ := 8.0 # seconds the small print stays, when one turns up
 ## id: [what it does, what clears it]. Short: it has to fit in the corner, too.
 const WHAT := {
-	"fizz": ["Soon he can't run.", "Eat or drink something."],
+	"fizz": ["Soon he can't run.", "Buy food, or eat some."],
 	"dry": ["Eat, drink or take a break.", ""],
 	"sun": ["Running uses more fizz.", "Go indoors."],
 	"damp": ["Running uses less fizz.", "Dries off indoors."],

@@ -12,6 +12,7 @@ extends RefCounted
 ##
 ## And nobody has to write this one: a stop or an ending of a case that's with somebody who's out in the street, or at the television,
 ## begins with them taking him in, because that's where it's written for (at_home). A stop with "anywhere": true doesn't.
+static var anywhere := false # a test that has the talks without going to where they are
 
 const BESIDE := 1.15 # how far apart two people stand at the same thing
 const FAR := 14.0 # more of a walk than this, and it's skipped
@@ -81,6 +82,7 @@ static func beside(p: Place, at: Vector3, from: Vector3) -> Vector3:
 
 ## This part of the case is with somebody who's not where it's written for. They take him there first.
 static func at_home(s: Story, stop: Dictionary) -> void:
+	if anywhere: return
 	var g := s.g
 	var here := g.place
 	var w := (stop.at as String).trim_prefix("@")
@@ -182,7 +184,7 @@ static func go(g: Game, names: Array, what: String) -> void:
 		return
 	var to_norb := what == G.hero
 	if not to_norb and not here.things.has(what):
-		if g.robot: push_error("ROBOT FAILED: %s can't go to the %s, there isn't one in %s" % [names[0], what, here.key])
+		if g.robot and not anywhere: push_error("ROBOT FAILED: %s can't go to the %s, there isn't one in %s" % [names[0], what, here.key])
 		return
 	var at: Vector3 = beside(here, g.norb.position, who(g, names[0]).position if who(g, names[0]) else g.norb.position) if to_norb else before(here, here.things[what].at, who(g, names[0]).position) if what.begins_with("@") and who(g, names[0]) else front(here, what)
 	var left := [0]
@@ -190,7 +192,7 @@ static func go(g: Game, names: Array, what: String) -> void:
 	for i in names.size():
 		var p := who(g, names[i])
 		if p == null:
-			if g.robot: push_error("ROBOT FAILED: %s isn't here to go to the %s" % [names[i], what])
+			if g.robot and not anywhere: push_error("ROBOT FAILED: %s isn't here to go to the %s" % [names[i], what])
 			continue
 		var to := at if i == 0 else beside(here, at, p.position)
 		left[0] += 1
@@ -258,6 +260,7 @@ const SAYS := [["I'm sitting down", "sits"], ["this kitchen", "kitchen"], ["In s
 ## Every line of a case, when the robot plays it. Whoever's talking is up, and near enough, and doing what the line says.
 ## A telephone that's rung, or a letter that's been opened, and it can be anybody, from anywhere.
 static func check(g: Game, p: Person, name_: String, words: String, lines: Array) -> void:
+	if anywhere: return
 	var why := misplaced(g, p, words)
 	if p == null and g.place.folk.has(name_) and not lines.any(func(l: Array) -> bool: return l[0] == null and l[1] in ["ring", "paper"]): why = "is at the other end of town"
 	if why != "": push_error("ROBOT FAILED: %s %s, at %.1f, for \"%s\"" % [name_, why, G.hour, words.left(60)])
