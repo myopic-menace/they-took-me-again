@@ -186,7 +186,7 @@ class Bare extends HandsOn.Hands:
 		else: say(SCALE[n])
 
 	func _gui_input(e: InputEvent) -> void:
-		if e is InputEventMouseMotion and not ended: s = clampf((mouse_at(e).x - pic().position.x - 540.0) / 230.0, -1.0, 1.0)
+		if e is InputEventMouseMotion and not ended: s = clampf((e.position.x - pic().position.x - 540.0) / 230.0, -1.0, 1.0)
 
 	var shop: Scenery
 

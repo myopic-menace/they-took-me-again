@@ -908,7 +908,7 @@ class Duel extends Mini:
 			else:
 				draw_rect(Rect2(r.position + Vector2(0, 74), Vector2(r.size.x, 84)) if not how("side", false) else Rect2(where + Vector2(-110, -56), Vector2(220, 74)), Color("8affc8"))
 				middle(where, word, 70, Color("10201a"), Kit.title)
-		elif state == 2: middle(c, said, 40, UI.GREEN if ok else Color("ff8a7a"), Kit.title)
+		elif state == 2: middle(c, said, fit(Kit.title, said, 40, area.size.x - 80.0), UI.GREEN if ok else Color("ff8a7a"), Kit.title)
 		elif clock < 0.0: middle(c, ("Round %d. Bow." % (n + 1)) if o.has("once") else "%d of %d. Bow." % [n + 1, o.foes.size()], 36, Color.WHITE, Kit.title)
 		elif fake_t > 0.0: middle(c + Vector2(sin(n + at) * 90, 0), fake, 38, Color("e8e4d8"), Kit.title)
 

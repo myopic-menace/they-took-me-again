@@ -158,7 +158,8 @@ func rolls() -> Array:
 	return []
 
 
-## Where the mouse is, in what's drawn. The small games are drawn 880 by 540, and shown bigger, see frame().
+## Where the mouse is, in what's drawn, for _input(). In _gui_input() that's e.position already. The small games are drawn 880 by 540, and
+## shown bigger, see frame().
 func mouse_at(e: InputEvent) -> Vector2:
 	return get_global_transform().affine_inverse() * e.position
 

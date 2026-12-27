@@ -340,6 +340,8 @@ class Build extends Mini:
 
 	func begin() -> void: w = Bots.worn()
 
+	func part(i: int) -> Rect2: return Rect2(area.position + Vector2(350, 74 + i * 134), Vector2(506, 122))
+
 	func rolls() -> Array: return ["up", "down", "left", "right"]
 
 	func _input(e: InputEvent) -> void:
@@ -347,6 +349,14 @@ class Build extends Mini:
 		if e.is_action_pressed("g_up") or e.is_action_pressed("g_down"): row = posmod(row + (1 if e.is_action_pressed("g_down") else -1), 3)
 		elif e.is_action_pressed("g_left") or e.is_action_pressed("g_right"):
 			w[row] = posmod(w[row] + (1 if e.is_action_pressed("g_right") else -1), Bots.have(row))
+			Bots.box()["worn"] = w.duplicate()
+		elif e is InputEventMouse:
+			var hit := -1
+			for i in 3: if part(i).has_point(mouse_at(e)): hit = i
+			if hit < 0: return
+			row = hit
+			if not pressed(e): return
+			w[row] = posmod(w[row] + (-1 if mouse_at(e).x < part(row).get_center().x else 1), Bots.have(row))
 			Bots.box()["worn"] = w.duplicate()
 		elif pressed(e) or e.is_action_pressed("g_back"):
 			get_viewport().set_input_as_handled()
@@ -387,7 +397,7 @@ class Build extends Mini:
 			text(a + Vector2(40, 366 + i * 22), ["Speed", "Grip", "Weight", "Bite", "Reach"][i], 17, UI.DIM, Kit.bold)
 			bar(a + Vector2(110, 354 + i * 22), 196, clampf([Bots.stat(0) - 0.6, Bots.stat(1), Bots.stat(2) - 0.8, Bots.stat(3), Bots.stat(4) / 1.9][i], 0.05, 1.0), [UI.GREEN, Color("8ad8f0"), Color("d8a060"), ConGames.RED, UI.AMBER][i])
 		for r in 3:
-			var b := Rect2(a + Vector2(350, 74 + r * 134), Vector2(506, 122))
+			var b := part(r)
 			draw_rect(b, Color(1, 1, 1, 0.08 if row == r else 0.03)); draw_rect(b, UI.AMBER if row == r else UI.LINE, false, 3 if row == r else 1)
 			text(b.position + Vector2(18, 28), Bots.PARTS[r][0], 18, UI.DIM, Kit.bold)
 			var q: Array = Bots.PARTS[r][1][w[r]]

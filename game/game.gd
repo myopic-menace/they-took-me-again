@@ -392,8 +392,8 @@ func _from_title() -> void:
 	await ui.fade(1.0, 0.6)
 	for c in ui.over.get_children(): c.queue_free()
 	_hover(Vector3.INF)
+	errand = (G.extra.get("way", []) as Array).duplicate() # what he'd asked the way to. Before it begins: that saves it again
 	begin()
-	errand = (G.extra.get("way", []) as Array).duplicate() # what he'd asked the way to
 	if not robot: Saves.wear.call_deferred(self)
 
 

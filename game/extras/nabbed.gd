@@ -146,6 +146,7 @@ static func _name(who: String) -> String:
 static func back(s: Story, spot: Variant = null, turn := 180.0) -> void:
 	_here(s)
 	var g := s.g
+	if spot == null and s.now.has("sent"): spot = s.now.sent.call() # this part starts somewhere it'd be silly to be put back
 	var at := _last(g)
 	_sent += 1
 	g.hush()
