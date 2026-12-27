@@ -118,7 +118,7 @@ static func use(s: Story, id: String) -> bool:
 	Sound.play("locked")
 	g.lock()
 	await g.say("Norb", Fresh.of(NIGHT_IN) if id.begins_with("hs_f_") else str(q.door.lock))
-	s.right = 0 if g.robot else -1
+	if s.right < 0 and g.robot: s.right = 0 # the robot waits, unless it's been told not to
 	var i := await g.ask(["Wait here till it opens, at %s" % Shops.clock(at), "Never mind"])
 	s.right = -1
 	g.hush()
