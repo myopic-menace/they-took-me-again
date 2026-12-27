@@ -278,6 +278,16 @@ and sat in the park all day, and for forty four years she never said, so as not 
 from her kitchen, and a whistle at ten to twelve. Norb goes back down and does all the noises (`Noises`). The whistle's in Wendell's own writing on
 the sheet: "SO SHE KNOWS WHEN." The lunchbox still has the egg salad he said he ate.
 
+## Nobody On The Tape (sd_eyes.gd)
+Needs: the telescoping pointer ($60), and it's kinder to somebody with Sneaking 5, the overshoes and the coat taken up. Morris Teague has guarded
+the water works for thirty one years, and on Monday it's five cameras and a floor that listens. If one person gets from the door to his chair and isn't
+on the tape, they'll have to keep him. Three parts, and he's only ever put back to the start of the one he's in. The front hall: two cameras that swing,
+and corners to stand in. The pumps: the floor hears him (`loud`), so he creeps, and stops; and the third camera has the way out and never moves, so he
+pushes it round with the pointer. The long hall: two more. Worked out with a search over where and when: there's a way through from nearly any moment, walking or creeping, and none past the third camera till it's turned.
+
+Morris is by the chair, with two coffees. He's heard him the whole way. The tape is twenty minutes of a hallway, and then a man pushing a cup of coffee across to nobody.
+So somebody got in, the cameras didn't see him, and the council will want to talk to whoever did. That's only Morris.
+
 ## Mom's Shelf (momshelf.gd)
 In the front room, after the first finished side mission. Whatever he brings home goes through the wash in his coat, so Mom's put it out, with a card for each. She
 knows more than he thinks (she'd signed the slip before he finished asking), and she never says so. A new mission needs a line in `THINGS` and a shape in `_thing`.

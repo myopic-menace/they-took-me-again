@@ -15,13 +15,13 @@ const FACTS := ["Noon's when your shadow's shortest. So that's when there's the 
 const DIAL := "pk_sundial"
 const LOOK := {
 	"none": ["The pointer's gone. Now it's a birdbath that disappoints birds.", "\"I COUNT ONLY THE SUNNY HOURS.\" It isn't counting anything. It's a table."],
-	"tin": ["It's a little tin man in a hat. He's standing up very straight. He's telling the TRUTH.", "It's me. I'm two inches thick at the shoes, and I'm never late.", "I went by at three, and I was still standing here."],
+	"tin": ["It's a little tin man in a hat. He's standing up very straight. He's telling the truth.", "It's me. I'm two inches thick at the shoes, and I'm never late.", "I went by at three, and I was still standing here."],
 	"leaning": ["It's a little tin man in a hat. He's leaning. He's seen something.", "It's me. I'm nine minutes early, and it's official.", "It's nine minutes early. The kids all know. They're not going to say anything, and neither am I."]}
 const AFTER := {
 	"tin": [[[HESTER, "He's kept perfect time all week, dear. I've had to change my watch."], ["Norb", "What do you do at night?"], [HESTER, "I tell him he can go home."]],
 		[["Norb", "How did the school take it?"], [HESTER, "One little girl wrote me a letter. \"Dear Sundial. How COULD you.\""], ["Norb", "What did you tell her?"], [HESTER, "I said it was the sun."]]],
 	"leaning": [[[HESTER, "The bell went early again today. Off they all ran."], ["Norb", "Did anybody notice?"], [HESTER, "The principal looked at his watch, and then he looked at his sandwich."]],
-		[[HESTER, "A man from the state came by. He said my dial's nine minutes out."], ["Norb", "What did you SAY?"], [HESTER, "I said, \"Compared to what?\" He's still in the car, dear. He's thinking."]]]}
+		[[HESTER, "A man from the state came by. He said my dial's nine minutes out."], ["Norb", "What did you say?"], [HESTER, "I said, \"Compared to what?\" He's still in the car, dear. He's thinking."]]]}
 
 
 static func sub() -> Dictionary: return Sides.sub(SIDE.id)
@@ -82,11 +82,11 @@ static func use(s: Story, id: String) -> bool:
 
 static func _ask(s: Story) -> void:
 	var g := s.g
-	await g.talk([[HESTER, "You there. In the coat. Don't move."], ["Norb", "I've got RIGHTS."], [HESTER, "Well, don't move while you're having them."], [HESTER, "Oh, that's very good. You don't even sway."], ["Norb", "I practice."],
+	await g.talk([[HESTER, "You there. In the coat. Don't move."], ["Norb", "I've got rights."], [HESTER, "Well, don't move while you're having them."], [HESTER, "Oh, that's very good. You don't even sway."], ["Norb", "I practice."],
 		[HESTER, "Hester Mott. I look after the sundial. The wind's had the pointer off it, so now it's only a table."], ["Norb", "WHO took it?"], [HESTER, "The wind, dear."], ["Norb", "That's who I'd send."],
-		[HESTER, "My nephew's making me a new one. But I've got to show him where noon is, or he'll put it on crooked. And the school rings for lunch by this dial. It always has."], ["Norb", "Can't you look at a clock?"], [HESTER, "A clock only knows what the other clocks told it."], ["Norb", "..."], ["Norb", "I've been saying that for YEARS."],
+		[HESTER, "My nephew's making me a new one. But I've got to show him where noon is, or he'll put it on crooked. And the school rings for lunch by this dial. It always has."], ["Norb", "Can't you look at a clock?"], [HESTER, "A clock only knows what the other clocks told it."], ["Norb", "..."], ["Norb", "I've been saying that for years."],
 		[HESTER, "At noon, a shadow's as short as it ever gets. So I need something tall to stand up there. I'll put a spoon in the grass at the end of its shadow, and another, and another. The shortest one's noon."], ["Norb", "And the something's me."], [HESTER, "I tried a rake. It wandered."],
-		["Norb", "How long would I be up there?"], [HESTER, "Forty minutes, dear. In the sun."], ["Norb", "The SUN? In the middle of the day?"], [HESTER, "That's where they keep it."], ["Norb", "I don't tan, ma'am. I go off, like milk."]])
+		["Norb", "How long would I be up there?"], [HESTER, "Forty minutes, dear. In the sun."], ["Norb", "The sun? In the middle of the day?"], [HESTER, "That's where they keep it."], ["Norb", "I don't tan, ma'am. I go off, like milk."]])
 	sub()["told"] = true
 	Sides.begin(g, SIDE.id)
 	if Gear.has("zinc"): await g.talk([[HESTER, "Then you'll want something on your nose."], ["Norb", "I've GOT something on my nose. It's zinc."], [HESTER, "Is it? I thought you'd had bad news."], [HESTER, "Well, then. Come and see me when you're ready to stand about."]])
@@ -123,7 +123,7 @@ static func _noon(s: Story) -> void:
 	g.norb.turn(PI * 0.5, true)
 	g.cam(a + Vector3(0.6, 0.8, 0), 6.0)
 	await g.ui.fade(0.0, 0.6)
-	await g.talk([[HESTER, "There. Mind the two."], ["Norb", "What happens if I step on the two?"], [HESTER, "Then it's three."], [HESTER, "Now. Whatever you see, and whatever you hear, don't do a thing about it."], ["Norb", "Ma'am, that's my whole WEEK."]])
+	await g.talk([[HESTER, "There. Mind the two."], ["Norb", "What happens if I step on the two?"], [HESTER, "Then it's three."], [HESTER, "Now. Whatever you see, and whatever you hear, don't do a thing about it."], ["Norb", "Ma'am, that's my whole week."]])
 	var how := await g.play(Still.new())
 	await g.ui.fade(1.0, 0.4)
 	g.norb.position = from
@@ -145,14 +145,14 @@ static func _found(s: Story) -> void:
 	await g.talk([[HESTER, "That's the one! That's the short one. That's noon!"], ["Norb", "I can't feel my face."], [HESTER, "It's still there, dear. It's gone pink around the edges."], [HESTER, "Now, that ought to be right on top of the old line. And it's..."], [HESTER, "Oh."], ["Norb", "What?"],
 		[HESTER, "The old line's over here. It's been nine minutes early."], [HESTER, "But I drew that myself. In 1992. The wind had the pointer that time, too."], ["Norb", "So who stood in for it?"], [HESTER, "A little boy. He was on his own, and he wasn't doing anything. He was awfully good at it."], [HESTER, "He only moved the once. I made a note of it, under the plate. Hold this, dear."]])
 	Sound.play("creak", -8.0)
-	await g.talk([["...", "(It's in pencil. \"NOON. HELD BY N.P., AGE 8. LEANED.\")"], ["Norb", "..."], ["Norb", "That's ME."], [HESTER, "Well, of course it is. You haven't changed your coat."],
+	await g.talk([["...", "(It's in pencil. \"NOON. HELD BY N.P., AGE 8. LEANED.\")"], ["Norb", "..."], ["Norb", "That's me."], [HESTER, "Well, of course it is. You haven't changed your coat."],
 		["Norb", "I had to lean! There was something UP there! It was round, and it was shiny, and it was looking straight at me!"], [HESTER, "At noon."], ["Norb", "..."], ["Norb", "It was the sun."], [HESTER, "It was the sun, dear."],
-		["Norb", "So the school's been ringing for lunch..."], [HESTER, "Nine minutes early. And they ring them back in by the clock. So that's nine extra minutes, every day, for twenty six years."], ["Norb", "I just thought it was a good SCHOOL."],
+		["Norb", "So the school's been ringing for lunch..."], [HESTER, "Nine minutes early. And they ring them back in by the clock. So that's nine extra minutes, every day, for twenty six years."], ["Norb", "I just thought it was a good school."],
 		[HESTER, "Well, my nephew's coming at one. He can put the new pointer on straight. Or he can put it on the way you stood."]])
 	var i := await g.ask(["\"Put it on straight.\"", "\"Put it on leaning.\""])
 	g.hush()
 	if i == 0: await g.talk([["Norb", "Straight. There ought to be one clock in this town that hasn't been gotten to."], [HESTER, "And the nine minutes?"], ["Norb", "It was a good run. If anybody asks, tell them it was the sun."]])
-	else: await g.talk([["Norb", "Leaning."], [HESTER, "It'll be wrong, dear."], ["Norb", "There's three hundred kids out there with nine minutes nobody knows about. I'm not turning them IN."]])
+	else: await g.talk([["Norb", "Leaning."], [HESTER, "It'll be wrong, dear."], ["Norb", "There's three hundred kids out there with nine minutes nobody knows about. I'm not turning them in."]])
 	await g.talk([["Norb", "What's he making it out of?"], [HESTER, "Tin. He's very quick, once he's got something to trace."], ["Norb", "What's he going to trace?"], [HESTER, "Don't move."]])
 	sub()["way"] = "tin" if i == 0 else "leaning"
 	await g.ui.fade(1.0, 0.5)
@@ -173,10 +173,10 @@ class Still extends Mini:
 	const COAX := [ # what it says he can do, what he says if he does, and what he thinks when he hasn't
 		["Say good morning", "Good MORNING!", "He said good morning. I said nothing. I've never felt so powerful."],
 		["Scratch your nose", "Ahh.", "It's stopped itching. It's gone to find somebody weaker."],
-		["Pick up the $5", "It's a COUPON.", "That was five dollars. Or it was BAIT."],
+		["Pick up the $5", "It's a coupon.", "That was five dollars. Or it was bait."],
 		["Shoo", "Shoo! ...It's come back with a friend.", "He's still up there. He thinks I'm a statue. That's the best review I've ever had."],
 		["Answer the phone", "Hello? ...They hung up. They were COUNTING on me.", "Nobody calls a park. Nobody I'd want to talk to."],
-		["Take a bow", "She hasn't said so. That wasn't even HER.", "I nearly fell for that. I had one knee bent."],
+		["Take a bow", "She hasn't said so. That wasn't even her.", "I nearly fell for that. I had one knee bent."],
 		["Look up", "It's round! It's shiny! It's LOOKING at me!", "There's something round and shiny up there. ...I'm not looking."]]
 	const TUT := ["The shadow's jumped, dear. I've got to pull up a spoon.", "That was your whole elbow.", "We'll have that bit again.", "The rake got farther than this."]
 	var n := 0
