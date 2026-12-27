@@ -105,6 +105,9 @@ static var _for := 0.0
 
 static func one(g: Game, dt: float) -> String:
 	var l: Array = Array(line(g).split("     ", false))
+	if g.ui.prompt.visible: # what's said over the thing itself isn't said again at his feet
+		var above := g.ui.prompt_label.text
+		l = l.filter(func(s: String) -> bool: return s.left(1) not in above)
 	if Settings.hints == 0 and not helping() and not g.story.now.has("hints"):
 		var seen: Dictionary = box().get_or_add("seen", {})
 		l = l.filter(func(s: String) -> bool: return int(seen.get(s.substr(1), 0)) < LOOKS or s == _on and _for <= SHOW + REST) # the last one of all has to go, too

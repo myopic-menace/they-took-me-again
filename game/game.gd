@@ -1611,11 +1611,12 @@ func _process(dt: float) -> void:
 	ui.clock.text = "%d:%02d %s" % [(hh + 11) % 12 + 1, int(fmod(hour, 1.0) * 60), "AM" if hh < 12 else "PM"] if place.sky and place.key not in ["home", "hill", "lake", "fair"] or place.key == "basement" else {"home": "HALF PAST GOO", "moon": "STILL THURSDAY", "mall": "ALWAYS NOON", "hill": "LATE", "lake": "BUG O'CLOCK", "fair": "TENDER O'CLOCK", "office": "OFFICE HOURS", "plant": "TOUR TIME", "airport": "NOW BOARDING", "sim": "12:00 12:00", "noir": "8:14, STILL", "lint": "LAUNDRY DAY", "dream": "ZZZ O'CLOCK", "school": "PAST THE BELL", "under": "3:33 AM", "zib": "HALF PAST GOO", "con": "HUMAN O'CLOCK"}.get(place.key, Extras.table("PLACES").get(place.key, {}).get("clock", "??:??"))
 	if busy == 0 and ui.over.get_child_count() == 0:
 		Hints.tick(self, dt)
-		var bit := "" if Bike.on else Hints.one(self, dt)
+		var talked := ui.barks.any(func(q: Array) -> bool: return q[1].visible and q[1].get_rect().intersects(ui.hint_box.get_rect().grow(4.0))) # never over what somebody's saying
+		var bit := "" if Bike.on or talked else Hints.one(self, dt)
 		if bit != "" and ui.hints.text != bit:
 			ui.hints.text = bit
 			ui.hint_box.reset_size()
-		ui.hint_box.modulate.a = move_toward(ui.hint_box.modulate.a, 1.0 if bit != "" else 0.0, dt * 4.0)
+		ui.hint_box.modulate.a = 0.0 if talked else move_toward(ui.hint_box.modulate.a, 1.0 if bit != "" else 0.0, dt * 4.0)
 		var feet := stage.to_screen(norb.position) + Vector2(-ui.hint_box.size.x / 2, 22)
 		ui.hint_box.position = feet.clamp(Vector2(8, 8), size - ui.hint_box.size - Vector2(8, 8)).round()
 	else:
