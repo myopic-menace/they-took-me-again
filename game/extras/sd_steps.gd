@@ -5,7 +5,7 @@ extends RefCounted
 ##
 ## Sides.sub("sd_steps"): asked (how many of her questions he's answered), shaken (he got away), knows (it's over but for the talk), at, said [his answers].
 
-const SIDE := {"id": "sd_steps", "n": 1.7, "title": "On A Scale Of One To Five", "sticker": "print",
+const SIDE := {"id": "sd_steps", "n": 1.75, "title": "On A Scale Of One To Five", "sticker": "print",
 	"lead": "Somebody's walking behind me. When I stop, they stop. They stop one step LATE.",
 	"truth": "Four percent of people in Pudding Falls felt like they were being followed. So she followed them, to ask again. Now it's everybody."}
 const HER := "Girl With A Clipboard"

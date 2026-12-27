@@ -6,7 +6,7 @@ extends RefCounted
 ##
 ## Sides.sub("sd_fork"): told (she's asked), stage (0 on the way in, 1 the lid's been up, 2 he's gone to bed, 3 it's in there), fails, cross, her, him.
 
-const SIDE := {"id": "sd_fork", "n": 3.5, "title": "Quiet, Please", "sticker": "ear",
+const SIDE := {"id": "sd_fork", "n": 3.55, "title": "Quiet, Please", "sticker": "ear",
 	"lead": "There's a man on Last Street who can hear a cake rise. She wants something put in his piano, and she can't get past him. I can.",
 	"truth": "He was sneaking around so she wouldn't hear. She was sneaking around so he wouldn't. I was the loudest one there."}
 const HER := "Woman With A Basket"

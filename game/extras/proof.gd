@@ -222,6 +222,7 @@ static func costs(c: Dictionary, much: int) -> int:
 static func _missed(s: Story, c: Dictionary, much: int) -> void:
 	var t := tried(str(c.id))
 	t["missed"] = int(t.get("missed", 0)) + 1
+	Clean.wrong(str(c.id))
 	if int(t.missed) >= (2 if Settings.level > 0 and asked() else 1): ring(str(c.id))
 	var n := costs(c, much)
 	if n == 0: return

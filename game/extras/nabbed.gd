@@ -163,6 +163,7 @@ static func back(s: Story, spot: Variant = null, turn := 180.0) -> void:
 		q.erase("yelled")
 	g.ui.fade(0.0, 0.4)
 	if _step in EASY: return
+	Clean.caught()
 	_sharp = SHARP
 	if _sent >= 2: _keep(s)
 

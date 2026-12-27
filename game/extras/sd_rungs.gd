@@ -7,7 +7,7 @@ extends RefCounted
 ## Sides.sub("sd_rungs"): told (he's asked), wrong (times he's got it in the wrong order). Which he's read is in Extras.box("roofs").read: he may
 ## have been up there before anybody asked him to.
 
-const SIDE := {"id": "sd_rungs", "n": 4.2, "title": "Nine Rungs", "sticker": "eye",
+const SIDE := {"id": "sd_rungs", "n": 4.25, "title": "Nine Rungs", "sticker": "eye",
 	"lead": "The man with the ladder's never been up it. His dad bolted ladders to four buildings, and wrote something down up there. I'm going UP.",
 	"truth": "His dad was scared of heights, and he went up anyway. Four times. With a bucket. It wasn't a message about roofs."}
 const MAN := "Man With A Ladder"

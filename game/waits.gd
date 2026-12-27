@@ -25,7 +25,7 @@ static func note(g: Game, stop: Dictionary) -> String:
 
 static func clock(h: float) -> String:
 	h = fposmod(h, 24.0)
-	return "midnight" if h < 1.0 else "%d %s" % [(int(h) + 11) % 12 + 1, "in the morning" if h < 12.0 else "in the afternoon" if h < 18.0 else "at night"]
+	return "midnight" if h < 1.0 else "noon" if is_equal_approx(h, 12.0) else "%d %s" % [(int(h) + 11) % 12 + 1, "in the morning" if h < 12.0 else "in the afternoon" if h < 18.0 else "at night"]
 
 
 ## True if he'd rather come back. Otherwise it's time now.

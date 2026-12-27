@@ -1017,6 +1017,7 @@ static func could(id: String) -> bool:
 	var c := find(id)
 	if id == "last":
 		return true
+	if c.has("client") and not Clients.known(id): return false # nobody's knocked yet
 	if int(G.cases.get(id, 0)) > 0: return true # he's on it already, in a save from when it turned up sooner
 	if c.has("thread") and not Wall.tied(id): return false # it's three photos on the wall, till he sees what they've got in common
 	if int(G.cases.get(id, 0)) == 0 and c.get("needs", []).any(func(k: String) -> bool: return int(G.cases.get(k, 0)) >= 0):
