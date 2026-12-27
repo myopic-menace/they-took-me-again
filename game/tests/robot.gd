@@ -345,7 +345,7 @@ func _sweep(share: String) -> void:
 					var had: Variant = G.cases.get(q[0])
 					G.cases[q[0]] = q[1]
 					G.follow = q[0]
-					if q[1] > 0 and (q[0] in ["ch10", "knock", "solder", "hangup", "crunch", "todd", "spook", "room6", "steady", "ls1", "ls2", "ls3", "onestar"]): # somebody turns up
+					if q[1] > 0 and (q[0] in ["ch10", "knock", "solder", "hangup", "crunch", "todd", "spook", "room6", "steady", "over", "ls1", "ls2", "ls3", "onestar"]): # somebody turns up
 						g.story.people(at)
 						await get_tree().process_frame
 					if g.story.case_wait(q[0]) != "": continue # and it says so
@@ -1272,9 +1272,13 @@ func _process(dt: float) -> void:
 		var more := false
 		for k in only:
 			if G.did("case_" + k) or int(G.cases.get(k, 0)) < 0: continue
-			for q: String in Cases.find(k).get("needs", []): G.cases[q] = -1 # whatever it waits for is done
+			for q: String in Cases.find(k).get("needs", []): # whatever it waits for is done, and was long ago
+				G.cases[q] = -1
+				Pace.sub("shut_at").erase(q)
 			if not Cases.next(k).is_empty():
 				G.follow = k
+				print("CASE ", k)
+				Extras.moved_on(g.story, k)
 				more = true
 				break
 		if not more:
@@ -1289,6 +1293,7 @@ func _process(dt: float) -> void:
 			if not Cases.next(c.id).is_empty():
 				G.follow = c.id
 				print("CASE ", c.id)
+				Extras.moved_on(g.story, c.id) # what it puts out is out, before he sets off
 				break
 		if G.follow == "" and G.cases.get("last", -1) == 0: G.follow = "last"
 	if cases and g.story.case_id() != "":
