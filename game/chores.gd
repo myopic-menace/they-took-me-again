@@ -11,7 +11,7 @@ const LIST := [
 	{"id": "c_lids", "chore": 2, "from": 1, "title": "Match the Tupperware lids", "lead": "\"Every lid has a home, Norbert. EVERY lid.\"",
 		"stops": [{"at": "tupper", "hint": "The Tupperware's on the kitchen counter, next to the stove.", "talk": [["Norb", "Six lids. Six bowls. One ledger. The pressure's unbelievable."]], "mini": "pairs", "then": [["Norb", "They're all home. I feel... peace? Is that what that is?"]]}]},
 	{"id": "c_lawn", "chore": 3, "from": 2, "title": "Mow the lawn", "lead": "\"The grass is up to the gnomes' eyes. Ida's written to me about it. Twice.\"",
-		"stops": [{"at": "shed", "hint": "The mower's in the shed, behind the house on the left.", "talk": [["Norb", "Outside. On purpose. With a machine that throws knives at the ground."]], "mini": "mow", "then": [["Norb", "It's shorter. It's all... shorter. I did that."], ["Mrs. Hendershot", "Norbert Plunkett. Outdoors. DOING something. I'll need a new page."]]}]},
+		"stops": [{"at": "shed", "hint": "The mower's in the shed, behind the house on the left.", "talk": [["Norb", "Outside. On purpose. With a machine that throws knives at the ground."]], "mini": "mow", "then": [["Norb", "It's shorter. It's all... shorter. I did that."], [null, "go:Mrs. Hendershot:Norb"], ["Mrs. Hendershot", "Norbert Plunkett. Outdoors. DOING something. I'll need a new page."]]}]},
 	{"id": "c_cat", "chore": 2, "from": 2, "title": "Brush Commander Biscuits", "lead": "\"He's a long haired cat, hon. He's not SUPPOSED to be round.\"",
 		"stops": [{"at": "cat", "place": "basement", "hint": "He's on my bed. It's his bed.", "talk": [["Norb", "Commander. Permission to brush?"]],
 			"mini": "handson:cat",
@@ -72,7 +72,7 @@ static func find(id: String) -> Dictionary:
 ## With snow on the ground there's another way to do some of them. Nobody mows that.
 const WHITE := {
 	"c_lawn": {"title": "Shovel the yard", "lead": "\"The snow's up to the gnomes' eyes. Ida's written to me about it. Twice.\"",
-		"stops": [{"at": "shed", "hint": "The shovel's in the shed, behind the house on the left.", "talk": [["Norb", "Outside. On purpose. To move some of the sky somewhere else."]], "mini": "shovel", "then": [["Norb", "It's gone. It's all... over there. I did that."], ["Mrs. Hendershot", "Norbert Plunkett. Outdoors. DOING something. I'll need a new page."]]}]},
+		"stops": [{"at": "shed", "hint": "The shovel's in the shed, behind the house on the left.", "talk": [["Norb", "Outside. On purpose. To move some of the sky somewhere else."]], "mini": "shovel", "then": [["Norb", "It's gone. It's all... over there. I did that."], [null, "go:Mrs. Hendershot:Norb"], ["Mrs. Hendershot", "Norbert Plunkett. Outdoors. DOING something. I'll need a new page."]]}]},
 }
 
 static func now(c: Dictionary) -> Dictionary: return c.merged(WHITE[c.id], true) if WHITE.has(c.id) and Seasons.snowed() else c
