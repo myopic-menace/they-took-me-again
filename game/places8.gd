@@ -122,7 +122,7 @@ static func _spook(p: Place) -> void:
 	p.gap(12, 12, 1, 1)
 	p.window(6, 16, 0)
 	p.window(14, 16, 0, 2)
-	p.put("board", 9.1, 16.1, 0, {"t": "HAUNTED HOUSE (CLOSED: HAUNTED)", "w": 8.0, "c": "2a1a34", "tc": "8affc8", "px": 0.27}, {"free": true})
+	p.put("board", 9.1, 16.46, 0, {"t": "HAUNTED HOUSE (CLOSED: HAUNTED)", "w": 8.0, "c": "2a1a34", "tc": "8affc8", "px": 0.27}, {"free": true})
 	p.put("skeleton", 6.4, 7.6, 0, {}, u("skeleton", "Skeleton", "Plastic. There's a price tag on his hip. He was reduced."))
 	p.put("coffin", 10.0, 8.2, 0, {}, u("coffin", "Coffin", "Somebody's put a pillow in it. And a mint. On the pillow."))
 	p.put("cobweb", 5.4, 7.2, 0, {}, {"free": true})
