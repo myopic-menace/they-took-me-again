@@ -19,12 +19,16 @@ if "--settings" in sys.argv:
         f.write_text(t.replace(params(t), good))
     sys.exit()
 
+CLOTHES = {"norb-beige", "norb-black", "norb-pajamas", "norb-shower"} # his other coats, with his own fedora
+
+
 def ours(name: str) -> str:
+    if name.removeprefix("face-") in CLOTHES: return name.removeprefix("face-")
     if name == "norb-bare": return "norb-hat-none"
     return name.replace("disguise-", "norb-as-") if name.startswith("disguise-") else "norb-" + name if name.startswith("hat-") else name
 
 
-WANTED |= {"norb-hat-none"}
+WANTED |= {"norb-hat-none"} | CLOTHES
 got = set()
 for f in sorted(pathlib.Path(sys.argv[1]).glob("*.png")):
     stem = ours(f.stem)
