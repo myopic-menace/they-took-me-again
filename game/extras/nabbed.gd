@@ -211,21 +211,26 @@ static func _keep(s: Story) -> void:
 	s.g.ui.toast("They're holding on to it: " + what, "You'll get it back when this part's over.", Color("ff8a7a"))
 
 
-## That part's over, so it's his again.
-static func give_back(g: Game) -> void:
-	if not box().has("it"): return
+## Which file it's out of: each of them only knows its own.
+static func _whose(id: String) -> GDScript: return Disguise as GDScript if Disguise.WHAT.has(id) else Gear as GDScript
+
+
+## That part's over, so it's his again. Says what it was.
+static func give_back(g: Game) -> String:
+	if not box().has("it"): return ""
 	var it: Array = box().it
 	var what := ""
 	if it[0] == "find":
 		G.finds[it[1]] = int(G.finds.get(it[1], 0)) + 1
 		what = Loot.FINDS[it[1]][0]
 	else:
-		for f: GDScript in Extras.having("takeable"):
-			f.call("hold", it[1], false)
-			what = f.call("name_of", it[1])
+		var f := _whose(it[1])
+		f.call("hold", it[1], false)
+		what = f.call("name_of", it[1])
 	box().erase("it")
 	box().erase("step")
 	g.ui.toast("Back in the coat: " + what, "There's a tag on it. \"THANK YOU FOR YOUR PATIENCE.\"", UI.GREEN)
+	return what
 
 
 static func tick(g: Game, dt: float) -> void:
@@ -285,4 +290,8 @@ static func robot(g: Game) -> void:
 	while s.now.id == "fj_halls" or g.busy > 0: await g.wait(0.1)
 	await g.wait(0.6)
 	if box().has("it") or int(G.finds.button) != 2: bad.call("they've still got his button")
+	for id: String in Gear.ORDER + Disguise.WHAT.keys(): # whatever it was, he's told what he's got back
+		_whose(id).call("hold", id, true)
+		box()["it"] = ["gear", id]
+		if give_back(g) != _whose(id).call("name_of", id) or _whose(id).call("held", id): bad.call("he isn't told that he's got %s back" % id)
 	Settings.level = level
