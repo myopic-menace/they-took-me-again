@@ -384,9 +384,22 @@ static func road(id: String, there: String) -> String:
 	var now := Time.get_ticks_msec()
 	if _road[0] != id + there or now > _road[1]:
 		var at: Variant = Game.me.story.target(id) if there == Game.me.place.key else null
-		var said := address(Game.me.place, at) if at != null else whereabouts(id, there) if there != Game.me.place.key else ""
+		var said := _numbered(Game.me.place, at) if at != null else whereabouts(id, there) if there != Game.me.place.key else ""
+		if at == null and there == "pudding" and Game.me.place.key == "basement" and _from_afar(id) != "": said = "%s. %s" % [_from_afar(id).trim_prefix("A house, "), said.trim_prefix(str(WORLD.filter(func(q: Array) -> bool: return q[0] == there)[0][1]) + ". ")]
 		_road = [id + there, now + 700, said + ("" if said == "" or said.right(1) in ["?", "!", "."] else ".")]
 	return _road[2]
+
+
+## The same, with the number that's on the mailbox if it's a house: the streets are long.
+static func _numbered(p: Place, at: Vector3) -> String:
+	var said := address(p, at)
+	if p.key != "pudding" or not said.begins_with("A house, "): return said
+	for h: String in p.houses:
+		var r := Rect2(p.houses[h].rect)
+		if not r.grow(0.6).has_point(Vector2(at.x, at.z)): continue
+		var l: Array = p.get_meta("lf_numbers", []).filter(func(q: Array) -> bool: return q[0].x > r.position.x - 2.0 and q[0].x < r.end.x + 2.0 and q[0].z > r.end.y - 1.0 and q[0].z < r.end.y + 9.0)
+		if not l.is_empty(): return "%s %s" % [l[0][1], said.trim_prefix("A house, ")]
+	return said.trim_prefix("A house, ")
 
 
 ## A word for where the next bit of that is, for a list: a building, a street, or the place, if it isn't town.
@@ -410,13 +423,7 @@ static func _known(id: String) -> String:
 		var at: Variant = q.get("at", "")
 		it = str(at.call() if at is Callable else at)
 	it = it.get_slice(":", it.count(":"))
-	var p: Place = Game.me.places.get("pudding")
-	if p != null and p.things.has(it): return address(p, p.things[it].at)
-	var wait := Clients.spot(it.trim_prefix("@")) # always out walking, but not till he's been
-	if wait != Vector3.INF: return Streets.on(wait.x, wait.z)
-	if Known.TOWN.has(it): return Known.TOWN[it]
-	var who: Dictionary = Dossier.folk().get(it.trim_prefix("@"), {})
-	if who.has("at") and who.at[0] == "pudding" and it.trim_prefix("@") in Dossier.met(): return str(who.at[1]).trim_prefix("The ")
+	if _from_afar(it) != "": return _from_afar(it)
 	var hint := Game.me.ui.goal_sub.text if id == Track.STORY else str(q.get("hint", "")) # or else he goes by what he's been told
 	var first := hint.length()
 	var said := ""
@@ -426,6 +433,18 @@ static func _known(id: String) -> String:
 			first = at
 			said = n
 	return said
+
+
+## Where somebody or something in town is, from anywhere. "" if he can't know.
+static func _from_afar(it: String) -> String:
+	var p: Place = Game.me.places.get("pudding")
+	if p != null and p.things.has(it): return address(p, p.things[it].at)
+	var wait := Clients.spot(it.trim_prefix("@")) # always out walking, but not till he's been
+	if wait != Vector3.INF: return Streets.on(wait.x, wait.z)
+	if Known.TOWN.has(it): return Known.TOWN[it]
+	var who: Dictionary = Dossier.folk().get(it.trim_prefix("@"), {})
+	if who.has("at") and who.at[0] == "pudding" and it.trim_prefix("@") in Dossier.met(): return str(who.at[1]).trim_prefix("The ")
+	return ""
 
 
 ## What he calls the building it's in, or what it's next to, and the street.
@@ -449,7 +468,11 @@ static func address(p: Place, at: Vector3) -> String:
 			name_ = n[2]
 	name_ = name_.get_slice(" (", 0)
 	var on := Streets.on(at.x, at.z)
-	if name_ == "" and in_.has_area(): name_ = "A house"
+	if name_ == "" and in_.has_area(): # the school, the church. Or somebody's house
+		for g: Array in Streets.GROUNDS.values():
+			if g[1] <= Streets.STAGE and Rect2(g[0]).encloses(in_): name_ = g[2]
+		if name_ == "": name_ = "A house"
+	if name_ == "" and on == "" and p.things.has("es_float") and Vector2(p.things.es_float.at.x, p.things.es_float.at.z).distance_to(here) < 9.0: return "The pier, Last Street"
 	if name_ == "" and on == "": # out on the grass somewhere
 		for g: Array in Streets.GROUNDS.values():
 			if g[1] <= Streets.STAGE and Rect2(g[0]).has_point(here): name_ = g[2]

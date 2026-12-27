@@ -158,3 +158,16 @@ static func robot(g: Game) -> void:
 		if had.has(a): push_error("ROBOT FAILED: two houses at %s" % a)
 		had[a] = true
 	print("SIGNS: %d corners, %d houses with a number" % [n.cross.size(), had.size()])
+	var plain: Array = [] # and it's what he's told, when he's asked the way to one
+	var told := 0
+	for h: String in p.houses:
+		var r := Rect2(p.houses[h].rect)
+		var said := Atlas._numbered(p, Vector3(r.get_center().x, 0, r.end.y - 1.0))
+		if said.is_empty() or said[0].is_valid_int(): told += int(not said.is_empty())
+		elif Atlas.address(p, Vector3(r.get_center().x, 0, r.end.y - 1.0)).begins_with("A house"): plain.append("%s %s" % [h, said])
+	print("SIGNS: told the number of %d houses, not of %s" % [told, plain])
+	if told < 20: push_error("ROBOT FAILED: an address without its number")
+	if p.things.has("es_float") and not Atlas.address(p, p.things.es_float.at).begins_with("The pier"): push_error("ROBOT FAILED: the pier's at \"%s\"" % Atlas.address(p, p.things.es_float.at))
+	await g.go("basement", "stairs")
+	if not Atlas.road("@Wanda", "pudding").contains("Boulevard. Up the stairs"): push_error("ROBOT FAILED: from the basement she's at \"%s\"" % Atlas.road("@Wanda", "pudding"))
+	print("SIGNS: from the basement: ", Atlas.road("@Wanda", "pudding"))
