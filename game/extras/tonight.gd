@@ -274,7 +274,7 @@ static func _thing(p: Place, id: String, where: Vector3, turn: float, want: bool
 
 # ================================================================ the send-off
 
-const CROWD := {"Wanda": Vector3(1.0, 0, -0.5), "Sheriff Buckley": Vector3(-1.0, 0, 0.35), "Dot": Vector3(2.4, 0, -0.1), "Mrs. Hendershot": Vector3(-2.5, 0, 0.0), "Mom": Vector3(3.6, 0, -0.6)}
+const CROWD := {"Sheriff Buckley": [Vector3(-1.6, 0, 1.9), 0], "Wanda": [Vector3(-0.2, 0, 2.1), 0], DRIVER: [Vector3(2.9, 0, 1.9), 0], "Dot": [Vector3(-3.2, 0, 3.3), 120], "Mrs. Hendershot": [Vector3(2.1, 0, 3.2), 215], "Mom": [Vector3(-2.2, 0, 4.4), 150]} # in the road, on this side of it, from the middle of the bus
 static var _from := {}
 
 ## Half past nine, and there they all are.
@@ -289,19 +289,18 @@ static func send_off(g: Game) -> void:
 		var q: Person = p.folk[w]
 		_from[w] = [q.position, q.rotation.y, q.pose, q.get_meta("busy", false)]
 		q.set_meta("busy", true)
-		q.position = p.nearest_free(STOP + CROWD[w])
+		q.position = BUS + CROWD[w][0]
 		q.pose = "stand"
 		q.speed = 0.0
 		q.visible = true
-		q.face_to(BUS)
+		q.turn(deg_to_rad(CROWD[w][1]), true)
 		if w == "Wanda": p.put("tn_cake", q.position.x + 0.1, q.position.z + 0.42, 0, {}, {"id": "tn_cake", "name": "The cake", "free": true, "y": 0.0, "reach": 0.0})
-	g.norb.position = p.nearest_free(STOP + Vector3(0.1, 0, 0.7))
-	g.norb.face_to(BUS)
+	g.norb.position = BUS + Vector3(1.0, 0, 2.2)
 	if p.folk.has("Sheriff Buckley"): g.norb.face_to(p.folk["Sheriff Buckley"].position)
-	g.cam(STOP + Vector3(0.4, 0.4, 1.0), 9.0)
+	g.cam(BUS + Vector3(-0.2, 0.6, 2.4), 7.5)
 	await g.ui.fade(0.0, 0.8)
 	await g.talk([["Sheriff Buckley", "\"In all that time, she never once left anybody behind.\""], ["Sheriff Buckley", "\"Rain or snow, always there. You could hear her coming a mile off.\""], ["Sheriff Buckley", "\"Smelled a little...\""], ["Sheriff Buckley", "..."], ["Dot", "We got used to it, Dale."],
-		["...", "(He folds it up, very small, and he puts it in his hat.)"], ["Mrs. Hendershot", "Somebody give me a hand up. I'm not saying goodbye to her from the curb."], ["Norb", "It's a big step, Mrs. Hendershot."], ["Mrs. Hendershot", "It always was, dear. I used to have a run at it."],
+		["...", "(He folds it up, very small, and he puts it in his hat.)"], ["Mrs. Hendershot", "Somebody give me a hand up. I'm not saying goodbye to her from down here."], ["Norb", "It's a big step, Mrs. Hendershot."], ["Mrs. Hendershot", "It always was, dear. I used to have a run at it."],
 		["Wanda", "You hold the cake, sugar. You're the only one without a hanky out."], ["Norb", "(I've got one in my sleeve. I'm not telling her.)"]])
 	g.hush()
 	g.loose()

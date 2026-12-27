@@ -268,8 +268,6 @@ static func robot(g: Game) -> void:
 	g.set_hour(0.5, true)
 	AfterHours.settle(g)
 	people(p)
-	var why: String = await SneakIn.check(g, load("res://extras/sd_gutter.gd"), LOOKS.keys())
-	if why != "": bad.call(why)
 	Sides.put("sd_toaster", Sides.ON) # somebody's in the Barn tonight as well
 	Sides.sub("sd_toaster")["asked"] = true
 	var stood := g.norb.position
@@ -279,6 +277,8 @@ static func robot(g: Game) -> void:
 	g.norb.position = stood
 	Sides.box().at.erase("sd_toaster")
 	Sides.box().erase("sd_toaster")
+	var why: String = await SneakIn.check(g, load("res://extras/sd_gutter.gd"), LOOKS.keys())
+	if why != "": bad.call(why)
 	AfterHours.settle(g)
 	if p.doors.any(func(d: Dictionary) -> bool: return d.id == "lanesdoor" and d.lock != ""): bad.call("the shoe doesn't hold the door")
 	for id: String in LOOKS:
