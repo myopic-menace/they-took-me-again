@@ -16,6 +16,7 @@ const PHONE := "The Phone"
 const NAMES := {PHONE: "e8d8a0"}
 const FACTS := ["Dolphins sleep with half their brain at a time. I do that at FAMILY events.", "The record for staying awake is eleven days. By the end he couldn't do sums. I can't do sums now.",
 	"A yawn's catching. You can catch one from a dog. You can catch one from READING about it. I'm sorry."]
+const EARLY := "Whatever it is, it's only after nine at night. By day everybody around here just looks tired."
 const TRAIL := [ARNIE, BERNARD, CECIL, FLOYD] # who's next, for n 0 to 3. At 4 it's the microphone, and at 5 the one light that's left
 const BED := [-86.6, -22.6]
 const MIC := [316.6, 284.4]
@@ -42,7 +43,7 @@ static func note() -> Dictionary:
 		["Somebody's typing, up in the north hills. It's very polite typing. Butter Street, between Ladle and Colander.", "@" + FLOYD],
 		["They've ALL got to stop at once. There's an old radio station on Skillet Road, at the very south. It's still switched on.", "sd_aw_mic"],
 		["Every light in town's gone out but one. It's on Maple Street. Somebody heard everything.", "sd_aw_window"]]
-	return {"hint": l[mini(n, 5)][0] + ("" if dark() else " (After nine, at night.)"), "at": l[mini(n, 5)][1]}
+	return {"hint": l[mini(n, 5)][0] + ("" if dark() else " (After nine, at night. I can wait there.)"), "at": l[mini(n, 5)][1]}
 
 
 static func got() -> Array:
@@ -79,8 +80,9 @@ static func wants(id: String) -> bool:
 
 
 static func first(s: Story, id: String) -> bool:
-	if not Sides.on(SIDE.id) or not dark() or far() > 3 or id != "@" + str(TRAIL[far()]) or s.g.place.key != "pudding" or not s.g.place.folk.has(TRAIL[far()]): return false
+	if not Sides.on(SIDE.id) or far() > 3 or id != "@" + str(TRAIL[far()]) or s.g.place.key != "pudding" or not s.g.place.folk.has(TRAIL[far()]): return false
 	var g := s.g
+	if not dark() and await Waits.hold(s, EARLY, 21.5): return true
 	g.lock()
 	g.face(g.place.folk[TRAIL[far()]], g.norb)
 	g.face(g.norb, g.place.folk[TRAIL[far()]])
@@ -109,14 +111,14 @@ static func use(s: Story, id: String) -> bool:
 			else: g.bark("\"IT FOLLOWS ME.\" I looked behind me. I looked behind the bed." if far() == 0 else "He's still got it out here. He says it's easier to see it coming.")
 		"sd_aw_mic":
 			if Sides.on(SIDE.id) and far() == 4:
-				if dark(): await _on_air(s)
-				else: g.bark("\"OUTSIDE BROADCASTS.\" It's still plugged in. But they're all up now. I need them all up when they SHOULDN'T be.")
+				if dark() or not await Waits.hold(s, "\"OUTSIDE BROADCASTS.\" It's still plugged in. But they're all up now. I need them all up when they SHOULDN'T be.", 21.5): await _on_air(s)
 			elif Sides.at(SIDE.id) == Sides.DONE:
 				g.bark(["Good evening. This is a repeat.", "I read them the back of a soup can. Two whole streets went out.", "Somebody's left a note on it. \"MORE FLIES, PLEASE.\""][int(sub().get("k", 0)) % 3])
 				sub()["k"] = int(sub().get("k", 0)) + 1
 			else: g.bark("\"OUTSIDE BROADCASTS. STAFF ONLY.\" The red light's on. I said \"...hello?\" and two dogs answered.")
 		"sd_aw_window":
-			if Sides.on(SIDE.id) and far() == 5 and dark(): await _window(s)
+			if Sides.on(SIDE.id) and far() == 5:
+				if dark() or not await Waits.hold(s, "There's a light on in there. By day there's a light on everywhere. I'll need it dark, to see who's the last one up.", 21.5): await _window(s)
 			else: g.bark(Fresh.of(["That's my basement window. It's always on. If they're going to look in, I want them to see me looking.", "My own window. From OUT here. ...I should move that lamp."]))
 	return true
 
@@ -435,14 +437,19 @@ static func robot(g: Game) -> void:
 		G.hour = 12.0
 		Sides.nip(g, where[i])
 		if not p.folk.has(TRAIL[i]): return bad.call("%s isn't in" % TRAIL[i])
-		if await first(s, "@" + str(TRAIL[i])): bad.call("%s can't sleep at noon" % TRAIL[i])
+		s.right = 1 # he'd rather come back later
+		await first(s, "@" + str(TRAIL[i]))
+		s.right = -1
+		if far() != i: bad.call("%s can't sleep at noon" % TRAIL[i])
 		G.hour = [23.0, 0.5, 2.0, 4.5][i]
 		if await first(s, "@" + str(TRAIL[(i + 1) % 4])): bad.call("%s talks out of turn" % TRAIL[(i + 1) % 4])
 		if note().at != "@" + str(TRAIL[i]) or not wants(note().at): bad.call("no arrow to %s" % TRAIL[i])
 		await s.use("@" + str(TRAIL[i]))
 		if far() != i + 1: return bad.call("%s isn't telling" % TRAIL[i])
 	G.hour = 12.0
+	s.right = 1
 	await s.use("sd_aw_mic")
+	s.right = -1
 	if far() != 4: bad.call("he's on the air at noon")
 	G.hour = 22.0
 	g.norb.position = p.nearest_free(Vector3(MIC[0], 0, MIC[1] + 1.0))

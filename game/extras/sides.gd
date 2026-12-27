@@ -30,6 +30,12 @@ const FACTS := ["A good deed's the only crime with no motive. So I look into ALL
 
 ## What people say in passing once it's over, each of them once. Only for who's in Life.PASSING.
 const ECHO := {
+	"sd_pair": {"One Peterson": "We nearly entered. We couldn't agree on a leg.", "Lady With A Leash": "I've been tied to somebody for nine years, dear. He's a terrier.", "Paperboy": "COAT WINS DERBY! Read all about it!"},
+	"sd_nightlog": {"One Peterson": "She's asked if we can do Fridays.", "Paperboy": "She's given me a pencil. She says I'm up early anyway.", "Man With A Ladder": "I'm in it. \"Up.\" And then, \"Still up.\""},
+	"sd_tomorrow": {"One Peterson": "I read that I'd be out walking. So I went out walking.", "Paperboy": "I've got two weeks of papers, and they're all WRONG now!", "Man With A Ladder": "It said I'd be up this by noon. I thought, \"Well, I'd better.\""},
+	"sd_bells": {"One Peterson": "Somebody knocked at ours. I thought, \"Who died?\"", "Paperboy": "I KNOCK now! My hand hurts!", "Man With A Ladder": "I've got one of those bells. Nobody's ever rung it. I found out it was off."},
+	"sd_last": {"Jogging Man": "Had the last BANANA! Didn't even slow DOWN!", "Paperboy": "Man takes last cookie! Nobody HURT!", "Lady With A Leash": "I took the last biscuit, dear. Duchess won't look at me."},
+	"sd_manager": {"Man With A Ladder": "I told Kenny I liked it. He held the door for me for ten minutes. I was already in.", "Lady With A Leash": "I thought it was gravy, dear. Duchess knew."},
 	"sd_dish": {"Man With A Ladder": "The dish came to us Monday. I put a meatloaf in it. My first.", "Lady With A Leash": "We had the dish last week, dear. Duchess had the corner piece.", "Jogging Man": "Had seconds! Out of the dish! Running it OFF!"},
 	"sd_ducks": {"Some Kid": "I asked my teacher about the ducks. She had to sit down.", "Paperboy": "Six ducks! Page four! Count 'em YOURSELF!"},
 	"sd_echo": {"Some Kid": "I shouted a bad word on Butter Street. It said, \"LANGUAGE!\"", "One Peterson": "I shouted at that echo, and HE answered. It was him. He'd been standing behind the sign."},
@@ -60,11 +66,18 @@ const ECHO := {
 	"sd_draw": {"Man With A Ladder": "I finally got to look at the roof of Bea's car. It's a different color.", "Paperboy": "Raffle DRAWN! Forty seven years late! Man wins a canoe, gives it BACK!"},
 	"sd_eyes": {"Jogging Man": "They've got a camera on the lunch line now! I was in it TWICE!", "Paperboy": "Nobody breaks into water works! That's what it SAYS! Nobody did it!"},
 	"sd_noon": {"Some Kid": "We get nine minutes extra at lunch. Don't TELL anybody. ...Did we?", "Jogging Man": "Passed you in the park! You were made of TIN!", "Lady With A Leash": "There's a little tin man on the sundial, dear. Duchess waits for him to finish."},
+	"sd_desk": {"One Peterson": "We weren't together. It was the angle.", "Lady With A Leash": "Duchess has her picture up at home, dear. She doesn't think it's her.", "Paperboy": "Your name's in the paper! Down the SIDE! In tiny letters!"},
 	"sd_him": {"One Peterson": "I was at your party. By the dip. That was ME, not him.", "The Other Peterson": "If he says he was by the dip, that was me."},
 }
 
 ## And what they say about one that's out there, if he hasn't come across it for a while. Where it is, and not what.
 const WORD := {
+	"sd_pair": "There's a sign-up sheet by the town square, for the Ankle Derby. Your name's on it.",
+	"sd_nightlog": "Mrs. Hendershot's been staring at her own clipboard all morning. It's on the hook by her front door.",
+	"sd_tomorrow": "Somebody's left a whole bundle of papers by the newspaper box on Maple Street. It says not to open it.",
+	"sd_bells": "There's a flyer up on Waffle Street, the downtown end. They can't get any PEACE up there.",
+	"sd_last": "Bruno's down to ONE sandwich. Prime Suspects, on Gravy Boulevard, downtown. There's a sign.",
+	"sd_manager": "Somebody's been drawing on the manager. On the sign, outside Spoon & Save, downtown.",
 	"sd_dish": "There's a casserole dish on Maple Street, right by your place. Nobody's claimed it.",
 	"sd_ducks": "Somebody's taped a letter over the duck sign. It's down past the west end of Biscuit Street.",
 	"sd_echo": "There's a sign on Butter Street, up by Ladle Lane. You're supposed to SHOUT at it.",
@@ -96,10 +109,17 @@ const WORD := {
 	"sd_mine": "There's a lady talking to a hole. It's off Skillet Road, by the old pudding works.",
 	"sd_draw": "There's a car with a canoe on it, out front of the fire station. It's had it on for a while.",
 	"sd_eyes": "Old Morris is out by the water works gate, on Skillet Road. They're letting him go on Monday. It's cameras.",
+	"sd_desk": "There's a lady at the newspaper box, in the square. She keeps looking at people's hands.",
 	"sd_him": "There's a note in the little park. I'm not to say who it's about.",
 }
 ## What he says when he's about to walk past one that's waiting: the thing it starts with, and only what can be seen from there.
 const PASSING := {
+	"sd_pair": ["sd_pr_sign", "There's a sign-up sheet. And my NAME's on it."],
+	"sd_nightlog": ["sd_nl_clip", "Mrs. Hendershot's left her clipboard out. I'm in it."],
+	"sd_tomorrow": ["sd_to_bundle", "There's a bundle of papers. It's got tomorrow's DATE on it."],
+	"sd_bells": ["sd_be_flyer", "There's a flyer on a stick. It's in a lot of different handwriting."],
+	"sd_last": ["sd_lo_board", "\"ONE MEATBALL SANDWICH LEFT.\" One."],
+	"sd_manager": ["sd_ma_sign", "Somebody's drawn on that man's face."],
 	"sd_dish": ["sd_dish", "That's a dish. With nobody holding it."],
 	"sd_echo": ["sd_ec_0", "What's that sign want? It says shout."],
 	"sd_ducks": ["sd_ducks_letter", "Somebody's taped a letter to the duck sign."],
@@ -127,6 +147,7 @@ const PASSING := {
 	"sd_mine": ["@Hazel Grady", "There's a lady over there, looking down a hole."],
 	"sd_draw": ["@Bea Lockhart", "There's a CANOE on that car. There's no lake for a mile."],
 	"sd_eyes": ["@Morris Teague", "That's a night watchman. He's watching me already."],
+	"sd_desk": ["@Josephine", "She's by the paper box, and she isn't buying a paper."],
 	"sd_him": ["sd_him_note", "Somebody's dropped a note. Or LEFT one."],
 }
 const SEES := 15.0 # meters
@@ -205,7 +226,7 @@ static func echo(who: String) -> String:
 		if not box().has("echo"): box()["echo"] = []
 		box().echo.append(id + who)
 		return ECHO[id][who]
-	return ""
+	return Pointed.word(Game.me) # or about something odd that isn't far
 static func files() -> Array: return Extras.files().filter(func(f: GDScript) -> bool: return f.get_script_constant_map().has("SIDE"))
 
 
@@ -309,7 +330,7 @@ static func _indoors(g: Game, dt: float) -> void:
 
 
 ## Where each of them begins, for when he's wandering a long way from home: [x, z]. One that isn't here only comes in its turn (the bed's only there at night).
-const START := {"sd_ducks": [-25, 103], "sd_echo": [172, -42], "sd_hydrants": [-31, 37], "sd_ladles": [30, 71], "sd_knock": [88, 92], "sd_spare": [191, 201], "sd_lodge": [172, 199], "sd_boat": [76, 35], "sd_four": [-106, 151],
+const START := {"sd_desk": [93, 37], "sd_pair": [99.4, 36.2], "sd_nightlog": [31.0, 34.5], "sd_tomorrow": [94.4, 36.0], "sd_bells": [168.9, 7.8], "sd_manager": [212.1, 145.9], "sd_last": [194.2, 61.9], "sd_ducks": [-25, 103], "sd_echo": [172, -42], "sd_hydrants": [-31, 37], "sd_ladles": [30, 71], "sd_knock": [88, 92], "sd_spare": [191, 201], "sd_lodge": [172, 199], "sd_boat": [76, 35], "sd_four": [-106, 151],
 	"sd_misprint": [204, 149], "sd_key": [141, 91], "sd_hour": [339, 206], "sd_dog": [213, 37], "sd_stood": [-29, 108], "sd_career": [-100, 119],
 	"sd_slips": [322, 127], "sd_acre": [6, 229], "sd_noon": [224, 232], "sd_mine": [293, 226], "sd_eyes": [211, 271], "sd_draw": [252, 92]}
 const OUT := 95.0 # metres from his own front door that count as a long way
@@ -367,7 +388,7 @@ static func call_over(g: Game, alone := false) -> String:
 	return id
 
 
-const START_FOLK := {"Percy Ludlow": 1, "Delmar Fitch": 1, "Clement Abernathy": 1, "Ms. Whitlock": 1, "Hester Mott": 1, "Hazel Grady": 1, "Bea Lockhart": 1, "Morris Teague": 1} # they've each got their own to talk about
+const START_FOLK := {"Josephine": 1, "Percy Ludlow": 1, "Delmar Fitch": 1, "Clement Abernathy": 1, "Ms. Whitlock": 1, "Hester Mott": 1, "Hazel Grady": 1, "Bea Lockhart": 1, "Morris Teague": 1} # they've each got their own to talk about
 
 
 ## The nearest one that's out there and that nobody's told him about. Or else the nearest that could be, if he hasn't got his hands full.

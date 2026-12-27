@@ -111,7 +111,7 @@ static func place(key: String, p: Place) -> void:
 	p.put("bench", 32.0, 11.9, 180)
 	for i in EYES.size():
 		var turn := 0.0 if EYES[i][1] < 8.0 else 180.0
-		p.put("sd_ey_mount", EYES[i][0], 3.1 if turn == 0.0 else 12.9, turn, {}, {"free": true})
+		p.put("sd_ey_mount", EYES[i][0], 3.1 if turn == 0.0 else 12.9, turn, {"post": turn != 0.0}, {"free": true})
 	p.put("bulb", EYES[STILL][0], EYES[STILL][1], 0, {"lc": "ff5040", "e": 0.5, "r": 2.5}, u.call("push", "The one that doesn't move", {"free": true, "reach": 4.8}))
 	p.put("desk", 38.6, 7.2, 0)
 	p.put("monitors", 40.4, 9.2, 270)
@@ -131,6 +131,7 @@ static func _watch(g: Game) -> void:
 		for c: Node in e.get_children(): if c is Node3D: c.visible = false
 		var box := Kit.prop("sd_ey_eye", {})
 		e.add_child(box)
+		box.scale = Vector3.ONE / e.scale # a guard's as tall as whoever he looks like, and it has to come up to its bracket
 		g.place.things["@Camera %d" % (i + 1)].reach = 0.0
 		_eyes.append(e)
 	_aim(g)
@@ -288,7 +289,7 @@ static func _evening(g: Game) -> void:
 
 # ================================================================ what it looks like
 
-static func prop(kind: String, m: Kit.Mesher, _o: Dictionary) -> bool:
+static func prop(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 	if not kind.begins_with("sd_ey_"): return false
 	var dark_ := Color("2a3036")
 	m.size = Vector3.ZERO
@@ -296,7 +297,9 @@ static func prop(kind: String, m: Kit.Mesher, _o: Dictionary) -> bool:
 		"sd_ey_eye": # it looks along +z
 			m.at(Vector3(0, 2.15, 0), Vector3(24, 0, 0)).box(Vector3(0, 0, 0.1), Vector3(0.24, 0.2, 0.5), Color("d8dce0"), 0, 0.05).box(Vector3(0, 0.12, 0.14), Vector3(0.28, 0.03, 0.56), Color("a8b0b8")).at()
 			m.ball(Vector3(0, 2.0, 0.36), Vector3(0.08, 0.08, 0.05), dark_).ball(Vector3(0.09, 2.14, 0.3), Vector3(0.025, 0.025, 0.025), Color("ff3a2a"), 0, 2.0)
-		"sd_ey_mount": m.box(Vector3(0, 2.15, 0), Vector3(0.18, 0.3, 0.1), dark_).bar(Vector3(0, 2.2, 0.02), Vector3(0, 2.22, 0.34), 0.03, dark_)
+		"sd_ey_mount":
+			if o.get("post", false): m.bar(Vector3(0, 0, 0), Vector3(0, 2.2, 0), 0.045, Color("5a646c")).cyl(Vector3.ZERO, 0.16, 0.16, 0.05, dark_) # the wall behind it is cut away, so it stands on something
+			m.box(Vector3(0, 2.15, 0), Vector3(0.18, 0.3, 0.1), dark_).bar(Vector3(0, 2.2, 0.02), Vector3(0, 2.22, 0.34), 0.03, dark_)
 		"sd_ey_door": m.box(Vector3(0, 1.03, 0), Vector3(1.0, 2.06, 0.08), Color("3a5a6a")).box(Vector3(0, 1.0, 0.05), Vector3(0.8, 0.08, 0.05), Color("b8bcc4")).box(Vector3(0, 2.3, 0.02), Vector3(0.6, 0.2, 0.06), Color("4ad07a"), 0, 1.2).say(Vector3(0, 2.3, 0.06), Vector3.ZERO, "OUT", 0.15, Color("ffffff"))
 		"sd_ey_pump":
 			m.size = Vector3(1.6, 1.3, 1.6)
@@ -331,6 +334,7 @@ static func robot(g: Game) -> void:
 	for i in 12: # he may say not tonight
 		if g.place.key != KEY: await s.use("@" + HIM)
 	if g.place.key != KEY: return bad.call("he never goes in")
+	for e: Person in _eyes: if absf(e.get_child(-1).global_basis.get_scale().y - 1.0) > 0.01: bad.call("a camera hangs under its bracket")
 	if g.guards.size() != EYES.size(): bad.call("%d cameras" % g.guards.size())
 	var m := g.place
 	for k: String in ["pumps", "hall", "chair"]: if m.path(m.spots["in"], m.spots[k]).is_empty(): bad.call("there's no way to the %s" % k)

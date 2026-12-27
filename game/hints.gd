@@ -42,7 +42,7 @@ static func helping() -> bool: return _help > 0.0 or _idle > IDLE
 static func wanted(k: String, g: Game) -> bool:
 	if Settings.hints != 0: return Settings.hints == 1
 	if not knows(k) or helping(): return true
-	return k in ["sneak", "lecture"] and not g.guards.is_empty() or k == "photo" and g.story.now.get("id", "") == "photos"
+	return k in ["sneak", "lecture"] and not g.guards.is_empty() or k == "photo" and (g.story.now.get("id", "") == "photos" or SdDesk.here(g))
 
 
 ## Every frame that he's free to walk.

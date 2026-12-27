@@ -1062,6 +1062,7 @@ static func robot(g: Game) -> void:
 		g.weather.kind = k
 		g.weather.amount = 1.0 if k != "" else 0.0
 		free_at_.call(Vector3(30.0, 0, 40.0))
+		p.inside = -1 # out in the street. The ride before may have ended in somebody's kitchen, where it doesn't rain
 		get_on(g)
 		head = PI / 2
 		speed = TOP

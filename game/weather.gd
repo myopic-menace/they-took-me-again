@@ -79,6 +79,7 @@ var g: Game
 var kind := "" # what it's doing, or "" for nothing much
 var amount := 0.0
 var _wet := 0.0
+var _puddles := 0.0 # how much longer it stays wet, once he's waited for rain
 var _drops: MultiMeshInstance3D
 var _mat: ShaderMaterial
 var _roofs := {} # by place: where there isn't one
@@ -178,6 +179,16 @@ func outside() -> bool:
 	return g.place != null and g.place.sky and g.place.key in PLACES
 
 
+## Whether the ground takes a footprint.
+func wet() -> bool: return _wet > 0.15 and outside()
+
+
+## It rained while he waited, and it's stopped again. It stays wet for ten minutes, so there's time to follow something.
+func soak() -> void:
+	_puddles = 600.0
+	_wet = 1.0
+
+
 func soaked() -> bool:
 	return kind in ["rain", "storm"] and amount > 0.4 and outside() and g.place.inside < 0
 
@@ -207,6 +218,8 @@ func _process(dt: float) -> void:
 	var out := outside()
 	var raining := amount if kind in ["rain", "storm"] else 0.0
 	_wet = move_toward(_wet, 1.0 if raining > 0.2 else 0.0, dt / (12.0 if raining > 0.2 else 60.0 if _wet > 0.65 else 420.0)) # it's soon dry, all but the puddles
+	_puddles = maxf(0.0, _puddles - dt)
+	if _puddles > 0.0: _wet = maxf(_wet, 0.7)
 	var rs := RenderingServer
 	rs.global_shader_parameter_set("wet", _wet if out else 0.0)
 	rs.global_shader_parameter_set("mist", (amount if kind == "fog" else amount * 0.22 if kind == "storm" else 0.0) if out else 0.0)
@@ -274,6 +287,7 @@ func _clear() -> void:
 	kind = ""
 	amount = 0.0
 	_wet = 0.0
+	_puddles = 0.0
 	_drop_shape()
 	if outside() and g.norb: _dress(false)
 
