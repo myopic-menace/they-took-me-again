@@ -1265,7 +1265,8 @@ class Files extends Mini:
 			draw_colored_polygon(PackedVector2Array([area.position + Vector2(370, 476), area.position + Vector2(390, 476), area.position + Vector2(380, 488)]), UI.AMBER)
 		var id: String = l[at_]
 		var page := Rect2(area.position + Vector2(410, 58), Vector2(450, 414))
-		draw_rect(page, Color("efe8d2"))
+		Filing.folder(self, page, 6.0)
+		Filing.clip(self, page.position + Vector2(326, 3), -0.05, 0.8)
 		sheet.position = page.position + Vector2(0, 6)
 		sheet.size = Vector2(450, page.size.y - 48)
 		if _shut(id):
@@ -1332,14 +1333,16 @@ class Files extends Mini:
 			y = _para(y, Kit.hand, c.get("truth", "It was a party. It was MY party."), 22, ink) + 12
 			if Ways.note(id) != "": y = _para(y, Kit.hand, Ways.note(id), 21, Color("3a6a3a")) + 12
 			if c.has("end"):
-				y = _para(y, Kit.bold, "LOOSE END", 19, red)
-				y = _para(y, Kit.hand, c.end, 21, red) + 6
-				if Np.knew(c.end) != "": y = _para(y, Kit.hand, Np.knew(c.end), 23, Color("3a6a3a")) + 6
+				var knew := Np.knew(c.end)
+				var high := 19.0 + Kit.bold.get_height(19) + Kit.hand.get_multiline_string_size(c.end, HORIZONTAL_ALIGNMENT_LEFT, 410, 21).y + (Kit.hand.get_multiline_string_size(knew, HORIZONTAL_ALIGNMENT_LEFT, 410, 23).y if knew != "" else 0.0)
+				Filing.sheet(sheet, Rect2(10, y, 426, high), Filing.NOTE)
+				Filing.tape(sheet, Vector2(330, y + 2), 0.04, 66.0)
+				y = _para(y + 7, Kit.bold, "LOOSE END", 19, red)
+				y = _para(y, Kit.hand, c.end, 21, red)
+				if knew != "": y = _para(y, Kit.hand, knew, 23, Color("3a6a3a"))
+				y += 14
 			y = Badges.draw(sheet, id, y)
-			sheet.draw_set_transform(Vector2(180, 88 - scroll), -0.12)
-			sheet.draw_rect(Rect2(-66, -24, 150, 40), Color(red, 0.45), false, 4)
-			sheet.draw_string(Kit.title, Vector2(-58, 6), "CLOSED", HORIZONTAL_ALIGNMENT_LEFT, -1, 30, Color(red, 0.45))
-			sheet.draw_set_transform(Vector2.ZERO)
+			Filing.stamp(sheet, Vector2(190, 82 - scroll), "CLOSED", 28, Color(red).lightened(0.15), -0.1)
 		else:
 			y = _para(y, Kit.bold, "NEXT", 19, Color("3a6a3a"))
 			y = _para(y, Kit.hand, Game.me.story.case_hint(id), 22, ink)

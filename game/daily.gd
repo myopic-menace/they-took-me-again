@@ -407,8 +407,8 @@ class Page extends Mini:
 		var ink := Color("2a2420")
 		var red := Color("a83028")
 		var r := Rect2(area.position + Vector2(24, 58), Vector2(832, 156))
-		draw_rect(Rect2(r.position + Vector2(5, 5), r.size), Color(0, 0, 0, 0.4))
-		draw_rect(r, Color("efe8d2"))
+		Filing.sheet(self, r, Filing.PAPER.darkened(0.07), 0.006) # tomorrow, underneath
+		Filing.sheet(self, r)
 		draw_rect(Rect2(r.position, Vector2(118, r.size.y)), red)
 		var d: PackedStringArray = str(G.daily.day).split("-")
 		middle(r.position + Vector2(59, 40), ["JAN", "FEB", "MAR", "APR", "MAY", "JUNE", "JULY", "AUG", "SEPT", "OCT", "NOV", "DEC"][clampi(int(d[1]) - 1, 0, 11)], 28, Color("f4efdc"), Kit.bold)
