@@ -12,7 +12,7 @@ const FACTS := ["They had two man saws in ROME. So somebody in Rome had to say, 
 	"The oldest tree in California's got a name, and nobody's allowed to say where it is. It's in WITNESS PROTECTION.",
 	"Lightning's as wide as a thumb. All that noise, and it's a THUMB."]
 ## Which street it's over: where the trunk crosses the south sidewalk, and what the street's called. They come down to the north.
-const TREES := {"custard": [21.0, 127.2, "Custard Street"], "waffle": [172.0, 15.2, "Waffle Street"], "gravy": [334.0, 71.2, "Gravy Boulevard"]}
+const TREES := {"custard": [21.0, 127.2, "Custard Street"], "waffle": [158.0, 15.2, "Waffle Street"], "gravy": [336.4, 71.2, "Gravy Boulevard"]}
 const BLOCK := Rect2(-47, 160, 97, 24) # Pickle Street, from Whisk Lane's end to Spoon Lane
 const BOX := [26.2, 176.7]
 const LENGTH := 1500.0 # how long one stays, where the days don't go round
