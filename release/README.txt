@@ -2,6 +2,7 @@ THE BASEMENT FILES {VERSION}
 
 To install or update: double-click install-basement-files.sh (choose "Run in terminal" or "Execute").
 It puts the game in ~/Games/BasementFiles and adds it to your Steam library with its artwork.
+After that, "Update The Basement Files" on the desktop gets each new version by itself.
 Or just run BasementFiles.x86_64 from this folder.
 
 Playing with a controller
