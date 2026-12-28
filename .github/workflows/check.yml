@@ -169,9 +169,17 @@ jobs:
           export HOME=$(mktemp -d)
           bash release/install-basement-files.sh --native --no-steam "$PWD"/build/BasementFiles-*-Linux.zip
           test -x "$HOME/Games/BasementFiles/BasementFiles.x86_64"
+          # the Update link, which asks GitHub
+          bash "$HOME/Games/BasementFiles/update-basement-files.sh" --native --no-steam | tee update.log
+          grep -q "Looking for a newer version" update.log
+          if grep -q "couldn't be reached" update.log; then exit 1; fi
+          test -x "$HOME/Games/BasementFiles/BasementFiles.x86_64"
+          # updaters from before it asked GitHub read on from this byte (see "Room" in the file)
+          [ "$(tail -c +6861 release/install-basement-files.sh | head -c 1)" = "#" ]
           mkdir -p "$HOME/Downloads"; echo old > "$HOME/Games/BasementFiles/BasementFiles.x86_64" # now over an old version, from Downloads, the way it's done
           cp "$PWD"/build/BasementFiles-*-Linux.zip "$HOME/Downloads/"; echo half > "$HOME/Downloads/BasementFiles-0.1.0-Linux.zip"
-          bash "$HOME/Games/BasementFiles/update-basement-files.sh" --native --no-steam
+          sed -i '1s/ [0-9.]*$/ 0.0.1/' "$HOME/Games/BasementFiles/README.txt" # without GitHub, or it might get a newer one there
+          HTTPS_PROXY=http://127.0.0.1:9 bash "$HOME/Games/BasementFiles/update-basement-files.sh" --native --no-steam
           cmp "$HOME/Games/BasementFiles/BasementFiles.x86_64" build/BasementFiles/BasementFiles.x86_64
           echo half > "$HOME/Downloads/BasementFiles-99.0.0-Linux.zip" # still downloading: it says so, and the game stays as it was
           if bash "$HOME/Games/BasementFiles/update-basement-files.sh" --native --no-steam; then exit 1; fi
